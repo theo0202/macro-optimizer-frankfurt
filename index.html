@@ -3369,14 +3369,14 @@ function bowlRequireHint(menu) {
   return [need.base && "1+ base", need.protein && "1+ protein"].filter(Boolean).join(", ") || "every group optional";
 }
 // Registry-Eintrag für ein Bowl-Menü: o = { key, name, platform, label, gradient, footer, data, menuKey, exclusionKey, switches, blocked,
-// note(menu), labels?, inputHint?, initState?, extras? } — Ausschluss- und Pflicht-Listen teilen sich exclusionKey (ein Restaurant, mehrere Tabs);
-// extras = { def, max }: Extras-Chip (Default 5 von 0–6)
+// note(menu), labels?, inputHint?, initState?, extras?, targetDefaults? } — Ausschluss- und Pflicht-Listen teilen sich exclusionKey (ein Restaurant, mehrere Tabs);
+// extras = { def, max }: Extras-Chip (Default 5 von 0–6); targetDefaults = eigene Startwerte für Fibre/Salt (siehe initTabTargets)
 function bowlEntry(o) {
   const menu = o.data[o.menuKey], extras = o.extras || { def: 5, max: 6 };
   return {
     key: o.key, name: o.name, kind: "byo", data: o.data, menu, exclusionKey: o.exclusionKey,
     gradient: o.gradient, label: o.label, platform: o.platform, accurate: true, maxN: 5, footer: o.footer,
-    switches: o.switches, extras,
+    switches: o.switches, extras, targetDefaults: o.targetDefaults,
     initState: o.initState || (() => ({ maxExtras: extras.def, cap: 2 })),
     optimize: (t, mode, p, st, ex, r, inc) => bowlOptimize(t, mode, p, st, ex, r, inc, o.blocked),
     renderConfig: ctx => bowlConfigCard(ctx, o.note(menu), menu, o.labels, extras.max),
@@ -4330,6 +4330,43 @@ function defaultRestoState(r) {
 }
 function initRestoStates(restos) {
   const o = {}; for (const r of restos) o[r.key] = defaultRestoState(r); return o;
+}
+// Eigene Startwerte eines Tabs für die Zusatz-Ziele (User 28.11.2026: Compleat (Wolt) startet mit Fibre Min 18 g). Registry-Feld
+// targetDefaults = { fibMin?, fibMax?, sMin?, sMax? } (Zahl ≥ 0 oder null = leer): diese Felder hat der Tab für sich — Start = Default,
+// Änderungen gelten nur in diesem Tab (nicht gespeichert, wie alle Ziele). Alle anderen Tabs, „Add own order“ und All/Accurate nutzen die
+// globalen Felder (dort vergleicht der Tracker alle Restaurants mit denselben Zielen).
+const TAB_TARGET_FIELDS = { fibMin: "Fibre Min", fibMax: "Fibre Max", sMin: "Salt Min", sMax: "Salt Max" };
+const isTabTargetField = f => Object.prototype.hasOwnProperty.call(TAB_TARGET_FIELDS, f);
+function initTabTargets(restos) {
+  const o = {};
+  for (const r of restos) if (r.targetDefaults) o[r.key] = Object.fromEntries(Object.entries(r.targetDefaults).map(([f, v]) => [f, v == null ? "" : v]));
+  return o;
+}
+// Wert eines Zusatz-Ziels im aktiven Tab: der eigene des Tabs (own = tabTg[key], falls targetDefaults das Feld nennt), sonst der globale
+const tabTargetValue = (own, f, globalVal) => (own && Object.prototype.hasOwnProperty.call(own, f) ? own[f] : globalVal);
+// Ziele aus den Eingabefeldern (Feldwert "" = leer): Makro-Modus P/C/F (kcal daraus), Kalorien-Modus kcal; dazu Fibre/Salt-Grenzen und Preislimit
+function buildTargets(mode, tP, tC, tF, tK, f) {
+  const t = { protein:0, carbs:0, fat:0, kcal:0, fibMin:null, fibMax:null, sMin:null, sMax:null, maxPrice:null };
+  if (mode === "macros") { t.protein = tP||0; t.carbs = tC||0; t.fat = tF||0; t.kcal = t.protein*4 + t.carbs*4 + t.fat*9; }
+  else { t.kcal = tK||0; }
+  const num = x => (x === "" || x == null || !isFinite(Number(x)) ? null : Number(x));
+  t.fibMin = num(f.fibMin); t.fibMax = num(f.fibMax); t.sMin = num(f.sMin); t.sMax = num(f.sMax);
+  const mp = num(f.maxPrice); if (mp != null && mp >= 0) t.maxPrice = mp;
+  return t;
+}
+// Kurzfassung der Zusatz-Ziele am eingeklappten Link „Fibre / Salt / Price ▾“ („ · fibre ≥ 18 g · max €12.00“) — so ist auch ein Startwert des Tabs sichtbar
+function advSummary(t) {
+  const g = v => (Math.round(v * 100) / 100) + " g";
+  return [t.fibMin != null && "fibre ≥ " + g(t.fibMin), t.fibMax != null && "fibre ≤ " + g(t.fibMax), t.sMin != null && "salt ≥ " + g(t.sMin),
+    t.sMax != null && "salt ≤ " + g(t.sMax), t.maxPrice != null && "max " + bowlEuro(t.maxPrice)].filter(Boolean).map(x => " · " + x).join("");
+}
+// Hinweis im aufgeklappten Bereich, wenn der aktive Tab eigene Startwerte hat
+function tabTargetsHint(r) {
+  const d = r && r.targetDefaults;
+  if (!d) return "";
+  const fs = Object.keys(d);
+  return r.name + " keeps its own " + fs.map(f => TAB_TARGET_FIELDS[f]).join(" and ") + " (starts at " + fs.map(f => (d[f] == null ? "empty" : d[f] + " g")).join(" / ") +
+    ") — changing it here doesn't affect the other tabs.";
 }
 // State für All/Accurate: Default-Kategorien, Schalter auf inAll (Default: def), Max-Items vom All-Chip
 function allState(r, maxN) {
@@ -5559,6 +5596,7 @@ const RESTAURANTS = [
   // Onlineshop + Wolt-API + Uber-Eats-Erfassung data/compleat-ubereats-menu.json → data/compleat-raw.json) → node compleat-update.js
   compleatEntry({ key:"compleat", menuKey:"wolt", name:"Compleat (Wolt)", platform:"Wolt", label:"COMPLEAT · NORDEND · WOLT",
     gradient:["#d7192d","#6b0f1a"],
+    targetDefaults:{ fibMin:18 }, // User 28.11.2026: „mache bei compleat wolt standardmässig ballaststoffe minimum auf 18g“ (eigener Wert des Tabs)
     footer:"Data: Compleat online shop (official, per 100 g × Wolt portion; every ingredient selected one by one in the shop, last on "+deDate(COMPLEAT.shopCheckedAt)+")"+compleatRefFooter("wolt")+compleatFixFooter("wolt")+" · menu & prices: Wolt · "+deDate(COMPLEAT.asOf),
     note:m=>"Build your Bowl on Wolt (base price "+bowlEuro(m.basePrice)+"): no group is required — the optimizer also suggests bowls without a base or without a protein when that fits your target; one dip or none."+bowlPreselectNote(m,"Wolt")+compleatStaleNote(m,"Wolt")+compleatAmountNote(m,"Wolt")+compleatRefNote(m)+compleatFixNote(m)+compleatUnavailableNote(m,"Wolt")+compleatSoldOutNote(m) }),
   compleatEntry({ key:"compleatuber", menuKey:"ubereats", name:"Compleat (Uber Eats)", platform:"Uber Eats", label:"COMPLEAT · NORDEND · UBER EATS",
@@ -5738,6 +5776,8 @@ function validateRegistry(restos) {
     if (!Array.isArray(r.gradient) || r.gradient.length !== 2) P.push(tag + "gradient braucht [von, bis]");
     if (typeof r.accurate !== "boolean") P.push(tag + "accurate muss boolean sein");
     if (!(r.maxN > 0)) P.push(tag + "maxN fehlt");
+    if (r.targetDefaults !== undefined && (!r.targetDefaults || typeof r.targetDefaults !== "object" || Array.isArray(r.targetDefaults) || !Object.keys(r.targetDefaults).length ||
+      Object.entries(r.targetDefaults).some(([f, v]) => !isTabTargetField(f) || !(v === null || isNum(v))))) P.push(tag + "targetDefaults muss { fibMin?, fibMax?, sMin?, sMax?: Zahl ≥ 0 oder null } sein");
     const swIds = new Set(), groups = {};
     for (const s of (r.switches || [])) {
       if (!s.id || swIds.has(s.id)) P.push(tag + "Schalter-id fehlt/doppelt: " + s.id);
@@ -6258,8 +6298,10 @@ function App() {
   const [sMin, setSMin] = useState("");
   const [sMax, setSMax] = useState("");
   const [maxPrice, setMaxPrice] = useState(""); // Preislimit je Bestellung in € inkl. Grundpreis (User 15.09.2026), leer = keins
+  // Eigene Fibre/Salt-Werte je Tab (targetDefaults, User 28.11.2026: Compleat (Wolt) startet mit Fibre Min 18 g) — Änderungen gelten nur in diesem Tab
+  const [tabTg, setTabTg] = useState(() => initTabTargets(RESTAURANTS));
   const [imp, setImp] = useState({ busy:false, msg:"", err:false });
-  // State pro Restaurant: rs[key] = {cats, maxN, sw, sel, extra} — bleibt beim Tab-Wechsel erhalten. Ziele sind global.
+  // State pro Restaurant: rs[key] = {cats, maxN, sw, sel, extra} — bleibt beim Tab-Wechsel erhalten. Ziele sind global (außer eigenen Fibre/Salt-Werten je Tab, tabTg).
   const [rs, setRs] = useState(() => initRestoStates(RESTAURANTS));
   const [maxAll, setMaxAll] = useState(5); // All/Accurate: max items pro à-la-carte-Bestellung
 
@@ -6295,6 +6337,10 @@ function App() {
 
   const R = RESTO_BY_KEY[tab] || null; // aktives Registry-Restaurant (null bei Spezial-Tabs) — Restaurant-Blöcke nur mit R rendern
   const st = R ? rs[R.key] : null;
+  // Zusatz-Ziele im aktiven Tab: eigene Werte (targetDefaults) oder die globalen Felder; Spezial-Tabs (All/Accurate, Add own order) immer global
+  const ownTg = R ? tabTg[R.key] || null : null;
+  const adv = { fibMin: tabTargetValue(ownTg, "fibMin", fibMin), fibMax: tabTargetValue(ownTg, "fibMax", fibMax), sMin: tabTargetValue(ownTg, "sMin", sMin), sMax: tabTargetValue(ownTg, "sMax", sMax), maxPrice };
+  const advSet = (f, setGlobal) => v => (ownTg && Object.prototype.hasOwnProperty.call(ownTg, f) ? setTabTg(p => ({ ...p, [R.key]: { ...p[R.key], [f]: v } })) : setGlobal(v));
   const exKey = R ? (R.exclusionKey || R.key) : null; // gemeinsame Liste, z.B. Compleat Wolt + Uber Eats
   const exList = R && Array.isArray(excl[exKey]) ? excl[exKey] : [];
   const exSet = useMemo(() => new Set(exList), [exList]);
@@ -6331,15 +6377,7 @@ function App() {
     }
   };
 
-  const targets = useMemo(() => {
-    const t = { protein:0, carbs:0, fat:0, kcal:0, fibMin:null, fibMax:null, sMin:null, sMax:null, maxPrice:null };
-    if (mode === "macros") { t.protein = tP||0; t.carbs = tC||0; t.fat = tF||0; t.kcal = t.protein*4 + t.carbs*4 + t.fat*9; }
-    else { t.kcal = tK||0; }
-    if (fibMin !== "") t.fibMin = Number(fibMin); if (fibMax !== "") t.fibMax = Number(fibMax);
-    if (sMin !== "") t.sMin = Number(sMin); if (sMax !== "") t.sMax = Number(sMax);
-    if (maxPrice !== "" && isFinite(Number(maxPrice)) && Number(maxPrice) >= 0) t.maxPrice = Number(maxPrice);
-    return t;
-  }, [mode, tP, tC, tF, tK, fibMin, fibMax, sMin, sMax, maxPrice]);
+  const targets = useMemo(() => buildTargets(mode, tP, tC, tF, tK, adv), [mode, tP, tC, tF, tK, adv.fibMin, adv.fibMax, adv.sMin, adv.sMax, maxPrice]);
 
   // Nur das aktive Restaurant rechnen; sel ist bewusst KEINE Abhängigkeit (Auswahl ändert die Ergebnisse nicht)
   const hideRes = !!(R && st && R.hideResults && R.hideResults(st)); // Supermarkt im Track-Modus: kein Optimizer, nur der Warenkorb
@@ -6357,7 +6395,7 @@ function App() {
 
   const autoK = mode === "macros" ? (tP||0)*4 + (tC||0)*4 + (tF||0)*9 : tK;
   const tg = { kcal: mode==="macros" ? autoK : tK, carbs: mode==="macros" ? tC : 0, protein: mode==="macros" ? tP : 0, fat: mode==="macros" ? tF : 0,
-    fibre: fibMin !== "" ? Number(fibMin) : 0, salt: sMax !== "" ? Number(sMax) : 0 };
+    fibre: targets.fibMin != null ? targets.fibMin : 0, salt: targets.sMax != null ? targets.sMax : 0 };
   // Sort by: im Kalorien-Modus gibt es keine Makro-Ziele → Protein/Carbs/Fat fallen auf Score zurück
   const effSort = (mode==="macros"||sortBy==="score"||sortBy==="kcal") ? sortBy : "score";
   const sortTgts = { kcal: mode==="macros" ? autoK : (tK||0), protein:tP||0, carbs:tC||0, fat:tF||0 };
@@ -6432,17 +6470,18 @@ function App() {
       // Fibre/Salt-Constraints + Preislimit (gehören zu den Zielen)
       h("div",{style:{marginTop:-8,marginBottom:12}},
         h("button",{onClick:()=>setAdv(!showAdv),style:{background:"none",border:"none",color:"#666",fontSize:11,cursor:"pointer",fontFamily:S.mono,textDecoration:"underline",padding:0}},
-          showAdv?"Less ▴":"Fibre / Salt / Price ▾"+(targets.maxPrice!=null?" · max "+bowlEuro(targets.maxPrice):""))
+          showAdv?"Less ▴":"Fibre / Salt / Price ▾"+advSummary(targets))
       ),
       showAdv&&h("div",{style:{background:"#151515",borderRadius:12,padding:16,marginBottom:16,border:"1px solid #222"}},
         h("div",{style:{display:"flex",gap:10,marginBottom:10}},
-          h(NumIn,{label:"Fibre Min",value:fibMin,onChange:setFibMin,placeholder:"–",unit:"g"}),
-          h(NumIn,{label:"Fibre Max",value:fibMax,onChange:setFibMax,placeholder:"–",unit:"g"})
+          h(NumIn,{label:"Fibre Min",value:adv.fibMin,onChange:advSet("fibMin",setFibMin),placeholder:"–",unit:"g"}),
+          h(NumIn,{label:"Fibre Max",value:adv.fibMax,onChange:advSet("fibMax",setFibMax),placeholder:"–",unit:"g"})
         ),
         h("div",{style:{display:"flex",gap:10}},
-          h(NumIn,{label:"Salt Min",value:sMin,onChange:setSMin,placeholder:"–",unit:"g"}),
-          h(NumIn,{label:"Salt Max",value:sMax,onChange:setSMax,placeholder:"–",unit:"g"})
+          h(NumIn,{label:"Salt Min",value:adv.sMin,onChange:advSet("sMin",setSMin),placeholder:"–",unit:"g"}),
+          h(NumIn,{label:"Salt Max",value:adv.sMax,onChange:advSet("sMax",setSMax),placeholder:"–",unit:"g"})
         ),
+        ownTg&&h("div",{style:{fontSize:10,color:"#888",lineHeight:1.4,marginTop:8}},tabTargetsHint(R)),
         h("div",{style:{display:"flex",gap:10,marginTop:10,alignItems:"flex-end"}},
           h(NumIn,{label:"Max. price",value:maxPrice,onChange:setMaxPrice,placeholder:"–",unit:"€",step:0.5}),
           h("div",{style:{flex:1,minWidth:80,fontSize:10,color:"#666",lineHeight:1.4,paddingBottom:2}},"Per order incl. base price · menu prices only, no delivery or service fees")
