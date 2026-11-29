@@ -1,8 +1,10 @@
 // Generiert den BLOCKHOUSE-Block in index.html aus data/blockhouse-raw.json: node blockhouse-update.js
 // Block House (Restaurant, Speisekarte Stand 08/26; offizielle Nährwerttabelle je Portion). Drei Menüs für die Bowl-Engine (bowlCombos):
 //   steak     — „Steak-Menü“: Steak (Werte OHNE Beilagen) + Gruppe „Salat vorweg“ (BLOCK HOUSE Salat ohne/mit Dressing im Menüpreis, oder ein
-//               Vorgericht statt des Salats +3,00 €) + Gruppe „Im Steak-Menü“ (Baked Potato mit Sour Cream, BLOCK HOUSE Brot — im Preis, der
-//               Optimizer darf sie weglassen) + „Zum Dazubestellen“ (Beilagen, Saucen, Suppen; ohne zweites Brot / zweite Baked Potato)
+//               Vorgericht statt des Salats +3,00 €) + Gruppe „Im Steak-Menü“ (Baked Potato mit Sour Cream, BLOCK HOUSE Brot — im Preis)
+//               + „Zum Dazubestellen“ (Beilagen, Saucen, Suppen; ohne zweites Brot / zweite Baked Potato). Menüs werden gegessen, wie sie
+//               kommen (User 29.11.2026: „Menüs müssen genauso gegessen werden wie sie kommen!“): require.side = Salat bzw. Vorgericht ist
+//               Pflicht, always = Baked Potato und Brot in jeder Bestellung (die App gibt sie der Suche als Pflicht-Zutaten dieses Menüs)
 //   klassisch — „Klassische Küche“: Gericht (Werte inkl. seiner Beilagen) + „Salat vorweg“ auf Wunsch +3,00 € + „Zum Dazubestellen“
 //               (Beilagen inkl. Brot und Baked Potato, Saucen, Suppen, Vorspeisen zum vollen Preis)
 //   andere    — American Bistro + Vegetarische Küche: Gericht + „Salat vorweg“ à la carte (BLOCK HOUSE Salat zum Kartenpreis 5,90 €, ohne/mit
@@ -50,13 +52,13 @@ function buildData(raw) {
   const mainOpt = (x, group) => opt(x.kind === "steak" ? "s_" : "d_", group, "protein", x, Object.assign({ cat: x.cat }, x.weight ? { weight: x.weight } : {}, x.garnish ? { garnish: x.garnish } : {}));
   const BIG = 99; // Extras-Gruppe: Grenze nur über den Extras-Chip
   const steak = {
-    type: "steak", cats: ["steak"], item: "Steak-Menü", basePrice: 0, require: { base: false, protein: true },
+    type: "steak", cats: ["steak"], item: "Steak-Menü", basePrice: 0, require: { base: false, protein: true, side: true }, always: [potato.id, bread.id],
     groups: [
       { id: "steak", name: "Steak-Menü", min: 1, max: 1, options: of("steak").map(x => mainOpt(x, "steak")) },
-      { id: "vorweg", name: "Salat vorweg", min: 0, max: 1, none: "comes with the menu — leave it (not counted)", options: [
+      { id: "vorweg", name: "Salat vorweg", min: 1, max: 1, options: [
         ...saladOpts("v_", 0, { incl: true }),
         ...starters.map(x => opt("v_", "vorweg", "side", x, { price: SWAP_PRICE, swap: true })) ] },
-      { id: "menu", name: "Im Steak-Menü", min: 0, max: 2, own: true, options: [
+      { id: "menu", name: "Im Steak-Menü", min: 2, max: 2, own: true, options: [
         opt("m_", "menu", "extra", potato, { price: 0, incl: true, included: true }), opt("m_", "menu", "extra", bread, { price: 0, incl: true, included: true }) ] },
       { id: "dazu", name: "Zum Dazubestellen", min: 0, max: BIG, options: [...sides.filter(x => x !== potato && x !== bread), ...sauces, ...soups].map(extraOpt) },
     ],
@@ -108,7 +110,7 @@ function blockLines(raw) {
   lines.push("  ],", "  shellfish: " + lit(d.shellfish) + ",");
   for (const key of ["steak", "klassisch", "andere"]) {
     const m = d[key];
-    lines.push("  " + key + ": { type: " + JSON.stringify(m.type) + ", cats: " + lit(m.cats) + ", item: " + JSON.stringify(m.item) + ", basePrice: 0, require: " + lit(m.require) + ",", "    groups: [");
+    lines.push("  " + key + ": { type: " + JSON.stringify(m.type) + ", cats: " + lit(m.cats) + ", item: " + JSON.stringify(m.item) + ", basePrice: 0, require: " + lit(m.require) + (m.always ? ", always: " + lit(m.always) : "") + ",", "    groups: [");
     for (const g of m.groups) {
       const { options, ...head } = g;
       lines.push("      { " + lit(head).slice(1, -1) + ", options: [");

@@ -1601,7 +1601,7 @@ const BLOCKHOUSE = {
     {id:"steak_knoblauchbutter",name:"Steak-Knoblauchbutter",reason:"627 kcal und 68,3 g Fett „je Portion“ wären rund 87 g Butter für 1,00 € — unplausibel als Portion, die Zahlen passen eher zu 100 g"},
   ],
   shellfish: ["Büsumer Nordseekrabben"],
-  steak: { type: "steak", cats: ["steak"], item: "Steak-Menü", basePrice: 0, require: {base:false,protein:true},
+  steak: { type: "steak", cats: ["steak"], item: "Steak-Menü", basePrice: 0, require: {base:false,protein:true,side:true}, always: ["baked_potato_mit_sour_cream","block_house_brot"],
     groups: [
       { id:"steak",name:"Steak-Menü",min:1,max:1, options: [
         {id:"s_mrs_rumpsteak",name:"MRS. RUMPSTEAK",short:"MRS. RUMPSTEAK",group:"steak",role:"protein",ing:"mrs_rumpsteak",maxQty:1,price:25,kcal:284.4,fat:14.4,sat:6.3,carbs:0,sugars:0,fibre:0,protein:37.9,salt:0.2,cat:"steak",weight:180},
@@ -1612,7 +1612,7 @@ const BLOCKHOUSE = {
         {id:"s_american_tenderloin",name:"AMERICAN TENDERLOIN",short:"AMERICAN TENDERLOIN",group:"steak",role:"protein",ing:"american_tenderloin",maxQty:1,price:40,kcal:322,fat:13.8,sat:6.9,carbs:0,sugars:0,fibre:0,protein:48.3,salt:0.2,cat:"steak",weight:220,garnish:"Kräuterbutter"},
         {id:"s_t_bone_steak_1_1_lb",name:"T-BONE STEAK, 1.1 lb",short:"T-BONE STEAK, 1.1 lb",group:"steak",role:"protein",ing:"t_bone_steak_1_1_lb",maxQty:1,price:48,kcal:520,fat:17.6,sat:7.6,carbs:0,sugars:0,fibre:0,protein:89.6,salt:0.4,cat:"steak",weight:500,garnish:"Kräuterbutter"},
       ] },
-      { id:"vorweg",name:"Salat vorweg",min:0,max:1,none:"comes with the menu — leave it (not counted)", options: [
+      { id:"vorweg",name:"Salat vorweg",min:1,max:1, options: [
         {id:"v_block_house_salat",name:"BLOCK HOUSE Salat",short:"Salat",group:"vorweg",role:"side",ing:"block_house_salat",maxQty:1,price:0,kcal:29.36,fat:0.46,sat:0,carbs:2.87,sugars:1.01,fibre:0,protein:3.12,salt:0.25,incl:true},
         {id:"v_salat_american_dressing",name:"BLOCK HOUSE Salat mit American Dressing",short:"Salat (American Dressing)",group:"vorweg",role:"side",ing:"block_house_salat",maxQty:1,price:0,kcal:132.96,fat:9.94,sat:0.68,carbs:6.79,sugars:4.73,fibre:0,protein:3.4,salt:1.05,incl:true,dressingIng:"american_dressing"},
         {id:"v_salat_french_dressing",name:"BLOCK HOUSE Salat mit French Dressing",short:"Salat (French Dressing)",group:"vorweg",role:"side",ing:"block_house_salat",maxQty:1,price:0,kcal:151.36,fat:13.11,sat:1.1,carbs:4.07,sugars:2.11,fibre:0,protein:3.67,salt:1,incl:true,dressingIng:"french_dressing"},
@@ -1623,7 +1623,7 @@ const BLOCKHOUSE = {
         {id:"v_carpaccio_vom_rind",name:"Carpaccio vom Rind",short:"Carpaccio vom Rind",group:"vorweg",role:"side",ing:"carpaccio_vom_rind",maxQty:1,price:3,kcal:465.2,fat:29.57,sat:2.61,carbs:30.65,sugars:4.8,fibre:0,protein:21.5,salt:2.68,swap:true},
         {id:"v_beef_tatar",name:"Beef Tatar",short:"Beef Tatar",group:"vorweg",role:"side",ing:"beef_tatar",maxQty:1,price:3,kcal:366.4,fat:16.41,sat:2.13,carbs:36.45,sugars:9.25,fibre:0,protein:20.65,salt:3.58,swap:true},
       ] },
-      { id:"menu",name:"Im Steak-Menü",min:0,max:2,own:true, options: [
+      { id:"menu",name:"Im Steak-Menü",min:2,max:2,own:true, options: [
         {id:"m_baked_potato_mit_sour_cream",name:"Baked Potato mit Sour Cream",short:"Baked Potato",group:"menu",role:"extra",ing:"baked_potato_mit_sour_cream",maxQty:1,price:0,kcal:367.1,fat:8.14,sat:0.64,carbs:57.38,sugars:2.48,fibre:0,protein:13.74,salt:1.04,incl:true,included:true},
         {id:"m_block_house_brot",name:"BLOCK HOUSE Brot",short:"Brot",group:"menu",role:"extra",ing:"block_house_brot",maxQty:1,price:0,kcal:113.9,fat:7.8,sat:0.56,carbs:9.06,sugars:0.9,fibre:0,protein:1.54,salt:0.6,incl:true,included:true},
       ] },
@@ -3004,14 +3004,15 @@ function bowlIndex(extras, caps) {
 
 const BOWL_MAX_MS = 500;        // Zeitbudget je Suche: länger blockiert auch eine Extrem-Einstellung das iPhone nicht (realistische Ziele: meist < 50 ms)
 const BOWL_MAX_WORK = Infinity; // Arbeitsbudget in Baum-Knoten (Standard: keins; Tests setzen opts.maxWork)
-// menu = { item, page, basePrice, require?:{ base, protein }, fixed?:[Bestandteil], groups:[{ id, name, min, max, none, options:[{ id, name, short,
+// menu = { item, page, basePrice, require?:{ base, protein, dip?, side? }, fixed?:[Bestandteil], groups:[{ id, name, min, max, none, options:[{ id, name, short,
 //          group, role, ing, amount, unit, maxQty, price, half?, variant?, orderName?, order?:[{ group, name }], kcal … salt, Flags }] }] }
 //   role: "base" | "protein" = Portionen-Rollen (Stepper, Portionen-Deckel) · "extra" = je 1× (Teilmengen im k-d-Baum) · "dip" | "side" =
 //   Einzelauswahl (höchstens eine Option je Rolle, z.B. Dip/Dressing bzw. Brot; Varianten wie „Dressing + Extra Dressing/Sauce“ sind eigene
 //   Optionen derselben Zutat). Fehlt role → Gruppen-id. half: halbe Portion (zählt ½; neben der ganzen Portion derselben Zutat höchstens 1×,
 //   denn 2 halbe = 1 ganze zum gleichen Preis → sonst Doppel-Ergebnisse). orderName/order: Bestellschritte (Name in der eigenen Gruppe,
 //   zusätzliche Einträge in anderen Plattform-Gruppen, z.B. „Extra Dressing/Sauce“). Gruppen ohne Optionen = reine Bestellschritt-Gruppen.
-//   require: Portionen-Rollen, die jede Bowl haben muss (Default base + protein) · fixed: immer enthaltene Bestandteile ohne eigene Auswahl
+//   require: Rollen, die jede Bowl haben muss — Portionen-Rollen base/protein (Default beide) und seit 29.11.2026 Einzelauswahl dip/side (Default
+//   nein; dann genau eine Option der Rolle, z.B. Block House Steak-Menü: Salat oder Vorgericht statt Salat) · fixed: immer enthaltene Bestandteile ohne eigene Auswahl
 //   (z.B. Blattsalatmix bei Dean & David) — zählen zu Nährwerten und Preis (price, Default 0)
 //   proteinExtras: true → Extras derselben Zutat wie ein Protein sind eigene Beläge (Subway: Ham als Extra auf einem Chicken-Sub); sonst gelten
 //   sie als Plattform-Duplikat und laufen nur über die Protein-Rolle (Compleat Wolt) · pickRoles: Rollen, die „Must include“ betrifft (Default
@@ -3125,7 +3126,7 @@ function bowlCombos(menu, t, mode, p, opts) {
   if (minNeed > budget) return []; // Mindestpreis über dem Preislimit
   // Ohne Pflicht-Rolle, Pflicht-Zutat und festen Anteil wäre auch die leere Bestellung (nichts gewählt) eine „Bowl“ → sie läuft intern mit
   // (Ausgangspunkt fürs Nachtragen), kommt aber nie ins Ergebnis; dafür ein Ranglisten-Platz mehr (KT), damit die Top K vollständig bleiben
-  const canBeEmpty = !need.base && !need.protein && !fixed.length && !forcedExtras.length && ![...incRole.values()].some(r => r !== "extra");
+  const canBeEmpty = !need.base && !need.protein && !need.dip && !need.side && !fixed.length && !forcedExtras.length && ![...incRole.values()].some(r => r !== "extra");
   const KT = K + (canBeEmpty ? 1 : 0);
   const maxE = Math.max(0, Math.min(extraMax, o.maxExtras == null ? 6 : o.maxExtras) - nForced(""));
   for (const e of extras) e.ci = e.cls ? 1 + ownG.findIndex(g => g.id === e.cls) : 0;
@@ -3264,6 +3265,8 @@ function bowlCombos(menu, t, mode, p, opts) {
   const classes = [];
   if (need.base) classes.push(core.map((u, i) => u.g === 0 ? i : -1).filter(i => i >= 0));
   if (need.protein) classes.push(core.map((u, i) => u.g === 1 ? i : -1).filter(i => i >= 0));
+  if (need.dip) classes.push(core.map((u, i) => u.g === 2 ? i : -1).filter(i => i >= 0));  // Einzelauswahl Pflicht (seit 29.11.2026: Block House
+  if (need.side) classes.push(core.map((u, i) => u.g === 3 ? i : -1).filter(i => i >= 0)); // Steak-Menü — Salat oder Vorgericht statt Salat)
   for (const [ing, r] of incRole) if (r !== "extra") classes.push(core.map((u, i) => u.opt.ing === ing && bowlRole(u.opt) === r ? i : -1).filter(i => i >= 0));
   if (classes.some(cl => !cl.length)) return [];
   const inCl = classes.map(cl => new Set(cl)), reps = new Int32Array(classes.length), seeds = [];
@@ -3535,7 +3538,7 @@ function bowlValidate(data, keys, chipMax) {
       if (hasExtra && g.max < xMax && !g.own) P.push(tag + "Gruppe " + g.id + ": enthält Extras, aber max < " + xMax + " (Extras-Chip bis " + xMax + ")");
     }
     for (const r of Object.keys(roleGroups)) {
-      if (!roleGroups[r].size && ((r === "base" && need.base) || (r === "protein" && need.protein))) P.push(tag + "keine Option mit Rolle " + r);
+      if (!roleGroups[r].size && need[r]) P.push(tag + "keine Option mit Rolle " + r);
       if (roleGroups[r].size > 1) P.push(tag + "Rolle " + r + " steht in mehreren Gruppen");
     }
   }
@@ -3621,7 +3624,7 @@ const COMPLEAT_SWITCHES = [
 // Kurzhinweis unter den Zielen: welche Portionen-Rollen das Menü verlangt (menu.require, Default base + protein)
 function bowlRequireHint(menu) {
   const need = Object.assign({ base: true, protein: true }, (menu && menu.require) || {});
-  return [need.base && "1+ base", need.protein && "1+ protein"].filter(Boolean).join(", ") || "every group optional";
+  return [need.base && "1+ base", need.protein && "1+ protein", need.side && "1 side", need.dip && "1 dip"].filter(Boolean).join(", ") || "every group optional";
 }
 // Registry-Eintrag für ein Bowl-Menü: o = { key, name, platform, label, gradient, footer, data, menuKey, exclusionKey, switches, blocked,
 // note(menu), labels?, inputHint?, initState?, extras?, targetDefaults? } — Ausschluss- und Pflicht-Listen teilen sich exclusionKey (ein Restaurant, mehrere Tabs);
@@ -4578,7 +4581,9 @@ function stadtsalatValidate() {
 // Speisekarte Stand 08/26 (Preise der Karte, im einzelnen Restaurant ggf. anders) + offizielle Nährwerttabelle je Portion (Kennung 6202/80).
 // Je Bestellung genau ein Hauptgericht aus einem der drei Menüs (BLOCKHOUSE.steak / .klassisch / .andere, siehe blockhouse-update.js):
 //   Steak-Menü = Steak (Werte ohne Beilagen) + Salat vorweg (ohne/mit Dressing; oder ein Vorgericht statt des Salats +3,00 €) + Baked Potato mit
-//   Sour Cream + BLOCK HOUSE Brot (im Menüpreis — der Optimizer darf beides weglassen, der Order Guide sagt „leave it“) + Zum Dazubestellen
+//   Sour Cream + BLOCK HOUSE Brot + Zum Dazubestellen. Menüs werden gegessen, wie sie kommen (User 29.11.2026: „Menüs müssen genauso gegessen
+//   werden wie sie kommen!“): Salat bzw. Vorgericht ist Pflicht (require.side), Baked Potato und Brot stecken in jeder Bestellung (menu.always →
+//   Pflicht-Zutaten dieses Menüs); bis dahin durfte der Optimizer Baked Potato und Brot weglassen
 //   Klassische Küche = Gericht (Werte inkl. seiner Beilagen) + auf Wunsch Salat vorweg +3,00 € + Zum Dazubestellen
 //   American Bistro / Vegetarische Küche = Gericht + auf Wunsch BLOCK HOUSE Salat à la carte (Kartenpreis 5,90 €) + Zum Dazubestellen
 // Dazu „Build my order“ (nur volle App, siehe unten): die Bestellung Teil für Teil selbst zusammenstellen, ohne Optimizer.
@@ -4595,7 +4600,7 @@ const BLOCKHOUSE_EXTRAS = { def: 2, max: 4 };
 const BLOCKHOUSE_KIND = Object.fromEntries(BLOCKHOUSE.ingredients.map(x => [x.id, x.kind]));
 const BLOCKHOUSE_MENUS = [BLOCKHOUSE.steak, BLOCKHOUSE.klassisch, BLOCKHOUSE.andere];
 const BLOCKHOUSE_CAT_NAME = Object.fromEntries(BLOCKHOUSE.cats.map(c => [c.id, c.name]));
-const BLOCKHOUSE_NOTE = "Dine-in menu (Speisekarte " + BLOCKHOUSE.menuEdition + "; prices may differ by restaurant), one main per order. Every steak menu includes the BLOCK HOUSE Salat, a Baked Potato mit Sour Cream and BLOCK HOUSE Brot — the optimizer may leave out the potato or bread (the order guide says so); a starter instead of the salad costs +€3.00. Klassische Küche: salad on request +€3.00; with a bistro or vegetarian dish it's €5.90 à la carte. Official Block House values per portion (steaks without sides); fibre is not declared (shows 0). Not suggested: Huftsteak, New York Cheese Burger and Barbecue Steak Teller (their kcal fit neither their own kJ nor their macros), Steak-Knoblauchbutter (627 kcal per portion is implausible), Büsumer Nordseekrabben (shellfish). Desserts and the kids' menu aren't on this menu.";
+const BLOCKHOUSE_NOTE = "Dine-in menu (Speisekarte " + BLOCKHOUSE.menuEdition + "; prices may differ by restaurant), one main per order. Every steak menu comes with the BLOCK HOUSE Salat, a Baked Potato mit Sour Cream and BLOCK HOUSE Brot — menus are eaten as they come, so all three always count; a starter instead of the salad costs +€3.00. Kräuterbutter (Tenderloin, T-Bone) and Meerrettich (Mastercut) have no values — the order guide says to order the steak without them. Klassische Küche: salad on request +€3.00; with a bistro or vegetarian dish it's €5.90 à la carte. Official Block House values per portion (steaks without sides); fibre is not declared (shows 0). Not suggested: Huftsteak, New York Cheese Burger and Barbecue Steak Teller (their kcal fit neither their own kJ nor their macros), Steak-Knoblauchbutter (627 kcal per portion is implausible), Büsumer Nordseekrabben (shellfish). Desserts and the kids' menu aren't on this menu.";
 const blockhouseMenuOf = res => (res && res.menu) || BLOCKHOUSE[res && res.type] || BLOCKHOUSE.steak;
 const blockhouseMain = res => { const pt = res.parts.find(x => x.opt.role === "protein"); return pt ? pt.opt : null; };
 // Menüs einer Suche: Kategorie-Chips (st.cats) wählen die Hauptgerichte; ein Pflicht-Hauptgericht geht an den Chips vorbei (nur sein Menü)
@@ -4620,7 +4625,8 @@ function blockhouseCombos(menus, t, mode, p, o) {
   for (const m of menus) {
     const left = msMax - (clock() - t0);
     if (!(left > 0) && out.length) { approx = true; break; }
-    const res = bowlCombos(m, t, mode, p, Object.assign({}, o, { maxMs: Math.max(0, left) }));
+    const inc = m.always ? [...new Set([...(o.include || []), ...m.always])] : o.include; // fester Inhalt des Menüs (Steak-Menü: Baked Potato, Brot)
+    const res = bowlCombos(m, t, mode, p, Object.assign({}, o, { maxMs: Math.max(0, left), include: inc }));
     if (res.approx) approx = true;
     if (res.conflict) { conflict = conflict || res.conflict; continue; }
     if (res.missing) { missing = missing ? missing.filter(id => res.missing.includes(id)) : res.missing.slice(); continue; }
@@ -4650,7 +4656,13 @@ function blockhouseOptimize(t, mode, p, st, ex, r, inc) {
   if (dressings.length > 1) return Object.assign([], { conflict: dressings });
   const dressing = dressings[0] || null, pass = switchPass(r, st);
   const include = [...new Set([...picks].filter(id => BLOCKHOUSE_KIND[id] !== "dressing").concat(dressing ? ["block_house_salat"] : []))];
-  return blockhouseCombos(blockhouseMenus(st, mains[0]), t, mode, p, {
+  // Menüs werden gegessen, wie sie kommen: ist etwas vom festen Inhalt eines Menüs ausgeschlossen (Baked Potato, Brot), gibt es dieses Menü nicht
+  const menus = blockhouseMenus(st, mains[0]), gone = m => (m.always || []).filter(id => !allowed(id)), usable = menus.filter(m => !gone(m).length);
+  if (menus.length && !usable.length) {
+    const names = [...new Set(menus.flatMap(gone))].map(id => (BLOCKHOUSE.ingredients.find(x => x.id === id) || {}).name || id);
+    return Object.assign([], { empty: "Every Steak-Menü comes with " + names.join(" and ") + " — menus are eaten as they come, so there's no steak menu while " + (names.length > 1 ? "they're" : "it's") + " in “Exclude items”. Remove " + (names.length > 1 ? "them" : "it") + " there or switch on another category." });
+  }
+  return blockhouseCombos(usable, t, mode, p, {
     cap: 1, maxExtras: x0.maxExtras == null ? BLOCKHOUSE_EXTRAS.def : x0.maxExtras, maxPrice: t && t.maxPrice, include,
     keep: x => {
       if (!allowed(x.ing) || (x.dressingIng && !allowed(x.dressingIng))) return false;
@@ -4666,12 +4678,11 @@ function blockhouseSummary(res) {
   const vorweg = v ? (v.swap ? v.short + " (instead of salad)" : v.short) : null;
   return [main ? main.short : "", vorweg, ...res.parts.filter(pt => pt.opt.group === "dazu").map(pt => (pt.qty > 1 ? pt.qty + "× " : "") + pt.opt.short)].filter(Boolean).join(" + ");
 }
-// Untertitel (Ergebnis-Karte und Baukasten): Steak-Menü mit/ohne Baked Potato und Brot bzw. Kategorie (ohne Hauptgericht „à la carte“),
+// Untertitel (Ergebnis-Karte und Baukasten): Steak-Menü mit Salat (bzw. Vorgericht), Baked Potato und Brot bzw. Kategorie (ohne Hauptgericht „à la carte“),
 // Salat-Preis außerhalb des Steak-Menüs (Klassische Küche +3,00 €, sonst 5,90 €), Anzahl der Extras
 function blockhouseSub(res) {
   const m = blockhouseMenuOf(res), main = blockhouseMain(res), bits = [];
-  const has = ing => res.parts.some(pt => pt.opt.group === "menu" && pt.opt.ing === ing);
-  if (res.type === "steak") bits.push("Steak-Menü", has("baked_potato_mit_sour_cream") ? "potato" : "no potato", has("block_house_brot") ? "bread" : "no bread");
+  if (res.type === "steak") bits.push("Steak-Menü", (res.side && res.side.swap ? "starter instead of salad" : "salad") + ", potato & bread");
   else bits.push(main ? BLOCKHOUSE_CAT_NAME[main.cat] || m.item : "à la carte");
   if (res.type !== "steak" && res.side) bits.push("salad " + (res.type === "klassisch" ? "+" : "") + bowlEuro(res.side.price));
   const n = res.parts.filter(pt => pt.opt.group === "dazu").reduce((a, pt) => a + pt.qty, 0);
@@ -4685,8 +4696,7 @@ function blockhouseCard(res, ctx) {
 function blockhouseNotes(sel) {
   const main = blockhouseMain(sel), out = []; // ohne Hauptgericht (Baukasten à la carte) nur der Suppen-Hinweis
   const info = main ? BLOCKHOUSE.info[main.ing] || {} : {}, garnish = main && main.garnish;
-  if (garnish === "Kräuterbutter") out.push("Served with Kräuterbutter — Block House gives no values for it, so it isn't counted (ask to leave it off, or count it yourself).");
-  else if (garnish) out.push("Served with " + garnish + " — not counted (no separate values; a small amount).");
+  if (garnish) out.push("Order it without " + garnish.replace(/^frisch geriebenem /, "") + " — Block House gives no values for it (the steak's values don't include it), and menus are eaten as they come.");
   if (info.variant) out.push("Order it " + info.variant + " — the table's values are for that variant.");
   if (main && main.ing === "salat_american") out.push("Comes with American or Italian Dressing — the table gives one value for the dish and doesn't say which.");
   const soupsWithBread = sel.parts.filter(pt => pt.opt.soup && /BLOCK HOUSE Brot/.test((BLOCKHOUSE.info[pt.opt.ing] || {}).desc || ""));
@@ -4704,7 +4714,7 @@ function blockhousePanel(sel, ctx) {
     info.desc && h("div", { style: Object.assign({}, small, { margin: "-8px 0 8px" }) }, (sel.type === "steak" ? "Steak (" + info.weight + " g raw, values without sides): " : "On the plate (values include it): ") + info.desc),
     ...notes.map((t, i) => h("div", { key: "n" + i, style: Object.assign({}, small, { color: "#fbbf24", marginBottom: 6 }) }, "⚠ " + t)));
 }
-// Order Guide (im Restaurant bestellen): Steak-Menü → Salat vorweg → Baked Potato / Brot → Zum Dazubestellen → Hinweise; Klassische Küche
+// Order Guide (im Restaurant bestellen): Steak-Menü → Salat vorweg → Baked Potato / Brot (immer, User 29.11.2026) → Zum Dazubestellen → Hinweise; Klassische Küche
 // mit „Salat vorweg“ auf Wunsch, Bistro/Vegetarisch nur, wenn ein Salat bestellt ist; ohne Hauptgericht (Baukasten) Salat und „À la carte“.
 // Mengen ab 2 (Baukasten): „2× Pommes frites (2 × €4.50)“
 function blockhouseOrderSteps(sel) {
@@ -4715,10 +4725,8 @@ function blockhouseOrderSteps(sel) {
   const dz = sel.parts.filter(pt => pt.opt.group === "dazu").map(pt => (pt.qty > 1 ? pt.qty + "× " : "") + pt.opt.name + " (" + (pt.qty > 1 ? pt.qty + " × " : "") + bowlEuro(pt.opt.price) + ")");
   if (main && sel.type === "steak") {
     steps.push({ l: "Steak-Menü", v: main.name + " (" + info.weight + " g) — " + bowlEuro(main.price) });
-    steps.push({ l: "Salat vorweg", v: !v ? "comes with the menu — leave it (not counted)" : v.swap ? "instead of the salad: " + v.name + " (+" + bowlEuro(v.price) + ")" : salad });
-    const inMenu = sel.parts.filter(pt => pt.opt.group === "menu").map(pt => pt.opt.name);
-    const left = BLOCKHOUSE.steak.groups.find(g => g.id === "menu").options.map(o => o.name).filter(nm => !inMenu.includes(nm));
-    steps.push({ l: "In the menu", v: [inMenu.length ? inMenu.join(" · ") : null, left.length ? "leave " + left.join(" and ") + " (not counted)" : null].filter(Boolean).join(" — ") });
+    steps.push({ l: "Salat vorweg", v: !v ? "BLOCK HOUSE Salat (comes with the menu)" : v.swap ? "instead of the salad: " + v.name + " (+" + bowlEuro(v.price) + ")" : salad });
+    steps.push({ l: "In the menu", v: sel.parts.filter(pt => pt.opt.group === "menu").map(pt => pt.opt.name).join(" · ") + " — eat everything, it's all counted" });
   } else if (main) {
     steps.push({ l: BLOCKHOUSE_CAT_NAME[main.cat] || "Hauptgericht", v: main.name + (info.variant ? " " + info.variant : "") + " — " + bowlEuro(main.price) });
     if (sel.type === "klassisch") steps.push({ l: "Salat vorweg", v: salad ? "on request: " + salad + " (+" + bowlEuro(v.price) + ")" : "no salad" });
@@ -4789,8 +4797,9 @@ function blockhouseValidate() {
 // Nur volle App (wie Compleat, nicht in den Freundes-Links). Kein Optimizer: genau die gewählte Bestellung mit Summe, Preis, Kopier-Text,
 // Aufschlüsselung und Order Guide; keine Ergebnisliste, keine Schalter, kein „Must include“/„Exclude items“ (hideResults, controls).
 // Höchstens ein Hauptgericht aus allen vier Kategorien; es bestimmt das Menü (BLOCKHOUSE_BUILD):
-//   Steak → Steak-Menü: BLOCK HOUSE Salat, Baked Potato und Brot sind beim Wählen gesetzt (im Menüpreis, abwählbar; die Werte des Steaks gelten
-//           ohne Beilagen, die drei zählen einzeln), ein Vorgericht statt des Salats +3,00 €; Vorgerichte zusätzlich zum Salat zum vollen Preis
+//   Steak → Steak-Menü: BLOCK HOUSE Salat, Baked Potato und Brot sind beim Wählen gesetzt (im Menüpreis; die Werte des Steaks gelten ohne
+//           Beilagen, die drei zählen einzeln). Menüs werden gegessen, wie sie kommen (User 29.11.2026): Baked Potato und Brot lassen sich nicht
+//           abwählen, der Salat nur gegen ein Dressing oder ein Vorgericht statt des Salats (+3,00 €) tauschen; Vorgerichte zusätzlich zum vollen Preis
 //   Klassische Küche → Salat auf Wunsch +3,00 € · Bistro/Vegetarisch und ohne Hauptgericht → à la carte (Salat 5,90 €)
 // Zum Dazubestellen je Position bis 3× (im Restaurant gibt es keine Plattform-Grenze; der Optimizer nimmt jede höchstens 1×). Gesperrtes und
 // Schalentier gibt es auch hier nicht. Gespeichert in fra_blockhouse_build: { menu, picks } (Option-ids des Menüs); der Modus nicht.
@@ -4804,10 +4813,26 @@ const BLOCKHOUSE_BUILD = (() => {
 })();
 const BLOCKHOUSE_BUILD_MAINS = BLOCKHOUSE.cats.map(c => ({ cat: c, mains: BLOCKHOUSE_MENUS.flatMap(m => m.groups[0].options.filter(o => o.cat === c.id).map(o => ({ type: m.type, opt: o }))) }))
   .filter(x => x.mains.length);
-const BLOCKHOUSE_BUILD_NOTE = "Pick your order item by item, like from the menu card: one main dish (or none — then everything is à la carte), the salad or a starter, and any sides, sauces and soups (up to " + BLOCKHOUSE_BUILD_QTY + " of each). A steak comes as a Steak-Menü: the BLOCK HOUSE Salat, Baked Potato mit Sour Cream and BLOCK HOUSE Brot are in its price and picked for you — tap − to leave one out. The steak's own values are without sides (as in Block House's table); the salad, potato and bread count separately. Nothing is added: you get exactly your order with its totals, price (Speisekarte " + BLOCKHOUSE.menuEdition + ", dine-in) and order guide. Not offered: Huftsteak, New York Cheese Burger, Barbecue Steak Teller and Steak-Knoblauchbutter (implausible values), Büsumer Nordseekrabben (shellfish); desserts and the kids' menu aren't on the menu card.";
+const BLOCKHOUSE_BUILD_NOTE = "Pick your order item by item, like from the menu card: one main dish (or none — then everything is à la carte), the salad or a starter, and any sides, sauces and soups (up to " + BLOCKHOUSE_BUILD_QTY + " of each). A steak comes as a Steak-Menü: the BLOCK HOUSE Salat (or a starter instead, +€3.00), Baked Potato mit Sour Cream and BLOCK HOUSE Brot are in its price and always part of it — menus are eaten as they come. The steak's own values are without sides (as in Block House's table); the salad, potato and bread count separately. Nothing is added: you get exactly your order with its totals, price (Speisekarte " + BLOCKHOUSE.menuEdition + ", dine-in) and order guide. Not offered: Huftsteak, New York Cheese Burger, Barbecue Steak Teller and Steak-Knoblauchbutter (implausible values), Büsumer Nordseekrabben (shellfish); desserts and the kids' menu aren't on the menu card.";
 const blockhouseBuildMode = st => compleatBuilderOn() && !!(st && st.extra && st.extra.build);
 const blockhouseBuildMenu = type => BLOCKHOUSE_BUILD[type] || BLOCKHOUSE_BUILD.andere;
 const blockhouseBuildMain = (type, picks) => blockhouseBuildMenu(type).groups[0].options.find(o => (picks || {})[o.id] >= 1) || null;
+// Fester Inhalt des Steak-Menüs (Salat vorweg bzw. Vorgericht, Baked Potato, Brot): nie abwählen, der Salat-Platz lässt sich nur tauschen
+const blockhouseBuildLocked = (m, g) => m.type === "steak" && (g.id === "menu" || g.id === "vorweg");
+function blockhouseBuildFix(b) {
+  const m = blockhouseBuildMenu(b && b.menu), picks = Object.assign({}, (b && b.picks) || {});
+  if (m.type === "steak" && blockhouseBuildMain(m.type, picks)) {
+    for (const o of m.groups.find(g => g.id === "menu").options) picks[o.id] = 1;
+    if (!m.groups.find(g => g.id === "vorweg").options.some(o => picks[o.id])) picks.v_block_house_salat = 1;
+  }
+  return { menu: m.type, picks: compleatCleanPicks(m, picks) };
+}
+// Stepper im Baukasten: Plattform-Grenzen wie bei Compleat; der feste Inhalt des Steak-Menüs bleibt (− ohne Wirkung, + tauscht nur den Salat-Platz)
+function blockhouseBuildStep(type, picks, optId, delta) {
+  const m = blockhouseBuildMenu(type), g = m.groups.find(gg => gg.options.some(o => o.id === optId));
+  if (!g || (delta < 0 && blockhouseBuildLocked(m, g)) || (delta > 0 && blockhouseBuildLocked(m, g) && g.id === "menu")) return picks;
+  return compleatPickStep(m, picks, optId, delta);
+}
 // Hauptgericht wählen (mainId im Menü type) bzw. abwählen (mainId null → à la carte). Gleiches Menü → nur das Hauptgericht tauschen. Anderes Menü:
 // Zum Dazubestellen bleibt, soweit es die Position dort gibt (gleiche Option-ids); ein Steak setzt Salat, Baked Potato und Brot (ein schon
 // gewählter Salat mit Dressing bleibt); zwischen Klassischer Küche und à la carte bleibt der Salat (der Preis folgt dem Menü); aus dem
@@ -4826,14 +4851,14 @@ function blockhouseBuildPick(b, type, mainId) {
       if (salad && has(to, "vorweg", salad.id)) { delete out.v_block_house_salat; out[salad.id] = 1; }
     } else if (from.type !== "steak" && salad && has(to, "vorweg", salad.id)) out[salad.id] = 1;
   }
-  return { menu: to.type, picks: compleatCleanPicks(to, out) };
+  return blockhouseBuildFix({ menu: to.type, picks: out });
 }
 // Speicher: { menu, picks } — beim Laden bereinigt (unbekannte Optionen raus, Mengen auf die Grenzen gekürzt); ein Menü ohne sein Hauptgericht
-// (z.B. ein Steak, das es nicht mehr gibt) wird à la carte
+// (z.B. ein Steak, das es nicht mehr gibt) wird à la carte; ein Steak-Menü bekommt seinen festen Inhalt zurück (blockhouseBuildFix)
 function blockhouseBuildLoad() {
   const s = lsGet(LS.blockhouseBuild, null) || {};
   const type = BLOCKHOUSE_BUILD[s.menu] ? s.menu : "andere", picks = compleatCleanPicks(blockhouseBuildMenu(type), s.picks);
-  const b = type !== "andere" && !blockhouseBuildMain(type, picks) ? blockhouseBuildPick({ menu: type, picks }, null, null) : { menu: type, picks };
+  const b = type !== "andere" && !blockhouseBuildMain(type, picks) ? blockhouseBuildPick({ menu: type, picks }, null, null) : blockhouseBuildFix({ menu: type, picks });
   return { bmenu: b.menu, picks: b.picks };
 }
 function blockhouseBuildSave(ext) { lsSet(LS.blockhouseBuild, { menu: (ext && ext.bmenu) || "andere", picks: (ext && ext.picks) || {} }); }
@@ -4859,14 +4884,15 @@ function blockhouseBuilder(ctx, R) {
   const stepBtn = (label, onClick, off) => h("button", { onClick: off ? undefined : onClick, disabled: !!off,
     style: { width: 28, height: 28, borderRadius: 7, border: "1px solid #333", background: "#1c1c1c", color: "#ccc", fontSize: 16, lineHeight: 1, cursor: off ? "default" : "pointer", fontFamily: S.font, opacity: off ? 0.3 : 1 } }, label);
   const macro = o => Math.round(o.kcal) + " kcal · P " + r1(o.protein) + " · C " + r1(o.carbs) + " · F " + r1(o.fat);
-  const row = (key, name, sub, q, minus, plus, plusOff) => h("div", { key, style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, background: q ? "rgba(0,151,67,0.08)" : "#161616", border: "1px solid " + (q ? "#1f5a35" : "#222"), borderRadius: 8, padding: "7px 9px" } },
+  const row = (key, name, sub, q, minus, plus, plusOff, minusOff, fixedText) => h("div", { key, style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, background: q ? "rgba(0,151,67,0.08)" : "#161616", border: "1px solid " + (q ? "#1f5a35" : "#222"), borderRadius: 8, padding: "7px 9px" } },
     h("div", { style: { minWidth: 0, flex: 1 } },
       h("div", { style: { fontSize: 12, color: q ? "#fff" : "#ddd" } }, name),
       h("div", { style: { fontSize: 10, color: "#888", fontFamily: S.mono } }, sub)),
-    h("div", { style: { display: "flex", alignItems: "center", gap: 6, flexShrink: 0 } },
-      stepBtn("−", minus, !q),
-      h("span", { style: { fontSize: 13, fontFamily: S.mono, color: q ? "#fff" : "#555", minWidth: 16, textAlign: "center" } }, q),
-      stepBtn("+", plus, plusOff)));
+    fixedText ? h("span", { style: { fontSize: 11, color: "#4ade80", fontFamily: S.mono, flexShrink: 0 } }, fixedText)
+      : h("div", { style: { display: "flex", alignItems: "center", gap: 6, flexShrink: 0 } },
+        stepBtn("−", minus, !q || minusOff),
+        h("span", { style: { fontSize: 13, fontFamily: S.mono, color: q ? "#fff" : "#555", minWidth: 16, textAlign: "center" } }, q),
+        stepBtn("+", plus, plusOff)));
   const box = (key, head, right, open, toggle, closedText, body) => h("div", { key, style: { marginBottom: 8, border: "1px solid #222", borderRadius: 10, background: "#121212" } },
     h("button", { onClick: toggle, style: { width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, background: "none", border: "none", padding: "10px 12px", cursor: "pointer", color: "#ddd", fontFamily: S.font, textAlign: "left" } },
       h("span", { style: { fontSize: 13, fontWeight: 600 } }, (open ? "▾ " : "▸ ") + head),
@@ -4885,18 +4911,20 @@ function blockhouseBuilder(ctx, R) {
     })]);
   const info = main ? BLOCKHOUSE.info[main.ing] || {} : {};
   const hint = !main ? null : m.type === "steak"
-    ? "Steak-Menü: the values of " + main.name + " are for the steak alone (" + main.weight + " g raw, without sides, as in Block House's table) — the salad, Baked Potato and Brot below count separately. Tap − to leave one out."
+    ? "Steak-Menü: the values of " + main.name + " are for the steak alone (" + main.weight + " g raw, without sides, as in Block House's table) — the salad (or a starter instead), Baked Potato and Brot below come with the menu and always count."
     : info.desc ? "On the plate (values include it): " + info.desc : null;
   // Übrige Gruppen des Menüs: Salat vorweg (eins), Im Steak-Menü (Baked Potato, Brot), Zum Dazubestellen (je bis 3×)
   const priceOf = o => (o.incl ? "in the menu" : o.swap ? "+" + bowlEuro(o.price) + " instead of the salad" : o.onRequest ? "+" + bowlEuro(o.price) + " with the dish"
     : bowlEuro(o.price) + (m.type === "steak" && o.starter ? " · in addition to the salad" : ""));
   const groupBox = g => {
     const inG = list.filter(c => c.opt.group === g.id), nG = inG.reduce((a, c) => a + c.qty, 0), key = m.type + "_" + g.id, open = isOpen(key, nG > 0);
-    const limit = g.max === 1 ? "pick one" : g.id === "dazu" ? "up to " + BLOCKHOUSE_BUILD_QTY + " each" : "";
+    const locked = blockhouseBuildLocked(m, g);
+    const limit = locked ? (g.id === "menu" ? "always in the menu" : "always one — swap it") : g.max === 1 ? "pick one" : g.id === "dazu" ? "up to " + BLOCKHOUSE_BUILD_QTY + " each" : "";
     return box(g.id, g.name, { on: nG > 0, text: (nG ? nG + " picked" : g.options.length + " options") + (limit ? " · " + limit : "") }, open, () => setOpen({ [key]: !open }),
       nG ? inG.map(c => (c.qty > 1 ? c.qty + "× " : "") + (c.opt.short || c.opt.name)).join(" · ") : null,
       g.options.map(o => row(o.id, o.name, macro(o) + " · " + priceOf(o), picks[o.id] || 0,
-        () => save({ menu: m.type, picks: compleatPickStep(m, picks, o.id, -1) }), () => save({ menu: m.type, picks: compleatPickStep(m, picks, o.id, 1) }), !compleatCanAdd(m, picks, g, o))));
+        () => save({ menu: m.type, picks: blockhouseBuildStep(m.type, picks, o.id, -1) }), () => save({ menu: m.type, picks: blockhouseBuildStep(m.type, picks, o.id, 1) }),
+        !compleatCanAdd(m, picks, g, o), locked, locked && g.id === "menu" ? "✓ in the menu" : null)));
   };
   const res = list.length ? blockhouseBuildResult(b, ctx.targets, ctx.mode, ctx.prefs) : null;
   const n = res && res.nutrition;
