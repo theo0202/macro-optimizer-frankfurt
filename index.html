@@ -2608,7 +2608,7 @@ function bowlBoxLB(c, LO, HI, off, t, mode, p) {
 // Punkt wären das 380 MB und 17 s Aufbau): ein Punkt ist nur seine Bitmaske M (in Baum-Reihenfolge); Nährwert-Summen und Preis einer
 // Teilmenge kommen exakt aus Tabellen je Byte der Maske (TV[g]: 8 Werte, TP[g]: Cent der Extras 8g … 8g+7, 4 Tabellen à 256 Einträge).
 // Knoten: Box LO/HI (Float32, nach außen gerundet → gültige Schranken für die exakten Summen), PMIN = billigster Punkt (Preislimit schneidet
-// ganze Teilbäume ab), Kinder NL/NR (−1 = Blatt), Bereich NS/NE in M. Geteilt wird am Median nach kcal / Fett / KH / Protein (typische Skalen,
+// ganze Teilbäume ab), PMAX = teuerster Punkt (Mindestpreis, seit 29.11.2026), Kinder NL/NR (−1 = Blatt), Bereich NS/NE in M. Geteilt wird am Median nach kcal / Fett / KH / Protein (typische Skalen,
 // Teilungswerte als Float32 nur während des Aufbaus, Blätter ≤ 16 Punkte). caps = Obergrenze je Extras-Klasse (Zahl = nur Klasse 0; Klasse je Extra in e.ci,
 // Default 0): Klasse 0 = Extras-Chip, weitere Klassen = Gruppen mit eigener Plattform-Grenze (z.B. Subway: Saucen bis 2)
 const BOWL_INDEX_CACHE = new Map();
@@ -2665,12 +2665,12 @@ function bowlIndex(extras, caps) {
   // Spannweiten (Wurzel exakt; ein Kind erbt die des Elternknotens, nur die Teilungs-Dimension wird schmaler) — sie bestimmt nur die Form des
   // Baums, die Boxen unten sind exakt. Knoten in Vor-Reihenfolge (Kinder haben größere ids), die Knoten-Arrays wachsen bei Bedarf
   let room = Math.max(64, (N >> 3) + 16);
-  let LO = new Float32Array(room * 8), HI = new Float32Array(room * 8), PMIN = new Int32Array(room);
+  let LO = new Float32Array(room * 8), HI = new Float32Array(room * 8), PMIN = new Int32Array(room), PMAX = new Int32Array(room);
   let NL = new Int32Array(room), NR = new Int32Array(room), NS = new Int32Array(room), NE = new Int32Array(room);
   const grow = () => {
     room *= 2;
     const g = (A, n) => { const B = new A.constructor(n); B.set(A); return B; };
-    LO = g(LO, room * 8); HI = g(HI, room * 8); PMIN = g(PMIN, room); NL = g(NL, room); NR = g(NR, room); NS = g(NS, room); NE = g(NE, room);
+    LO = g(LO, room * 8); HI = g(HI, room * 8); PMIN = g(PMIN, room); PMAX = g(PMAX, room); NL = g(NL, room); NR = g(NR, room); NS = g(NS, room); NE = g(NE, room);
   };
   const SPLIT = [1 / 800, 1 / 25, 1 / 90, 1 / 70];
   const swap = (i, j) => {
@@ -2739,24 +2739,26 @@ function bowlIndex(extras, caps) {
     const off = id * 8;
     if (NL[id] < 0) {
       mn.fill(Infinity); mx.fill(-Infinity);
-      let pm = 2147483647;
+      let pm = 2147483647, px = -2147483648;
       for (let i = NS[id]; i < NE[id]; i++) {
         const m = M[i], b0 = m & 255, b1 = (m >>> 8) & 255, b2 = (m >>> 16) & 255, b3 = m >>> 24;
         const o0 = b0 * 8, o1 = b1 * 8, o2 = b2 * 8, o3 = b3 * 8;
         for (let k = 0; k < 8; k++) { const v = TV0[o0 + k] + TV1[o1 + k] + TV2[o2 + k] + TV3[o3 + k]; if (v < mn[k]) mn[k] = v; if (v > mx[k]) mx[k] = v; }
         const pr = TP0[b0] + TP1[b1] + TP2[b2] + TP3[b3];
         if (pr < pm) pm = pr;
+        if (pr > px) px = pr;
       }
       for (let k = 0; k < 8; k++) { LO[off + k] = down(mn[k]); HI[off + k] = up(mx[k]); }
-      PMIN[id] = pm;
+      PMIN[id] = pm; PMAX[id] = px;
     } else {
       const a = NL[id] * 8, b = NR[id] * 8;
       for (let k = 0; k < 8; k++) { LO[off + k] = Math.min(LO[a + k], LO[b + k]); HI[off + k] = Math.max(HI[a + k], HI[b + k]); }
       PMIN[id] = Math.min(PMIN[NL[id]], PMIN[NR[id]]);
+      PMAX[id] = Math.max(PMAX[NL[id]], PMAX[NR[id]]);
     }
   }
   const cut = (A, n) => (A.length === n ? A : A.slice(0, n)); // Knoten-Arrays auf die tatsächliche Zahl kürzen
-  const idx = { N, M, LO: cut(LO, cnt * 8), HI: cut(HI, cnt * 8), PMIN: cut(PMIN, cnt), NL: cut(NL, cnt), NR: cut(NR, cnt), NS: cut(NS, cnt), NE: cut(NE, cnt), TV, TP, nodes: cnt };
+  const idx = { N, M, LO: cut(LO, cnt * 8), HI: cut(HI, cnt * 8), PMIN: cut(PMIN, cnt), PMAX: cut(PMAX, cnt), NL: cut(NL, cnt), NR: cut(NR, cnt), NS: cut(NS, cnt), NE: cut(NE, cnt), TV, TP, nodes: cnt };
   if (BOWL_INDEX_CACHE.size >= 24) BOWL_INDEX_CACHE.delete(BOWL_INDEX_CACHE.keys().next().value);
   BOWL_INDEX_CACHE.set(ckey, idx);
   let total = 0;
@@ -2786,6 +2788,9 @@ const BOWL_MAX_WORK = Infinity; // Arbeitsbudget in Baum-Knoten (Standard: keins
 // opts = { cap: max. Portionen je Base-/Protein-Zutat (halbe = ½) · maxExtras (Default 6) · keep(option) → bool
 //          · include: Zutat-ids, die jede Bowl enthalten muss („Must include“, User 16.09.2026)
 //          · maxPrice: Preislimit in € inkl. Grundpreis (null/undefined = keins) · maxMs: Zeitbudget (Default BOWL_MAX_MS)
+//          · minPrice: Mindestpreis in € inkl. Grundpreis (null/undefined = keiner; User 29.11.2026, Compleat Wolt) — harte Untergrenze; dann
+//            läuft die Kern-Suche wie b) über alle Kerne (der Weg „nur verbessernde Zusätze“ wäre nicht mehr exakt: eine zu billige beste Bowl
+//            braucht eine Portion, die den Score verschlechtert), Teilbäume ohne erreichbaren Mindestpreis fallen weg (Kern: SUFP, Extras: PMAX)
 //          · maxWork: Arbeitsbudget in Baum-Knoten (Default ∞, deterministisch für Tests)
 //          · raw: true → nur die ungerundete Rangliste [{ key, rawScore, price }] (Top 30; für Tests und Benchmarks)
 //          · capUsed: { [Zutat-id]: halbe Portionen } schon belegt — kürzen den Portionen-Deckel je Zutat (Compleat „Build my order“)
@@ -2816,6 +2821,9 @@ function bowlCombos(menu, t, mode, p, opts) {
   const cents = x => Math.round((x.price || 0) * 100);
   let budget = isFinite(mp) ? Math.round(mp * 100) - baseCents : Infinity;
   if (budget < 0) return [];
+  // Mindestpreis in Cent ohne Grundpreis (≤ 0 = keine Bedingung)
+  const mnp = o.minPrice == null || o.minPrice === "" ? NaN : Number(o.minPrice);
+  let minNeed = isFinite(mnp) ? Math.round(mnp * 100) - baseCents : -Infinity;
   // Gruppen-Maxima (Anzahl Auswahlen) der Portionen-Rollen; Einzelauswahl höchstens eine
   const PORTION = { base: 0, protein: 1 }, CHOICE = { dip: 2, side: 3 };
   const roleMax = { base: Infinity, protein: Infinity };
@@ -2881,6 +2889,8 @@ function bowlCombos(menu, t, mode, p, opts) {
   for (const e of forcedExtras) { for (let k = 0; k < 8; k++) OFF[k] += e.v[k]; offPc += e.pc; }
   budget -= offPc;
   if (budget < 0) return [];
+  minNeed -= offPc;
+  if (minNeed > budget) return []; // Mindestpreis über dem Preislimit
   // Ohne Pflicht-Rolle, Pflicht-Zutat und festen Anteil wäre auch die leere Bestellung (nichts gewählt) eine „Bowl“ → sie läuft intern mit
   // (Ausgangspunkt fürs Nachtragen), kommt aber nie ins Ergebnis; dafür ein Ranglisten-Platz mehr (KT), damit die Top K vollständig bleiben
   const canBeEmpty = !need.base && !need.protein && !fixed.length && !forcedExtras.length && ![...incRole.values()].some(r => r !== "extra");
@@ -2897,8 +2907,9 @@ function bowlCombos(menu, t, mode, p, opts) {
     if (m > 0) shareMax = Math.max(shareMax, kc > 0 ? m / kc : Infinity);
   }
   if (!isFinite(shareMax)) shareMax = 1e9;
-  // Kalorien-Modus mit Präferenzen → Kern-Suche b)
+  // Kalorien-Modus mit Präferenzen → Kern-Suche b); ebenso mit Mindestpreis (allCores: alle Kerne, kein Nachtragen)
   const shares = mode !== "macros" && !!(p && (p.hp || p.lp || p.hc || p.lc || p.hf || p.lf));
+  const allCores = shares || minNeed > 0;
   // Kapazität für Untergrenzen ganzer Teilbäume: SUF[j] = was Kern-Bausteine ab Index j höchstens noch beitragen (je Portionen-Rolle
   // min(Σ qmax·v, Gruppen-Maximum × größter Baustein), je Einzelauswahl der größte Baustein); EMX = größte Extras-Summe (Wurzel des k-d-Baums)
   const C = core.length, SUF = new Float64Array((C + 1) * 8);
@@ -2914,6 +2925,16 @@ function bowlCombos(menu, t, mode, p, opts) {
     }
   }
   const EMX = idx.HI.subarray(0, 8);
+  // Mindestpreis: SUFP[j] = höchstens noch erreichbarer Kern-Preis (Cent) mit Bausteinen ab Index j (je Portionen-Rolle min(Σ qmax·Preis,
+  // Gruppen-Maximum × teuerster Baustein), je Einzelauswahl der teuerste); dazu höchstens der teuerste Extras-Punkt (PMAX der Wurzel)
+  const SUFP = new Float64Array(C + 1), sP = [0, 0], mP = [0, 0, 0, 0];
+  for (let j = C - 1; j >= 0; j--) {
+    const u = core[j];
+    if (u.g < 2) sP[u.g] += u.qmax * u.pc;
+    if (u.pc > mP[u.g]) mP[u.g] = u.pc;
+    SUFP[j] = (mP[0] > 0 ? Math.min(sP[0], gmax[0] * mP[0]) : 0) + (mP[1] > 0 ? Math.min(sP[1], gmax[1] * mP[1]) : 0) + mP[2] + mP[3];
+  }
+  const PMX0 = idx.PMAX[0];
   // rhoSuf[j] = kleinstes L / kcal der Kern-Bausteine ab Index j und aller Extras (für bowlShareLB; der feste Anteil steckt schon im Kern)
   const rhoSuf = new Float64Array(C + 1).fill(Infinity);
   if (shares) {
@@ -2955,20 +2976,21 @@ function bowlCombos(menu, t, mode, p, opts) {
     if (top.length > KT) top.pop();
     if (top.length === KT) thr = top[KT - 1].s;
   };
-  const { M, LO, HI, PMIN, NL, NR, NS, NE } = idx, [TV0, TV1, TV2, TV3] = idx.TV, [TP0, TP1, TP2, TP3] = idx.TP;
+  const { M, LO, HI, PMIN, PMAX, NL, NR, NS, NE } = idx, [TV0, TV1, TV2, TV3] = idx.TV, [TP0, TP1, TP2, TP3] = idx.TP;
   const tot = new Float64Array(8), stack = new Int32Array(256);
-  const query = (c, rem) => { // alle Extras-Teilmengen für Kern c unter der Schwelle und im Preisrahmen rem (Branch & Bound im Baum)
+  // alle Extras-Teilmengen für Kern c unter der Schwelle und im Preisrahmen [need, rem] (Branch & Bound im Baum; need ≤ 0 = kein Mindestpreis)
+  const query = (c, rem, need) => {
     let sp = 0;
     stack[sp++] = 0;
     while (sp) {
       if (++work > workMax || ((work & 4095) === 0 && clock() - t0 > msMax)) { aborted = true; return; }
       const nd = stack[--sp];
-      if (PMIN[nd] > rem || bowlBoxLB(c, LO, HI, nd * 8, t, mode, p) >= thr) continue;
+      if (PMIN[nd] > rem || PMAX[nd] < need || bowlBoxLB(c, LO, HI, nd * 8, t, mode, p) >= thr) continue;
       if (NL[nd] < 0) {
         for (let i = NS[nd]; i < NE[nd]; i++) { // Punkt = Maske: Preis und Summen exakt aus den Byte-Tabellen
           const m = M[i], b0 = m & 255, b1 = (m >>> 8) & 255, b2 = (m >>> 16) & 255, b3 = m >>> 24;
           const pr = TP0[b0] + TP1[b1] + TP2[b2] + TP3[b3];
-          if (pr > rem) continue;
+          if (pr > rem || pr < need) continue;
           const o0 = b0 * 8, o1 = b1 * 8, o2 = b2 * 8, o3 = b3 * 8;
           for (let k = 0; k < 8; k++) tot[k] = c[k] + TV0[o0 + k] + TV1[o1 + k] + TV2[o2 + k] + TV3[o3 + k];
           const s = scoreVec(tot, t, mode, p);
@@ -2976,8 +2998,8 @@ function bowlCombos(menu, t, mode, p, opts) {
         }
       } else {
         const l = NL[nd], r = NR[nd];
-        const lbL = PMIN[l] > rem ? Infinity : bowlBoxLB(c, LO, HI, l * 8, t, mode, p);
-        const lbR = PMIN[r] > rem ? Infinity : bowlBoxLB(c, LO, HI, r * 8, t, mode, p);
+        const lbL = PMIN[l] > rem || PMAX[l] < need ? Infinity : bowlBoxLB(c, LO, HI, l * 8, t, mode, p);
+        const lbR = PMIN[r] > rem || PMAX[r] < need ? Infinity : bowlBoxLB(c, LO, HI, r * 8, t, mode, p);
         if (lbL <= lbR) { if (lbR < thr) stack[sp++] = r; if (lbL < thr) stack[sp++] = l; } // nähere Box zuerst besuchen
         else { if (lbL < thr) stack[sp++] = l; if (lbR < thr) stack[sp++] = r; }
       }
@@ -2992,12 +3014,13 @@ function bowlCombos(menu, t, mode, p, opts) {
       if (i < lowOK[i]) continue; // unter dem Repräsentanten einer Pflicht-Klasse (Seed) → gehört zu einem anderen Seed
       if (q[i] >= u.qmax || gc[u.g] >= gmax[u.g] || cp + u.pc > budget) continue;
       if (u.slot >= 0 && ih[u.slot] + u.hu > slotCap[u.slot]) continue;
+      if (cp + u.pc + SUFP[i] + PMX0 < minNeed) continue; // Mindestpreis auch mit allem, was noch dazukommen kann, nicht erreichbar
       for (let k = 0; k < 8; k++) n2[k] = n[k] + u.v[k];
       const s2 = shares ? 0 : scoreVec(n2, t, mode, p);
-      if (!shares && !(s2 < s - 1e-9)) continue; // a) nur verbessernde Zusätze
+      if (!allCores && !(s2 < s - 1e-9)) continue; // a) nur verbessernde Zusätze
       if (subLB(n2, i) >= thr) continue;
       q[i]++; gc[u.g]++; cp += u.pc; if (u.slot >= 0) ih[u.slot] += u.hu;
-      query(n2, budget - cp);
+      query(n2, budget - cp, minNeed - cp);
       dfs(i, depth + 1, s2);
       q[i]--; gc[u.g]--; cp -= u.pc; if (u.slot >= 0) ih[u.slot] -= u.hu;
     }
@@ -3048,12 +3071,12 @@ function bowlCombos(menu, t, mode, p, opts) {
     cp = sd.pc;
     const n = ND[0];
     n.set(sd.nn);
-    if (subLB(n, 0) >= thr) continue;
-    query(n, budget - cp);
+    if (subLB(n, 0) >= thr || cp + SUFP[0] + PMX0 < minNeed) continue;
+    query(n, budget - cp, minNeed - cp);
     dfs(0, 0, shares ? 0 : scoreVec(n, t, mode, p));
   }
   // a) Nachtragen: zu jeder Ranglisten-Bowl einzeln jede erlaubte Kern-Portion ergänzen, bis keine neue Bowl mehr in die Rangliste kommt
-  if (!shares && !aborted) {
+  if (!allCores && !aborted) {
     const seen = new Set(top.map(it => it.q.join() + "|" + it.m));
     const nut = new Float64Array(8), cnt = [0, 0, 0, 0], hus = new Uint8Array(Math.max(1, slots.size));
     for (let changed = true; changed;) {
@@ -3333,7 +3356,7 @@ function bowlOptimize(t, mode, p, st, ex, r, inc, blocked) {
   const forceable = id => picks.has(id) || r.menu.groups.some(g => g.options.some(o => o.ing === id && own(o) && over(o)));
   const force = new Set(switchForce(r, st).filter(id => allowed(id) && inMenu.has(id) && forceable(id)));
   return bowlCombos(r.menu, t, mode, p, {
-    cap: x0.cap || 2, maxExtras: x0.maxExtras == null ? bowlExtrasChip(r).def : x0.maxExtras, maxPrice: t && t.maxPrice,
+    cap: x0.cap || 2, maxExtras: x0.maxExtras == null ? bowlExtrasChip(r).def : x0.maxExtras, maxPrice: t && t.maxPrice, minPrice: t && t.minPrice,
     include: [...new Set([...[...picks].filter(allowed), ...force])],
     keep: x => allowed(x.ing) && own(x) && (picks.has(x.ing) || force.has(x.ing) || pass(x)),
     capMax: switchLimit(r, st),
@@ -3601,7 +3624,7 @@ function compleatComplete(r, t, mode, p, st, ex) {
   const room = id => cm.menu.groups.some(g => g.max >= 1 && g.options.some(o => o.ing === id && own(o) && over(o)));
   const force = new Set(switchForce(r, st).filter(id => allowed(id) && !picked.has(id) && room(id)));
   const res = bowlCombos(cm.menu, t, mode, p, {
-    cap: x0.cap || 2, maxExtras: Math.max(0, (x0.maxExtras == null ? bowlExtrasChip(r).def : x0.maxExtras) - cm.extrasPicked), maxPrice: t && t.maxPrice,
+    cap: x0.cap || 2, maxExtras: Math.max(0, (x0.maxExtras == null ? bowlExtrasChip(r).def : x0.maxExtras) - cm.extrasPicked), maxPrice: t && t.maxPrice, minPrice: t && t.minPrice,
     include: [...force], keep: x => allowed(x.ing) && own(x) && (force.has(x.ing) || pass(x)), capUsed: cm.capUsed, capMax: switchLimit(r, st),
   });
   const locked = Object.fromEntries(cm.list.map(c => [c.opt.id, c.qty]));
@@ -4337,7 +4360,9 @@ function initRestoStates(restos) {
 // targetDefaults = { fibMin?, fibMax?, sMin?, sMax? } (Zahl ≥ 0 oder null = leer): diese Felder hat der Tab für sich — Start = Default,
 // Änderungen gelten nur in diesem Tab (nicht gespeichert, wie alle Ziele). Alle anderen Tabs, „Add own order“ und All/Accurate nutzen die
 // globalen Felder (dort vergleicht der Tracker alle Restaurants mit denselben Zielen).
-const TAB_TARGET_FIELDS = { fibMin: "Fibre Min", fibMax: "Fibre Max", sMin: "Salt Min", sMax: "Salt Max" };
+// minPrice (User 29.11.2026: „wie Max Price auch noch Minimum Price … bei compleat Wolt“) gibt es nur als eigenes Feld eines Tabs: das Feld
+// „Min. price“ erscheint nur dort, wo targetDefaults es nennt (der Optimizer des Eintrags muss es können — bowlCombos: minPrice)
+const TAB_TARGET_FIELDS = { fibMin: "Fibre Min", fibMax: "Fibre Max", sMin: "Salt Min", sMax: "Salt Max", minPrice: "Min. price" };
 const isTabTargetField = f => Object.prototype.hasOwnProperty.call(TAB_TARGET_FIELDS, f);
 function initTabTargets(restos) {
   const o = {};
@@ -4348,27 +4373,28 @@ function initTabTargets(restos) {
 const tabTargetValue = (own, f, globalVal) => (own && Object.prototype.hasOwnProperty.call(own, f) ? own[f] : globalVal);
 // Ziele aus den Eingabefeldern (Feldwert "" = leer): Makro-Modus P/C/F (kcal daraus), Kalorien-Modus kcal; dazu Fibre/Salt-Grenzen und Preislimit
 function buildTargets(mode, tP, tC, tF, tK, f) {
-  const t = { protein:0, carbs:0, fat:0, kcal:0, fibMin:null, fibMax:null, sMin:null, sMax:null, maxPrice:null };
+  const t = { protein:0, carbs:0, fat:0, kcal:0, fibMin:null, fibMax:null, sMin:null, sMax:null, maxPrice:null, minPrice:null };
   if (mode === "macros") { t.protein = tP||0; t.carbs = tC||0; t.fat = tF||0; t.kcal = t.protein*4 + t.carbs*4 + t.fat*9; }
   else { t.kcal = tK||0; }
   const num = x => (x === "" || x == null || !isFinite(Number(x)) ? null : Number(x));
   t.fibMin = num(f.fibMin); t.fibMax = num(f.fibMax); t.sMin = num(f.sMin); t.sMax = num(f.sMax);
   const mp = num(f.maxPrice); if (mp != null && mp >= 0) t.maxPrice = mp;
+  const mn = num(f.minPrice); if (mn != null && mn > 0) t.minPrice = mn; // Mindestpreis (nur Tabs mit eigenem Feld; 0 = keiner)
   return t;
 }
 // Kurzfassung der Zusatz-Ziele am eingeklappten Link „Fibre / Salt / Price ▾“ („ · fibre ≥ 18 g · max €12.00“) — so ist auch ein Startwert des Tabs sichtbar
 function advSummary(t) {
   const g = v => (Math.round(v * 100) / 100) + " g";
   return [t.fibMin != null && "fibre ≥ " + g(t.fibMin), t.fibMax != null && "fibre ≤ " + g(t.fibMax), t.sMin != null && "salt ≥ " + g(t.sMin),
-    t.sMax != null && "salt ≤ " + g(t.sMax), t.maxPrice != null && "max " + bowlEuro(t.maxPrice)].filter(Boolean).map(x => " · " + x).join("");
+    t.sMax != null && "salt ≤ " + g(t.sMax), t.minPrice != null && "min " + bowlEuro(t.minPrice), t.maxPrice != null && "max " + bowlEuro(t.maxPrice)].filter(Boolean).map(x => " · " + x).join("");
 }
-// Hinweis im aufgeklappten Bereich, wenn der aktive Tab eigene Startwerte hat
+// Hinweis im aufgeklappten Bereich, wenn der aktive Tab eigene Startwerte hat („Compleat (Wolt) keeps its own Fibre Min (starts at 18 g) and Min. price …“)
 function tabTargetsHint(r) {
   const d = r && r.targetDefaults;
   if (!d) return "";
-  const fs = Object.keys(d);
-  return r.name + " keeps its own " + fs.map(f => TAB_TARGET_FIELDS[f]).join(" and ") + " (starts at " + fs.map(f => (d[f] == null ? "empty" : d[f] + " g")).join(" / ") +
-    ") — changing it here doesn't affect the other tabs.";
+  const fs = Object.keys(d), val = f => (f === "minPrice" ? bowlEuro(d[f]) : d[f] + " g");
+  return r.name + " keeps its own " + fs.map(f => TAB_TARGET_FIELDS[f] + (d[f] == null ? "" : " (starts at " + val(f) + ")")).join(" and ") +
+    " — changing " + (fs.length > 1 ? "them" : "it") + " here doesn't affect the other tabs.";
 }
 // State für All/Accurate: Default-Kategorien, Schalter auf inAll (Default: def), Max-Items vom All-Chip
 function allState(r, maxN) {
@@ -5598,7 +5624,8 @@ const RESTAURANTS = [
   // Onlineshop + Wolt-API + Uber-Eats-Erfassung data/compleat-ubereats-menu.json → data/compleat-raw.json) → node compleat-update.js
   compleatEntry({ key:"compleat", menuKey:"wolt", name:"Compleat (Wolt)", platform:"Wolt", label:"COMPLEAT · NORDEND · WOLT",
     gradient:["#d7192d","#6b0f1a"],
-    targetDefaults:{ fibMin:18 }, // User 28.11.2026: „mache bei compleat wolt standardmässig ballaststoffe minimum auf 18g“ (eigener Wert des Tabs)
+    // User 28.11.2026: „mache bei compleat wolt standardmässig ballaststoffe minimum auf 18g“ (eigener Wert des Tabs); User 29.11.2026: „Min. price“ wie Max. price (leer)
+    targetDefaults:{ fibMin:18, minPrice:null },
     extras:COMPLEAT_EXTRAS_WOLT, // User 29.11.2026: Extras-Chip startet bei 8 (Uber Eats bei 6)
     footer:"Data: Compleat online shop (official, per 100 g × Wolt portion; every ingredient selected one by one in the shop, last on "+deDate(COMPLEAT.shopCheckedAt)+")"+compleatRefFooter("wolt")+compleatFixFooter("wolt")+" · menu & prices: Wolt · "+deDate(COMPLEAT.asOf),
     note:m=>"Build your Bowl on Wolt (base price "+bowlEuro(m.basePrice)+"): no group is required — the optimizer also suggests bowls without a base or without a protein when that fits your target; one dip or none."+bowlPreselectNote(m,"Wolt")+compleatStaleNote(m,"Wolt")+compleatAmountNote(m,"Wolt")+compleatRefNote(m)+compleatFixNote(m)+compleatUnavailableNote(m,"Wolt")+compleatSoldOutNote(m) }),
@@ -6342,7 +6369,9 @@ function App() {
   const st = R ? rs[R.key] : null;
   // Zusatz-Ziele im aktiven Tab: eigene Werte (targetDefaults) oder die globalen Felder; Spezial-Tabs (All/Accurate, Add own order) immer global
   const ownTg = R ? tabTg[R.key] || null : null;
-  const adv = { fibMin: tabTargetValue(ownTg, "fibMin", fibMin), fibMax: tabTargetValue(ownTg, "fibMax", fibMax), sMin: tabTargetValue(ownTg, "sMin", sMin), sMax: tabTargetValue(ownTg, "sMax", sMax), maxPrice };
+  const adv = { fibMin: tabTargetValue(ownTg, "fibMin", fibMin), fibMax: tabTargetValue(ownTg, "fibMax", fibMax), sMin: tabTargetValue(ownTg, "sMin", sMin), sMax: tabTargetValue(ownTg, "sMax", sMax), maxPrice,
+    minPrice: tabTargetValue(ownTg, "minPrice", "") }; // „Min. price“ nur in Tabs, die das Feld haben (User 29.11.2026: Compleat (Wolt))
+  const hasMinPrice = !!(ownTg && Object.prototype.hasOwnProperty.call(ownTg, "minPrice"));
   const advSet = (f, setGlobal) => v => (ownTg && Object.prototype.hasOwnProperty.call(ownTg, f) ? setTabTg(p => ({ ...p, [R.key]: { ...p[R.key], [f]: v } })) : setGlobal(v));
   const exKey = R ? (R.exclusionKey || R.key) : null; // gemeinsame Liste, z.B. Compleat Wolt + Uber Eats
   const exList = R && Array.isArray(excl[exKey]) ? excl[exKey] : [];
@@ -6380,7 +6409,7 @@ function App() {
     }
   };
 
-  const targets = useMemo(() => buildTargets(mode, tP, tC, tF, tK, adv), [mode, tP, tC, tF, tK, adv.fibMin, adv.fibMax, adv.sMin, adv.sMax, maxPrice]);
+  const targets = useMemo(() => buildTargets(mode, tP, tC, tF, tK, adv), [mode, tP, tC, tF, tK, adv.fibMin, adv.fibMax, adv.sMin, adv.sMax, maxPrice, adv.minPrice]);
 
   // Nur das aktive Restaurant rechnen; sel ist bewusst KEINE Abhängigkeit (Auswahl ändert die Ergebnisse nicht)
   const hideRes = !!(R && st && R.hideResults && R.hideResults(st)); // Supermarkt im Track-Modus: kein Optimizer, nur der Warenkorb
@@ -6484,11 +6513,13 @@ function App() {
           h(NumIn,{label:"Salt Min",value:adv.sMin,onChange:advSet("sMin",setSMin),placeholder:"–",unit:"g"}),
           h(NumIn,{label:"Salt Max",value:adv.sMax,onChange:advSet("sMax",setSMax),placeholder:"–",unit:"g"})
         ),
-        ownTg&&h("div",{style:{fontSize:10,color:"#888",lineHeight:1.4,marginTop:8}},tabTargetsHint(R)),
         h("div",{style:{display:"flex",gap:10,marginTop:10,alignItems:"flex-end"}},
+          hasMinPrice&&h(NumIn,{label:"Min. price",value:adv.minPrice,onChange:advSet("minPrice",()=>{}),placeholder:"–",unit:"€",step:0.5}),
           h(NumIn,{label:"Max. price",value:maxPrice,onChange:setMaxPrice,placeholder:"–",unit:"€",step:0.5}),
-          h("div",{style:{flex:1,minWidth:80,fontSize:10,color:"#666",lineHeight:1.4,paddingBottom:2}},"Per order incl. base price · menu prices only, no delivery or service fees")
-        )
+          !hasMinPrice&&h("div",{style:{flex:1,minWidth:80,fontSize:10,color:"#666",lineHeight:1.4,paddingBottom:2}},"Per order incl. base price · menu prices only, no delivery or service fees")
+        ),
+        hasMinPrice&&h("div",{style:{fontSize:10,color:"#666",lineHeight:1.4,marginTop:6}},"Per order incl. base price · menu prices only, no delivery or service fees"),
+        ownTg&&h("div",{style:{fontSize:10,color:"#888",lineHeight:1.4,marginTop:8}},tabTargetsHint(R))
       ),
 
       // Tabs: Spezial-Tabs, dann die Registry-Restaurants (nur bei mehr als einem Tab)
@@ -6637,6 +6668,7 @@ function App() {
             :!isCross&&activeResults.conflict?"These picks don't fit together in one order: "+activeResults.conflict.map(ingName).join(" / ")+" — keep fewer of them in “Must include”."
             :!isCross&&activeResults.empty?activeResults.empty
             :isCross?(targets.maxPrice!=null?"No results within "+bowlEuro(targets.maxPrice)+" — raise the price limit.":"No results.")
+            :targets.minPrice!=null?"No results "+(targets.maxPrice!=null?"between "+bowlEuro(targets.minPrice)+" and "+bowlEuro(targets.maxPrice):"from "+bowlEuro(targets.minPrice))+" — lower the minimum price"+(targets.maxPrice!=null?", raise the price limit":"")+", allow more portions or extras, or relax the switches."
             :targets.maxPrice!=null&&(R.kind==="byo"||R.data.items.some(x=>x.price!=null))?"No results within "+bowlEuro(targets.maxPrice)+" — raise the price limit, relax the switches or remove exclusions"+(inList.length?" or picks.":".")
             :R.kind==="byo"?"No results — relax the switches or remove exclusions"+(inList.length?" or picks.":"."):"No results — turn on more categories, relax the switches or remove exclusions.")
       ),

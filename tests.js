@@ -511,6 +511,12 @@ check("Preislimit 9 €: Ergebnisse vorhanden, keines teurer — ohne Limit gibt
 check("Preislimit unter dem Grundpreis → keine Bowl", T.bowlCombos(TMENU, tB, "macros", {}, { cap: 2, maxExtras: 3, maxPrice: 1.99 }).length, 0);
 check("Preislimit null / leer = kein Limit", [null, undefined, ""].every(v => JSON.stringify(T.bowlCombos(TMENU, tB, "macros", {}, { cap: 2, maxExtras: 3, maxPrice: v }).map(r => r.key)) === JSON.stringify(rTB.map(r => r.key))), true);
 check("bowlEuro: „€12.50“", T.bowlEuro(12.5) === "€12.50" && T.bowlEuro(0) === "€0.00", true);
+// Mindestpreis (User 29.11.2026: „wie Max Price auch noch Minimum Price … bei compleat Wolt“): harte Untergrenze inkl. Grundpreis
+const rMinP = T.bowlCombos(TMENU, tB, "macros", {}, { cap: 2, maxExtras: 3, minPrice: 14 }), rMinMax = T.bowlCombos(TMENU, tB, "macros", {}, { cap: 2, maxExtras: 3, minPrice: 12, maxPrice: 13 });
+check("Mindestpreis 14 €: Ergebnisse vorhanden, keines billiger — ohne Grenze gibt es billigere; mit Preislimit 13 € und Mindestpreis 12 € nur dazwischen; Mindestpreis über dem Preislimit → keine Bowl; null/leer/unter dem Grundpreis = keine Grenze",
+  rMinP.length > 0 && rMinP.every(r => r.price >= 14 - 1e-9 && Math.abs(r.price - priceOf(TMENU, r)) < 1e-9) && rTB.some(r => r.price < 14) && rMinMax.length > 0 && rMinMax.every(r => r.price >= 12 - 1e-9 && r.price <= 13 + 1e-9) &&
+  T.bowlCombos(TMENU, tB, "macros", {}, { cap: 2, maxExtras: 3, minPrice: 14, maxPrice: 13 }).length === 0 &&
+  [null, undefined, "", 1.5].every(v => JSON.stringify(T.bowlCombos(TMENU, tB, "macros", {}, { cap: 2, maxExtras: 3, minPrice: v }).map(r => r.key)) === JSON.stringify(rTB.map(r => r.key))), true);
 check("Arbeitsbudget: winziges Budget → Suche endet früh mit Flag approx, Regeln bleiben erfüllt", (() => { const r = T.bowlCombos(TMENU, tB, "macros", {}, { cap: 2, maxExtras: 3, maxWork: 40 }); return r.approx === true && r.length > 0 && r.every(x => cnt(x, "base") >= 1 && cnt(x, "protein") >= 1 && Object.values(ingHU(x)).every(v => v <= 4)); })(), true);
 check("Arbeitsbudget: normale Suche ohne approx-Flag; raw-Rangliste trägt das Flag ebenfalls", rTB.approx === undefined && T.bowlCombos(TMENU, tB, "macros", {}, { cap: 2, maxExtras: 3, raw: true, maxWork: 40 }).approx === true && T.BOWL_MAX_WORK > 1e6, true);
 
@@ -551,6 +557,7 @@ function exhaustiveBowl(menu, t, mode, p, o) {
   forced.forEach(e => addOff(e.x));
   const budget = (o.maxPrice == null ? Infinity : Math.round(o.maxPrice * 100) - Math.round((menu.basePrice || 0) * 100)) - offPc;
   if (budget < 0) return [];
+  const minB = (o.minPrice == null || o.minPrice === "" ? -Infinity : Math.round(o.minPrice * 100) - Math.round((menu.basePrice || 0) * 100)) - offPc; // Mindestpreis
   // Kern je Portionen-Rolle: je Zutat ganze Optionen (auch Varianten) je ≤ min(maxQty, cap) + halbe (≤ 1 neben erlaubter ganzer, sonst
   // ≤ min(maxQty, 2·cap)), 2·Σganze + halbe ≤ 2·cap; Pflicht-Zutaten der Rolle brauchen mindestens eine Portion
   const capH = ing => Math.max(0, Math.min(2 * o.cap, (o.capMax || {})[ing] == null ? Infinity : o.capMax[ing]) - ((o.capUsed || {})[ing] || 0)); // Rest-Deckel je Zutat (capMax, capUsed)
@@ -622,7 +629,7 @@ function exhaustiveBowl(menu, t, mode, p, o) {
       if (cp > budget) continue;
       const cn = cv.map((x, k) => x + bn.n[k] + pn.n[k]);
       for (const en of es) {
-        if (cp + en.pr > budget) continue;
+        if (cp + en.pr > budget || cp + en.pr < minB) continue;
         if (!en.k && !d && !sd2 && !bn.c && !pn.c && !fixed.length && !forced.length) continue; // nichts gewählt = keine Bestellung
         for (let k = 0; k < 8; k++) n[k] = cn[k] + en.n[k];
         const sc = T.scoreVec(n, t, mode, p);
@@ -641,6 +648,13 @@ function exhaustiveBowl(menu, t, mode, p, o) {
 // Exaktheits-Vergleiche ohne Zeitbudget (sonst hinge das Ergebnis von der Rechnergeschwindigkeit ab)
 const rawTop = (menu, t, mode, p, o) => T.bowlCombos(menu, t, mode, p, Object.assign({ maxMs: Infinity }, o, { raw: true })).map(r => r.rawScore);
 const sameTop = (a, b) => a.length === b.length && a.every((s, i) => Math.abs(s - b[i]) < 1e-9);
+check("Mindestpreis: Top 30 = vollständige Durchrechnung (Test-Menü: Makro- und Kalorien-Modus mit/ohne Präferenzen, mit Preislimit, Pflicht-Zutat, halben Portionen; kleine Ziele, bei denen nur eine schlechtere Portion den Mindestpreis erreicht)", (() => {
+  const ok = (tt, md, pp, oo) => sameTop(rawTop(TMENU, tt, md, pp, oo), exhaustiveBowl(TMENU, tt, md, pp, oo));
+  return ok(tB, "macros", {}, { cap: 2, maxExtras: 3, minPrice: 14 }) && ok(tgt(30, 40, 10), "macros", {}, { cap: 2, maxExtras: 3, minPrice: 16 }) && ok(tgt(20, 20, 5), "macros", {}, { cap: 3, maxExtras: 2, minPrice: 18 }) &&
+    ok(tB, "macros", {}, { cap: 3, maxExtras: 2, minPrice: 12, maxPrice: 15 }) && ok(kcalT(500), "calories", { hp: true, lf: true }, { cap: 2, maxExtras: 3, minPrice: 13 }) &&
+    ok(kcalT(400), "calories", {}, { cap: 2, maxExtras: 3, minPrice: 15 }) && ok(tB, "macros", {}, { cap: 2, maxExtras: 3, minPrice: 14, include: ["tofu"] }) &&
+    ok(tgt(40, 150, 15), "macros", {}, { cap: 3, maxExtras: 2, minPrice: 17 }) && ok(tgt(30, 40, 10, { fibMin: 5 }), "macros", {}, { cap: 2, maxExtras: 3, minPrice: 15 });
+})(), true);
 const rawT = T.bowlCombos(TMENU, tB, "macros", {}, { cap: 2, maxExtras: 3, raw: true });
 check("opts.raw: Rangliste { key, rawScore, price } mit 30 Einträgen, aufsteigend, Keys eindeutig", rawT.length === 30 && rawT.every((x, i) => typeof x.key === "string" && typeof x.price === "number" && (i === 0 || rawT[i - 1].rawScore <= x.rawScore)) && new Set(rawT.map(x => x.key)).size === 30, true);
 const oT = { cap: 3, maxExtras: 4 };
@@ -1772,7 +1786,7 @@ check("8 Extras im Zeitbudget (Standardziele, Wolt + Uber Eats, Makro- und Kalor
   const rw = T.runOptimize(CR, tDef, "macros", {}, st8(stC0), new Set(), new Set()), ru = T.runOptimize(CU, tDef, "macros", {}, st8(stU0), new Set(), new Set());
   const ku = T.runOptimize(CU, kcalT(780), "calories", { hp: true, lf: true }, st8(stU0), new Set(), new Set());
   const idx = [...T.BOWL_INDEX_CACHE.values()].find(x => x.N === 2533987);
-  const bytes = x => [x.M, x.LO, x.HI, x.PMIN, x.NL, x.NR, x.NS, x.NE, ...x.TV, ...x.TP].reduce((a, y) => a + y.byteLength, 0);
+  const bytes = x => [x.M, x.LO, x.HI, x.PMIN, x.PMAX, x.NL, x.NR, x.NS, x.NE, ...x.TV, ...x.TP].reduce((a, y) => a + y.byteLength, 0);
   const total = [...T.BOWL_INDEX_CACHE.values()].reduce((a, x) => a + x.N, 0);
   return !rw.approx && !ru.approx && !ku.approx && rw.length > 0 && ru.length > 0 && rw.every(x => cntC(x, "extra") <= 8 && oneQuinoa(x, QW)) && ru.every(x => cntC(x, "extra") <= 8 && oneQuinoa(x, QU)) &&
     !!idx && bytes(idx) / idx.N < 25 && (total <= T.BOWL_INDEX_MAX_POINTS || T.BOWL_INDEX_CACHE.size === 1);
@@ -1888,24 +1902,27 @@ check("resultKey stabil über Neuberechnung (Karten-Markierung)", T.resultKey(ru
 // ── Compleat (Wolt): Fibre Min startet bei 18 g (User 28.11.2026: „mache bei compleat wolt standardmässig ballaststoffe minimum auf 18g“) ──
 sect("Compleat (Wolt): Fibre Min 18 g und 8 Extras als Startwerte (User 28./29.11.2026)");
 const fT = more => Object.assign({ fibMin: "", fibMax: "", sMin: "", sMax: "", maxPrice: "" }, more || {});
-check("Registry: nur Compleat (Wolt) hat eigene Startwerte (targetDefaults { fibMin: 18 }) — Uber Eats und alle anderen Tabs nicht; validateRegistry ohne Problem",
-  JSON.stringify(CR.targetDefaults) === '{"fibMin":18}' && T.RESTAURANTS.filter(r => r.targetDefaults).map(r => r.key).join() === "compleat" && !CU.targetDefaults && T.validateRegistry(T.RESTAURANTS).length === 0, true);
-check("initTabTargets: { compleat: { fibMin: 18 } } (null → leeres Feld); tabTargetValue: eigener Wert des Tabs (auch geleert) vor dem globalen, ohne eigenen der globale",
-  JSON.stringify(T.initTabTargets(T.RESTAURANTS)) === '{"compleat":{"fibMin":18}}' && JSON.stringify(T.initTabTargets([{ key: "x", targetDefaults: { sMax: null } }])) === '{"x":{"sMax":""}}' &&
+check("Registry: nur Compleat (Wolt) hat eigene Startwerte (targetDefaults { fibMin: 18, minPrice: null } — „Min. price“ seit 29.11.2026, Start leer) — Uber Eats und alle anderen Tabs nicht; validateRegistry ohne Problem",
+  JSON.stringify(CR.targetDefaults) === '{"fibMin":18,"minPrice":null}' && T.RESTAURANTS.filter(r => r.targetDefaults).map(r => r.key).join() === "compleat" && !CU.targetDefaults && T.validateRegistry(T.RESTAURANTS).length === 0, true);
+check("initTabTargets: { compleat: { fibMin: 18, minPrice: \"\" } } (null → leeres Feld); tabTargetValue: eigener Wert des Tabs (auch geleert) vor dem globalen, ohne eigenen der globale",
+  JSON.stringify(T.initTabTargets(T.RESTAURANTS)) === '{"compleat":{"fibMin":18,"minPrice":""}}' && JSON.stringify(T.initTabTargets([{ key: "x", targetDefaults: { sMax: null } }])) === '{"x":{"sMax":""}}' &&
   T.tabTargetValue({ fibMin: 18 }, "fibMin", "") === 18 && T.tabTargetValue({ fibMin: "" }, "fibMin", 5) === "" && T.tabTargetValue({ fibMin: 18 }, "sMax", 3) === 3 && T.tabTargetValue(null, "fibMin", 7) === 7, true);
-check("buildTargets: Makro-Modus kcal aus P/C/F, Fibre Min 18 → t.fibMin 18, leere Felder → null, Preislimit nur ≥ 0; Kalorien-Modus nur kcal", (() => {
+check("buildTargets: Makro-Modus kcal aus P/C/F, Fibre Min 18 → t.fibMin 18, leere Felder → null, Preislimit nur ≥ 0, Mindestpreis nur > 0 (fehlt das Feld → null); Kalorien-Modus nur kcal", (() => {
   const a = T.buildTargets("macros", 65, 85, 20, 450, fT({ fibMin: 18, sMax: 5, maxPrice: 12 })), b = T.buildTargets("calories", 65, 85, 20, 450, fT({ maxPrice: -1 }));
-  return a.kcal === 780 && a.protein === 65 && a.carbs === 85 && a.fat === 20 && a.fibMin === 18 && a.fibMax === null && a.sMin === null && a.sMax === 5 && a.maxPrice === 12 &&
-    b.kcal === 450 && b.protein === 0 && b.fibMin === null && b.sMax === null && b.maxPrice === null;
+  const c = T.buildTargets("macros", 65, 85, 20, 450, fT({ minPrice: 15 })), d = T.buildTargets("macros", 65, 85, 20, 450, fT({ minPrice: 0 }));
+  return a.kcal === 780 && a.protein === 65 && a.carbs === 85 && a.fat === 20 && a.fibMin === 18 && a.fibMax === null && a.sMin === null && a.sMax === 5 && a.maxPrice === 12 && a.minPrice === null &&
+    b.kcal === 450 && b.protein === 0 && b.fibMin === null && b.sMax === null && b.maxPrice === null && c.minPrice === 15 && d.minPrice === null && T.buildTargets("macros", 65, 85, 20, 450, { fibMin: "" }).minPrice === null;
 })(), true);
-check("Eingeklappter Link „Fibre / Salt / Price ▾“ nennt die aktiven Grenzen („ · fibre ≥ 18 g“); Hinweis im Tab: „Compleat (Wolt) keeps its own Fibre Min (starts at 18 g) …“, im Uber-Eats-Tab keiner",
+check("Eingeklappter Link „Fibre / Salt / Price ▾“ nennt die aktiven Grenzen („ · fibre ≥ 18 g · min €15.00 · max €25.00“); Hinweis im Tab: „Compleat (Wolt) keeps its own Fibre Min (starts at 18 g) and Min. price …“, im Uber-Eats-Tab keiner",
   T.advSummary(T.buildTargets("macros", 65, 85, 20, 450, fT({ fibMin: 18 }))) === " · fibre ≥ 18 g" &&
   T.advSummary(T.buildTargets("macros", 65, 85, 20, 450, fT({ fibMin: 17.5, fibMax: 40, sMin: 1, sMax: 5, maxPrice: 12 }))) === " · fibre ≥ 17.5 g · fibre ≤ 40 g · salt ≥ 1 g · salt ≤ 5 g · max €12.00" &&
   T.advSummary(T.buildTargets("macros", 65, 85, 20, 450, fT())) === "" && T.advSummary(T.buildTargets("macros", 65, 85, 20, 450, fT({ maxPrice: 9.5 }))) === " · max €9.50" &&
-  T.tabTargetsHint(CR) === "Compleat (Wolt) keeps its own Fibre Min (starts at 18 g) — changing it here doesn't affect the other tabs." && T.tabTargetsHint(CU) === "", true);
+  T.advSummary(T.buildTargets("macros", 65, 85, 20, 450, fT({ fibMin: 18, minPrice: 15, maxPrice: 25 }))) === " · fibre ≥ 18 g · min €15.00 · max €25.00" &&
+  T.tabTargetsHint(CR) === "Compleat (Wolt) keeps its own Fibre Min (starts at 18 g) and Min. price — changing them here doesn't affect the other tabs." && T.tabTargetsHint(CU) === "" &&
+  T.tabTargetsHint({ name: "X", targetDefaults: { minPrice: 12 } }) === "X keeps its own Min. price (starts at €12.00) — changing it here doesn't affect the other tabs.", true);
 check("validateRegistry: targetDefaults mit unbekanntem Feld, negativem Wert, leerem Objekt oder geerbtem Namen → Problem; { fibMin: 18, sMax: null } ok", (() => {
   const bad = d => T.validateRegistry([Object.assign({}, CR, { targetDefaults: d })]).some(x => /targetDefaults/.test(x));
-  return bad({ fibre: 18 }) && bad({ fibMin: -1 }) && bad({}) && bad({ toString: 1 }) && bad([18]) && !bad({ fibMin: 18, sMax: null });
+  return bad({ fibre: 18 }) && bad({ fibMin: -1 }) && bad({}) && bad({ toString: 1 }) && bad([18]) && bad({ minPrice: -1 }) && !bad({ fibMin: 18, sMax: null }) && !bad({ minPrice: null }) && !bad({ minPrice: 15 });
 })(), true);
 const avOffF = st => Object.assign({}, st, { sw: Object.assign({}, st.sw, { noUnavailable: false }) }); // unabhängig davon, was Wolt gerade führt
 check("Optimizer (Wolt, Default-Schalter): Ziel P60/C40/F20 — ohne Grenze hat die beste Bowl unter 18 g Ballaststoffe, mit Fibre Min 18 jede der besten 8 mindestens 17 g; Kalorien-Modus 450 kcal (HP + LF) ebenso", (() => {
@@ -1938,6 +1955,25 @@ check("Default 8 Extras (Wolt) mit Fibre Min 18: Standardziele, kleine und groß
   const go = (t, md, pp) => T.runOptimize(CR, t, md, pp, stC0, new Set(), new Set());
   const rs = [go(tgt(65, 85, 20, { fibMin: 18 }), "macros", {}), go(tgt(40, 50, 15, { fibMin: 18 }), "macros", {}), go(tgt(110, 150, 40, { fibMin: 18 }), "macros", {}), go(kcalT(450, { fibMin: 18 }), "calories", { hp: true, lf: true })];
   return rs.every(r => r.length > 0 && !r.approx && r.every(x => cntC(x, "extra") <= 8));
+})(), true);
+// „Min. price“ (User 29.11.2026: „Und mache wie Max Price auch noch Minimum Price Schalter rein bei compleat Wolt“)
+check("Min. price im Wolt-Tab (Default-Tab: 8 Extras, Quinoa base, Fibre Min 18): Mindestpreis 25 € → jede Bowl ≥ 25 € (Preis = Menüpreise), kein approx; ohne Mindestpreis ist die beste Bowl billiger; mit Preislimit 27 € nur dazwischen; Uber Eats hat kein eigenes Feld", (() => {
+  const go = (t, md, pp) => T.runOptimize(CR, t, md || "macros", pp || {}, stC0, new Set(), new Set());
+  const a = go(tgt(65, 85, 20, { fibMin: 18 })), b = go(tgt(65, 85, 20, { fibMin: 18, minPrice: 25 })), c = go(tgt(65, 85, 20, { fibMin: 18, minPrice: 25, maxPrice: 27 }));
+  const k = go(kcalT(450, { fibMin: 18, minPrice: 22 }), "calories", { hp: true, lf: true });
+  return a[0].price < 25 && b.length > 0 && !b.approx && b.every(r => r.price >= 25 - 1e-9 && Math.abs(r.price - priceC(W, r)) < 1e-9) && c.length > 0 && c.every(r => r.price >= 25 - 1e-9 && r.price <= 27 + 1e-9) &&
+    !k.approx && k.length > 0 && k.every(r => r.price >= 22 - 1e-9) && !Object.prototype.hasOwnProperty.call(T.initTabTargets(T.RESTAURANTS), "compleatuber");
+})(), true);
+check("Min. price: Top 30 = vollständige Durchrechnung (Compleat Wolt klein mit Quinoa-Pflicht bzw. inkl. Dips; Makro-, Kalorien-Modus, mit Fibre Min 18 und Preislimit)", (() => {
+  const ok = (tt, md, pp, oo) => sameTop(rawTop(W, tt, md, pp, oo), exhaustiveBowl(W, tt, md, pp, oo));
+  const kW = x => !T.COMPLEAT_BLOCKED.has(x.ing) && T.bowlRole(x) !== "dip";
+  const qO = { cap: 2, maxExtras: 2, capMax: { bunter_bio_quinoa: 2 }, include: ["bunter_bio_quinoa"], keep: kW };
+  return ok(tgt(65, 85, 20, { fibMin: 18 }), "macros", {}, { ...qO, minPrice: 20 }) && ok(tgt(40, 50, 15), "macros", {}, { ...qO, minPrice: 18 }) &&
+    ok(kcalT(450, { fibMin: 18 }), "calories", { hp: true, lf: true }, { ...qO, minPrice: 17, maxPrice: 21 }) && ok(tgt(35, 45, 12), "macros", {}, { ...oC, minPrice: 16 });
+})(), true);
+check("Min. price beim Ergänzen in „Build my order“ (Wolt): die ganze Bowl inkl. eigener Auswahl kostet mindestens den Mindestpreis", (() => {
+  const r = runB(CR, tgt(65, 85, 20, { minPrice: 24 }), stBuild(CR, { protein_haehnchen_80_g: 1 }));
+  return r.length > 0 && r.every(x => qtyOf(x, "protein_haehnchen_80_g") >= 1 && x.price >= 24 - 1e-9 && Math.abs(x.price - sumPrice(W, x)) < 1e-9);
 })(), true);
 
 // ── Dean & David (Wolt, Mix Your Own) ──
