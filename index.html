@@ -3396,12 +3396,14 @@ function bowlEntry(o) {
 // eigenes Menü mit eigenen Mengen und Preisen. Dazu „Build my order“ (nur volle App, siehe unten): Baukasten als renderExtra, Schalter
 // „Complete to my macros“ in der Config-Karte; aus → keine Ergebnisliste (hideResults) und keine Schalter/Listen (controls), an → Ergänzen
 // der eigenen Auswahl statt freier Vorschläge („Must include“ ruht, auch keine ★ im Panel)
-// Extras-Chip: Default 6, höchstens 8 (User 01.11.2026; vorher 5 von 0–6)
+// Extras-Chip: Default 6, höchstens 8 (User 01.11.2026; vorher 5 von 0–6) — so weiter bei Uber Eats; der Wolt-Tab startet seit 29.11.2026
+// mit 8 (User 29.11.2026: „bitte 8 als maximum extras per bowl als default anstatt der derzeitigen 6“, im Anschluss an Fibre Min 18 g für Compleat (Wolt))
 const COMPLEAT_EXTRAS = { def: 6, max: 8 };
+const COMPLEAT_EXTRAS_WOLT = { def: 8, max: 8 };
 function compleatEntry(o) {
   const e = bowlEntry(Object.assign({ data: COMPLEAT, exclusionKey: "compleat", switches: COMPLEAT_SWITCHES, blocked: COMPLEAT_BLOCKED, extras: COMPLEAT_EXTRAS }, o));
   return Object.assign(e, {
-    initState: () => Object.assign({ maxExtras: COMPLEAT_EXTRAS.def, cap: 2, build: false }, compleatBuildLoad(e.key, e.menu)),
+    initState: () => Object.assign({ maxExtras: e.extras.def, cap: 2, build: false }, compleatBuildLoad(e.key, e.menu)),
     optimize: (t, mode, p, st, ex, r, inc) => (compleatBuildMode(st) ? compleatComplete(r, t, mode, p, st, ex) : bowlOptimize(t, mode, p, st, ex, r, inc, COMPLEAT_BLOCKED)),
     renderConfig: ctx => compleatConfigCard(ctx, e, o.note(e.menu)),
     renderExtra: ctx => (compleatBuildMode(ctx.st) ? compleatBuilder(ctx, e) : null),
@@ -5597,6 +5599,7 @@ const RESTAURANTS = [
   compleatEntry({ key:"compleat", menuKey:"wolt", name:"Compleat (Wolt)", platform:"Wolt", label:"COMPLEAT · NORDEND · WOLT",
     gradient:["#d7192d","#6b0f1a"],
     targetDefaults:{ fibMin:18 }, // User 28.11.2026: „mache bei compleat wolt standardmässig ballaststoffe minimum auf 18g“ (eigener Wert des Tabs)
+    extras:COMPLEAT_EXTRAS_WOLT, // User 29.11.2026: Extras-Chip startet bei 8 (Uber Eats bei 6)
     footer:"Data: Compleat online shop (official, per 100 g × Wolt portion; every ingredient selected one by one in the shop, last on "+deDate(COMPLEAT.shopCheckedAt)+")"+compleatRefFooter("wolt")+compleatFixFooter("wolt")+" · menu & prices: Wolt · "+deDate(COMPLEAT.asOf),
     note:m=>"Build your Bowl on Wolt (base price "+bowlEuro(m.basePrice)+"): no group is required — the optimizer also suggests bowls without a base or without a protein when that fits your target; one dip or none."+bowlPreselectNote(m,"Wolt")+compleatStaleNote(m,"Wolt")+compleatAmountNote(m,"Wolt")+compleatRefNote(m)+compleatFixNote(m)+compleatUnavailableNote(m,"Wolt")+compleatSoldOutNote(m) }),
   compleatEntry({ key:"compleatuber", menuKey:"ubereats", name:"Compleat (Uber Eats)", platform:"Uber Eats", label:"COMPLEAT · NORDEND · UBER EATS",
