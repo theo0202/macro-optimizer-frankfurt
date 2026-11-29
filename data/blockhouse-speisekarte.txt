@@ -1,0 +1,272 @@
+# Quelle: block-house-speisekarte.pdf · 6 Seiten
+2 | 59 | L: FRISCHES | R: VORWEG
+2 | 101 | L: BLOCK HOUSE Salat | R: 
+2 | 103 | L:  | R: Salatsaucen:
+2 | 117 | L: Blatt- und Eisbergsalate, Tomaten, | R: • American Dressing: lieblich, cremig, mit Estragon verfeinert
+2 | 129 | L: Paprika, Gurken, Zwiebeln und | R: • French Dressing6: pikant, mit einem Hauch Knoblauch
+2 | 141 | L: Radieschen, Tomatenconfit und | R: • Italian Dressing6: würzig, mit mildem Balsamico,
+2 | 153 | L: 5,90 | R: Kräutern, Oliven und
+2 | 154 | L: Kürbiskerne | R: 
+2 | 165 | L:  | R: kaltgepressten Ölen
+2 | 170 | L: Der Preis ist im Steakmenü enthalten. | R: 
+2 | 189 | L:  | R: Caesar Salad
+2 | 201 | L: Tomaten-Bruschetta | R: 
+2 | 206 | L:  | R: Römersalat, Eisbergsalat, Rucola und
+2 | 218 | L: frische Tomatenwürfel mit würzigem Pesto6 | R: Babyspinat mit Knoblauchcroûtons,
+2 | 230 | L: aus Basilikum, Olivenöl und Zwiebeln | R: angemacht mit French Dressing und
+2 | 242 | L: auf BLOCK HOUSE Brot 5,90 | R: Grana Padano1 11,00
+2 | 278 | L: Tomaten und Burrata | R: Carpaccio vom Rind
+2 | 295 | L: feine Strauchtomaten mit würzigem | R: 100 % Beef hauchdünn
+2 | 307 | L: Tomatenconfit und unserem | R: geschnitten, mit Basilikumpesto
+2 | 319 | L: Basilikumpesto, dazu eine | R: und Dill-Radieschen-Mix 12,00
+2 | 331 | L: Portion Burrata D.O.P. 8,50 | R: 
+2 | 356 | L:  | R: Beef Tatar
+2 | 368 | L: Büsumer Nordseekrabben | R: 
+2 | 373 | L:  | R: gewolftes Rindfleisch aus unserer
+2 | 384 | L: frisch aus der Nordsee1, mit Radieschen, | R: Fleischerei, klassisch frisch angemacht,
+2 | 396 | L: Dill, Zwiebeln, Gurken, Olivenöl, | R: mit roten Zwiebeln und Kapern 12,00
+2 | 408 | L: dazu BLOCK HOUSE Brot 12,00 | R: 
+2 | 410 | L:  | R: Auch zum Teilen
+2 | 438 | L: Bei einem Vorgericht, anstelle des Salats zum | R: Steakmenü, verrechnen wir 3,00.
+2 | 514 | L: FEINE SUPPEN | R: 
+2 | 558 | L: Bull Soup | R: Zwiebelsuppe französische Art
+2 | 575 | L: Rinderbrühe mit Fleisch aus der eigenen | R: klassisch mit Weißwein gekocht
+2 | 587 | L: Rinder aufzucht, Gemüseeinlage, kräftiger | R: und Käse überbacken 8,70
+2 | 599 | L: Geschmack, dazu BLOCK HOUSE Brot 6,70 | R: 
+2 | 636 | L: Gulaschsuppe | R: 
+2 | 637 | L:  | R: Kartoffellauchsuppe
+2 | 652 | L: ungarisch-scharf mit frischer Paprika | R: 
+2 | 654 | L:  | R: cremig, mit ausgewählten Kräutern
+2 | 664 | L: und viel Rindfleisch aus eigener Aufzucht, | R: 
+2 | 666 | L:  | R: und besten Kartoffeln, dazu
+2 | 676 | L: dazu BLOCK HOUSE Brot 6,70 | R: 
+2 | 677 | L:  | R: BLOCK HOUSE Brot 6,70
+2 | 752 | L: VEGETARISCHE | R: KÜCHE
+2 | 796 | L: Garden Potato | R: Spaghetti
+2 | 812 | L: unsere beliebte Baked Potato | R: feine Bandnudeln pikant mit aglio e olio,
+2 | 824 | L: mit Sour Cream, dazu frisches | R: dazu frisch gebratenes Pfannengemüse
+2 | 836 | L: Saisongemüse und Bruschetta 15,00 | R: und würziges Tomatenconfit 15,00
+2 | 852 | L:  | R: Zur Wahl dazu zwei Putenbruststeaks + 7,00
+2 | 888 | L: Die drei Klassiker | R: 
+2 | 904 | L: unser Salat mit feinen Pilzen aus | R: 
+2 | 916 | L: der Butterpfanne, dazu Baked Potato | R: 
+2 | 928 | L: und BLOCK HOUSE Brot 15,00 | R: 
+2 | 959 | L: vegetarische Gerichte | R: 
+3 | -44 | M: UNSERE STEAK-MENÜS
+3 | 170 | M: Unsere Steak-Menüs enthalten einen frischen Salat vorweg,
+3 | 182 | M: Baked Potato mit Sour Cream und BLOCK HOUSE Brot.
+3 | 213 | M: M R S. RU M P ST E A K
+3 | 234 | M: ein erstklassiger Zuschnitt unserer eigenen Fleischerei, 180 g,
+3 | 245 | M: 25,00
+3 | 247 | M: aus dem jungen, herzhaften Rinderrücken
+3 | 284 | M: M R . RU M P ST E A K
+3 | 305 | M: vom ausgewählten jungen BLOCK HOUSE Rind mit kleinem
+3 | 316 | M: 31,00
+3 | 319 | M: Fettrand für die Saftigkeit, 230 g, kernig und zart
+3 | 355 | M: H E R E FOR D R I B-E Y E
+3 | 376 | M: aus dem Zwischenrippenstück, 250 g, gut marmoriert
+3 | 387 | M: 31,00
+3 | 389 | M: mit kleinem Fettauge, saftig und zart
+3 | 426 | M: R I B-E Y E M A ST E RC U T, 12 oz .
+3 | 446 | M: zart gereifte Hochrippe, 330 g, der Stolz unserer Fleischer,
+3 | 458 | M: 37,00
+3 | 460 | M: vom Lavastein-Grill, mit frisch geriebenem Meerrettich
+3 | 497 | M: F I LE T M IGNON
+3 | 517 | M: 160 g aus dem zartesten Teilstück vom jungen Rind, gewürzt
+3 | 529 | M: 31,50
+3 | 531 | M: mit dem beliebten BLOCK HOUSE Steak Pfeffer
+3 | 567 | M: A M E R ICAN T E N DE R LOI N
+3 | 588 | M: das beste Stück des Filets, 220 g, hoch und dick geschnitten,
+3 | 599 | M: 40,00
+3 | 602 | M: außen kross und innen zartrosa, mit Kräuterbutter
+3 | 638 | M: T-BON E ST EA K , 1.1 lb
+3 | 659 | M: zartes Filet und saftiges Roastbeef am T-Knochen, 500 g,
+3 | 670 | M: 48,00
+3 | 672 | M: mit knusprigem Fettrand und unserer Kräuterbutter
+3 | 685 | M: Auch zum Teilen für zwei + 11,60
+4 | 59 | L: KLASSISCHE | R: KÜCHE
+4 | 103 | L: Putenbrust | R: Salat American
+4 | 120 | L: zwei Steaks vom zarten Puter, | R: mit zwei Putenbruststeaks auf
+4 | 132 | L: saftig gegrillt, dazu Baked Potato | R: knackigen Blatt- und Eisbergsalaten
+4 | 144 | L: mit Sour Cream, unsere Kräuterbutter | R: und American Dressing oder
+4 | 156 | L: und BLOCK HOUSE Brot 18,00 | R: 
+4 | 157 | L:  | R: Italian Dressing 15,00
+4 | 185 | L: Filet-Medaillons | R: 
+4 | 189 | L:  | R: Spaghetti Bolognese
+4 | 199 | L: vom zarten Rind | R: 
+4 | 206 | L:  | R: feine Bandnudeln mit klassischer
+4 | 215 | L: mit frischem Gemüse der Saison, | R: 
+4 | 218 | L:  | R: Bolognese aus feinem Rindfleisch,
+4 | 227 | L: dazu Kartoffel-Gratin und | R: 
+4 | 229 | L:  | R: Tomaten und frischen Kräutern 15,00
+4 | 239 | L: unsere Pfefferrahm-Sauce 26,00 | R: 
+4 | 261 | L:  | R: Norwegischer Fjordlachs
+4 | 278 | L:  | R: frisch gebratenes Lachsfilet auf einer
+4 | 282 | L: Huftsteak | R: 
+4 | 290 | L:  | R: feinen Buttersauce, dazu Kartoffel-Gratin
+4 | 298 | L: 160 g aus dem Herzstück der | R: 
+4 | 301 | L:  | R: und würziger Blattspinat 26,00
+4 | 310 | L: Rinderhüfte, mit Coleslaw Garnitur, | R: 
+4 | 322 | L: dazu Pommes frites und ofenfrisches | R: 
+4 | 333 | L: 19,00 | R: Lammrücken vom Grill
+4 | 334 | L: BLOCK HOUSE Brot | R: 
+4 | 350 | L:  | R: 180 g zartes Lamm gegrillt, mit
+4 | 351 | L: Auf Wunsch servieren wir Ihnen | R: 
+4 | 360 | L: unseren frischen Salat vorweg. + 3,00 | R: 
+4 | 362 | L:  | R: gratinierten Kartoffeln, feinwürzigem
+4 | 373 | L:  | R: Blattspinat und Kräuterbutter 26,00
+4 | 441 | L: AMERICAN | R: BISTRO
+4 | 484 | L: Classic Block Burger | R: New York Cheese Burger
+4 | 501 | L: unser Block Burger, 200 g Beef aus unserer | R: unser Block Burger 200 g,
+4 | 513 | L: eigenen Mecklenburg-Vorpommern Aufzucht | R: auf ofenfrischem BLOCK HOUSE Brot
+4 | 525 | L: mit ofenfrischem BLOCK HOUSE Brot | R: mit Käse überbacken, dazu Pommes
+4 | 536 | L:  | R: frites und Coleslaw Garnitur 19,00
+4 | 540 | L: • mit gebratenem Pfannengemüse | R: 
+4 | 551 | L: • oder Baked Potato 18,00 | R: 
+4 | 574 | L:  | R: Fitness-Pfanne
+4 | 586 | L: Barbecue Steak Teller | R: 
+4 | 591 | L:  | R: unser knackiges Gemüse
+4 | 603 | L: kleine Rinderhuftmedaillons | R: aus der Pfanne mit saftigen
+4 | 615 | L: mit BBQ-Steaksauce, | R: Rindfleischstreifen und
+4 | 626 | L: dazu Pommes frites 18,00 | R: Pfefferrahm-Sauce 18,00
+4 | 693 | L: ZUM DAZUBESTELLEN | R: 
+4 | 736 | L: BLOCK HOUSE Brot | R: Gartengemüse
+4 | 749 | L: 1,00 | R: 4,70
+4 | 750 | L: mit Knoblauch, frisch aus dem Ofen | R: Karotten- und Kohlrabi Gemüse
+4 | 768 | L: Baked Potato mit Sour Cream 4,70 | R: 
+4 | 775 | L:  | R: Blattspinat „Brasserie“
+4 | 787 | L:  | R: 4,70
+4 | 789 | L:  | R: feinwürzig mit Zwiebeln
+4 | 791 | L: Kartoffel-Gratin 4,70 | R: 
+4 | 813 | L: Pommes frites 4,50 | R: Knackiges Pfannengemüse
+4 | 827 | L:  | R: frisch gebratene Paprika, Kaiserschoten,
+4 | 835 | L: Pfefferrahm-Sauce | R: 4,70
+4 | 837 | L:  | R: Champignons und rote Zwiebeln
+4 | 849 | L: gerahmt, mit grünem Pfeffer und | R: 
+4 | 858 | L: 2,00 | R: 
+4 | 860 | L: feiner Chilinote | R: 
+4 | 865 | L:  | R: Coleslaw
+4 | 880 | L:  | R: Weißkohlsalat mit Karotten-Gurkenraspeln
+4 | 882 | L: BBQ-Steaksauce mit Mango 1,00 | R: 
+4 | 889 | L:  | R: 4,00
+4 | 890 | L:  | R: und Staudensellerie
+4 | 905 | L: Steak-Knoblauchbutter 1,00 | R: 
+4 | 915 | L:  | R: Frisch gebratene Pilzvariation
+4 | 927 | L: Sour Cream 1,00 | R: 4,70
+4 | 929 | L:  | R: mit Zwiebeln in feiner Buttersauce
+5 | 59 | M: UNSERE WEINE
+5 | 88 | M: Weiß Rot
+5 | 105 | M: Pfälzer Weißwein Cuvée Côtes du Rhône
+5 | 117 | M: Edition BLOCK HOUSE, QbA 0,2 l 6,50 Domaine des Capes 0,2 l 6,50
+5 | 130 | M: Oliver Zeter, Pfalz 0,75 l 23,00 Frankreich 0,75 l 23,00
+5 | 147 | M: Chardonnay Malbec
+5 | 159 | M: Cellar Selection, Kleine Zalze 0,2 l 8,50 Bodegas Callia 0,2 l 8,50
+5 | 171 | M: Stellenbosch, Südafrika 0,75 l 30,00 Argentinien 0,75 l 30,00
+5 | 188 | M: Riesling Shiraz
+5 | 201 | M: Schloss Vollrads, QbA 0,2 l 8,50 Wynns Coonawarra Estate 0,2 l 8,50
+5 | 213 | M: Rheingau 0,75 l 30,00 Australien 0,75 l 30,00
+5 | 230 | M: Sauvignon Blanc Merlot
+5 | 242 | M: Clos Henri, Henri Bourgeois 0,2 l 9,50 Grand Estates, Columbia Crest 0,2 l 8,50
+5 | 255 | M: Marlborough, Neuseeland 0,75 l 34,00 USA 0,75 l 30,00
+5 | 272 | M: Grauburgunder Oktav Cabernet Sauvignon
+5 | 284 | M: Weinhaus Heger 0,2 l 9,50 Terra Noble, Reserva 0,2 l 10,00
+5 | 297 | M: Kaiserstuhl, Baden 0,75 l 34,00 Chile 0,75 l 34,00
+5 | 323 | M: PERLENDES
+5 | 338 | M: Rosé
+5 | 354 | M: Spätburgunder Rosé Prosecco, Spumante 0,1 l 5,50
+5 | 367 | M: Salwey, QbA 0,2 l 8,50 trocken, San Simone 0,75 l 31,00
+5 | 379 | M: Kaiserstuhl, Baden 0,75 l 30,00
+5 | 384 | M: Champagner, Drappier 0,375 l 39,00
+5 | 396 | M: Brut, Reims
+5 | 438 | M: FRISCH VOM FASS APERITIFS
+5 | 469 | M: Frisches Pils vom Fass 0,3 l 4,00 Martini, weiß 5 cl 5,00
+5 | 482 | M: Alkoholfreies Bier Fl. 0,33 l 4,00 Sherry Tio Pepe 5 cl 5,00
+5 | 495 | M: Alsterwasser/Radler 0,3 l 4,00 Aperol Spritz 2, 5 0,2 l 6,50
+5 | 508 | M: Weizenbier 0,5 l 5,50
+5 | 518 | M: SPIRITS
+5 | 521 | M: Alkoholfreies Weizenbier Fl. 0,5 l 5,50
+5 | 549 | M: Fürst Bismarck Korn 2 cl 3,00
+5 | 557 | M: SOFT DRINKS
+5 | 562 | M: Helbing Kümmel 2 cl 3,00
+5 | 575 | M: Malteserkreuz Aquavit 2 cl 3,00
+5 | 587 | M: Mineralwasser 0,25 l 3,00 Aalborg Jubiläums-Aquavit 2 cl 3,00
+5 | 600 | M: prickelnd oder still 0,75 l 6,90 Linie Aquavit 2 cl 3,00
+5 | 613 | M: Regionales Wasser frisch Fernet-Branca 2 cl 3,00
+5 | 626 | M: vom Hahn mit Eis und Zitrone 0,5 l 3,00 Schladerer Williamsbirne 2 cl 4,00
+5 | 639 | M: Rhabarberschorle 0,45 l 6,70 Cognac VSOP, Meukow 2 cl 4,00
+5 | 652 | M: Maracujaschorle 0,45 l 6,70 Sambuca 2 cl 4,00
+5 | 665 | M: Apfelschorle, naturtrüb Fl. 0,33 l 3,70 Grappa, Nonino 2 cl 4,00
+5 | 678 | M: Coca-Cola 2, 3, Fanta 2, 6, Sprite, Spezi 0,3 l 3,90 Smirnoff Vodka 4 cl 5,00
+5 | 691 | M: Coke Zero 2, 3, 4 0,33 l 3,90 Jack Daniel’s Tennessee 4 cl 5,00
+5 | 704 | M: Malztrunk 2 0,33 l 3,70 Baileys 4 cl 5,00
+5 | 717 | M: Bitter Lemon, Tonic 5 0,2 l 3,70 Ramazzotti 4 cl 5,00
+5 | 730 | M: Apfelsaft, naturtrüb 0,2 l 3,70 Campari 2, 5 4 cl 5,00
+5 | 743 | M: Tomatensaft, Granini 0,2 l 3,70 Gordon’s Dry Gin 4 cl 5,00
+5 | 756 | M: Orangensaft, Granini 0,2 l 3,70 Havana Club Rum, weiß 4 cl 5,00
+5 | 769 | M: Traubensaft, rot, Granini 0,2 l 3,70 Jägermeister 4 cl 5,60
+5 | 809 | M: KAFFEE, TEE & CO.
+5 | 839 | M: Glas Latte Macchiato 4,00 Tasse Kaffee 3,50
+5 | 852 | M: Tasse Cappuccino 3,70 Tasse entkoffeinierter Kaffee 3,50
+5 | 865 | M: Tasse Espresso 3,00 Glas Schokopresso 3,50
+5 | 878 | M: Tasse doppelter Espresso 4,50 Glas Trinkschokolade 3,00
+5 | 891 | M: Kännchen Tee 3,50 Glas Glühwein 0,2 l 4,00
+5 | 930 | M: Alle Preise in Euro, inklusive gesetzlicher Mehrwertsteuer. 1 Mit Konservierungsstoff.
+5 | 938 | M: Sämtliche Fleischgewichte sind Gewichtsangaben vor dem Grillen. 2 Mit Farbstoff.
+5 | 947 | M: Soweit Sie von Allergien betroffen sind, fragen Sie uns gern nach 3 Koffeinhaltig.
+5 | 955 | M: der separaten Allergenkarte. 4 Mit Süßungsmitteln, enthält eine Phenylalaninquelle.
+5 | 964 | M: 5 Chininhaltig.
+5 | 972 | M: 6 Mit Antioxidationsmittel.
+6 | 139 | L: Mission | R: 
+6 | 141 | L: Unseren Gästen eine gesunde | R: und natürliche Ernährung zu bieten:
+6 | 153 | L: Mit diesem Anspruch entstand 1968 das | R: erste BLOCK HOUSE in Hamburg.
+6 | 166 | L: Ein neues unkompliziertes Restaurant, das | R: seinen Gästen an Eichenholztischen
+6 | 178 | L: mit Stoffsets Freude bereitet und essen gehen | R: für jedermann zu allen Tageszeiten
+6 | 190 | L: möglich macht. | R: 
+6 | 218 | L: Eigene Fleischerei, ein Meisterbetrieb | R: 
+6 | 220 | L:  | R: Schon seit 1973 sorgen
+6 | 232 | L: erfahrene Fleischfachleute für die besten | R: Steaks, zart und saftig. Das fängt
+6 | 245 | L: beim Einkauf an, über die Reifung, dem feinen | R: Zuschnitt und die grammgenaue
+6 | 257 | L: Portionierung. Unsere Experten sind dauerhaft | R: in Südamerika vor Ort, hier grasen
+6 | 269 | L: die Hereford- und Angus Rinder tagaus tagein | R: auf der grünen Weide. In Mecklenburg-
+6 | 281 | L: Vorpommern betreiben wir in enger Zusammenarbeit | R: mit unseren Partnerlandwirten
+6 | 294 | L: unser BLOCK HOUSE Rinderaufzuchtprogramm. | R: Sie halten für uns Uckermärker
+6 | 306 | L: und Angus Rinder, die unter optimalen | R: Tierwohlbedingungen aufwachsen.
+6 | 334 | L: Unsere Küche | R: 
+6 | 336 | L: Mit einem frischen | R: Salat vor dem Steak beginnt der
+6 | 348 | L: Einstieg zu einem gesunden Festessen. Gleich | R: nach Ihrer Bestellung wird Ihr
+6 | 360 | L: Gericht frisch zubereitet, Portion für Portion. | R: Durch die richtige Vorbereitung
+6 | 373 | L: mit Hilfe unserer Großküchentechnik sind | R: wir schnell, praktisch und sauber.
+6 | 385 | L: Unsere beliebten Rezepte erreichen so | R: die leckere Schmackhaftigkeit.
+6 | 413 | L: Weiterentwicklung über 50 Jahre | R: 
+6 | 415 | L:  | R: Mehr als 50 Restaurants sind
+6 | 427 | L: seit 1968 entstanden. Jedes BLOCK HOUSE | R: ist schöner als das vorherige, aber
+6 | 439 | L: alle bieten gleichbleibende, gemütliche Gastlichkeit, | R: bequemes Sitzen und ein
+6 | 452 | L: kommunikatives Miteinander. Mit Liebe | R: zum Detail schaffen wir attraktive
+6 | 464 | L: Augenreize und einen praktischen Arbeitsplatz | R: für unsere Mitarbeiter.
+6 | 490 | L: Durch artgerechte Tierhaltung auf gesunden | R: Weiden mit dauerhaften
+6 | 503 | L: Grasflächen sorgt die BLOCK HOUSE | R: Fleischerei für eine umweltgerechte
+6 | 515 | L: Rinderaufzucht. Unter den strengen Augen | R: der Veterinärbehörde hat unsere
+6 | 527 | L: Fleischerei ihre gleichmäßige Güte und bundesweiten | R: Ruf erworben. Heute ist
+6 | 540 | L: sie ein handwerklicher Meisterbetrieb mit | R: 200 Mitarbeitern auf einer Fläche von
+6 | 552 | L: 3.000 qm, in drei Abteilungen: Zerlegung, | R: Portionierung und Burgerproduktion.
+6 | 581 | L: Für unsere Produktionsküche der Block Menü | R: steht Forschung an erster Stelle.
+6 | 593 | L: Denn sie sorgt für die richtige Vorbereitung | R: mit ihren gesunden Rezepturen. Kein
+6 | 606 | L: Wunder, dass wir viele gastronomische Kunden | R: und den Einzelhandel beliefern.
+6 | 618 | L: Mit unserer hygienischen, sauberen Technik | R: sind wir Schrittmacher der Branche.
+6 | 644 | L: Die Aufgabe der Schulung aller Mitarbeiter | R: erfüllt das Block Head College
+6 | 657 | L: seit 25 Jahren. Und in den Betrieben wird | R: täglich praktisches Wissen vermittelt.
+6 | 669 | L: Unseren langjährigen Mitarbeitern | R: sind wir dankbar.
+6 | 696 | L: Das Familienunternehmen wächst weiter. | R: Meine Kinder sind fachkundige
+6 | 708 | L: Gesellschafter und kompetente Gastronomen. | R: Die Führung ist geregelt mit einem
+6 | 720 | L: breit aufgestellten Management. Sie sorgt | R: für alle Mitarbeiter für flexible und
+6 | 732 | L: familienfreundliche | R: Arbeitszeiten.
+6 | 760 | L: Lebensfreude und Genuss | R: 
+6 | 762 | L: Jeder | R: BLOCK HOUSE Besuch soll Ihnen
+6 | 774 | L: Freude bei besten Speisen und einem kommunikativen | R: Miteinander bereiten.
+6 | 837 | L: „Essen gehen muss Freude | R: 
+6 | 852 | L: machen und bezahlbar sein“ | R: 
+6 | 881 | L: Lebensmotiv von: | R: 
+6 | 906 | L:  | R: 2025
+6 | 907 | L: English: | R: 
+6 | 970 | L: Besuchen Sie auch unseren Onlineshop | R: unter: www.block-house.de
+6 | 972 | L:  | R: 08/26

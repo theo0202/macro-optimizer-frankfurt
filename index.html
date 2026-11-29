@@ -31,7 +31,7 @@ const { useState, useMemo, useEffect, createElement: h } = React;
 // London- und Frankfurt-Tool laufen auf DERSELBEN Origin (theo0202.github.io) → gleichnamige Keys würden sich gegenseitig
 // überschreiben. Deshalb läuft JEDER Zugriff über lsGet/lsSet, die das Präfix "fra_" voranstellen (tests.js prüft das statisch).
 const LS_PREFIX = "fra_";
-const LS = { ownOrder: "own_order", excluded: "excluded", included: "included", edeka: "edeka", edekaFix: "edeka_fix", unlocked: "unlocked", compleatBuild: "compleat_build", aiKey: "ai_key", edekaAi: "edeka_ai" }; // → "fra_own_order", "fra_excluded", "fra_included", "fra_edeka", "fra_edeka_fix", "fra_unlocked", "fra_compleat_build", "fra_ai_key", "fra_edeka_ai"
+const LS = { ownOrder: "own_order", excluded: "excluded", included: "included", edeka: "edeka", edekaFix: "edeka_fix", unlocked: "unlocked", compleatBuild: "compleat_build", aiKey: "ai_key", edekaAi: "edeka_ai", blockhouseBuild: "blockhouse_build" }; // → "fra_own_order", "fra_excluded", "fra_included", "fra_edeka", "fra_edeka_fix", "fra_unlocked", "fra_compleat_build", "fra_ai_key", "fra_edeka_ai", "fra_blockhouse_build"
 function lsGet(key, fallback) {
   try { const raw = localStorage.getItem(LS_PREFIX + key); return raw == null ? fallback : JSON.parse(raw); }
   catch (e) { return fallback; }
@@ -1494,6 +1494,238 @@ const BURGERMEISTER = {
   ],
 };
 // __BURGERMEISTER_DATA_END__
+
+// __BLOCKHOUSE_DATA_START__ (generiert via: node blockhouse-update.js aus data/blockhouse-raw.json — nicht von Hand editieren)
+// Quelle: Block House Nährwerttabelle (PDF vom User, 9 Seiten, Kennung 6202/80; Werte je Portion, bei vier Eissorten je 100 ml) + Block House Speisekarte (PDF vom User, Stand 08/26, Restaurant; Preise in €) · Stand 2026-11-29
+const BLOCKHOUSE = {
+  asOf: "2026-11-29", menuEdition: "08/26",
+  cats: [
+    {id:"steak",name:"Steak-Menüs",on:true},
+    {id:"klassisch",name:"Klassische Küche",on:true},
+    {id:"bistro",name:"American Bistro",on:true},
+    {id:"veggie",name:"Vegetarische Küche",on:true},
+  ],
+  ingredients: [
+    {id:"block_house_salat",name:"BLOCK HOUSE Salat",kind:"salad",valuesOnOptions:true},
+    {id:"american_dressing",name:"American Dressing",kind:"dressing",valuesOnOptions:true},
+    {id:"french_dressing",name:"French Dressing",kind:"dressing",valuesOnOptions:true},
+    {id:"italian_dressing",name:"Italian Dressing",kind:"dressing",valuesOnOptions:true},
+    {id:"caesar_salad",name:"Caesar Salad",kind:"starter",valuesOnOptions:true},
+    {id:"tomaten_bruschetta",name:"Tomaten-Bruschetta",kind:"starter",valuesOnOptions:true},
+    {id:"tomaten_und_burrata",name:"Tomaten und Burrata",kind:"starter",valuesOnOptions:true},
+    {id:"carpaccio_vom_rind",name:"Carpaccio vom Rind",kind:"starter",valuesOnOptions:true},
+    {id:"beef_tatar",name:"Beef Tatar",kind:"starter",valuesOnOptions:true},
+    {id:"bull_soup",name:"Bull Soup",kind:"soup",valuesOnOptions:true},
+    {id:"zwiebelsuppe_franzoesische_art",name:"Zwiebelsuppe französische Art",kind:"soup",valuesOnOptions:true},
+    {id:"gulaschsuppe",name:"Gulaschsuppe",kind:"soup",valuesOnOptions:true},
+    {id:"kartoffellauchsuppe",name:"Kartoffellauchsuppe",kind:"soup",valuesOnOptions:true},
+    {id:"garden_potato",name:"Garden Potato",kind:"dish",cat:"veggie",valuesOnOptions:true},
+    {id:"spaghetti",name:"Spaghetti",kind:"dish",cat:"veggie",valuesOnOptions:true},
+    {id:"spaghetti_mit_putenbruststeak",name:"Spaghetti mit Putenbruststeak",kind:"dish",cat:"veggie",valuesOnOptions:true},
+    {id:"die_drei_klassiker",name:"Die drei Klassiker",kind:"dish",cat:"veggie",valuesOnOptions:true},
+    {id:"mrs_rumpsteak",name:"MRS. RUMPSTEAK",kind:"steak",cat:"steak",valuesOnOptions:true},
+    {id:"mr_rumpsteak",name:"MR. RUMPSTEAK",kind:"steak",cat:"steak",valuesOnOptions:true},
+    {id:"hereford_rib_eye",name:"HEREFORD RIB-EYE",kind:"steak",cat:"steak",valuesOnOptions:true},
+    {id:"rib_eye_mastercut_12_oz",name:"RIB-EYE MASTERCUT, 12 oz.",kind:"steak",cat:"steak",valuesOnOptions:true},
+    {id:"filet_mignon",name:"FILET MIGNON",kind:"steak",cat:"steak",valuesOnOptions:true},
+    {id:"american_tenderloin",name:"AMERICAN TENDERLOIN",kind:"steak",cat:"steak",valuesOnOptions:true},
+    {id:"t_bone_steak_1_1_lb",name:"T-BONE STEAK, 1.1 lb",kind:"steak",cat:"steak",valuesOnOptions:true},
+    {id:"putenbrust",name:"Putenbrust",kind:"dish",cat:"klassisch",valuesOnOptions:true},
+    {id:"salat_american",name:"Salat American",kind:"dish",cat:"klassisch",valuesOnOptions:true},
+    {id:"filet_medaillons",name:"Filet-Medaillons",kind:"dish",cat:"klassisch",valuesOnOptions:true},
+    {id:"spaghetti_bolognese",name:"Spaghetti Bolognese",kind:"dish",cat:"klassisch",valuesOnOptions:true},
+    {id:"norwegischer_fjordlachs",name:"Norwegischer Fjordlachs",kind:"dish",cat:"klassisch",valuesOnOptions:true},
+    {id:"lammruecken_vom_grill",name:"Lammrücken vom Grill",kind:"dish",cat:"klassisch",valuesOnOptions:true},
+    {id:"classic_block_burger",name:"Classic Block Burger",kind:"dish",cat:"bistro",valuesOnOptions:true},
+    {id:"fitness_pfanne",name:"Fitness-Pfanne",kind:"dish",cat:"bistro",valuesOnOptions:true},
+    {id:"block_house_brot",name:"BLOCK HOUSE Brot",kind:"side",valuesOnOptions:true},
+    {id:"gartengemuese",name:"Gartengemüse",kind:"side",valuesOnOptions:true},
+    {id:"baked_potato_mit_sour_cream",name:"Baked Potato mit Sour Cream",kind:"side",valuesOnOptions:true},
+    {id:"blattspinat_brasserie",name:"Blattspinat „Brasserie“",kind:"side",valuesOnOptions:true},
+    {id:"kartoffel_gratin",name:"Kartoffel-Gratin",kind:"side",valuesOnOptions:true},
+    {id:"pommes_frites",name:"Pommes frites",kind:"side",valuesOnOptions:true},
+    {id:"knackiges_pfannengemuese",name:"Knackiges Pfannengemüse",kind:"side",valuesOnOptions:true},
+    {id:"pfefferrahm_sauce",name:"Pfefferrahm-Sauce",kind:"sauce",valuesOnOptions:true},
+    {id:"coleslaw",name:"Coleslaw",kind:"side",valuesOnOptions:true},
+    {id:"bbq_steaksauce_mit_mango",name:"BBQ-Steaksauce mit Mango",kind:"sauce",valuesOnOptions:true},
+    {id:"frisch_gebratene_pilzvariation",name:"Frisch gebratene Pilzvariation",kind:"side",valuesOnOptions:true},
+    {id:"sour_cream",name:"Sour Cream",kind:"sauce",valuesOnOptions:true},
+  ],
+  info: {
+    block_house_salat: {name:"BLOCK HOUSE Salat",price:5.9,desc:"Blatt- und Eisbergsalate, Tomaten, Paprika, Gurken, Zwiebeln und Radieschen, Tomatenconfit und Kürbiskerne"},
+    caesar_salad: {name:"Caesar Salad",price:11,desc:"Römersalat, Eisbergsalat, Rucola und Babyspinat mit Knoblauchcroûtons, angemacht mit French Dressing und Grana Padano"},
+    tomaten_bruschetta: {name:"Tomaten-Bruschetta",price:5.9,desc:"frische Tomatenwürfel mit würzigem Pesto aus Basilikum, Olivenöl und Zwiebeln auf BLOCK HOUSE Brot"},
+    tomaten_und_burrata: {name:"Tomaten und Burrata",price:8.5,desc:"feine Strauchtomaten mit würzigem Tomatenconfit und unserem Basilikumpesto, dazu eine Portion Burrata D.O.P."},
+    carpaccio_vom_rind: {name:"Carpaccio vom Rind",price:12,desc:"100 % Beef hauchdünn geschnitten, mit Basilikumpesto und Dill-Radieschen-Mix"},
+    beef_tatar: {name:"Beef Tatar",price:12,desc:"gewolftes Rindfleisch aus unserer Fleischerei, klassisch frisch angemacht, mit roten Zwiebeln und Kapern"},
+    bull_soup: {name:"Bull Soup",price:6.7,desc:"Rinderbrühe mit Fleisch aus der eigenen Rinder aufzucht, Gemüseeinlage, kräftiger Geschmack, dazu BLOCK HOUSE Brot"},
+    zwiebelsuppe_franzoesische_art: {name:"Zwiebelsuppe französische Art",price:8.7,desc:"klassisch mit Weißwein gekocht und Käse überbacken"},
+    gulaschsuppe: {name:"Gulaschsuppe",price:6.7,desc:"ungarisch-scharf mit frischer Paprika und viel Rindfleisch aus eigener Aufzucht, dazu BLOCK HOUSE Brot"},
+    kartoffellauchsuppe: {name:"Kartoffellauchsuppe",price:6.7,desc:"cremig, mit ausgewählten Kräutern und besten Kartoffeln, dazu BLOCK HOUSE Brot"},
+    garden_potato: {name:"Garden Potato",price:15,desc:"unsere beliebte Baked Potato mit Sour Cream, dazu frisches Saisongemüse und Bruschetta"},
+    spaghetti: {name:"Spaghetti",price:15,desc:"feine Bandnudeln pikant mit aglio e olio, dazu frisch gebratenes Pfannengemüse und würziges Tomatenconfit"},
+    spaghetti_mit_putenbruststeak: {name:"Spaghetti mit Putenbruststeak",price:22,desc:"feine Bandnudeln pikant mit aglio e olio, dazu frisch gebratenes Pfannengemüse und würziges Tomatenconfit, dazu zwei Putenbruststeaks"},
+    die_drei_klassiker: {name:"Die drei Klassiker",price:15,desc:"unser Salat mit feinen Pilzen aus der Butterpfanne, dazu Baked Potato und BLOCK HOUSE Brot"},
+    mrs_rumpsteak: {name:"MRS. RUMPSTEAK",price:25,desc:"ein erstklassiger Zuschnitt unserer eigenen Fleischerei, 180 g, aus dem jungen, herzhaften Rinderrücken",weight:180},
+    mr_rumpsteak: {name:"MR. RUMPSTEAK",price:31,desc:"vom ausgewählten jungen BLOCK HOUSE Rind mit kleinem Fettrand für die Saftigkeit, 230 g, kernig und zart",weight:230},
+    hereford_rib_eye: {name:"HEREFORD RIB-EYE",price:31,desc:"aus dem Zwischenrippenstück, 250 g, gut marmoriert mit kleinem Fettauge, saftig und zart",weight:250},
+    rib_eye_mastercut_12_oz: {name:"RIB-EYE MASTERCUT, 12 oz.",price:37,desc:"zart gereifte Hochrippe, 330 g, der Stolz unserer Fleischer, vom Lavastein-Grill, mit frisch geriebenem Meerrettich",weight:330,garnish:"frisch geriebenem Meerrettich"},
+    filet_mignon: {name:"FILET MIGNON",price:31.5,desc:"160 g aus dem zartesten Teilstück vom jungen Rind, gewürzt mit dem beliebten BLOCK HOUSE Steak Pfeffer",weight:160},
+    american_tenderloin: {name:"AMERICAN TENDERLOIN",price:40,desc:"das beste Stück des Filets, 220 g, hoch und dick geschnitten, außen kross und innen zartrosa, mit Kräuterbutter",weight:220,garnish:"Kräuterbutter"},
+    t_bone_steak_1_1_lb: {name:"T-BONE STEAK, 1.1 lb",price:48,desc:"zartes Filet und saftiges Roastbeef am T-Knochen, 500 g, mit knusprigem Fettrand und unserer Kräuterbutter",weight:500,garnish:"Kräuterbutter"},
+    putenbrust: {name:"Putenbrust",price:18,desc:"zwei Steaks vom zarten Puter, saftig gegrillt, dazu Baked Potato mit Sour Cream, unsere Kräuterbutter und BLOCK HOUSE Brot"},
+    salat_american: {name:"Salat American",price:15,desc:"mit zwei Putenbruststeaks auf knackigen Blatt- und Eisbergsalaten und American Dressing oder Italian Dressing"},
+    filet_medaillons: {name:"Filet-Medaillons",price:26,desc:"vom zarten Rind mit frischem Gemüse der Saison, dazu Kartoffel-Gratin und unsere Pfefferrahm-Sauce"},
+    spaghetti_bolognese: {name:"Spaghetti Bolognese",price:15,desc:"feine Bandnudeln mit klassischer Bolognese aus feinem Rindfleisch, Tomaten und frischen Kräutern"},
+    norwegischer_fjordlachs: {name:"Norwegischer Fjordlachs",price:26,desc:"frisch gebratenes Lachsfilet auf einer feinen Buttersauce, dazu Kartoffel-Gratin und würziger Blattspinat"},
+    lammruecken_vom_grill: {name:"Lammrücken vom Grill",price:26,desc:"180 g zartes Lamm gegrillt, mit gratinierten Kartoffeln, feinwürzigem Blattspinat und Kräuterbutter"},
+    classic_block_burger: {name:"Classic Block Burger",price:18,desc:"unser Block Burger, 200 g Beef aus unserer eigenen Mecklenburg-Vorpommern Aufzucht mit ofenfrischem BLOCK HOUSE Brot, mit gebratenem Pfannengemüse",variant:"mit gebratenem Pfannengemüse"},
+    fitness_pfanne: {name:"Fitness-Pfanne",price:18,desc:"unser knackiges Gemüse aus der Pfanne mit saftigen Rindfleischstreifen und Pfefferrahm-Sauce"},
+    block_house_brot: {name:"BLOCK HOUSE Brot",price:1},
+    gartengemuese: {name:"Gartengemüse",price:4.7},
+    baked_potato_mit_sour_cream: {name:"Baked Potato mit Sour Cream",price:4.7},
+    blattspinat_brasserie: {name:"Blattspinat „Brasserie“",price:4.7},
+    kartoffel_gratin: {name:"Kartoffel-Gratin",price:4.7},
+    pommes_frites: {name:"Pommes frites",price:4.5},
+    knackiges_pfannengemuese: {name:"Knackiges Pfannengemüse",price:4.7},
+    pfefferrahm_sauce: {name:"Pfefferrahm-Sauce",price:2},
+    coleslaw: {name:"Coleslaw",price:4},
+    bbq_steaksauce_mit_mango: {name:"BBQ-Steaksauce mit Mango",price:1},
+    frisch_gebratene_pilzvariation: {name:"Frisch gebratene Pilzvariation",price:4.7},
+    sour_cream: {name:"Sour Cream",price:1},
+  },
+  blocked: [
+    {id:"huftsteak",name:"Huftsteak",reason:"988,9 kcal passen weder zu den eigenen 3.756,8 kJ (= 897,9 kcal) noch zu 4·KH + 4·E + 9·F = 879,1 kcal — vermutlich Zahlendreher (898,9)"},
+    {id:"new_york_cheese_burger",name:"New York Cheese Burger",reason:"1.178 kcal passen weder zu den eigenen 4.501,4 kJ (= 1.075,9 kcal) noch zu 4·KH + 4·E + 9·F = 1.053,1 kcal"},
+    {id:"barbecue_steak_teller",name:"Barbecue Steak Teller",reason:"1.024,2 kcal passen weder zu den eigenen 3.893 kJ (= 930,4 kcal) noch zu 4·KH + 4·E + 9·F = 914,5 kcal"},
+    {id:"steak_knoblauchbutter",name:"Steak-Knoblauchbutter",reason:"627 kcal und 68,3 g Fett „je Portion“ wären rund 87 g Butter für 1,00 € — unplausibel als Portion, die Zahlen passen eher zu 100 g"},
+  ],
+  shellfish: ["Büsumer Nordseekrabben"],
+  steak: { type: "steak", cats: ["steak"], item: "Steak-Menü", basePrice: 0, require: {base:false,protein:true},
+    groups: [
+      { id:"steak",name:"Steak-Menü",min:1,max:1, options: [
+        {id:"s_mrs_rumpsteak",name:"MRS. RUMPSTEAK",short:"MRS. RUMPSTEAK",group:"steak",role:"protein",ing:"mrs_rumpsteak",maxQty:1,price:25,kcal:284.4,fat:14.4,sat:6.3,carbs:0,sugars:0,fibre:0,protein:37.9,salt:0.2,cat:"steak",weight:180},
+        {id:"s_mr_rumpsteak",name:"MR. RUMPSTEAK",short:"MR. RUMPSTEAK",group:"steak",role:"protein",ing:"mr_rumpsteak",maxQty:1,price:31,kcal:395,fat:20,sat:8.75,carbs:0,sugars:0,fibre:0,protein:52.7,salt:0.25,cat:"steak",weight:230},
+        {id:"s_hereford_rib_eye",name:"HEREFORD RIB-EYE",short:"HEREFORD RIB-EYE",group:"steak",role:"protein",ing:"hereford_rib_eye",maxQty:1,price:31,kcal:555,fat:39,sat:20.25,carbs:0,sugars:0,fibre:0,protein:50,salt:0.25,cat:"steak",weight:250},
+        {id:"s_rib_eye_mastercut_12_oz",name:"RIB-EYE MASTERCUT, 12 oz.",short:"RIB-EYE MASTERCUT, 12 oz.",group:"steak",role:"protein",ing:"rib_eye_mastercut_12_oz",maxQty:1,price:37,kcal:732.6,fat:51.5,sat:26.7,carbs:0,sugars:0,fibre:0,protein:66,salt:0.3,cat:"steak",weight:330,garnish:"frisch geriebenem Meerrettich"},
+        {id:"s_filet_mignon",name:"FILET MIGNON",short:"FILET MIGNON",group:"steak",role:"protein",ing:"filet_mignon",maxQty:1,price:31.5,kcal:224,fat:9.6,sat:4.8,carbs:0,sugars:0,fibre:0,protein:36.6,salt:0.16,cat:"steak",weight:160},
+        {id:"s_american_tenderloin",name:"AMERICAN TENDERLOIN",short:"AMERICAN TENDERLOIN",group:"steak",role:"protein",ing:"american_tenderloin",maxQty:1,price:40,kcal:322,fat:13.8,sat:6.9,carbs:0,sugars:0,fibre:0,protein:48.3,salt:0.2,cat:"steak",weight:220,garnish:"Kräuterbutter"},
+        {id:"s_t_bone_steak_1_1_lb",name:"T-BONE STEAK, 1.1 lb",short:"T-BONE STEAK, 1.1 lb",group:"steak",role:"protein",ing:"t_bone_steak_1_1_lb",maxQty:1,price:48,kcal:520,fat:17.6,sat:7.6,carbs:0,sugars:0,fibre:0,protein:89.6,salt:0.4,cat:"steak",weight:500,garnish:"Kräuterbutter"},
+      ] },
+      { id:"vorweg",name:"Salat vorweg",min:0,max:1,none:"comes with the menu — leave it (not counted)", options: [
+        {id:"v_block_house_salat",name:"BLOCK HOUSE Salat",short:"Salat",group:"vorweg",role:"side",ing:"block_house_salat",maxQty:1,price:0,kcal:29.36,fat:0.46,sat:0,carbs:2.87,sugars:1.01,fibre:0,protein:3.12,salt:0.25,incl:true},
+        {id:"v_salat_american_dressing",name:"BLOCK HOUSE Salat mit American Dressing",short:"Salat (American Dressing)",group:"vorweg",role:"side",ing:"block_house_salat",maxQty:1,price:0,kcal:132.96,fat:9.94,sat:0.68,carbs:6.79,sugars:4.73,fibre:0,protein:3.4,salt:1.05,incl:true,dressingIng:"american_dressing"},
+        {id:"v_salat_french_dressing",name:"BLOCK HOUSE Salat mit French Dressing",short:"Salat (French Dressing)",group:"vorweg",role:"side",ing:"block_house_salat",maxQty:1,price:0,kcal:151.36,fat:13.11,sat:1.1,carbs:4.07,sugars:2.11,fibre:0,protein:3.67,salt:1,incl:true,dressingIng:"french_dressing"},
+        {id:"v_salat_italian_dressing",name:"BLOCK HOUSE Salat mit Italian Dressing",short:"Salat (Italian Dressing)",group:"vorweg",role:"side",ing:"block_house_salat",maxQty:1,price:0,kcal:230.96,fat:22.14,sat:1.52,carbs:4.19,sugars:2.29,fibre:0,protein:3.22,salt:1.17,incl:true,dressingIng:"italian_dressing"},
+        {id:"v_caesar_salad",name:"Caesar Salad",short:"Caesar Salad",group:"vorweg",role:"side",ing:"caesar_salad",maxQty:1,price:3,kcal:408.1,fat:33.44,sat:7.34,carbs:12.04,sugars:2.92,fibre:0,protein:13.66,salt:2.19,swap:true},
+        {id:"v_tomaten_bruschetta",name:"Tomaten-Bruschetta",short:"Tomaten-Bruschetta",group:"vorweg",role:"side",ing:"tomaten_bruschetta",maxQty:1,price:3,kcal:180.8,fat:13.72,sat:1.23,carbs:11.43,sugars:3.09,fibre:0,protein:2.33,salt:2.94,swap:true},
+        {id:"v_tomaten_und_burrata",name:"Tomaten und Burrata",short:"Tomaten und Burrata",group:"vorweg",role:"side",ing:"tomaten_und_burrata",maxQty:1,price:3,kcal:327.75,fat:27.68,sat:9.28,carbs:12.08,sugars:3.02,fibre:0,protein:6.97,salt:2.18,swap:true},
+        {id:"v_carpaccio_vom_rind",name:"Carpaccio vom Rind",short:"Carpaccio vom Rind",group:"vorweg",role:"side",ing:"carpaccio_vom_rind",maxQty:1,price:3,kcal:465.2,fat:29.57,sat:2.61,carbs:30.65,sugars:4.8,fibre:0,protein:21.5,salt:2.68,swap:true},
+        {id:"v_beef_tatar",name:"Beef Tatar",short:"Beef Tatar",group:"vorweg",role:"side",ing:"beef_tatar",maxQty:1,price:3,kcal:366.4,fat:16.41,sat:2.13,carbs:36.45,sugars:9.25,fibre:0,protein:20.65,salt:3.58,swap:true},
+      ] },
+      { id:"menu",name:"Im Steak-Menü",min:0,max:2,own:true, options: [
+        {id:"m_baked_potato_mit_sour_cream",name:"Baked Potato mit Sour Cream",short:"Baked Potato",group:"menu",role:"extra",ing:"baked_potato_mit_sour_cream",maxQty:1,price:0,kcal:367.1,fat:8.14,sat:0.64,carbs:57.38,sugars:2.48,fibre:0,protein:13.74,salt:1.04,incl:true,included:true},
+        {id:"m_block_house_brot",name:"BLOCK HOUSE Brot",short:"Brot",group:"menu",role:"extra",ing:"block_house_brot",maxQty:1,price:0,kcal:113.9,fat:7.8,sat:0.56,carbs:9.06,sugars:0.9,fibre:0,protein:1.54,salt:0.6,incl:true,included:true},
+      ] },
+      { id:"dazu",name:"Zum Dazubestellen",min:0,max:99, options: [
+        {id:"x_gartengemuese",name:"Gartengemüse",short:"Gartengemüse",group:"dazu",role:"extra",ing:"gartengemuese",maxQty:1,price:4.7,kcal:154.5,fat:13.05,sat:8.7,carbs:7.2,sugars:2.85,fibre:0,protein:2.25,salt:2.4},
+        {id:"x_blattspinat_brasserie",name:"Blattspinat „Brasserie“",short:"Blattspinat",group:"dazu",role:"extra",ing:"blattspinat_brasserie",maxQty:1,price:4.7,kcal:136.5,fat:12,sat:5.85,carbs:3.3,sugars:1.5,fibre:0,protein:3.45,salt:1.65},
+        {id:"x_kartoffel_gratin",name:"Kartoffel-Gratin",short:"Kartoffel-Gratin",group:"dazu",role:"extra",ing:"kartoffel_gratin",maxQty:1,price:4.7,kcal:184,fat:10.24,sat:6.72,carbs:16.32,sugars:2.88,fibre:0,protein:5.12,salt:1.28},
+        {id:"x_pommes_frites",name:"Pommes frites",short:"Pommes frites",group:"dazu",role:"extra",ing:"pommes_frites",maxQty:1,price:4.5,kcal:233,fat:8.64,sat:0.96,carbs:33.6,sugars:0.16,fibre:0,protein:3.84,salt:0.48},
+        {id:"x_knackiges_pfannengemuese",name:"Knackiges Pfannengemüse",short:"Pfannengemüse",group:"dazu",role:"extra",ing:"knackiges_pfannengemuese",maxQty:1,price:4.7,kcal:167,fat:10.08,sat:6.63,carbs:11.89,sugars:2.46,fibre:0,protein:4.61,salt:1.49},
+        {id:"x_coleslaw",name:"Coleslaw",short:"Coleslaw",group:"dazu",role:"extra",ing:"coleslaw",maxQty:1,price:4,kcal:315.9,fat:31.9,sat:2.37,carbs:9.75,sugars:6.48,fibre:0,protein:1.34,salt:0.73},
+        {id:"x_frisch_gebratene_pilzvariation",name:"Frisch gebratene Pilzvariation",short:"Pilzvariation",group:"dazu",role:"extra",ing:"frisch_gebratene_pilzvariation",maxQty:1,price:4.7,kcal:413.95,fat:37.69,sat:25.49,carbs:8.7,sugars:6.06,fibre:0,protein:5.79,salt:3.9},
+        {id:"x_pfefferrahm_sauce",name:"Pfefferrahm-Sauce",short:"Pfefferrahm-Sauce",group:"dazu",role:"extra",ing:"pfefferrahm_sauce",maxQty:1,price:2,kcal:81.6,fat:3.92,sat:2.56,carbs:9.36,sugars:5.2,fibre:0,protein:1.04,salt:1.98,sauce:true},
+        {id:"x_bbq_steaksauce_mit_mango",name:"BBQ-Steaksauce mit Mango",short:"BBQ-Steaksauce",group:"dazu",role:"extra",ing:"bbq_steaksauce_mit_mango",maxQty:1,price:1,kcal:182,fat:4.4,sat:0.3,carbs:32.7,sugars:27.9,fibre:0,protein:1.6,salt:1.97,sauce:true},
+        {id:"x_sour_cream",name:"Sour Cream",short:"Sour Cream",group:"dazu",role:"extra",ing:"sour_cream",maxQty:1,price:1,kcal:112,fat:7.84,sat:0.64,carbs:3.68,sugars:2.48,fibre:0,protein:6.24,salt:1.04,sauce:true},
+        {id:"x_bull_soup",name:"Bull Soup",short:"Bull Soup",group:"dazu",role:"extra",ing:"bull_soup",maxQty:1,price:6.7,kcal:227.9,fat:16,sat:3.96,carbs:16.02,sugars:2.7,fibre:0,protein:4.94,salt:4,soup:true},
+        {id:"x_zwiebelsuppe_franzoesische_art",name:"Zwiebelsuppe französische Art",short:"Zwiebelsuppe",group:"dazu",role:"extra",ing:"zwiebelsuppe_franzoesische_art",maxQty:1,price:8.7,kcal:174.4,fat:11.4,sat:7.2,carbs:5.4,sugars:1.8,fibre:0,protein:11.4,salt:4.3,soup:true},
+        {id:"x_gulaschsuppe",name:"Gulaschsuppe",short:"Gulaschsuppe",group:"dazu",role:"extra",ing:"gulaschsuppe",maxQty:1,price:6.7,kcal:223.9,fat:11,sat:0.76,carbs:15.9,sugars:5.1,fibre:0,protein:14.7,salt:2.8,soup:true},
+        {id:"x_kartoffellauchsuppe",name:"Kartoffellauchsuppe",short:"Kartoffellauchsuppe",group:"dazu",role:"extra",ing:"kartoffellauchsuppe",maxQty:1,price:6.7,kcal:225.9,fat:13,sat:3.56,carbs:21.66,sugars:5.3,fibre:0,protein:4.34,salt:2.9,soup:true},
+      ] },
+    ] },
+  klassisch: { type: "klassisch", cats: ["klassisch"], item: "Klassische Küche", basePrice: 0, require: {base:false,protein:true},
+    groups: [
+      { id:"gericht",name:"Klassische Küche",min:1,max:1, options: [
+        {id:"d_putenbrust",name:"Putenbrust",short:"Putenbrust",group:"gericht",role:"protein",ing:"putenbrust",maxQty:1,price:18,kcal:746.1,fat:27.62,sat:8.18,carbs:66.73,sugars:3.62,fibre:0,protein:52.26,salt:2.44,cat:"klassisch"},
+        {id:"d_salat_american",name:"Salat American",short:"Salat American",group:"gericht",role:"protein",ing:"salat_american",maxQty:1,price:15,kcal:589.09,fat:34.45,sat:2.24,carbs:22.57,sugars:11.21,fibre:0,protein:43.08,salt:2.8,cat:"klassisch"},
+        {id:"d_filet_medaillons",name:"Filet-Medaillons",short:"Filet-Medaillons",group:"gericht",role:"protein",ing:"filet_medaillons",maxQty:1,price:26,kcal:764,fat:47.18,sat:28.98,carbs:36.9,sugars:13.31,fibre:0,protein:41.07,salt:5.73,cat:"klassisch"},
+        {id:"d_spaghetti_bolognese",name:"Spaghetti Bolognese",short:"Spaghetti Bolognese",group:"gericht",role:"protein",ing:"spaghetti_bolognese",maxQty:1,price:15,kcal:560,fat:22.4,sat:5.2,carbs:62,sugars:9.4,fibre:0,protein:24.2,salt:3.26,cat:"klassisch"},
+        {id:"d_norwegischer_fjordlachs",name:"Norwegischer Fjordlachs",short:"Norwegischer Fjordlachs",group:"gericht",role:"protein",ing:"norwegischer_fjordlachs",maxQty:1,price:26,kcal:1106.1,fat:92.24,sat:34.67,carbs:22.26,sugars:6.38,fibre:0,protein:41.59,salt:4.43,cat:"klassisch"},
+        {id:"d_lammruecken_vom_grill",name:"Lammrücken vom Grill",short:"Lammrücken vom Grill",group:"gericht",role:"protein",ing:"lammruecken_vom_grill",maxQty:1,price:26,kcal:612.5,fat:39.97,sat:22.71,carbs:20.13,sugars:4.62,fibre:0,protein:41.36,salt:3.26,cat:"klassisch"},
+      ] },
+      { id:"vorweg",name:"Salat vorweg (+€3.00)",min:0,max:1,none:"no salad", options: [
+        {id:"v_block_house_salat",name:"BLOCK HOUSE Salat",short:"Salat",group:"vorweg",role:"side",ing:"block_house_salat",maxQty:1,price:3,kcal:29.36,fat:0.46,sat:0,carbs:2.87,sugars:1.01,fibre:0,protein:3.12,salt:0.25,onRequest:true},
+        {id:"v_salat_american_dressing",name:"BLOCK HOUSE Salat mit American Dressing",short:"Salat (American Dressing)",group:"vorweg",role:"side",ing:"block_house_salat",maxQty:1,price:3,kcal:132.96,fat:9.94,sat:0.68,carbs:6.79,sugars:4.73,fibre:0,protein:3.4,salt:1.05,onRequest:true,dressingIng:"american_dressing"},
+        {id:"v_salat_french_dressing",name:"BLOCK HOUSE Salat mit French Dressing",short:"Salat (French Dressing)",group:"vorweg",role:"side",ing:"block_house_salat",maxQty:1,price:3,kcal:151.36,fat:13.11,sat:1.1,carbs:4.07,sugars:2.11,fibre:0,protein:3.67,salt:1,onRequest:true,dressingIng:"french_dressing"},
+        {id:"v_salat_italian_dressing",name:"BLOCK HOUSE Salat mit Italian Dressing",short:"Salat (Italian Dressing)",group:"vorweg",role:"side",ing:"block_house_salat",maxQty:1,price:3,kcal:230.96,fat:22.14,sat:1.52,carbs:4.19,sugars:2.29,fibre:0,protein:3.22,salt:1.17,onRequest:true,dressingIng:"italian_dressing"},
+      ] },
+      { id:"dazu",name:"Zum Dazubestellen",min:0,max:99, options: [
+        {id:"x_block_house_brot",name:"BLOCK HOUSE Brot",short:"Brot",group:"dazu",role:"extra",ing:"block_house_brot",maxQty:1,price:1,kcal:113.9,fat:7.8,sat:0.56,carbs:9.06,sugars:0.9,fibre:0,protein:1.54,salt:0.6},
+        {id:"x_gartengemuese",name:"Gartengemüse",short:"Gartengemüse",group:"dazu",role:"extra",ing:"gartengemuese",maxQty:1,price:4.7,kcal:154.5,fat:13.05,sat:8.7,carbs:7.2,sugars:2.85,fibre:0,protein:2.25,salt:2.4},
+        {id:"x_baked_potato_mit_sour_cream",name:"Baked Potato mit Sour Cream",short:"Baked Potato",group:"dazu",role:"extra",ing:"baked_potato_mit_sour_cream",maxQty:1,price:4.7,kcal:367.1,fat:8.14,sat:0.64,carbs:57.38,sugars:2.48,fibre:0,protein:13.74,salt:1.04},
+        {id:"x_blattspinat_brasserie",name:"Blattspinat „Brasserie“",short:"Blattspinat",group:"dazu",role:"extra",ing:"blattspinat_brasserie",maxQty:1,price:4.7,kcal:136.5,fat:12,sat:5.85,carbs:3.3,sugars:1.5,fibre:0,protein:3.45,salt:1.65},
+        {id:"x_kartoffel_gratin",name:"Kartoffel-Gratin",short:"Kartoffel-Gratin",group:"dazu",role:"extra",ing:"kartoffel_gratin",maxQty:1,price:4.7,kcal:184,fat:10.24,sat:6.72,carbs:16.32,sugars:2.88,fibre:0,protein:5.12,salt:1.28},
+        {id:"x_pommes_frites",name:"Pommes frites",short:"Pommes frites",group:"dazu",role:"extra",ing:"pommes_frites",maxQty:1,price:4.5,kcal:233,fat:8.64,sat:0.96,carbs:33.6,sugars:0.16,fibre:0,protein:3.84,salt:0.48},
+        {id:"x_knackiges_pfannengemuese",name:"Knackiges Pfannengemüse",short:"Pfannengemüse",group:"dazu",role:"extra",ing:"knackiges_pfannengemuese",maxQty:1,price:4.7,kcal:167,fat:10.08,sat:6.63,carbs:11.89,sugars:2.46,fibre:0,protein:4.61,salt:1.49},
+        {id:"x_coleslaw",name:"Coleslaw",short:"Coleslaw",group:"dazu",role:"extra",ing:"coleslaw",maxQty:1,price:4,kcal:315.9,fat:31.9,sat:2.37,carbs:9.75,sugars:6.48,fibre:0,protein:1.34,salt:0.73},
+        {id:"x_frisch_gebratene_pilzvariation",name:"Frisch gebratene Pilzvariation",short:"Pilzvariation",group:"dazu",role:"extra",ing:"frisch_gebratene_pilzvariation",maxQty:1,price:4.7,kcal:413.95,fat:37.69,sat:25.49,carbs:8.7,sugars:6.06,fibre:0,protein:5.79,salt:3.9},
+        {id:"x_pfefferrahm_sauce",name:"Pfefferrahm-Sauce",short:"Pfefferrahm-Sauce",group:"dazu",role:"extra",ing:"pfefferrahm_sauce",maxQty:1,price:2,kcal:81.6,fat:3.92,sat:2.56,carbs:9.36,sugars:5.2,fibre:0,protein:1.04,salt:1.98,sauce:true},
+        {id:"x_bbq_steaksauce_mit_mango",name:"BBQ-Steaksauce mit Mango",short:"BBQ-Steaksauce",group:"dazu",role:"extra",ing:"bbq_steaksauce_mit_mango",maxQty:1,price:1,kcal:182,fat:4.4,sat:0.3,carbs:32.7,sugars:27.9,fibre:0,protein:1.6,salt:1.97,sauce:true},
+        {id:"x_sour_cream",name:"Sour Cream",short:"Sour Cream",group:"dazu",role:"extra",ing:"sour_cream",maxQty:1,price:1,kcal:112,fat:7.84,sat:0.64,carbs:3.68,sugars:2.48,fibre:0,protein:6.24,salt:1.04,sauce:true},
+        {id:"x_bull_soup",name:"Bull Soup",short:"Bull Soup",group:"dazu",role:"extra",ing:"bull_soup",maxQty:1,price:6.7,kcal:227.9,fat:16,sat:3.96,carbs:16.02,sugars:2.7,fibre:0,protein:4.94,salt:4,soup:true},
+        {id:"x_zwiebelsuppe_franzoesische_art",name:"Zwiebelsuppe französische Art",short:"Zwiebelsuppe",group:"dazu",role:"extra",ing:"zwiebelsuppe_franzoesische_art",maxQty:1,price:8.7,kcal:174.4,fat:11.4,sat:7.2,carbs:5.4,sugars:1.8,fibre:0,protein:11.4,salt:4.3,soup:true},
+        {id:"x_gulaschsuppe",name:"Gulaschsuppe",short:"Gulaschsuppe",group:"dazu",role:"extra",ing:"gulaschsuppe",maxQty:1,price:6.7,kcal:223.9,fat:11,sat:0.76,carbs:15.9,sugars:5.1,fibre:0,protein:14.7,salt:2.8,soup:true},
+        {id:"x_kartoffellauchsuppe",name:"Kartoffellauchsuppe",short:"Kartoffellauchsuppe",group:"dazu",role:"extra",ing:"kartoffellauchsuppe",maxQty:1,price:6.7,kcal:225.9,fat:13,sat:3.56,carbs:21.66,sugars:5.3,fibre:0,protein:4.34,salt:2.9,soup:true},
+        {id:"x_caesar_salad",name:"Caesar Salad",short:"Caesar Salad",group:"dazu",role:"extra",ing:"caesar_salad",maxQty:1,price:11,kcal:408.1,fat:33.44,sat:7.34,carbs:12.04,sugars:2.92,fibre:0,protein:13.66,salt:2.19,starter:true},
+        {id:"x_tomaten_bruschetta",name:"Tomaten-Bruschetta",short:"Tomaten-Bruschetta",group:"dazu",role:"extra",ing:"tomaten_bruschetta",maxQty:1,price:5.9,kcal:180.8,fat:13.72,sat:1.23,carbs:11.43,sugars:3.09,fibre:0,protein:2.33,salt:2.94,starter:true},
+        {id:"x_tomaten_und_burrata",name:"Tomaten und Burrata",short:"Tomaten und Burrata",group:"dazu",role:"extra",ing:"tomaten_und_burrata",maxQty:1,price:8.5,kcal:327.75,fat:27.68,sat:9.28,carbs:12.08,sugars:3.02,fibre:0,protein:6.97,salt:2.18,starter:true},
+        {id:"x_carpaccio_vom_rind",name:"Carpaccio vom Rind",short:"Carpaccio vom Rind",group:"dazu",role:"extra",ing:"carpaccio_vom_rind",maxQty:1,price:12,kcal:465.2,fat:29.57,sat:2.61,carbs:30.65,sugars:4.8,fibre:0,protein:21.5,salt:2.68,starter:true},
+        {id:"x_beef_tatar",name:"Beef Tatar",short:"Beef Tatar",group:"dazu",role:"extra",ing:"beef_tatar",maxQty:1,price:12,kcal:366.4,fat:16.41,sat:2.13,carbs:36.45,sugars:9.25,fibre:0,protein:20.65,salt:3.58,starter:true},
+      ] },
+    ] },
+  andere: { type: "andere", cats: ["bistro","veggie"], item: "Hauptgericht", basePrice: 0, require: {base:false,protein:true},
+    groups: [
+      { id:"gericht",name:"Hauptgericht",min:1,max:1, options: [
+        {id:"d_garden_potato",name:"Garden Potato",short:"Garden Potato",group:"gericht",role:"protein",ing:"garden_potato",maxQty:1,price:15,kcal:747.4,fat:39.41,sat:12.67,carbs:74.21,sugars:9.02,fibre:0,protein:19.07,salt:6.29,cat:"veggie"},
+        {id:"d_spaghetti",name:"Spaghetti",short:"Spaghetti",group:"gericht",role:"protein",ing:"spaghetti",maxQty:1,price:15,kcal:739.8,fat:52.32,sat:16.73,carbs:51.75,sugars:4.62,fibre:0,protein:13.69,salt:5.86,cat:"veggie"},
+        {id:"d_spaghetti_mit_putenbruststeak",name:"Spaghetti mit Putenbruststeak",short:"Spaghetti mit Putenbruststeak",group:"gericht",role:"protein",ing:"spaghetti_mit_putenbruststeak",maxQty:1,price:22,kcal:832.3,fat:49.28,sat:13.41,carbs:45.8,sugars:3.39,fibre:0,protein:48.18,salt:5.42,cat:"veggie"},
+        {id:"d_die_drei_klassiker",name:"Die drei Klassiker",short:"Die drei Klassiker",group:"gericht",role:"protein",ing:"die_drei_klassiker",maxQty:1,price:15,kcal:874.4,fat:52,sat:10.03,carbs:75.25,sugars:7.27,fibre:0,protein:23.08,salt:5,cat:"veggie"},
+        {id:"d_classic_block_burger",name:"Classic Block Burger",short:"Classic Block Burger",group:"gericht",role:"protein",ing:"classic_block_burger",maxQty:1,price:18,kcal:937.55,fat:74.59,sat:28.74,carbs:24.47,sugars:5.58,fibre:0,protein:41.68,salt:4.83,cat:"bistro"},
+        {id:"d_fitness_pfanne",name:"Fitness-Pfanne",short:"Fitness-Pfanne",group:"gericht",role:"protein",ing:"fitness_pfanne",maxQty:1,price:18,kcal:723.75,fat:42.92,sat:21.03,carbs:31.56,sugars:9.8,fibre:0,protein:48.69,salt:7.97,cat:"bistro"},
+      ] },
+      { id:"vorweg",name:"Salat vorweg (€5.90)",min:0,max:1,none:"no salad", options: [
+        {id:"v_block_house_salat",name:"BLOCK HOUSE Salat",short:"Salat",group:"vorweg",role:"side",ing:"block_house_salat",maxQty:1,price:5.9,kcal:29.36,fat:0.46,sat:0,carbs:2.87,sugars:1.01,fibre:0,protein:3.12,salt:0.25},
+        {id:"v_salat_american_dressing",name:"BLOCK HOUSE Salat mit American Dressing",short:"Salat (American Dressing)",group:"vorweg",role:"side",ing:"block_house_salat",maxQty:1,price:5.9,kcal:132.96,fat:9.94,sat:0.68,carbs:6.79,sugars:4.73,fibre:0,protein:3.4,salt:1.05,dressingIng:"american_dressing"},
+        {id:"v_salat_french_dressing",name:"BLOCK HOUSE Salat mit French Dressing",short:"Salat (French Dressing)",group:"vorweg",role:"side",ing:"block_house_salat",maxQty:1,price:5.9,kcal:151.36,fat:13.11,sat:1.1,carbs:4.07,sugars:2.11,fibre:0,protein:3.67,salt:1,dressingIng:"french_dressing"},
+        {id:"v_salat_italian_dressing",name:"BLOCK HOUSE Salat mit Italian Dressing",short:"Salat (Italian Dressing)",group:"vorweg",role:"side",ing:"block_house_salat",maxQty:1,price:5.9,kcal:230.96,fat:22.14,sat:1.52,carbs:4.19,sugars:2.29,fibre:0,protein:3.22,salt:1.17,dressingIng:"italian_dressing"},
+      ] },
+      { id:"dazu",name:"Zum Dazubestellen",min:0,max:99, options: [
+        {id:"x_block_house_brot",name:"BLOCK HOUSE Brot",short:"Brot",group:"dazu",role:"extra",ing:"block_house_brot",maxQty:1,price:1,kcal:113.9,fat:7.8,sat:0.56,carbs:9.06,sugars:0.9,fibre:0,protein:1.54,salt:0.6},
+        {id:"x_gartengemuese",name:"Gartengemüse",short:"Gartengemüse",group:"dazu",role:"extra",ing:"gartengemuese",maxQty:1,price:4.7,kcal:154.5,fat:13.05,sat:8.7,carbs:7.2,sugars:2.85,fibre:0,protein:2.25,salt:2.4},
+        {id:"x_baked_potato_mit_sour_cream",name:"Baked Potato mit Sour Cream",short:"Baked Potato",group:"dazu",role:"extra",ing:"baked_potato_mit_sour_cream",maxQty:1,price:4.7,kcal:367.1,fat:8.14,sat:0.64,carbs:57.38,sugars:2.48,fibre:0,protein:13.74,salt:1.04},
+        {id:"x_blattspinat_brasserie",name:"Blattspinat „Brasserie“",short:"Blattspinat",group:"dazu",role:"extra",ing:"blattspinat_brasserie",maxQty:1,price:4.7,kcal:136.5,fat:12,sat:5.85,carbs:3.3,sugars:1.5,fibre:0,protein:3.45,salt:1.65},
+        {id:"x_kartoffel_gratin",name:"Kartoffel-Gratin",short:"Kartoffel-Gratin",group:"dazu",role:"extra",ing:"kartoffel_gratin",maxQty:1,price:4.7,kcal:184,fat:10.24,sat:6.72,carbs:16.32,sugars:2.88,fibre:0,protein:5.12,salt:1.28},
+        {id:"x_pommes_frites",name:"Pommes frites",short:"Pommes frites",group:"dazu",role:"extra",ing:"pommes_frites",maxQty:1,price:4.5,kcal:233,fat:8.64,sat:0.96,carbs:33.6,sugars:0.16,fibre:0,protein:3.84,salt:0.48},
+        {id:"x_knackiges_pfannengemuese",name:"Knackiges Pfannengemüse",short:"Pfannengemüse",group:"dazu",role:"extra",ing:"knackiges_pfannengemuese",maxQty:1,price:4.7,kcal:167,fat:10.08,sat:6.63,carbs:11.89,sugars:2.46,fibre:0,protein:4.61,salt:1.49},
+        {id:"x_coleslaw",name:"Coleslaw",short:"Coleslaw",group:"dazu",role:"extra",ing:"coleslaw",maxQty:1,price:4,kcal:315.9,fat:31.9,sat:2.37,carbs:9.75,sugars:6.48,fibre:0,protein:1.34,salt:0.73},
+        {id:"x_frisch_gebratene_pilzvariation",name:"Frisch gebratene Pilzvariation",short:"Pilzvariation",group:"dazu",role:"extra",ing:"frisch_gebratene_pilzvariation",maxQty:1,price:4.7,kcal:413.95,fat:37.69,sat:25.49,carbs:8.7,sugars:6.06,fibre:0,protein:5.79,salt:3.9},
+        {id:"x_pfefferrahm_sauce",name:"Pfefferrahm-Sauce",short:"Pfefferrahm-Sauce",group:"dazu",role:"extra",ing:"pfefferrahm_sauce",maxQty:1,price:2,kcal:81.6,fat:3.92,sat:2.56,carbs:9.36,sugars:5.2,fibre:0,protein:1.04,salt:1.98,sauce:true},
+        {id:"x_bbq_steaksauce_mit_mango",name:"BBQ-Steaksauce mit Mango",short:"BBQ-Steaksauce",group:"dazu",role:"extra",ing:"bbq_steaksauce_mit_mango",maxQty:1,price:1,kcal:182,fat:4.4,sat:0.3,carbs:32.7,sugars:27.9,fibre:0,protein:1.6,salt:1.97,sauce:true},
+        {id:"x_sour_cream",name:"Sour Cream",short:"Sour Cream",group:"dazu",role:"extra",ing:"sour_cream",maxQty:1,price:1,kcal:112,fat:7.84,sat:0.64,carbs:3.68,sugars:2.48,fibre:0,protein:6.24,salt:1.04,sauce:true},
+        {id:"x_bull_soup",name:"Bull Soup",short:"Bull Soup",group:"dazu",role:"extra",ing:"bull_soup",maxQty:1,price:6.7,kcal:227.9,fat:16,sat:3.96,carbs:16.02,sugars:2.7,fibre:0,protein:4.94,salt:4,soup:true},
+        {id:"x_zwiebelsuppe_franzoesische_art",name:"Zwiebelsuppe französische Art",short:"Zwiebelsuppe",group:"dazu",role:"extra",ing:"zwiebelsuppe_franzoesische_art",maxQty:1,price:8.7,kcal:174.4,fat:11.4,sat:7.2,carbs:5.4,sugars:1.8,fibre:0,protein:11.4,salt:4.3,soup:true},
+        {id:"x_gulaschsuppe",name:"Gulaschsuppe",short:"Gulaschsuppe",group:"dazu",role:"extra",ing:"gulaschsuppe",maxQty:1,price:6.7,kcal:223.9,fat:11,sat:0.76,carbs:15.9,sugars:5.1,fibre:0,protein:14.7,salt:2.8,soup:true},
+        {id:"x_kartoffellauchsuppe",name:"Kartoffellauchsuppe",short:"Kartoffellauchsuppe",group:"dazu",role:"extra",ing:"kartoffellauchsuppe",maxQty:1,price:6.7,kcal:225.9,fat:13,sat:3.56,carbs:21.66,sugars:5.3,fibre:0,protein:4.34,salt:2.9,soup:true},
+        {id:"x_caesar_salad",name:"Caesar Salad",short:"Caesar Salad",group:"dazu",role:"extra",ing:"caesar_salad",maxQty:1,price:11,kcal:408.1,fat:33.44,sat:7.34,carbs:12.04,sugars:2.92,fibre:0,protein:13.66,salt:2.19,starter:true},
+        {id:"x_tomaten_bruschetta",name:"Tomaten-Bruschetta",short:"Tomaten-Bruschetta",group:"dazu",role:"extra",ing:"tomaten_bruschetta",maxQty:1,price:5.9,kcal:180.8,fat:13.72,sat:1.23,carbs:11.43,sugars:3.09,fibre:0,protein:2.33,salt:2.94,starter:true},
+        {id:"x_tomaten_und_burrata",name:"Tomaten und Burrata",short:"Tomaten und Burrata",group:"dazu",role:"extra",ing:"tomaten_und_burrata",maxQty:1,price:8.5,kcal:327.75,fat:27.68,sat:9.28,carbs:12.08,sugars:3.02,fibre:0,protein:6.97,salt:2.18,starter:true},
+        {id:"x_carpaccio_vom_rind",name:"Carpaccio vom Rind",short:"Carpaccio vom Rind",group:"dazu",role:"extra",ing:"carpaccio_vom_rind",maxQty:1,price:12,kcal:465.2,fat:29.57,sat:2.61,carbs:30.65,sugars:4.8,fibre:0,protein:21.5,salt:2.68,starter:true},
+        {id:"x_beef_tatar",name:"Beef Tatar",short:"Beef Tatar",group:"dazu",role:"extra",ing:"beef_tatar",maxQty:1,price:12,kcal:366.4,fat:16.41,sat:2.13,carbs:36.45,sugars:9.25,fibre:0,protein:20.65,salt:3.58,starter:true},
+      ] },
+    ] },
+};
+// __BLOCKHOUSE_DATA_END__
 
 // __EDEKA_DATA_START__ (generiert via: node edeka-update.js aus data/edeka-raw.json — nicht von Hand editieren)
 // Quelle: Produktseiten des EDEKA-Graf-Onlineshops (https://graf-ffm.edeka.shop, EDEKA Graf, Frankfurt am Main) · Werte je 100 g, Menge = Abtropfgewicht bzw. Packung · Stand 2026-11-22
@@ -4342,6 +4574,357 @@ function stadtsalatValidate() {
   return P;
 }
 
+// ═══ Block House (Restaurant; User 29.11.2026: „baue jetzt block house in den tracker ein. sei sehr aufmerksam dabei! anbei speisekarte und nährwerte“) ═══
+// Speisekarte Stand 08/26 (Preise der Karte, im einzelnen Restaurant ggf. anders) + offizielle Nährwerttabelle je Portion (Kennung 6202/80).
+// Je Bestellung genau ein Hauptgericht aus einem der drei Menüs (BLOCKHOUSE.steak / .klassisch / .andere, siehe blockhouse-update.js):
+//   Steak-Menü = Steak (Werte ohne Beilagen) + Salat vorweg (ohne/mit Dressing; oder ein Vorgericht statt des Salats +3,00 €) + Baked Potato mit
+//   Sour Cream + BLOCK HOUSE Brot (im Menüpreis — der Optimizer darf beides weglassen, der Order Guide sagt „leave it“) + Zum Dazubestellen
+//   Klassische Küche = Gericht (Werte inkl. seiner Beilagen) + auf Wunsch Salat vorweg +3,00 € + Zum Dazubestellen
+//   American Bistro / Vegetarische Küche = Gericht + auf Wunsch BLOCK HOUSE Salat à la carte (Kartenpreis 5,90 €) + Zum Dazubestellen
+// Dazu „Build my order“ (nur volle App, siehe unten): die Bestellung Teil für Teil selbst zusammenstellen, ohne Optimizer.
+// Kategorie-Chips wählen die Hauptgerichte (eine Pflicht geht an den Chips vorbei), Extras-Chip (Default 2, bis 4), Schalter „No dressing“ und
+// „No sauces“ (beide Default AN). Gesperrt (Datensatz, nicht im Block): Huftsteak, New York Cheese Burger, Barbecue Steak Teller (kcal passen weder zu
+// den eigenen kJ noch zu den Makros), Steak-Knoblauchbutter (627 kcal je Portion unplausibel); Büsumer Nordseekrabben = Schalentier.
+const BLOCKHOUSE_SWITCHES = [
+  { id:"noDressing", label:"No dressing", def:true, filter:x=>!x.dressingIng,
+    hint:"The salad comes without dressing (ask for it that way). Switch off to allow American, French or Italian dressing." },
+  { id:"noSauces", label:"No sauces", def:true, filter:x=>!x.sauce,
+    hint:"Leaves out Pfefferrahm-Sauce, BBQ-Steaksauce and Sour Cream as extras (a sauce that belongs to a dish still counts)." },
+];
+const BLOCKHOUSE_EXTRAS = { def: 2, max: 4 };
+const BLOCKHOUSE_KIND = Object.fromEntries(BLOCKHOUSE.ingredients.map(x => [x.id, x.kind]));
+const BLOCKHOUSE_MENUS = [BLOCKHOUSE.steak, BLOCKHOUSE.klassisch, BLOCKHOUSE.andere];
+const BLOCKHOUSE_CAT_NAME = Object.fromEntries(BLOCKHOUSE.cats.map(c => [c.id, c.name]));
+const BLOCKHOUSE_NOTE = "Dine-in menu (Speisekarte " + BLOCKHOUSE.menuEdition + "; prices may differ by restaurant), one main per order. Every steak menu includes the BLOCK HOUSE Salat, a Baked Potato mit Sour Cream and BLOCK HOUSE Brot — the optimizer may leave out the potato or bread (the order guide says so); a starter instead of the salad costs +€3.00. Klassische Küche: salad on request +€3.00; with a bistro or vegetarian dish it's €5.90 à la carte. Official Block House values per portion (steaks without sides); fibre is not declared (shows 0). Not suggested: Huftsteak, New York Cheese Burger and Barbecue Steak Teller (their kcal fit neither their own kJ nor their macros), Steak-Knoblauchbutter (627 kcal per portion is implausible), Büsumer Nordseekrabben (shellfish). Desserts and the kids' menu aren't on this menu.";
+const blockhouseMenuOf = res => (res && res.menu) || BLOCKHOUSE[res && res.type] || BLOCKHOUSE.steak;
+const blockhouseMain = res => { const pt = res.parts.find(x => x.opt.role === "protein"); return pt ? pt.opt : null; };
+// Menüs einer Suche: Kategorie-Chips (st.cats) wählen die Hauptgerichte; ein Pflicht-Hauptgericht geht an den Chips vorbei (nur sein Menü)
+function blockhouseMenus(st, mainPick) {
+  if (mainPick) return BLOCKHOUSE_MENUS.filter(m => m.groups[0].options.some(o => o.ing === mainPick))
+    .map(m => Object.assign({}, m, { groups: m.groups.map((g, i) => (i === 0 ? Object.assign({}, g, { options: g.options.filter(o => o.ing === mainPick) }) : g)) }));
+  const on = id => !(st && st.cats) || st.cats[id] !== false;
+  const out = [];
+  for (const m of BLOCKHOUSE_MENUS) {
+    const opts = m.groups[0].options.filter(o => on(o.cat));
+    if (opts.length) out.push(opts.length === m.groups[0].options.length ? m : Object.assign({}, m, { groups: m.groups.map((g, i) => (i === 0 ? Object.assign({}, g, { options: opts }) : g)) }));
+  }
+  return out;
+}
+// Exakte Suche je Menü (bowlCombos), Ranglisten gemischt, gemeinsames Zeitbudget; Ergebnisse tragen type und menu. Ein Menü, in dem eine
+// Pflicht-Zutat fehlt (z.B. ein Steak in der Klassischen Küche) oder das sich widerspricht, fällt weg; „missing“/„conflict“ nur, wenn alle wegfallen
+function blockhouseCombos(menus, t, mode, p, o) {
+  o = o || {};
+  const clock = typeof performance !== "undefined" && performance.now ? () => performance.now() : () => Date.now(), t0 = clock();
+  const msMax = o.maxMs == null ? BOWL_MAX_MS : o.maxMs;
+  let out = [], approx = false, conflict = null, missing = null, any = false;
+  for (const m of menus) {
+    const left = msMax - (clock() - t0);
+    if (!(left > 0) && out.length) { approx = true; break; }
+    const res = bowlCombos(m, t, mode, p, Object.assign({}, o, { maxMs: Math.max(0, left) }));
+    if (res.approx) approx = true;
+    if (res.conflict) { conflict = conflict || res.conflict; continue; }
+    if (res.missing) { missing = missing ? missing.filter(id => res.missing.includes(id)) : res.missing.slice(); continue; }
+    any = true;
+    if (!o.raw) for (const r of res) { r.type = m.type; r.menu = m; }
+    out = out.concat(res);
+  }
+  if (o.raw) out.sort((a, b) => a.rawScore - b.rawScore);
+  else out.sort((a, b) => a.score - b.score || a.rawScore - b.rawScore);
+  out = out.slice(0, o.raw ? 30 : 20);
+  if (!any && conflict) return Object.assign([], { conflict });
+  if (!any && missing && missing.length) return Object.assign([], { missing });
+  if (approx) out.approx = true;
+  return out;
+}
+// Block House optimieren: Kategorie-Chips, Extras-Chip, Schalter, Ausschluss- und Pflicht-Liste („blockhouse“), Preislimit. Pflicht-Dressing →
+// der Salat mit genau diesem Dressing (Pflicht „BLOCK HOUSE Salat“); eine ausgeschlossene Zutat fehlt überall (der Salat auch mit Dressing)
+function blockhouseOptimize(t, mode, p, st, ex, r, inc) {
+  const x0 = (st && st.extra) || {};
+  const allowed = id => !(ex && ex.has(id));
+  const picks = new Set([...(inc || [])].filter(allowed));
+  const unknown = [...picks].filter(id => !BLOCKHOUSE_KIND[id]);
+  if (unknown.length) return Object.assign([], { missing: unknown });
+  const mains = [...picks].filter(id => ["steak", "dish"].includes(BLOCKHOUSE_KIND[id]));
+  if (mains.length > 1) return Object.assign([], { conflict: mains });
+  const dressings = [...picks].filter(id => BLOCKHOUSE_KIND[id] === "dressing");
+  if (dressings.length > 1) return Object.assign([], { conflict: dressings });
+  const dressing = dressings[0] || null, pass = switchPass(r, st);
+  const include = [...new Set([...picks].filter(id => BLOCKHOUSE_KIND[id] !== "dressing").concat(dressing ? ["block_house_salat"] : []))];
+  return blockhouseCombos(blockhouseMenus(st, mains[0]), t, mode, p, {
+    cap: 1, maxExtras: x0.maxExtras == null ? BLOCKHOUSE_EXTRAS.def : x0.maxExtras, maxPrice: t && t.maxPrice, include,
+    keep: x => {
+      if (!allowed(x.ing) || (x.dressingIng && !allowed(x.dressingIng))) return false;
+      if (dressing && x.ing === "block_house_salat") return x.dressingIng === dressing; // Pflicht-Dressing → nur dieser Salat
+      if (picks.has(x.ing) && !x.dressingIng) return true;                              // Pflicht geht an den Schaltern vorbei
+      return pass(x);
+    },
+  });
+}
+// Kurzname: Hauptgericht + Vorgericht/Salat + Extras (was im Steak-Menü steckt, steht im Untertitel); Mengen ab 2 mit „2× “ (Baukasten)
+function blockhouseSummary(res) {
+  const main = blockhouseMain(res), v = res.side;
+  const vorweg = v ? (v.swap ? v.short + " (instead of salad)" : v.short) : null;
+  return [main ? main.short : "", vorweg, ...res.parts.filter(pt => pt.opt.group === "dazu").map(pt => (pt.qty > 1 ? pt.qty + "× " : "") + pt.opt.short)].filter(Boolean).join(" + ");
+}
+// Untertitel (Ergebnis-Karte und Baukasten): Steak-Menü mit/ohne Baked Potato und Brot bzw. Kategorie (ohne Hauptgericht „à la carte“),
+// Salat-Preis außerhalb des Steak-Menüs (Klassische Küche +3,00 €, sonst 5,90 €), Anzahl der Extras
+function blockhouseSub(res) {
+  const m = blockhouseMenuOf(res), main = blockhouseMain(res), bits = [];
+  const has = ing => res.parts.some(pt => pt.opt.group === "menu" && pt.opt.ing === ing);
+  if (res.type === "steak") bits.push("Steak-Menü", has("baked_potato_mit_sour_cream") ? "potato" : "no potato", has("block_house_brot") ? "bread" : "no bread");
+  else bits.push(main ? BLOCKHOUSE_CAT_NAME[main.cat] || m.item : "à la carte");
+  if (res.type !== "steak" && res.side) bits.push("salad " + (res.type === "klassisch" ? "+" : "") + bowlEuro(res.side.price));
+  const n = res.parts.filter(pt => pt.opt.group === "dazu").reduce((a, pt) => a + pt.qty, 0);
+  bits.push(n + (n === 1 ? " extra" : " extras"));
+  return bits.join(" · ");
+}
+function blockhouseCard(res, ctx) {
+  return h(ResultCard, { key: res.key, title: blockhouseSummary(res), sub: blockhouseSub(res), n: res.nutrition, price: res.price, selected: ctx.selected, onClick: ctx.onSelect });
+}
+// Hinweise je Bestellung: Kräuterbutter/Meerrettich der Steaks (ohne Werte), Variante des Burgers, Dressing des Salat American, Brot der Suppen
+function blockhouseNotes(sel) {
+  const main = blockhouseMain(sel), out = []; // ohne Hauptgericht (Baukasten à la carte) nur der Suppen-Hinweis
+  const info = main ? BLOCKHOUSE.info[main.ing] || {} : {}, garnish = main && main.garnish;
+  if (garnish === "Kräuterbutter") out.push("Served with Kräuterbutter — Block House gives no values for it, so it isn't counted (ask to leave it off, or count it yourself).");
+  else if (garnish) out.push("Served with " + garnish + " — not counted (no separate values; a small amount).");
+  if (info.variant) out.push("Order it " + info.variant + " — the table's values are for that variant.");
+  if (main && main.ing === "salat_american") out.push("Comes with American or Italian Dressing — the table gives one value for the dish and doesn't say which.");
+  const soupsWithBread = sel.parts.filter(pt => pt.opt.soup && /BLOCK HOUSE Brot/.test((BLOCKHOUSE.info[pt.opt.ing] || {}).desc || ""));
+  if (soupsWithBread.length) out.push(soupsWithBread.map(pt => pt.opt.short).join(", ") + ": served with BLOCK HOUSE Brot — the table gives one value for the soup and doesn't say whether the bread is in it.");
+  return out;
+}
+// Detail-Panel: Aufschlüsselung je Gruppe (bowlPanel; Teile im Menüpreis „incl.“), darunter was auf dem Teller ist und die Hinweise
+function blockhousePanel(sel, ctx) {
+  const main = blockhouseMain(sel), info = main ? BLOCKHOUSE.info[main.ing] || {} : {};
+  const notes = blockhouseNotes(sel), small = { fontSize: 11, color: "#999", fontFamily: S.mono, lineHeight: 1.4 };
+  const m = blockhouseMenuOf(sel); // Salat à la carte (Bistro/Vegetarisch): nur zeigen, wenn bestellt — sonst stünde bei jedem Gericht „no salad“
+  const pm = sel.type === "andere" && !sel.side ? Object.assign({}, m, { groups: m.groups.filter(g => g.id !== "vorweg") }) : m;
+  return h("div", null,
+    bowlPanel(pm, sel, ctx),
+    info.desc && h("div", { style: Object.assign({}, small, { margin: "-8px 0 8px" }) }, (sel.type === "steak" ? "Steak (" + info.weight + " g raw, values without sides): " : "On the plate (values include it): ") + info.desc),
+    ...notes.map((t, i) => h("div", { key: "n" + i, style: Object.assign({}, small, { color: "#fbbf24", marginBottom: 6 }) }, "⚠ " + t)));
+}
+// Order Guide (im Restaurant bestellen): Steak-Menü → Salat vorweg → Baked Potato / Brot → Zum Dazubestellen → Hinweise; Klassische Küche
+// mit „Salat vorweg“ auf Wunsch, Bistro/Vegetarisch nur, wenn ein Salat bestellt ist; ohne Hauptgericht (Baukasten) Salat und „À la carte“.
+// Mengen ab 2 (Baukasten): „2× Pommes frites (2 × €4.50)“
+function blockhouseOrderSteps(sel) {
+  const main = blockhouseMain(sel), steps = [], v = sel.side;
+  const info = main ? BLOCKHOUSE.info[main.ing] || {} : {};
+  const dname = v && v.dressingIng ? (BLOCKHOUSE.ingredients.find(x => x.id === v.dressingIng) || {}).name : null;
+  const salad = v && !v.swap ? "BLOCK HOUSE Salat " + (dname ? "with " + dname : "without dressing") : null;
+  const dz = sel.parts.filter(pt => pt.opt.group === "dazu").map(pt => (pt.qty > 1 ? pt.qty + "× " : "") + pt.opt.name + " (" + (pt.qty > 1 ? pt.qty + " × " : "") + bowlEuro(pt.opt.price) + ")");
+  if (main && sel.type === "steak") {
+    steps.push({ l: "Steak-Menü", v: main.name + " (" + info.weight + " g) — " + bowlEuro(main.price) });
+    steps.push({ l: "Salat vorweg", v: !v ? "comes with the menu — leave it (not counted)" : v.swap ? "instead of the salad: " + v.name + " (+" + bowlEuro(v.price) + ")" : salad });
+    const inMenu = sel.parts.filter(pt => pt.opt.group === "menu").map(pt => pt.opt.name);
+    const left = BLOCKHOUSE.steak.groups.find(g => g.id === "menu").options.map(o => o.name).filter(nm => !inMenu.includes(nm));
+    steps.push({ l: "In the menu", v: [inMenu.length ? inMenu.join(" · ") : null, left.length ? "leave " + left.join(" and ") + " (not counted)" : null].filter(Boolean).join(" — ") });
+  } else if (main) {
+    steps.push({ l: BLOCKHOUSE_CAT_NAME[main.cat] || "Hauptgericht", v: main.name + (info.variant ? " " + info.variant : "") + " — " + bowlEuro(main.price) });
+    if (sel.type === "klassisch") steps.push({ l: "Salat vorweg", v: salad ? "on request: " + salad + " (+" + bowlEuro(v.price) + ")" : "no salad" });
+    else if (salad) steps.push({ l: "Salat vorweg", v: salad + " (" + bowlEuro(v.price) + ")" });
+  } else if (salad) steps.push({ l: "Salat", v: salad + " (" + bowlEuro(v.price) + ")" });
+  if (dz.length) steps.push({ l: main ? "Zum Dazubestellen" : "À la carte", v: dz.join(" · ") });
+  for (const t of blockhouseNotes(sel)) steps.push({ l: "Note", v: t });
+  return steps;
+}
+// Such-Index: jede Zutat einmal mit ihren Werten (Steaks „ohne Beilagen“, Dressings „(Dressing)“)
+function blockhouseSearchEntries() {
+  const out = [], seen = new Set();
+  for (const m of BLOCKHOUSE_MENUS) for (const g of m.groups) for (const x of g.options) {
+    if (x.dressingIng || seen.has(x.ing)) continue; // Salat + Dressing = zwei Einträge (Salat, Dressing)
+    seen.add(x.ing);
+    out.push(Object.assign({}, x, { name: x.role === "protein" && m.type === "steak" ? x.name + " (steak only, " + x.weight + " g)" : x.name }));
+  }
+  for (const d of BLOCKHOUSE.ingredients.filter(x => x.kind === "dressing")) {
+    const opt = BLOCKHOUSE.steak.groups.find(g => g.id === "vorweg").options.find(o => o.dressingIng === d.id);
+    const salad = BLOCKHOUSE.steak.groups.find(g => g.id === "vorweg").options.find(o => o.ing === "block_house_salat" && !o.dressingIng);
+    if (opt && salad) out.push(Object.assign({ name: d.name + " (salad dressing)", id: "dr_" + d.id }, Object.fromEntries(KEYS.map(k => [k, Math.round((opt[k] - salad[k]) * 100) / 100]))));
+  }
+  return out;
+}
+// Ausschluss- und Pflicht-Liste: Hauptgerichte (Rolle dish — eine Pflicht ersetzt die andere), Dressings (Rolle dip), alles andere (extra)
+function blockhouseListEntries() {
+  const GROUP = { steak: "Steak-Menüs", salad: "Salat & Dressing", dressing: "Salat & Dressing", starter: "Vorspeisen", soup: "Suppen", side: "Beilagen", sauce: "Saucen" };
+  const ORDER = ["steak", "klassisch", "bistro", "veggie", "salad", "dressing", "starter", "soup", "side", "sauce"];
+  const key = x => (x.kind === "dish" ? x.cat : x.kind);
+  return BLOCKHOUSE.ingredients.map((x, i) => ({ x, i })).sort((a, b) => ORDER.indexOf(key(a.x)) - ORDER.indexOf(key(b.x)) || a.i - b.i)
+    .map(({ x }) => ({ id: x.id, name: x.name, group: x.kind === "dish" ? BLOCKHOUSE_CAT_NAME[x.cat] : GROUP[x.kind], role: x.kind === "steak" || x.kind === "dish" ? "dish" : x.kind === "dressing" ? "dip" : "extra" }));
+}
+// Config-Karte: Modus-Umschalter (nur volle App), Hauptgerichte (Kategorie-Chips), Extras-Chip, Hinweistext; im Baukasten nur dessen Hinweis
+function blockhouseConfigCard(ctx) {
+  const st = ctx.st || {}, x = st.extra || {}, build = blockhouseBuildMode(st);
+  const on = id => !(st.cats) || st.cats[id] !== false;
+  const row = mb => ({ display: "flex", gap: 5, flexWrap: "wrap", marginBottom: mb });
+  const toggle = compleatBuilderOn() && h("div", { style: { display: "flex", gap: 8, marginBottom: 12 } },
+    h("button", { onClick: () => blockhouseBuildSet(ctx, { build: false }), style: EDEKA_BTN(!build) }, "🎯 Suggest orders"),
+    h("button", { onClick: () => blockhouseBuildSet(ctx, { build: true }), style: EDEKA_BTN(build) }, "🛠 Build my order"));
+  if (build) return h("div", { style: CARD }, toggle, h("div", { style: { fontSize: 10, color: "#666", lineHeight: 1.4 } }, BLOCKHOUSE_BUILD_NOTE));
+  return h("div", { style: CARD },
+    toggle,
+    h("div", { style: LBL }, "Main dish (one per order — optimizer chooses the best)"),
+    h("div", { style: row(12) }, ...BLOCKHOUSE.cats.map(c => h(Chip, { key: c.id, label: c.name, active: on(c.id), small: true,
+      onClick: () => ctx.update(s => ({ cats: { ...(s.cats || {}), [c.id]: !on(c.id) }, sel: null })) }))),
+    h("div", { style: LBL }, "Max. extras per order (sides, sauces, soups, starters)"),
+    h("div", { style: row(10) }, ...Array.from({ length: BLOCKHOUSE_EXTRAS.max + 1 }, (_, n) => h(Chip, { key: String(n), label: String(n), active: x.maxExtras === n, small: true,
+      onClick: () => ctx.update(s => ({ extra: { ...(s.extra || {}), maxExtras: n }, sel: null })) }))),
+    h("div", { style: { fontSize: 10, color: "#666", lineHeight: 1.4 } }, BLOCKHOUSE_NOTE));
+}
+// Datenprüfung: drei Menüs (bowlValidate), jede Zutat in einem Menü, Dressings gültig, keine gesperrte Zutat und kein Schalentier im Block
+function blockhouseValidate() {
+  const P = bowlValidate(BLOCKHOUSE, ["steak", "klassisch", "andere"], BLOCKHOUSE_EXTRAS.max);
+  const inMenus = new Set(BLOCKHOUSE_MENUS.flatMap(m => m.groups.flatMap(g => g.options.flatMap(o => [o.ing, o.dressingIng].filter(Boolean)))));
+  for (const x of BLOCKHOUSE.ingredients) if (!inMenus.has(x.id)) P.push("Zutat in keinem Menü: " + x.id);
+  for (const m of BLOCKHOUSE_MENUS) for (const g of m.groups) for (const o of g.options) {
+    if (o.dressingIng && BLOCKHOUSE_KIND[o.dressingIng] !== "dressing") P.push(m.type + ": " + o.id + " mit unbekanntem Dressing");
+    if (o.role === "protein" && !BLOCKHOUSE_CAT_NAME[o.cat]) P.push(m.type + ": " + o.id + " ohne Kategorie");
+    if (BLOCKHOUSE.blocked.some(b => b.id === o.ing)) P.push(m.type + ": gesperrte Zutat im Menü: " + o.ing);
+    if (isShellfish(o)) P.push(m.type + ": Schalentier im Menü: " + o.name);
+  }
+  return P;
+}
+
+// ═══ Block House: „Build my order“ (User 29.11.2026: „danach baue auch build your own order ein also dass ich einzelne bestandteile der karte
+// selber auswählen kann und nicht von dir die vorschläge basierend auf makros nehmen muss“) ═══
+// Nur volle App (wie Compleat, nicht in den Freundes-Links). Kein Optimizer: genau die gewählte Bestellung mit Summe, Preis, Kopier-Text,
+// Aufschlüsselung und Order Guide; keine Ergebnisliste, keine Schalter, kein „Must include“/„Exclude items“ (hideResults, controls).
+// Höchstens ein Hauptgericht aus allen vier Kategorien; es bestimmt das Menü (BLOCKHOUSE_BUILD):
+//   Steak → Steak-Menü: BLOCK HOUSE Salat, Baked Potato und Brot sind beim Wählen gesetzt (im Menüpreis, abwählbar; die Werte des Steaks gelten
+//           ohne Beilagen, die drei zählen einzeln), ein Vorgericht statt des Salats +3,00 €; Vorgerichte zusätzlich zum Salat zum vollen Preis
+//   Klassische Küche → Salat auf Wunsch +3,00 € · Bistro/Vegetarisch und ohne Hauptgericht → à la carte (Salat 5,90 €)
+// Zum Dazubestellen je Position bis 3× (im Restaurant gibt es keine Plattform-Grenze; der Optimizer nimmt jede höchstens 1×). Gesperrtes und
+// Schalentier gibt es auch hier nicht. Gespeichert in fra_blockhouse_build: { menu, picks } (Option-ids des Menüs); der Modus nicht.
+const BLOCKHOUSE_BUILD_QTY = 3;
+const BLOCKHOUSE_STEAK_SET = ["v_block_house_salat", "m_baked_potato_mit_sour_cream", "m_block_house_brot"]; // Inhalt des Steak-Menüs
+const BLOCKHOUSE_BUILD = (() => {
+  const starters = BLOCKHOUSE.klassisch.groups.find(g => g.id === "dazu").options.filter(o => o.starter);
+  const more = o => Object.assign({}, o, { maxQty: BLOCKHOUSE_BUILD_QTY });
+  return Object.fromEntries(BLOCKHOUSE_MENUS.map(m => [m.type, Object.assign({}, m, { groups: m.groups.map(g => (g.id !== "dazu" ? g
+    : Object.assign({}, g, { options: g.options.concat(m.type === "steak" ? starters.filter(x => !g.options.some(o => o.id === x.id)) : []).map(more) }))) })]));
+})();
+const BLOCKHOUSE_BUILD_MAINS = BLOCKHOUSE.cats.map(c => ({ cat: c, mains: BLOCKHOUSE_MENUS.flatMap(m => m.groups[0].options.filter(o => o.cat === c.id).map(o => ({ type: m.type, opt: o }))) }))
+  .filter(x => x.mains.length);
+const BLOCKHOUSE_BUILD_NOTE = "Pick your order item by item, like from the menu card: one main dish (or none — then everything is à la carte), the salad or a starter, and any sides, sauces and soups (up to " + BLOCKHOUSE_BUILD_QTY + " of each). A steak comes as a Steak-Menü: the BLOCK HOUSE Salat, Baked Potato mit Sour Cream and BLOCK HOUSE Brot are in its price and picked for you — tap − to leave one out. The steak's own values are without sides (as in Block House's table); the salad, potato and bread count separately. Nothing is added: you get exactly your order with its totals, price (Speisekarte " + BLOCKHOUSE.menuEdition + ", dine-in) and order guide. Not offered: Huftsteak, New York Cheese Burger, Barbecue Steak Teller and Steak-Knoblauchbutter (implausible values), Büsumer Nordseekrabben (shellfish); desserts and the kids' menu aren't on the menu card.";
+const blockhouseBuildMode = st => compleatBuilderOn() && !!(st && st.extra && st.extra.build);
+const blockhouseBuildMenu = type => BLOCKHOUSE_BUILD[type] || BLOCKHOUSE_BUILD.andere;
+const blockhouseBuildMain = (type, picks) => blockhouseBuildMenu(type).groups[0].options.find(o => (picks || {})[o.id] >= 1) || null;
+// Hauptgericht wählen (mainId im Menü type) bzw. abwählen (mainId null → à la carte). Gleiches Menü → nur das Hauptgericht tauschen. Anderes Menü:
+// Zum Dazubestellen bleibt, soweit es die Position dort gibt (gleiche Option-ids); ein Steak setzt Salat, Baked Potato und Brot (ein schon
+// gewählter Salat mit Dressing bleibt); zwischen Klassischer Küche und à la carte bleibt der Salat (der Preis folgt dem Menü); aus dem
+// Steak-Menü kommen Salat, Vorgericht-Tausch, Baked Potato und Brot nicht mit (sie gehörten zum Menü)
+function blockhouseBuildPick(b, type, mainId) {
+  const from = blockhouseBuildMenu(b && b.menu), to = blockhouseBuildMenu(mainId ? type : "andere"), picks = (b && b.picks) || {};
+  const grp = (m, id) => m.groups.find(g => g.id === id), has = (m, gid, id) => !!grp(m, gid) && grp(m, gid).options.some(o => o.id === id);
+  const out = mainId ? { [mainId]: 1 } : {};
+  if (from.type === to.type) {
+    for (const g of from.groups.slice(1)) for (const o of g.options) if (picks[o.id]) out[o.id] = picks[o.id];
+  } else {
+    for (const o of grp(from, "dazu").options) if (picks[o.id] && has(to, "dazu", o.id)) out[o.id] = picks[o.id];
+    const fv = grp(from, "vorweg"), salad = fv && fv.options.find(o => picks[o.id] && o.ing === "block_house_salat");
+    if (to.type === "steak") {
+      for (const id of BLOCKHOUSE_STEAK_SET) out[id] = 1;
+      if (salad && has(to, "vorweg", salad.id)) { delete out.v_block_house_salat; out[salad.id] = 1; }
+    } else if (from.type !== "steak" && salad && has(to, "vorweg", salad.id)) out[salad.id] = 1;
+  }
+  return { menu: to.type, picks: compleatCleanPicks(to, out) };
+}
+// Speicher: { menu, picks } — beim Laden bereinigt (unbekannte Optionen raus, Mengen auf die Grenzen gekürzt); ein Menü ohne sein Hauptgericht
+// (z.B. ein Steak, das es nicht mehr gibt) wird à la carte
+function blockhouseBuildLoad() {
+  const s = lsGet(LS.blockhouseBuild, null) || {};
+  const type = BLOCKHOUSE_BUILD[s.menu] ? s.menu : "andere", picks = compleatCleanPicks(blockhouseBuildMenu(type), s.picks);
+  const b = type !== "andere" && !blockhouseBuildMain(type, picks) ? blockhouseBuildPick({ menu: type, picks }, null, null) : { menu: type, picks };
+  return { bmenu: b.menu, picks: b.picks };
+}
+function blockhouseBuildSave(ext) { lsSet(LS.blockhouseBuild, { menu: (ext && ext.bmenu) || "andere", picks: (ext && ext.picks) || {} }); }
+function blockhouseBuildSet(ctx, patch) {
+  ctx.update(s => { const ext = Object.assign({}, s.extra, patch); blockhouseBuildSave(ext); return { extra: ext, sel: null }; });
+}
+// Die Auswahl als Bestellung (Nährwerte über sumN, Score gegen das Ziel); type und menu wie bei den Vorschlägen → Panel und Order Guide
+function blockhouseBuildResult(b, t, mode, p) {
+  const m = blockhouseBuildMenu(b && b.menu), r = compleatManualResult(m, (b && b.picks) || {}, t, mode, p);
+  r.type = m.type; r.menu = m;
+  return r;
+}
+// Baukasten (renderExtra im Modus „Build my order“): Hauptgericht nach Kategorien, dann die Gruppen seines Menüs mit Stepper je Position,
+// darunter die Bestellung
+function blockhouseBuilder(ctx, R) {
+  const x = (ctx.st && ctx.st.extra) || {}, b = { menu: x.bmenu, picks: x.picks || {} };
+  const m = blockhouseBuildMenu(b.menu), picks = b.picks, main = blockhouseBuildMain(m.type, picks);
+  const list = compleatPickList(m, picks), nPicked = list.reduce((a, c) => a + c.qty, 0);
+  const r1 = v => Math.round(v * 10) / 10;
+  const isOpen = (id, def) => (x.open && x.open[id] != null ? !!x.open[id] : def);
+  const setOpen = patch => ctx.update(st => ({ extra: Object.assign({}, st.extra, { open: Object.assign({}, (st.extra || {}).open, patch) }) }));
+  const save = (nb, more) => blockhouseBuildSet(ctx, Object.assign({ bmenu: nb.menu, picks: nb.picks }, more || {}));
+  const stepBtn = (label, onClick, off) => h("button", { onClick: off ? undefined : onClick, disabled: !!off,
+    style: { width: 28, height: 28, borderRadius: 7, border: "1px solid #333", background: "#1c1c1c", color: "#ccc", fontSize: 16, lineHeight: 1, cursor: off ? "default" : "pointer", fontFamily: S.font, opacity: off ? 0.3 : 1 } }, label);
+  const macro = o => Math.round(o.kcal) + " kcal · P " + r1(o.protein) + " · C " + r1(o.carbs) + " · F " + r1(o.fat);
+  const row = (key, name, sub, q, minus, plus, plusOff) => h("div", { key, style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, background: q ? "rgba(0,151,67,0.08)" : "#161616", border: "1px solid " + (q ? "#1f5a35" : "#222"), borderRadius: 8, padding: "7px 9px" } },
+    h("div", { style: { minWidth: 0, flex: 1 } },
+      h("div", { style: { fontSize: 12, color: q ? "#fff" : "#ddd" } }, name),
+      h("div", { style: { fontSize: 10, color: "#888", fontFamily: S.mono } }, sub)),
+    h("div", { style: { display: "flex", alignItems: "center", gap: 6, flexShrink: 0 } },
+      stepBtn("−", minus, !q),
+      h("span", { style: { fontSize: 13, fontFamily: S.mono, color: q ? "#fff" : "#555", minWidth: 16, textAlign: "center" } }, q),
+      stepBtn("+", plus, plusOff)));
+  const box = (key, head, right, open, toggle, closedText, body) => h("div", { key, style: { marginBottom: 8, border: "1px solid #222", borderRadius: 10, background: "#121212" } },
+    h("button", { onClick: toggle, style: { width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, background: "none", border: "none", padding: "10px 12px", cursor: "pointer", color: "#ddd", fontFamily: S.font, textAlign: "left" } },
+      h("span", { style: { fontSize: 13, fontWeight: 600 } }, (open ? "▾ " : "▸ ") + head),
+      h("span", { style: { fontSize: 10, color: right.on ? "#4ade80" : "#666", fontFamily: S.mono, whiteSpace: "nowrap" } }, right.text)),
+    !open && closedText && h("div", { style: { fontSize: 11, color: "#9a9", padding: "0 12px 10px", lineHeight: 1.4 } }, closedText),
+    open && h("div", { style: { display: "flex", flexDirection: "column", gap: 4, padding: "0 8px 8px" } }, ...body));
+  // Hauptgericht: alle vier Kategorien, höchstens eins (ein anderes ersetzt es); nach dem Wählen klappt die Liste zu
+  const mainOpen = isOpen("main", !main);
+  const nMains = BLOCKHOUSE_BUILD_MAINS.reduce((a, c) => a + c.mains.length, 0);
+  const mainRows = BLOCKHOUSE_BUILD_MAINS.flatMap(({ cat, mains }) => [
+    h("div", { key: "h_" + cat.id, style: { fontSize: 10, color: "#666", fontFamily: S.mono, textTransform: "uppercase", letterSpacing: 1, margin: "6px 2px 2px" } }, cat.name),
+    ...mains.map(({ type, opt: o }) => {
+      const on = !!main && main.id === o.id, info = BLOCKHOUSE.info[o.ing] || {};
+      return row(o.id, o.name + (info.variant ? " " + info.variant : ""), (type === "steak" ? "steak only, " + o.weight + " g · " : "") + macro(o) + " · " + bowlEuro(o.price) + (type === "steak" ? " (menu)" : ""),
+        on ? 1 : 0, () => save(blockhouseBuildPick(b, null, null)), () => save(blockhouseBuildPick(b, type, o.id), { open: Object.assign({}, x.open, { main: false }) }), on);
+    })]);
+  const info = main ? BLOCKHOUSE.info[main.ing] || {} : {};
+  const hint = !main ? null : m.type === "steak"
+    ? "Steak-Menü: the values of " + main.name + " are for the steak alone (" + main.weight + " g raw, without sides, as in Block House's table) — the salad, Baked Potato and Brot below count separately. Tap − to leave one out."
+    : info.desc ? "On the plate (values include it): " + info.desc : null;
+  // Übrige Gruppen des Menüs: Salat vorweg (eins), Im Steak-Menü (Baked Potato, Brot), Zum Dazubestellen (je bis 3×)
+  const priceOf = o => (o.incl ? "in the menu" : o.swap ? "+" + bowlEuro(o.price) + " instead of the salad" : o.onRequest ? "+" + bowlEuro(o.price) + " with the dish"
+    : bowlEuro(o.price) + (m.type === "steak" && o.starter ? " · in addition to the salad" : ""));
+  const groupBox = g => {
+    const inG = list.filter(c => c.opt.group === g.id), nG = inG.reduce((a, c) => a + c.qty, 0), key = m.type + "_" + g.id, open = isOpen(key, nG > 0);
+    const limit = g.max === 1 ? "pick one" : g.id === "dazu" ? "up to " + BLOCKHOUSE_BUILD_QTY + " each" : "";
+    return box(g.id, g.name, { on: nG > 0, text: (nG ? nG + " picked" : g.options.length + " options") + (limit ? " · " + limit : "") }, open, () => setOpen({ [key]: !open }),
+      nG ? inG.map(c => (c.qty > 1 ? c.qty + "× " : "") + (c.opt.short || c.opt.name)).join(" · ") : null,
+      g.options.map(o => row(o.id, o.name, macro(o) + " · " + priceOf(o), picks[o.id] || 0,
+        () => save({ menu: m.type, picks: compleatPickStep(m, picks, o.id, -1) }), () => save({ menu: m.type, picks: compleatPickStep(m, picks, o.id, 1) }), !compleatCanAdd(m, picks, g, o))));
+  };
+  const res = list.length ? blockhouseBuildResult(b, ctx.targets, ctx.mode, ctx.prefs) : null;
+  const n = res && res.nutrition;
+  const line = res ? "Total: " + Math.round(n.kcal) + " kcal · P " + r1(n.protein) + " · C " + r1(n.carbs) + " · F " + r1(n.fat) + " · " + bowlEuro(res.price) : null;
+  const linkBtn = { background: "none", border: "none", color: "#777", fontSize: 11, cursor: "pointer", fontFamily: S.mono, textDecoration: "underline", padding: 0 };
+  const noStars = Object.assign({}, ctx, { inc: new Set() }); // „Must include“ ruht im Baukasten → keine ★
+  const bottom = !res
+    ? h("div", { style: { fontSize: 12, color: "#666" } }, "Nothing picked yet — start with a main dish, or pick a salad, soups or sides on their own.")
+    : h("div", { style: { background: "#151515", borderRadius: 12, border: "1px solid " + S.green, padding: 16 } },
+        h("div", { style: { ...LBL, marginBottom: 6 } }, "Your order"),
+        h("div", { style: { fontSize: 15, fontWeight: 700, color: "#fff", marginBottom: 4 } }, blockhouseSummary(res)),
+        h("div", { style: { fontSize: 11, color: "#777", marginBottom: 12, fontFamily: S.mono } }, blockhouseSub(res)),
+        h(MacroBars, { n, tg: ctx.tg }),
+        h(CopyNutrition, { n }),
+        blockhousePanel(res, noStars),
+        h(OrderGuide, { platform: R.platform, steps: blockhouseOrderSteps(res) }));
+  return h("div", { key: "blockhouse_build", style: { marginBottom: 20 } },
+    h("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 } },
+      h("div", { style: { ...LBL, marginBottom: 0 } }, "Build my order · " + (!main ? "à la carte" : m.type === "steak" ? "Steak-Menü" : BLOCKHOUSE_CAT_NAME[main.cat]) + (nPicked ? " · " + nPicked + " picked" : "")),
+      nPicked > 0 && h("button", { onClick: () => save({ menu: "andere", picks: {} }, { open: {} }), style: linkBtn }, "Clear")),
+    h("div", { style: { fontSize: 11, color: "#777", marginBottom: line ? 6 : 10, lineHeight: 1.5 } }, "Tap + to add, − to remove. Below you get exactly this order — nothing is added."),
+    line && h("div", { style: { fontSize: 11, color: "#4ade80", fontFamily: S.mono, marginBottom: 10 } }, line),
+    box("main", "Main dish", { on: !!main, text: (main ? "1 picked" : nMains + " dishes") + " · pick one or none" }, mainOpen, () => setOpen({ main: !mainOpen }), main ? main.name : null, mainRows),
+    hint && h("div", { style: { fontSize: 11, color: "#9a9", lineHeight: 1.4, margin: "-2px 4px 10px" } }, hint),
+    ...m.groups.slice(1).map(groupBox),
+    h("div", { style: { marginTop: 12 } }, bottom));
+}
+
 // ═══ Registry-Hilfsfunktionen (generisch für alle Einträge) ═══
 const RESERVED_TABS = ["search", "all", "accurate"];
 
@@ -5762,6 +6345,28 @@ const RESTAURANTS = [
     ],
     note:"Official values per item from the Burgermeister nutrition table (August 2026): every burger as described, its sauces included; fries per portion. Saturated fat is not declared and shows 0. Names and prices from Wolt. The extras with published values — extra patty, veggie patty, bacon, cheese slice, jalapeños, mushrooms, grilled onions — are Wolt options: the optimizer adds them only to a burger (or fries) that offers them, at most one of each per item, and the order guide says where to tick them. Not in the optimizer: the menus (burger + fries + drink), drinks and milkshakes, the 20 mL ketchup and mayo cups (the table lists other amounts), the roasted-pepper and Bacon & Onion-Mix extras and leaving ingredients out (no values). Wolt's own descriptions show different calories for most items — the official table is used.",
     footer:"Data: Burgermeister nutrition table (official, August 2026) · menu, prices & extras: Wolt Burgermeister Frankfurt · 20.10.2026" },
+  // Block House (Restaurant; User 29.11.2026). Daten: py -3.9 -I blockhouse-pdf.py "<Nährwerttabelle.pdf>" "<Speisekarte.pdf>" (→ data/blockhouse-*.txt)
+  // → node blockhouse-crawl.js (→ data/blockhouse-raw.json) → node blockhouse-update.js. Steak-Menü, Klassische Küche, Bistro + Vegetarisch als drei Menüs
+  { key:"blockhouse", name:"Block House (Restaurant)", kind:"byo", data:BLOCKHOUSE, menu:BLOCKHOUSE.steak, exclusionKey:"blockhouse",
+    gradient:["#8c1d18","#1c0907"], label:"BLOCK HOUSE · RESTAURANT", platform:"Restaurant", accurate:true, maxN:5,
+    footer:"Data: Block House nutrition table (official, per portion; 6202/80) · menu & prices: Block House Speisekarte "+BLOCKHOUSE.menuEdition+" (dine-in) · "+deDate(BLOCKHOUSE.asOf),
+    switches:BLOCKHOUSE_SWITCHES, extras:BLOCKHOUSE_EXTRAS,
+    initState:() => Object.assign({ maxExtras:BLOCKHOUSE_EXTRAS.def, build:false }, blockhouseBuildLoad()),
+    optimize:blockhouseOptimize,
+    renderConfig:blockhouseConfigCard,
+    renderExtra:ctx => (blockhouseBuildMode(ctx.st) ? blockhouseBuilder(ctx, ctx.R) : null),             // „Build my order“ (User 29.11.2026)
+    hideResults:st => blockhouseBuildMode(st),
+    controls:st => (blockhouseBuildMode(st) ? { switches:false, include:false, exclude:false } : null),
+    renderCard:blockhouseCard,
+    renderPanel:blockhousePanel,
+    orderSteps:blockhouseOrderSteps,
+    searchEntries:blockhouseSearchEntries,
+    excludables:() => blockhouseListEntries().map(({ role, ...x }) => x),
+    includables:blockhouseListEntries,
+    summary:blockhouseSummary,
+    panelSubtitle:sel => "Block House · " + (sel.type === "steak" ? "Steak-Menü" : (BLOCKHOUSE_CAT_NAME[(blockhouseMain(sel) || {}).cat] || "Hauptgericht")) + " · " + bowlEuro(sel.price),
+    inputHint:() => "Block House: one main + extras",
+    validate:blockhouseValidate },
   // EDEKA Graf, Frankfurt (In-Store; User 19.09.2026). Daten: node edeka-crawl.js (Produktseiten des Onlineshops → data/edeka-raw.json) → node edeka-update.js.
   // Supermarkt statt Restaurant: zwei Modi (Build order / Track basket, siehe EDEKA-Sektion), Mengen in Gramm, eigene Picks sperrbar.
   // skipAll = nicht in All/Accurate (dort werden Restaurant-Bestellungen verglichen), guideLabel = Einkaufsliste statt Order Guide
@@ -6304,7 +6909,7 @@ function bowlPanel(menu, sel, ctx) {
     if (!ps.length && !(choice || (g.min >= 1 && g.none))) continue;
     rows.push(head(g.id, g.name));
     if (!ps.length) rows.push(h("div", { key: g.id + "_none", style: { fontSize: 12, color: "#777", padding: "4px 0", borderBottom: "1px solid #1f1f1f" } }, g.none || "—"));
-    for (const pt of ps) rows.push(row(g.id + "_" + pt.opt.id, pt.opt, pt.qty, bowlEuro((pt.opt.price || 0) * pt.qty)));
+    for (const pt of ps) rows.push(row(g.id + "_" + pt.opt.id, pt.opt, pt.qty, pt.opt.incl ? "incl." : bowlEuro((pt.opt.price || 0) * pt.qty))); // incl. = im Menüpreis (Block House)
   }
   if (sel.price != null) rows.push(h("div", { key: "_price", style: { ...line, borderBottom: "none", marginTop: 6 } },
     h("span", { style: { color: "#e0e0e0", minWidth: 0, flex: 1, fontWeight: 600 } }, "Total price",

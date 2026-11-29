@@ -1,0 +1,1650 @@
+{
+ "cats": [
+  {
+   "id": "steak",
+   "name": "Steak-Menüs",
+   "on": true
+  },
+  {
+   "id": "klassisch",
+   "name": "Klassische Küche",
+   "on": true
+  },
+  {
+   "id": "bistro",
+   "name": "American Bistro",
+   "on": true
+  },
+  {
+   "id": "veggie",
+   "name": "Vegetarische Küche",
+   "on": true
+  }
+ ],
+ "items": [
+  {
+   "id": "block_house_salat",
+   "name": "BLOCK HOUSE Salat",
+   "table": "BLOCK HOUSE Salat",
+   "section": "FRISCHES VORWEG",
+   "kind": "salad",
+   "cat": null,
+   "price": 5.9,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 121,
+   "values": {
+    "kcal": 29.36,
+    "fat": 0.46,
+    "sat": 0,
+    "carbs": 2.87,
+    "sugars": 1.01,
+    "fibre": 0,
+    "protein": 3.12,
+    "salt": 0.25
+   },
+   "desc": "Blatt- und Eisbergsalate, Tomaten, Paprika, Gurken, Zwiebeln und Radieschen, Tomatenconfit und Kürbiskerne"
+  },
+  {
+   "id": "american_dressing",
+   "name": "American Dressing",
+   "table": "American Dressing",
+   "section": "FRISCHES VORWEG",
+   "kind": "dressing",
+   "cat": null,
+   "price": null,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 428.4,
+   "values": {
+    "kcal": 103.6,
+    "fat": 9.48,
+    "sat": 0.68,
+    "carbs": 3.92,
+    "sugars": 3.72,
+    "fibre": 0,
+    "protein": 0.28,
+    "salt": 0.8
+   },
+   "desc": null
+  },
+  {
+   "id": "french_dressing",
+   "name": "French Dressing",
+   "table": "French Dressing",
+   "section": "FRISCHES VORWEG",
+   "kind": "dressing",
+   "cat": null,
+   "price": null,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 503.5,
+   "values": {
+    "kcal": 122,
+    "fat": 12.65,
+    "sat": 1.1,
+    "carbs": 1.2,
+    "sugars": 1.1,
+    "fibre": 0,
+    "protein": 0.55,
+    "salt": 0.75
+   },
+   "desc": null
+  },
+  {
+   "id": "italian_dressing",
+   "name": "Italian Dressing",
+   "table": "Italian Dressing",
+   "section": "FRISCHES VORWEG",
+   "kind": "dressing",
+   "cat": null,
+   "price": null,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 830,
+   "values": {
+    "kcal": 201.6,
+    "fat": 21.68,
+    "sat": 1.52,
+    "carbs": 1.32,
+    "sugars": 1.28,
+    "fibre": 0,
+    "protein": 0.1,
+    "salt": 0.92
+   },
+   "desc": null
+  },
+  {
+   "id": "caesar_salad",
+   "name": "Caesar Salad",
+   "table": "Caesar Salad",
+   "section": "FRISCHES VORWEG",
+   "kind": "starter",
+   "cat": null,
+   "price": 11,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 1703,
+   "values": {
+    "kcal": 408.1,
+    "fat": 33.44,
+    "sat": 7.34,
+    "carbs": 12.04,
+    "sugars": 2.92,
+    "fibre": 0,
+    "protein": 13.66,
+    "salt": 2.19
+   },
+   "desc": "Römersalat, Eisbergsalat, Rucola und Babyspinat mit Knoblauchcroûtons, angemacht mit French Dressing und Grana Padano"
+  },
+  {
+   "id": "tomaten_bruschetta",
+   "name": "Tomaten-Bruschetta",
+   "table": "Tomaten-Bruschetta",
+   "section": "FRISCHES VORWEG",
+   "kind": "starter",
+   "cat": null,
+   "price": 5.9,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 755.6,
+   "values": {
+    "kcal": 180.8,
+    "fat": 13.72,
+    "sat": 1.23,
+    "carbs": 11.43,
+    "sugars": 3.09,
+    "fibre": 0,
+    "protein": 2.33,
+    "salt": 2.94
+   },
+   "desc": "frische Tomatenwürfel mit würzigem Pesto aus Basilikum, Olivenöl und Zwiebeln auf BLOCK HOUSE Brot"
+  },
+  {
+   "id": "tomaten_und_burrata",
+   "name": "Tomaten und Burrata",
+   "table": "Tomaten und Burrata",
+   "section": "FRISCHES VORWEG",
+   "kind": "starter",
+   "cat": null,
+   "price": 8.5,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 1363.3,
+   "values": {
+    "kcal": 327.75,
+    "fat": 27.68,
+    "sat": 9.28,
+    "carbs": 12.08,
+    "sugars": 3.02,
+    "fibre": 0,
+    "protein": 6.97,
+    "salt": 2.18
+   },
+   "desc": "feine Strauchtomaten mit würzigem Tomatenconfit und unserem Basilikumpesto, dazu eine Portion Burrata D.O.P."
+  },
+  {
+   "id": "carpaccio_vom_rind",
+   "name": "Carpaccio vom Rind",
+   "table": "Carpaccio vom Rind",
+   "section": "FRISCHES VORWEG",
+   "kind": "starter",
+   "cat": null,
+   "price": 12,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 1930.5,
+   "values": {
+    "kcal": 465.2,
+    "fat": 29.57,
+    "sat": 2.61,
+    "carbs": 30.65,
+    "sugars": 4.8,
+    "fibre": 0,
+    "protein": 21.5,
+    "salt": 2.68
+   },
+   "desc": "100 % Beef hauchdünn geschnitten, mit Basilikumpesto und Dill-Radieschen-Mix"
+  },
+  {
+   "id": "beef_tatar",
+   "name": "Beef Tatar",
+   "table": "Beef Tatar",
+   "section": "FRISCHES VORWEG",
+   "kind": "starter",
+   "cat": null,
+   "price": 12,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 1529.9,
+   "values": {
+    "kcal": 366.4,
+    "fat": 16.41,
+    "sat": 2.13,
+    "carbs": 36.45,
+    "sugars": 9.25,
+    "fibre": 0,
+    "protein": 20.65,
+    "salt": 3.58
+   },
+   "desc": "gewolftes Rindfleisch aus unserer Fleischerei, klassisch frisch angemacht, mit roten Zwiebeln und Kapern"
+  },
+  {
+   "id": "buesumer_nordseekrabben",
+   "name": "Büsumer Nordseekrabben",
+   "table": "Büsumer Nordseekrabben",
+   "section": "FRISCHES VORWEG",
+   "kind": "starter",
+   "cat": null,
+   "price": 12,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 1143,
+   "values": {
+    "kcal": 274.5,
+    "fat": 12.1,
+    "sat": 1.16,
+    "carbs": 29.2,
+    "sugars": 3.6,
+    "fibre": 0,
+    "protein": 14.8,
+    "salt": 2.4
+   },
+   "desc": "frisch aus der Nordsee, mit Radieschen, Dill, Zwiebeln, Gurken, Olivenöl, dazu BLOCK HOUSE Brot",
+   "shellfish": true
+  },
+  {
+   "id": "bull_soup",
+   "name": "Bull Soup",
+   "table": "Bull Soup",
+   "section": "FEINE SUPPEN",
+   "kind": "soup",
+   "cat": null,
+   "price": 6.7,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 952,
+   "values": {
+    "kcal": 227.9,
+    "fat": 16,
+    "sat": 3.96,
+    "carbs": 16.02,
+    "sugars": 2.7,
+    "fibre": 0,
+    "protein": 4.94,
+    "salt": 4
+   },
+   "desc": "Rinderbrühe mit Fleisch aus der eigenen Rinder aufzucht, Gemüseeinlage, kräftiger Geschmack, dazu BLOCK HOUSE Brot"
+  },
+  {
+   "id": "zwiebelsuppe_franzoesische_art",
+   "name": "Zwiebelsuppe französische Art",
+   "table": "Zwiebelsuppe französische Art",
+   "section": "FEINE SUPPEN",
+   "kind": "soup",
+   "cat": null,
+   "price": 8.7,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 729,
+   "values": {
+    "kcal": 174.4,
+    "fat": 11.4,
+    "sat": 7.2,
+    "carbs": 5.4,
+    "sugars": 1.8,
+    "fibre": 0,
+    "protein": 11.4,
+    "salt": 4.3
+   },
+   "desc": "klassisch mit Weißwein gekocht und Käse überbacken"
+  },
+  {
+   "id": "gulaschsuppe",
+   "name": "Gulaschsuppe",
+   "table": "Gulaschsuppe",
+   "section": "FEINE SUPPEN",
+   "kind": "soup",
+   "cat": null,
+   "price": 6.7,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 940,
+   "values": {
+    "kcal": 223.9,
+    "fat": 11,
+    "sat": 0.76,
+    "carbs": 15.9,
+    "sugars": 5.1,
+    "fibre": 0,
+    "protein": 14.7,
+    "salt": 2.8
+   },
+   "desc": "ungarisch-scharf mit frischer Paprika und viel Rindfleisch aus eigener Aufzucht, dazu BLOCK HOUSE Brot"
+  },
+  {
+   "id": "kartoffellauchsuppe",
+   "name": "Kartoffellauchsuppe",
+   "table": "Kartoffellauchsuppe",
+   "section": "FEINE SUPPEN",
+   "kind": "soup",
+   "cat": null,
+   "price": 6.7,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 942,
+   "values": {
+    "kcal": 225.9,
+    "fat": 13,
+    "sat": 3.56,
+    "carbs": 21.66,
+    "sugars": 5.3,
+    "fibre": 0,
+    "protein": 4.34,
+    "salt": 2.9
+   },
+   "desc": "cremig, mit ausgewählten Kräutern und besten Kartoffeln, dazu BLOCK HOUSE Brot"
+  },
+  {
+   "id": "garden_potato",
+   "name": "Garden Potato",
+   "table": "Garden Potato",
+   "section": "VEGETARISCHE KÜCHE",
+   "kind": "dish",
+   "cat": "veggie",
+   "price": 15,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 3141.1,
+   "values": {
+    "kcal": 747.4,
+    "fat": 39.41,
+    "sat": 12.67,
+    "carbs": 74.21,
+    "sugars": 9.02,
+    "fibre": 0,
+    "protein": 19.07,
+    "salt": 6.29
+   },
+   "desc": "unsere beliebte Baked Potato mit Sour Cream, dazu frisches Saisongemüse und Bruschetta"
+  },
+  {
+   "id": "spaghetti",
+   "name": "Spaghetti",
+   "table": "Spaghetti vegetarisch",
+   "section": "VEGETARISCHE KÜCHE",
+   "kind": "dish",
+   "cat": "veggie",
+   "price": 15,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 3075.1,
+   "values": {
+    "kcal": 739.8,
+    "fat": 52.32,
+    "sat": 16.73,
+    "carbs": 51.75,
+    "sugars": 4.62,
+    "fibre": 0,
+    "protein": 13.69,
+    "salt": 5.86
+   },
+   "desc": "feine Bandnudeln pikant mit aglio e olio, dazu frisch gebratenes Pfannengemüse und würziges Tomatenconfit"
+  },
+  {
+   "id": "spaghetti_mit_putenbruststeak",
+   "name": "Spaghetti mit Putenbruststeak",
+   "table": "Spaghetti mit Putenbruststeak",
+   "section": "VEGETARISCHE KÜCHE",
+   "kind": "dish",
+   "cat": "veggie",
+   "price": 22,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 3474.6,
+   "values": {
+    "kcal": 832.3,
+    "fat": 49.28,
+    "sat": 13.41,
+    "carbs": 45.8,
+    "sugars": 3.39,
+    "fibre": 0,
+    "protein": 48.18,
+    "salt": 5.42
+   },
+   "desc": "feine Bandnudeln pikant mit aglio e olio, dazu frisch gebratenes Pfannengemüse und würziges Tomatenconfit, dazu zwei Putenbruststeaks"
+  },
+  {
+   "id": "die_drei_klassiker",
+   "name": "Die drei Klassiker",
+   "table": "Die drei Klassiker",
+   "section": "VEGETARISCHE KÜCHE",
+   "kind": "dish",
+   "cat": "veggie",
+   "price": 15,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 3658.6,
+   "values": {
+    "kcal": 874.4,
+    "fat": 52,
+    "sat": 10.03,
+    "carbs": 75.25,
+    "sugars": 7.27,
+    "fibre": 0,
+    "protein": 23.08,
+    "salt": 5
+   },
+   "desc": "unser Salat mit feinen Pilzen aus der Butterpfanne, dazu Baked Potato und BLOCK HOUSE Brot"
+  },
+  {
+   "id": "mrs_rumpsteak",
+   "name": "MRS. RUMPSTEAK",
+   "table": "MRS. RUMPSTEAK",
+   "section": "UNSERE STEAK-MENÜS",
+   "kind": "steak",
+   "cat": "steak",
+   "price": 25,
+   "weight": 180,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 1191.6,
+   "values": {
+    "kcal": 284.4,
+    "fat": 14.4,
+    "sat": 6.3,
+    "carbs": 0,
+    "sugars": 0,
+    "fibre": 0,
+    "protein": 37.9,
+    "salt": 0.2
+   },
+   "desc": "ein erstklassiger Zuschnitt unserer eigenen Fleischerei, 180 g, aus dem jungen, herzhaften Rinderrücken"
+  },
+  {
+   "id": "mr_rumpsteak",
+   "name": "MR. RUMPSTEAK",
+   "table": "MR. RUMPSTEAK",
+   "section": "UNSERE STEAK-MENÜS",
+   "kind": "steak",
+   "cat": "steak",
+   "price": 31,
+   "weight": 230,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 1655,
+   "values": {
+    "kcal": 395,
+    "fat": 20,
+    "sat": 8.75,
+    "carbs": 0,
+    "sugars": 0,
+    "fibre": 0,
+    "protein": 52.7,
+    "salt": 0.25
+   },
+   "desc": "vom ausgewählten jungen BLOCK HOUSE Rind mit kleinem Fettrand für die Saftigkeit, 230 g, kernig und zart"
+  },
+  {
+   "id": "hereford_rib_eye",
+   "name": "HEREFORD RIB-EYE",
+   "table": "HEREFORD RIB-EYE",
+   "section": "UNSERE STEAK-MENÜS",
+   "kind": "steak",
+   "cat": "steak",
+   "price": 31,
+   "weight": 250,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 2310,
+   "values": {
+    "kcal": 555,
+    "fat": 39,
+    "sat": 20.25,
+    "carbs": 0,
+    "sugars": 0,
+    "fibre": 0,
+    "protein": 50,
+    "salt": 0.25
+   },
+   "desc": "aus dem Zwischenrippenstück, 250 g, gut marmoriert mit kleinem Fettauge, saftig und zart"
+  },
+  {
+   "id": "rib_eye_mastercut_12_oz",
+   "name": "RIB-EYE MASTERCUT, 12 oz.",
+   "table": "RIB-EYE MASTERCUT, 12 oz.",
+   "section": "UNSERE STEAK-MENÜS",
+   "kind": "steak",
+   "cat": "steak",
+   "price": 37,
+   "weight": 330,
+   "garnish": "frisch geriebenem Meerrettich",
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 3049.2,
+   "values": {
+    "kcal": 732.6,
+    "fat": 51.5,
+    "sat": 26.7,
+    "carbs": 0,
+    "sugars": 0,
+    "fibre": 0,
+    "protein": 66,
+    "salt": 0.3
+   },
+   "desc": "zart gereifte Hochrippe, 330 g, der Stolz unserer Fleischer, vom Lavastein-Grill, mit frisch geriebenem Meerrettich"
+  },
+  {
+   "id": "filet_mignon",
+   "name": "FILET MIGNON",
+   "table": "FILET MIGNON",
+   "section": "UNSERE STEAK-MENÜS",
+   "kind": "steak",
+   "cat": "steak",
+   "price": 31.5,
+   "weight": 160,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 940.4,
+   "values": {
+    "kcal": 224,
+    "fat": 9.6,
+    "sat": 4.8,
+    "carbs": 0,
+    "sugars": 0,
+    "fibre": 0,
+    "protein": 36.6,
+    "salt": 0.16
+   },
+   "desc": "160 g aus dem zartesten Teilstück vom jungen Rind, gewürzt mit dem beliebten BLOCK HOUSE Steak Pfeffer"
+  },
+  {
+   "id": "american_tenderloin",
+   "name": "AMERICAN TENDERLOIN",
+   "table": "AMERICAN TENDERLOIN",
+   "section": "UNSERE STEAK-MENÜS",
+   "kind": "steak",
+   "cat": "steak",
+   "price": 40,
+   "weight": 220,
+   "garnish": "Kräuterbutter",
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 1352.4,
+   "values": {
+    "kcal": 322,
+    "fat": 13.8,
+    "sat": 6.9,
+    "carbs": 0,
+    "sugars": 0,
+    "fibre": 0,
+    "protein": 48.3,
+    "salt": 0.2
+   },
+   "desc": "das beste Stück des Filets, 220 g, hoch und dick geschnitten, außen kross und innen zartrosa, mit Kräuterbutter"
+  },
+  {
+   "id": "t_bone_steak_1_1_lb",
+   "name": "T-BONE STEAK, 1.1 lb",
+   "table": "T-BONE STEAK, 1.1 lb",
+   "section": "UNSERE STEAK-MENÜS",
+   "kind": "steak",
+   "cat": "steak",
+   "price": 48,
+   "weight": 500,
+   "garnish": "Kräuterbutter",
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 2184,
+   "values": {
+    "kcal": 520,
+    "fat": 17.6,
+    "sat": 7.6,
+    "carbs": 0,
+    "sugars": 0,
+    "fibre": 0,
+    "protein": 89.6,
+    "salt": 0.4
+   },
+   "desc": "zartes Filet und saftiges Roastbeef am T-Knochen, 500 g, mit knusprigem Fettrand und unserer Kräuterbutter"
+  },
+  {
+   "id": "putenbrust",
+   "name": "Putenbrust",
+   "table": "Putenbrust",
+   "section": "KLASSISCHE KÜCHE",
+   "kind": "dish",
+   "cat": "klassisch",
+   "price": 18,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 3146.75,
+   "values": {
+    "kcal": 746.1,
+    "fat": 27.62,
+    "sat": 8.18,
+    "carbs": 66.73,
+    "sugars": 3.62,
+    "fibre": 0,
+    "protein": 52.26,
+    "salt": 2.44
+   },
+   "desc": "zwei Steaks vom zarten Puter, saftig gegrillt, dazu Baked Potato mit Sour Cream, unsere Kräuterbutter und BLOCK HOUSE Brot"
+  },
+  {
+   "id": "salat_american",
+   "name": "Salat American",
+   "table": "Salat American",
+   "section": "KLASSISCHE KÜCHE",
+   "kind": "dish",
+   "cat": "klassisch",
+   "price": 15,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 2455.02,
+   "values": {
+    "kcal": 589.09,
+    "fat": 34.45,
+    "sat": 2.24,
+    "carbs": 22.57,
+    "sugars": 11.21,
+    "fibre": 0,
+    "protein": 43.08,
+    "salt": 2.8
+   },
+   "desc": "mit zwei Putenbruststeaks auf knackigen Blatt- und Eisbergsalaten und American Dressing oder Italian Dressing"
+  },
+  {
+   "id": "filet_medaillons",
+   "name": "Filet-Medaillons",
+   "table": "Filet-Medaillons vom zarten Rind",
+   "section": "KLASSISCHE KÜCHE",
+   "kind": "dish",
+   "cat": "klassisch",
+   "price": 26,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 3178.7,
+   "values": {
+    "kcal": 764,
+    "fat": 47.18,
+    "sat": 28.98,
+    "carbs": 36.9,
+    "sugars": 13.31,
+    "fibre": 0,
+    "protein": 41.07,
+    "salt": 5.73
+   },
+   "desc": "vom zarten Rind mit frischem Gemüse der Saison, dazu Kartoffel-Gratin und unsere Pfefferrahm-Sauce"
+  },
+  {
+   "id": "spaghetti_bolognese",
+   "name": "Spaghetti Bolognese",
+   "table": "Spaghetti Bolognese",
+   "section": "KLASSISCHE KÜCHE",
+   "kind": "dish",
+   "cat": "klassisch",
+   "price": 15,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 2358,
+   "values": {
+    "kcal": 560,
+    "fat": 22.4,
+    "sat": 5.2,
+    "carbs": 62,
+    "sugars": 9.4,
+    "fibre": 0,
+    "protein": 24.2,
+    "salt": 3.26
+   },
+   "desc": "feine Bandnudeln mit klassischer Bolognese aus feinem Rindfleisch, Tomaten und frischen Kräutern"
+  },
+  {
+   "id": "norwegischer_fjordlachs",
+   "name": "Norwegischer Fjordlachs",
+   "table": "Norwegischer Fjordlachs",
+   "section": "KLASSISCHE KÜCHE",
+   "kind": "dish",
+   "cat": "klassisch",
+   "price": 26,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 4590.8,
+   "values": {
+    "kcal": 1106.1,
+    "fat": 92.24,
+    "sat": 34.67,
+    "carbs": 22.26,
+    "sugars": 6.38,
+    "fibre": 0,
+    "protein": 41.59,
+    "salt": 4.43
+   },
+   "desc": "frisch gebratenes Lachsfilet auf einer feinen Buttersauce, dazu Kartoffel-Gratin und würziger Blattspinat"
+  },
+  {
+   "id": "huftsteak",
+   "name": "Huftsteak",
+   "table": "Huftsteak",
+   "section": "KLASSISCHE KÜCHE",
+   "kind": "dish",
+   "cat": "klassisch",
+   "price": 19,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 3756.8,
+   "values": {
+    "kcal": 988.9,
+    "fat": 37.3,
+    "sat": 4.46,
+    "carbs": 77.72,
+    "sugars": 6.33,
+    "fibre": 0,
+    "protein": 58.13,
+    "salt": 2.59
+   },
+   "desc": "160 g aus dem Herzstück der Rinderhüfte, mit Coleslaw Garnitur, dazu Pommes frites und ofenfrisches BLOCK HOUSE Brot",
+   "blocked": true,
+   "blockReason": "988,9 kcal passen weder zu den eigenen 3.756,8 kJ (= 897,9 kcal) noch zu 4·KH + 4·E + 9·F = 879,1 kcal — vermutlich Zahlendreher (898,9)"
+  },
+  {
+   "id": "lammruecken_vom_grill",
+   "name": "Lammrücken vom Grill",
+   "table": "Lammrücken vom Grill",
+   "section": "KLASSISCHE KÜCHE",
+   "kind": "dish",
+   "cat": "klassisch",
+   "price": 26,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 2553,
+   "values": {
+    "kcal": 612.5,
+    "fat": 39.97,
+    "sat": 22.71,
+    "carbs": 20.13,
+    "sugars": 4.62,
+    "fibre": 0,
+    "protein": 41.36,
+    "salt": 3.26
+   },
+   "desc": "180 g zartes Lamm gegrillt, mit gratinierten Kartoffeln, feinwürzigem Blattspinat und Kräuterbutter"
+  },
+  {
+   "id": "classic_block_burger",
+   "name": "Classic Block Burger",
+   "table": "Classic Block Burger",
+   "section": "AMERICAN BISTRO",
+   "kind": "dish",
+   "cat": "bistro",
+   "price": 18,
+   "weight": null,
+   "garnish": null,
+   "variant": "mit gebratenem Pfannengemüse",
+   "basis": "Portion",
+   "kJ": 3916.3,
+   "values": {
+    "kcal": 937.55,
+    "fat": 74.59,
+    "sat": 28.74,
+    "carbs": 24.47,
+    "sugars": 5.58,
+    "fibre": 0,
+    "protein": 41.68,
+    "salt": 4.83
+   },
+   "desc": "unser Block Burger, 200 g Beef aus unserer eigenen Mecklenburg-Vorpommern Aufzucht mit ofenfrischem BLOCK HOUSE Brot, mit gebratenem Pfannengemüse"
+  },
+  {
+   "id": "new_york_cheese_burger",
+   "name": "New York Cheese Burger",
+   "table": "New York Cheese Burger",
+   "section": "AMERICAN BISTRO",
+   "kind": "dish",
+   "cat": "bistro",
+   "price": 19,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 4501.4,
+   "values": {
+    "kcal": 1178,
+    "fat": 61.84,
+    "sat": 7.3,
+    "carbs": 83.4,
+    "sugars": 8.73,
+    "fibre": 0,
+    "protein": 40.73,
+    "salt": 3.69
+   },
+   "desc": "unser Block Burger 200 g, auf ofenfrischem BLOCK HOUSE Brot mit Käse überbacken, dazu Pommes frites und Coleslaw Garnitur",
+   "blocked": true,
+   "blockReason": "1.178 kcal passen weder zu den eigenen 4.501,4 kJ (= 1.075,9 kcal) noch zu 4·KH + 4·E + 9·F = 1.053,1 kcal"
+  },
+  {
+   "id": "barbecue_steak_teller",
+   "name": "Barbecue Steak Teller",
+   "table": "Barbecue Steak Teller",
+   "section": "AMERICAN BISTRO",
+   "kind": "dish",
+   "cat": "bistro",
+   "price": 18,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 3893,
+   "values": {
+    "kcal": 1024.2,
+    "fat": 41.12,
+    "sat": 5.58,
+    "carbs": 83.36,
+    "sugars": 10.41,
+    "fibre": 0,
+    "protein": 52.75,
+    "salt": 3.8
+   },
+   "desc": "kleine Rinderhuftmedaillons mit BBQ-Steaksauce, dazu Pommes frites",
+   "blocked": true,
+   "blockReason": "1.024,2 kcal passen weder zu den eigenen 3.893 kJ (= 930,4 kcal) noch zu 4·KH + 4·E + 9·F = 914,5 kcal"
+  },
+  {
+   "id": "fitness_pfanne",
+   "name": "Fitness-Pfanne",
+   "table": "Fitness-Pfanne",
+   "section": "AMERICAN BISTRO",
+   "kind": "dish",
+   "cat": "bistro",
+   "price": 18,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 3018.9,
+   "values": {
+    "kcal": 723.75,
+    "fat": 42.92,
+    "sat": 21.03,
+    "carbs": 31.56,
+    "sugars": 9.8,
+    "fibre": 0,
+    "protein": 48.69,
+    "salt": 7.97
+   },
+   "desc": "unser knackiges Gemüse aus der Pfanne mit saftigen Rindfleischstreifen und Pfefferrahm-Sauce"
+  },
+  {
+   "id": "block_house_brot",
+   "name": "BLOCK HOUSE Brot",
+   "table": "BLOCK HOUSE Brot",
+   "section": "ZUM DAZUBESTELLEN",
+   "kind": "side",
+   "cat": null,
+   "price": 1,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 474,
+   "values": {
+    "kcal": 113.9,
+    "fat": 7.8,
+    "sat": 0.56,
+    "carbs": 9.06,
+    "sugars": 0.9,
+    "fibre": 0,
+    "protein": 1.54,
+    "salt": 0.6
+   },
+   "desc": null
+  },
+  {
+   "id": "gartengemuese",
+   "name": "Gartengemüse",
+   "table": "Gartengemüse",
+   "section": "ZUM DAZUBESTELLEN",
+   "kind": "side",
+   "cat": null,
+   "price": 4.7,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 595.5,
+   "values": {
+    "kcal": 154.5,
+    "fat": 13.05,
+    "sat": 8.7,
+    "carbs": 7.2,
+    "sugars": 2.85,
+    "fibre": 0,
+    "protein": 2.25,
+    "salt": 2.4
+   },
+   "desc": null
+  },
+  {
+   "id": "baked_potato_mit_sour_cream",
+   "name": "Baked Potato mit Sour Cream",
+   "table": "Baked Potato mit Sour Cream",
+   "section": "ZUM DAZUBESTELLEN",
+   "kind": "side",
+   "cat": null,
+   "price": 4.7,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 1562,
+   "values": {
+    "kcal": 367.1,
+    "fat": 8.14,
+    "sat": 0.64,
+    "carbs": 57.38,
+    "sugars": 2.48,
+    "fibre": 0,
+    "protein": 13.74,
+    "salt": 1.04
+   },
+   "desc": null
+  },
+  {
+   "id": "blattspinat_brasserie",
+   "name": "Blattspinat „Brasserie“",
+   "table": "Blattspinat „Brasserie“",
+   "section": "ZUM DAZUBESTELLEN",
+   "kind": "side",
+   "cat": null,
+   "price": 4.7,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 567,
+   "values": {
+    "kcal": 136.5,
+    "fat": 12,
+    "sat": 5.85,
+    "carbs": 3.3,
+    "sugars": 1.5,
+    "fibre": 0,
+    "protein": 3.45,
+    "salt": 1.65
+   },
+   "desc": null
+  },
+  {
+   "id": "kartoffel_gratin",
+   "name": "Kartoffel-Gratin",
+   "table": "Kartoffel-Gratin",
+   "section": "ZUM DAZUBESTELLEN",
+   "kind": "side",
+   "cat": null,
+   "price": 4.7,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 766,
+   "values": {
+    "kcal": 184,
+    "fat": 10.24,
+    "sat": 6.72,
+    "carbs": 16.32,
+    "sugars": 2.88,
+    "fibre": 0,
+    "protein": 5.12,
+    "salt": 1.28
+   },
+   "desc": null
+  },
+  {
+   "id": "pommes_frites",
+   "name": "Pommes frites",
+   "table": "Pommes frites",
+   "section": "ZUM DAZUBESTELLEN",
+   "kind": "side",
+   "cat": null,
+   "price": 4.5,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 982,
+   "values": {
+    "kcal": 233,
+    "fat": 8.64,
+    "sat": 0.96,
+    "carbs": 33.6,
+    "sugars": 0.16,
+    "fibre": 0,
+    "protein": 3.84,
+    "salt": 0.48
+   },
+   "desc": null
+  },
+  {
+   "id": "knackiges_pfannengemuese",
+   "name": "Knackiges Pfannengemüse",
+   "table": "Knackiges Pfannengemüse",
+   "section": "ZUM DAZUBESTELLEN",
+   "kind": "side",
+   "cat": null,
+   "price": 4.7,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 689,
+   "values": {
+    "kcal": 167,
+    "fat": 10.08,
+    "sat": 6.63,
+    "carbs": 11.89,
+    "sugars": 2.46,
+    "fibre": 0,
+    "protein": 4.61,
+    "salt": 1.49
+   },
+   "desc": null
+  },
+  {
+   "id": "pfefferrahm_sauce",
+   "name": "Pfefferrahm-Sauce",
+   "table": "Pfefferrahm-Sauce",
+   "section": "ZUM DAZUBESTELLEN",
+   "kind": "sauce",
+   "cat": null,
+   "price": 2,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 344,
+   "values": {
+    "kcal": 81.6,
+    "fat": 3.92,
+    "sat": 2.56,
+    "carbs": 9.36,
+    "sugars": 5.2,
+    "fibre": 0,
+    "protein": 1.04,
+    "salt": 1.98
+   },
+   "desc": null
+  },
+  {
+   "id": "coleslaw",
+   "name": "Coleslaw",
+   "table": "Coleslaw",
+   "section": "ZUM DAZUBESTELLEN",
+   "kind": "side",
+   "cat": null,
+   "price": 4,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 1332,
+   "values": {
+    "kcal": 315.9,
+    "fat": 31.9,
+    "sat": 2.37,
+    "carbs": 9.75,
+    "sugars": 6.48,
+    "fibre": 0,
+    "protein": 1.34,
+    "salt": 0.73
+   },
+   "desc": null
+  },
+  {
+   "id": "bbq_steaksauce_mit_mango",
+   "name": "BBQ-Steaksauce mit Mango",
+   "table": "BBQ-Steaksauce mit Mango",
+   "section": "ZUM DAZUBESTELLEN",
+   "kind": "sauce",
+   "cat": null,
+   "price": 1,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 769,
+   "values": {
+    "kcal": 182,
+    "fat": 4.4,
+    "sat": 0.3,
+    "carbs": 32.7,
+    "sugars": 27.9,
+    "fibre": 0,
+    "protein": 1.6,
+    "salt": 1.97
+   },
+   "desc": null
+  },
+  {
+   "id": "steak_knoblauchbutter",
+   "name": "Steak-Knoblauchbutter",
+   "table": "Steak-Knoblauchbutter",
+   "section": "ZUM DAZUBESTELLEN",
+   "kind": "sauce",
+   "cat": null,
+   "price": 1,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 2581,
+   "values": {
+    "kcal": 627,
+    "fat": 68.3,
+    "sat": 45.8,
+    "carbs": 1.9,
+    "sugars": 1.4,
+    "fibre": 0,
+    "protein": 1,
+    "salt": 2.72
+   },
+   "desc": null,
+   "blocked": true,
+   "blockReason": "627 kcal und 68,3 g Fett „je Portion“ wären rund 87 g Butter für 1,00 € — unplausibel als Portion, die Zahlen passen eher zu 100 g"
+  },
+  {
+   "id": "frisch_gebratene_pilzvariation",
+   "name": "Frisch gebratene Pilzvariation",
+   "table": "Frisch gebratene Pilzvariation",
+   "section": "ZUM DAZUBESTELLEN",
+   "kind": "side",
+   "cat": null,
+   "price": 4.7,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 1714.1,
+   "values": {
+    "kcal": 413.95,
+    "fat": 37.69,
+    "sat": 25.49,
+    "carbs": 8.7,
+    "sugars": 6.06,
+    "fibre": 0,
+    "protein": 5.79,
+    "salt": 3.9
+   },
+   "desc": null
+  },
+  {
+   "id": "sour_cream",
+   "name": "Sour Cream",
+   "table": "Sour Cream",
+   "section": "ZUM DAZUBESTELLEN",
+   "kind": "sauce",
+   "cat": null,
+   "price": 1,
+   "weight": null,
+   "garnish": null,
+   "variant": null,
+   "basis": "Portion",
+   "kJ": 467.2,
+   "values": {
+    "kcal": 112,
+    "fat": 7.84,
+    "sat": 0.64,
+    "carbs": 3.68,
+    "sugars": 2.48,
+    "fibre": 0,
+    "protein": 6.24,
+    "salt": 1.04
+   },
+   "desc": null
+  }
+ ],
+ "notOnMenu": [
+  {
+   "name": "Toni Tomato",
+   "section": "KINDERKARTE",
+   "basis": "Portion",
+   "kJ": 1816,
+   "values": {
+    "kcal": 430,
+    "fat": 10.04,
+    "sat": 0.8,
+    "carbs": 70.24,
+    "sugars": 8.36,
+    "fibre": 0,
+    "protein": 13.73,
+    "salt": 1.02
+   },
+   "reason": "Kinderkarte — steht nicht auf der Speisekarte (Stand 08/26), keine Preise"
+  },
+  {
+   "name": "Puty the Kid",
+   "section": "KINDERKARTE",
+   "basis": "Portion",
+   "kJ": 2200,
+   "values": {
+    "kcal": 522.9,
+    "fat": 18.44,
+    "sat": 1.52,
+    "carbs": 42.66,
+    "sugars": 1.06,
+    "fibre": 0,
+    "protein": 42.18,
+    "salt": 1.45
+   },
+   "reason": "Kinderkarte — steht nicht auf der Speisekarte (Stand 08/26), keine Preise"
+  },
+  {
+   "name": "Magic B.U.R.G.E.R.",
+   "section": "KINDERKARTE",
+   "basis": "Portion",
+   "kJ": 2744.7,
+   "values": {
+    "kcal": 656.9,
+    "fat": 39.94,
+    "sat": 13.02,
+    "carbs": 42.66,
+    "sugars": 1.06,
+    "fibre": 0,
+    "protein": 29.51,
+    "salt": 1.58
+   },
+   "reason": "Kinderkarte — steht nicht auf der Speisekarte (Stand 08/26), keine Preise"
+  },
+  {
+   "name": "Käpt‘n Sigi",
+   "section": "KINDERKARTE",
+   "basis": "Portion",
+   "kJ": 3036.8,
+   "values": {
+    "kcal": 719.8,
+    "fat": 26.98,
+    "sat": 2.52,
+    "carbs": 84.92,
+    "sugars": 5.78,
+    "fibre": 0,
+    "protein": 30.64,
+    "salt": 2.83
+   },
+   "reason": "Kinderkarte — steht nicht auf der Speisekarte (Stand 08/26), keine Preise"
+  },
+  {
+   "name": "Western Teller",
+   "section": "KINDERKARTE",
+   "basis": "Portion",
+   "kJ": 2064.4,
+   "values": {
+    "kcal": 492.1,
+    "fat": 21.48,
+    "sat": 3.8,
+    "carbs": 42.6,
+    "sugars": 1.06,
+    "fibre": 0,
+    "protein": 30.1,
+    "salt": 1.2
+   },
+   "reason": "Kinderkarte — steht nicht auf der Speisekarte (Stand 08/26), keine Preise"
+  },
+  {
+   "name": "Pommes Fritz",
+   "section": "KINDERKARTE",
+   "basis": "Portion",
+   "kJ": 982,
+   "values": {
+    "kcal": 233,
+    "fat": 8.64,
+    "sat": 0.96,
+    "carbs": 33.6,
+    "sugars": 0.16,
+    "fibre": 0,
+    "protein": 3.84,
+    "salt": 0.48
+   },
+   "reason": "Kinderkarte — steht nicht auf der Speisekarte (Stand 08/26), keine Preise"
+  },
+  {
+   "name": "Chocolate Lava Cake",
+   "section": "DESSERT",
+   "basis": "Portion",
+   "kJ": 2538,
+   "values": {
+    "kcal": 609,
+    "fat": 40.7,
+    "sat": 30,
+    "carbs": 52.7,
+    "sugars": 37.7,
+    "fibre": 0,
+    "protein": 6.39,
+    "salt": 0.02
+   },
+   "reason": "Desserts — die Speisekarte (Stand 08/26) hat keine Dessertseite, keine Preise; Eissorten nur je 100 ml ohne Portionsgröße"
+  },
+  {
+   "name": "Vanilleeis",
+   "section": "DESSERT",
+   "basis": "100 ml",
+   "kJ": 510,
+   "values": {
+    "kcal": 121,
+    "fat": 4,
+    "sat": 3,
+    "carbs": 19,
+    "sugars": 16,
+    "fibre": 0,
+    "protein": 2.4,
+    "salt": 0.12
+   },
+   "reason": "Desserts — die Speisekarte (Stand 08/26) hat keine Dessertseite, keine Preise; Eissorten nur je 100 ml ohne Portionsgröße"
+  },
+  {
+   "name": "Sahne",
+   "section": "DESSERT",
+   "basis": "Portion",
+   "kJ": 918,
+   "values": {
+    "kcal": 223,
+    "fat": 23.1,
+    "sat": 15.2,
+    "carbs": 2.18,
+    "sugars": 2.18,
+    "fibre": 0,
+    "protein": 1.59,
+    "salt": 0.05
+   },
+   "reason": "Desserts — die Speisekarte (Stand 08/26) hat keine Dessertseite, keine Preise; Eissorten nur je 100 ml ohne Portionsgröße"
+  },
+  {
+   "name": "Eis und Heiß",
+   "section": "DESSERT",
+   "basis": "Portion",
+   "kJ": 1802,
+   "values": {
+    "kcal": 299,
+    "fat": 15.8,
+    "sat": 13,
+    "carbs": 33.6,
+    "sugars": 29.3,
+    "fibre": 0,
+    "protein": 3.5,
+    "salt": 0.18
+   },
+   "reason": "Desserts — die Speisekarte (Stand 08/26) hat keine Dessertseite, keine Preise; Eissorten nur je 100 ml ohne Portionsgröße"
+  },
+  {
+   "name": "Walnusseis Caramel",
+   "section": "DESSERT",
+   "basis": "100 ml",
+   "kJ": 670,
+   "values": {
+    "kcal": 160,
+    "fat": 6.8,
+    "sat": 3.6,
+    "carbs": 22,
+    "sugars": 19,
+    "fibre": 0,
+    "protein": 2.8,
+    "salt": 0.15
+   },
+   "reason": "Desserts — die Speisekarte (Stand 08/26) hat keine Dessertseite, keine Preise; Eissorten nur je 100 ml ohne Portionsgröße"
+  },
+  {
+   "name": "Eis und Schoko",
+   "section": "DESSERT",
+   "basis": "Portion",
+   "kJ": 2599,
+   "values": {
+    "kcal": 622,
+    "fat": 44.5,
+    "sat": 42.3,
+    "carbs": 47.2,
+    "sugars": 41.4,
+    "fibre": 0,
+    "protein": 6.3,
+    "salt": 0.2
+   },
+   "reason": "Desserts — die Speisekarte (Stand 08/26) hat keine Dessertseite, keine Preise; Eissorten nur je 100 ml ohne Portionsgröße"
+  },
+  {
+   "name": "Schoko Vic",
+   "section": "DESSERT",
+   "basis": "100 ml",
+   "kJ": 533,
+   "values": {
+    "kcal": 127,
+    "fat": 4,
+    "sat": 2.3,
+    "carbs": 21,
+    "sugars": 18,
+    "fibre": 0,
+    "protein": 1.5,
+    "salt": 0.01
+   },
+   "reason": "Desserts — die Speisekarte (Stand 08/26) hat keine Dessertseite, keine Preise; Eissorten nur je 100 ml ohne Portionsgröße"
+  },
+  {
+   "name": "Crème Caramel",
+   "section": "DESSERT",
+   "basis": "Portion",
+   "kJ": 1273,
+   "values": {
+    "kcal": 303,
+    "fat": 13,
+    "sat": 6.7,
+    "carbs": 44,
+    "sugars": 44,
+    "fibre": 0,
+    "protein": 2.6,
+    "salt": 0.07
+   },
+   "reason": "Desserts — die Speisekarte (Stand 08/26) hat keine Dessertseite, keine Preise; Eissorten nur je 100 ml ohne Portionsgröße"
+  },
+  {
+   "name": "Erdbeereis",
+   "section": "DESSERT",
+   "basis": "100 ml",
+   "kJ": 327,
+   "values": {
+    "kcal": 77,
+    "fat": 0.3,
+    "sat": 0.1,
+    "carbs": 18,
+    "sugars": 15,
+    "fibre": 0,
+    "protein": 0.3,
+    "salt": 0.04
+   },
+   "reason": "Desserts — die Speisekarte (Stand 08/26) hat keine Dessertseite, keine Preise; Eissorten nur je 100 ml ohne Portionsgröße"
+  },
+  {
+   "name": "Apfelstrudel",
+   "section": "DESSERT",
+   "basis": "Portion",
+   "kJ": 1457,
+   "values": {
+    "kcal": 343,
+    "fat": 11,
+    "sat": 4.48,
+    "carbs": 55,
+    "sugars": 38.03,
+    "fibre": 0,
+    "protein": 4.92,
+    "salt": 0.36
+   },
+   "reason": "Desserts — die Speisekarte (Stand 08/26) hat keine Dessertseite, keine Preise; Eissorten nur je 100 ml ohne Portionsgröße"
+  }
+ ],
+ "_meta": {
+  "source": "Block House Nährwerttabelle (PDF vom User, 9 Seiten, Kennung 6202/80; Werte je Portion, bei vier Eissorten je 100 ml) + Block House Speisekarte (PDF vom User, Stand 08/26, Restaurant; Preise in €)",
+  "asOf": "2026-11-29",
+  "menuEdition": "08/26",
+  "tableNotes": [
+   {
+    "section": "UNSERE STEAK-MENÜS",
+    "text": "Die Nährwertangaben der folgenden Steak-Menüs gelten nur für das jeweilige Steak OHNE die Beilagen."
+   },
+   {
+    "section": "UNSERE STEAK-MENÜS",
+    "text": "Für die Angaben zu den Beilagen schauen Sie bitte unter „Zum Dazubestellen“."
+   }
+  ],
+  "labelQuirks": [
+   "BLOCK HOUSE Brot (fat): Beschriftung „Fett [g]1“ — der Wert steht getrennt davon; gelesen 7,80 g Fett (kcal und kJ passen genau dazu: 113,9 kcal = 4·9,06 + 4·1,54 + 9·7,8 ≈ 112,6), die „1“ hängt am Label (Fußnote)"
+  ],
+  "menuNotes": {
+   "steakMenu": "Unsere Steak-Menüs enthalten einen frischen Salat vorweg, Baked Potato mit Sour Cream und BLOCK HOUSE Brot.",
+   "starterSwap": "Bei einem Vorgericht, anstelle des Salats zum Steakmenü, verrechnen wir 3,00.",
+   "saladInMenu": "Der Preis ist im Steakmenü enthalten.",
+   "saladOnRequest": "Auf Wunsch servieren wir Ihnen unseren frischen Salat vorweg. + 3,00",
+   "rawWeights": "Sämtliche Fleischgewichte sind Gewichtsangaben vor dem Grillen.",
+   "burgerChoice": "• mit gebratenem Pfannengemüse • oder Baked Potato 18,00",
+   "edition": "www.block-house.de 08/26"
+  },
+  "rules": [
+   "Steak-Menü = Steak (Werte laut Tabelle OHNE Beilagen) + frischer Salat vorweg (BLOCK HOUSE Salat, Dressing nach Wahl) + Baked Potato mit Sour Cream + BLOCK HOUSE Brot, alles im Menüpreis",
+   "Vorgericht statt Salat zum Steak-Menü: +3,00 € (Karte)",
+   "Klassische Küche: auf Wunsch Salat vorweg +3,00 € (Karte, Hinweis im Abschnitt Klassische Küche)",
+   "Alle anderen Gerichte: Werte laut Tabelle für das Gericht, wie es auf der Karte steht (inkl. seiner Beilagen)",
+   "Zum Dazubestellen: Beilagen und Saucen mit eigenem Preis",
+   "Fleischgewichte vor dem Grillen (Karte)"
+  ],
+  "notDeclared": [
+   "fibre"
+  ],
+  "assumptions": [
+   "Classic Block Burger: die Tabelle hat einen Wert für zwei Varianten (Pfannengemüse oder Baked Potato); 24,47 g KH passen nur zur Pfannengemüse-Variante (Brot 9,06 + Pfannengemüse 11,89) → nur diese im Tracker",
+   "Salat American: „American Dressing oder Italian Dressing“ — die Tabelle nennt einen Wert, ohne zu sagen, mit welchem Dressing",
+   "Suppen „dazu BLOCK HOUSE Brot“ (Bull Soup, Gulaschsuppe, Kartoffellauchsuppe): ob der Tabellenwert das Brot enthält, sagt die Tabelle nicht — es zählt der Wert des Gerichts",
+   "AMERICAN TENDERLOIN und T-BONE STEAK kommen mit Kräuterbutter, der MASTERCUT mit Meerrettich: die Steak-Werte gelten ohne Beilagen, für die Kräuterbutter gibt es keinen eigenen Wert → nicht gezählt, im Order Guide genannt",
+   "Vorgericht statt Salat (+3,00 €): alle Gerichte aus „Frisches Vorweg“ außer dem Salat selbst (Caesar Salad, Tomaten-Bruschetta, Tomaten und Burrata, Carpaccio vom Rind, Beef Tatar); die Suppen gelten nicht als Vorgericht",
+   "Im Steak-Menü darf der Optimizer Baked Potato und Brot weglassen (nicht essen), der Order Guide sagt es; ein zusätzliches Brot oder eine zweite Baked Potato schlägt er dort nicht vor",
+   "American Bistro und Vegetarische Küche: der BLOCK HOUSE Salat (ohne/mit Dressing) à la carte zum Kartenpreis 5,90 € — die Karte nennt nur für das Steak-Menü „im Preis enthalten“ und für die Klassische Küche „auf Wunsch + 3,00“",
+   "T-BONE STEAK „Auch zum Teilen für zwei + 11,60“ nicht im Tracker (Portion für zwei, die Tabelle hat dafür keinen eigenen Wert); „Auch zum Teilen“ beim Beef Tatar ist nur ein Hinweis ohne Preis",
+   "„Build my order“ (Baukasten, User 29.11.2026): Zum Dazubestellen je Position bis 3× (im Restaurant gibt es keine Plattform-Grenze); im Steak-Menü dort zusätzlich die Vorgerichte zum vollen Preis (neben dem Salat), aber kein zweites Brot und keine zweite Baked Potato",
+   "Preise der Speisekarte (Stand 08/26) — im einzelnen Restaurant können sie abweichen"
+  ],
+  "blocked": [
+   {
+    "name": "Huftsteak",
+    "reason": "988,9 kcal passen weder zu den eigenen 3.756,8 kJ (= 897,9 kcal) noch zu 4·KH + 4·E + 9·F = 879,1 kcal — vermutlich Zahlendreher (898,9)"
+   },
+   {
+    "name": "New York Cheese Burger",
+    "reason": "1.178 kcal passen weder zu den eigenen 4.501,4 kJ (= 1.075,9 kcal) noch zu 4·KH + 4·E + 9·F = 1.053,1 kcal"
+   },
+   {
+    "name": "Barbecue Steak Teller",
+    "reason": "1.024,2 kcal passen weder zu den eigenen 3.893 kJ (= 930,4 kcal) noch zu 4·KH + 4·E + 9·F = 914,5 kcal"
+   },
+   {
+    "name": "Steak-Knoblauchbutter",
+    "reason": "627 kcal und 68,3 g Fett „je Portion“ wären rund 87 g Butter für 1,00 € — unplausibel als Portion, die Zahlen passen eher zu 100 g"
+   }
+  ],
+  "anomalies": [
+   {
+    "name": "Huftsteak",
+    "issues": [
+     "kcal 988.9 ≠ 4·C+4·P+9·F = 879",
+     "kcal 988.9 ≠ kJ 3756.8 / 4,184 = 897.9"
+    ],
+    "note": "988,9 kcal passen weder zu den eigenen 3.756,8 kJ (= 897,9 kcal) noch zu 4·KH + 4·E + 9·F = 879,1 kcal — vermutlich Zahlendreher (898,9)"
+   },
+   {
+    "name": "New York Cheese Burger",
+    "issues": [
+     "kcal 1178 ≠ 4·C+4·P+9·F = 1053",
+     "kcal 1178 ≠ kJ 4501.4 / 4,184 = 1075.9"
+    ],
+    "note": "1.178 kcal passen weder zu den eigenen 4.501,4 kJ (= 1.075,9 kcal) noch zu 4·KH + 4·E + 9·F = 1.053,1 kcal"
+   },
+   {
+    "name": "Barbecue Steak Teller",
+    "issues": [
+     "kcal 1024.2 ≠ 4·C+4·P+9·F = 915",
+     "kcal 1024.2 ≠ kJ 3893 / 4,184 = 930.4"
+    ],
+    "note": "1.024,2 kcal passen weder zu den eigenen 3.893 kJ (= 930,4 kcal) noch zu 4·KH + 4·E + 9·F = 914,5 kcal"
+   },
+   {
+    "name": "Gartengemüse",
+    "issues": [
+     "kcal 154.5 ≠ kJ 595.5 / 4,184 = 142.3"
+    ],
+    "note": "154,5 kcal passen zu den Makros (4·7,2 + 4·2,25 + 9·13,05 = 155,3), nicht zu den eigenen 595,5 kJ (= 142,3 kcal) — im Tracker mit den kcal der Tabelle (stimmig zu den Makros)"
+   },
+   {
+    "name": "Eis und Heiß",
+    "issues": [
+     "kcal 299 ≠ kJ 1802 / 4,184 = 430.7"
+    ],
+    "note": "299 kcal passen zu den Makros (290,6), nicht zu den eigenen 1.802 kJ (= 430,7 kcal); Dessert, nicht auf der Speisekarte"
+   }
+  ],
+  "notOnMenu": [
+   "Kinderkarte — steht nicht auf der Speisekarte (Stand 08/26), keine Preise",
+   "Desserts — die Speisekarte (Stand 08/26) hat keine Dessertseite, keine Preise; Eissorten nur je 100 ml ohne Portionsgröße"
+  ],
+  "shellfish": [
+   "Büsumer Nordseekrabben"
+  ],
+  "dislikes": []
+ }
+}

@@ -14,7 +14,7 @@ global.document = { getElementById: () => null };
 const lsStore = new Map();
 global.localStorage = { getItem: k => (lsStore.has(k) ? lsStore.get(k) : null), setItem: (k, v) => lsStore.set(k, String(v)), removeItem: k => lsStore.delete(k) };
 
-(0, eval)(SCRIPT + "\n;globalThis.__t = { LS_PREFIX, LS, lsGet, lsSet, COMPLEAT, DEANDAVID, KEYS, sumN, score, scoreVec, sortResults, parseMacroScreenshot, SHELLFISH_RE, SHELLFISH_NAMES, SHELLFISH_SAFE, isShellfish, comboLabel, acOrderSteps, resultKey, alaCarteCombos, bowlCombos, bowlShareL, bowlShareLB, bowlKcalShareMin, BOWL_MAX_WORK, BOWL_MAX_MS, bowlOverLB, bowlRole, bowlEuro, bowlPreselectNote, bowlSubtitle, compleatEntry, bowlSummary, bowlOrderSteps, bowlSearchEntries, bowlExcludables, bowlIncludables, addInclude, includablesFor, bowlOptimize, bowlEntry, BOWL_LABELS, bowlValidate, switchPass, COMPLEAT_BLOCKED, compleatOptimize, RESERVED_TABS, defaultRestoState, initRestoStates, allState, toggleSwitch, optimizeAC, runOptimize, orderStepsFor, searchEntriesFor, summarizeResult, RESTAURANTS, RESTO_BY_KEY, validateRegistry, optimizeAll, buildSearchIndex, SEARCH_INDEX, foldVariants, searchItems, orderTotal, matchesQuery, excludablesFor, SPECIAL_TABS, DEFAULT_TAB, bowlIndex, BOWL_INDEX_CACHE, BOWL_INDEX_MAX_POINTS, bowlScoreKeys, switchForce, switchForcePass, switchLimit, bowlExtrasChip, COMPLEAT_QUINOA, COMPLEAT_EXTRAS, COMPLEAT_EXTRAS_WOLT, SUBWAY, SUBWAY_BLOCKED, SUBWAY_SWITCHES, SUBWAY_NOTE, subwayCombos, subwayOptimize, subwaySummary, subwayOrderSteps, subwaySearchEntries, subwayMenu, subwayMenuOf, subwayValidate, bowlSameKey, bowlDedupe, MCDONALDS, CHIDOBA, CHIDOBA_SWITCHES, CHIDOBA_TYPES, CHIDOBA_NOTE, chidobaMenu, chidobaCombos, chidobaOptimize, chidobaSummary, chidobaOrderSteps, chidobaRemovals, chidobaSearchEntries, chidobaListEntries, chidobaValidate, chidobaSnackMenu, chidobaSnackGroup, chidobaItemsMax, CHIDOBA_ITEMS_CAP, chidobaCard, chidobaConfigCard, chidobaStepEntries, chidobaCatOn, subwaySetVeggies, subwayVeggieIngs, LORYS, KAFFEEBOHNE, acVariantKey, acExcluded, STADTSALAT, STADTSALAT_SWITCHES, STADTSALAT_KIND, STADTSALAT_NOTE, stadtsalatMenus, stadtsalatCombos, stadtsalatSameKey, stadtsalatSummary, stadtsalatOrderSteps, stadtsalatSearchEntries, stadtsalatListEntries, stadtsalatValidate, BEETSROOTS, FITKITCHEN, BURGERMEISTER, acAddonPlan, EDEKA, PREPMYMEAL, edekaCats, edekaCatalog, edekaScale, edekaSearch, edekaFixes, edekaSaveFix, edekaClearFix, edekaApplyFix, edekaById, edekaTotal, edekaItemsOf, edekaLoad, edekaSave, edekaMode, edekaOptimize, edekaValidate, edekaListEntries, edekaSearchEntries, edekaExtra, edekaStatus, MEALS, mealProductList, MEALS_ASOF, MEALS_BOXES, mealsConfigCard, mealSearchText, mealsOptimize, mealsValidate, mealItems, mealsOrderSteps, nutritionCopyText, CopyNutrition, SHARE_VIEWS, SHARE_VIEW, shareViewFrom, visibleTabs, VISIBLE_TABS, viewSearchIndex, VIEW_SEARCH_INDEX, viewShows, SHOW_SCREENSHOT_IMPORT, showTabRow, SHOW_TAB_ROW, APP_CODE, appNeedsCode, appUnlock, AppGate, compleatBuilderAvailable, compleatBuildMode, compleatCleanPicks, compleatStaleNote, compleatAmountNote, compleatFixNote, compleatFixFooter, compleatUnavailable, compleatUnavailableNote, compleatSoldOutNote, compleatPickList, compleatCanAdd, compleatPickStep, bowlAssemble, bowlRequireHint, compleatManualResult, compleatCompletionMenu, compleatComplete, compleatBuildLoad, compleatBuildSave, compleatConfigCard, compleatBuilder, OrderGuide, MacroBars, bowlPanel, bowlCard, bowlConfigParts, EDEKA_FIX_CODE, edekaFixToggle, edekaFixUnlock, edekaConfigCard, EDEKA_ALL, edekaCard, edekaPanel, edekaSetMode, EDEKA_AI_MODEL, EDEKA_AI_EFFORT, EDEKA_AI_SDK_URL, EDEKA_AI_KEYS, EDEKA_AI_TOP, edekaAiAvailable, edekaAiKey, edekaAiSetKey, edekaAiMaskKey, edekaAiClean, edekaAiLoad, edekaAiCatalog, edekaAiSystem, edekaAiSchema, edekaAiInfo, edekaAiUserText, edekaAiParams, edekaAiErrorText, edekaAiParse, edekaAiSanitize, edekaAiAsk, edekaAiRanges, edekaAiScore, edekaAiScoreV, edekaAiChecks, edekaAiSlotItems, edekaAiPool, edekaAiCombos, edekaAiSubmit, edekaAiCard, edekaSlotCombos, edekaSlotOptimize, EDEKA_SLOTS, TAB_TARGET_FIELDS, initTabTargets, tabTargetValue, buildTargets, advSummary, tabTargetsHint };");
+(0, eval)(SCRIPT + "\n;globalThis.__t = { LS_PREFIX, LS, lsGet, lsSet, COMPLEAT, DEANDAVID, KEYS, sumN, score, scoreVec, sortResults, parseMacroScreenshot, SHELLFISH_RE, SHELLFISH_NAMES, SHELLFISH_SAFE, isShellfish, comboLabel, acOrderSteps, resultKey, alaCarteCombos, bowlCombos, bowlShareL, bowlShareLB, bowlKcalShareMin, BOWL_MAX_WORK, BOWL_MAX_MS, bowlOverLB, bowlRole, bowlEuro, bowlPreselectNote, bowlSubtitle, compleatEntry, bowlSummary, bowlOrderSteps, bowlSearchEntries, bowlExcludables, bowlIncludables, addInclude, includablesFor, bowlOptimize, bowlEntry, BOWL_LABELS, bowlValidate, switchPass, COMPLEAT_BLOCKED, compleatOptimize, RESERVED_TABS, defaultRestoState, initRestoStates, allState, toggleSwitch, optimizeAC, runOptimize, orderStepsFor, searchEntriesFor, summarizeResult, RESTAURANTS, RESTO_BY_KEY, validateRegistry, optimizeAll, buildSearchIndex, SEARCH_INDEX, foldVariants, searchItems, orderTotal, matchesQuery, excludablesFor, SPECIAL_TABS, DEFAULT_TAB, bowlIndex, BOWL_INDEX_CACHE, BOWL_INDEX_MAX_POINTS, bowlScoreKeys, switchForce, switchForcePass, switchLimit, bowlExtrasChip, COMPLEAT_QUINOA, COMPLEAT_EXTRAS, COMPLEAT_EXTRAS_WOLT, SUBWAY, SUBWAY_BLOCKED, SUBWAY_SWITCHES, SUBWAY_NOTE, subwayCombos, subwayOptimize, subwaySummary, subwayOrderSteps, subwaySearchEntries, subwayMenu, subwayMenuOf, subwayValidate, bowlSameKey, bowlDedupe, MCDONALDS, CHIDOBA, CHIDOBA_SWITCHES, CHIDOBA_TYPES, CHIDOBA_NOTE, chidobaMenu, chidobaCombos, chidobaOptimize, chidobaSummary, chidobaOrderSteps, chidobaRemovals, chidobaSearchEntries, chidobaListEntries, chidobaValidate, chidobaSnackMenu, chidobaSnackGroup, chidobaItemsMax, CHIDOBA_ITEMS_CAP, chidobaCard, chidobaConfigCard, chidobaStepEntries, chidobaCatOn, subwaySetVeggies, subwayVeggieIngs, LORYS, KAFFEEBOHNE, acVariantKey, acExcluded, STADTSALAT, STADTSALAT_SWITCHES, STADTSALAT_KIND, STADTSALAT_NOTE, stadtsalatMenus, stadtsalatCombos, stadtsalatSameKey, stadtsalatSummary, stadtsalatOrderSteps, stadtsalatSearchEntries, stadtsalatListEntries, stadtsalatValidate, BEETSROOTS, FITKITCHEN, BURGERMEISTER, acAddonPlan, EDEKA, PREPMYMEAL, edekaCats, edekaCatalog, edekaScale, edekaSearch, edekaFixes, edekaSaveFix, edekaClearFix, edekaApplyFix, edekaById, edekaTotal, edekaItemsOf, edekaLoad, edekaSave, edekaMode, edekaOptimize, edekaValidate, edekaListEntries, edekaSearchEntries, edekaExtra, edekaStatus, MEALS, mealProductList, MEALS_ASOF, MEALS_BOXES, mealsConfigCard, mealSearchText, mealsOptimize, mealsValidate, mealItems, mealsOrderSteps, nutritionCopyText, CopyNutrition, SHARE_VIEWS, SHARE_VIEW, shareViewFrom, visibleTabs, VISIBLE_TABS, viewSearchIndex, VIEW_SEARCH_INDEX, viewShows, SHOW_SCREENSHOT_IMPORT, showTabRow, SHOW_TAB_ROW, APP_CODE, appNeedsCode, appUnlock, AppGate, compleatBuilderAvailable, compleatBuildMode, compleatCleanPicks, compleatStaleNote, compleatAmountNote, compleatFixNote, compleatFixFooter, compleatUnavailable, compleatUnavailableNote, compleatSoldOutNote, compleatPickList, compleatCanAdd, compleatPickStep, bowlAssemble, bowlRequireHint, compleatManualResult, compleatCompletionMenu, compleatComplete, compleatBuildLoad, compleatBuildSave, compleatConfigCard, compleatBuilder, OrderGuide, MacroBars, bowlPanel, bowlCard, bowlConfigParts, EDEKA_FIX_CODE, edekaFixToggle, edekaFixUnlock, edekaConfigCard, EDEKA_ALL, edekaCard, edekaPanel, edekaSetMode, EDEKA_AI_MODEL, EDEKA_AI_EFFORT, EDEKA_AI_SDK_URL, EDEKA_AI_KEYS, EDEKA_AI_TOP, edekaAiAvailable, edekaAiKey, edekaAiSetKey, edekaAiMaskKey, edekaAiClean, edekaAiLoad, edekaAiCatalog, edekaAiSystem, edekaAiSchema, edekaAiInfo, edekaAiUserText, edekaAiParams, edekaAiErrorText, edekaAiParse, edekaAiSanitize, edekaAiAsk, edekaAiRanges, edekaAiScore, edekaAiScoreV, edekaAiChecks, edekaAiSlotItems, edekaAiPool, edekaAiCombos, edekaAiSubmit, edekaAiCard, edekaSlotCombos, edekaSlotOptimize, EDEKA_SLOTS, TAB_TARGET_FIELDS, initTabTargets, tabTargetValue, buildTargets, advSummary, tabTargetsHint, BLOCKHOUSE, BLOCKHOUSE_SWITCHES, BLOCKHOUSE_EXTRAS, BLOCKHOUSE_KIND, BLOCKHOUSE_MENUS, BLOCKHOUSE_NOTE, blockhouseMenus, blockhouseCombos, blockhouseOptimize, blockhouseSummary, blockhouseCard, blockhouseNotes, blockhousePanel, blockhouseOrderSteps, blockhouseSearchEntries, blockhouseListEntries, blockhouseConfigCard, blockhouseValidate, blockhouseSub, BLOCKHOUSE_BUILD, BLOCKHOUSE_BUILD_QTY, BLOCKHOUSE_BUILD_MAINS, BLOCKHOUSE_BUILD_NOTE, BLOCKHOUSE_STEAK_SET, blockhouseBuildMode, blockhouseBuildMenu, blockhouseBuildMain, blockhouseBuildPick, blockhouseBuildLoad, blockhouseBuildSave, blockhouseBuildSet, blockhouseBuildResult, blockhouseBuilder, blockhouseMain };");
 const T = globalThis.__t;
 const U = require("./update-lib.js");
 
@@ -244,7 +244,7 @@ if (regProblems.length) console.log(regProblems.join("\n"));
 check("validateRegistry(RESTAURANTS) ohne Probleme", regProblems.length, 0);
 check("keys eindeutig", new Set(T.RESTAURANTS.map(r => r.key)).size === T.RESTAURANTS.length, true);
 check("RESTO_BY_KEY deckt alle ab", T.RESTAURANTS.every(r => T.RESTO_BY_KEY[r.key] === r), true);
-check("Plattform je Eintrag: Lieferando / Wolt / Uber Eats — oder In-Store (Supermarkt)", T.RESTAURANTS.every(r => ["Lieferando", "Wolt", "Uber Eats", "In-Store"].includes(r.platform)), true);
+check("Plattform je Eintrag: Lieferando / Wolt / Uber Eats — oder In-Store (Supermarkt) bzw. Restaurant (vor Ort bestellt, Block House seit 29.11.2026)", T.RESTAURANTS.every(r => ["Lieferando", "Wolt", "Uber Eats", "In-Store", "Restaurant"].includes(r.platform)), true);
 const goodAC = () => ({ key: "testac", name: "Test AC", kind: "ac", gradient: ["#000", "#111"], label: "TEST", platform: "Wolt", accurate: true, maxN: 5,
   data: { cats: [{ id: "k1", name: "K1", on: true }], items: [it("i1", "k1", 10, 10, 1)] }, switches: [] });
 check("validateRegistry: gültiger Test-Eintrag ok", T.validateRegistry([goodAC()]).length, 0);
@@ -2866,6 +2866,271 @@ check("Suche, Listen, All und Freunde-Version: 24 Items im Such-Index, Must incl
     !T.visibleTabs(T.SHARE_VIEWS.compleat).restos.some(r => r.key === "burgermeister") && !T.visibleTabs(T.SHARE_VIEWS["compleat-only"]).restos.some(r => r.key === "burgermeister");
 })(), true);
 
+// ── Block House (Restaurant; User 29.11.2026: „baue jetzt block house in den tracker ein. sei sehr aufmerksam dabei! anbei speisekarte und nährwerte“) ──
+sect("Block House (Restaurant: Steak-Menüs, Klassische Küche, Bistro, Vegetarisch)");
+const BH = T.RESTO_BY_KEY.blockhouse, BHD = T.BLOCKHOUSE;
+const rawBH = U.readJSON(__dirname + "/data/blockhouse-raw.json");
+const updBH = require("./blockhouse-update.js");
+const stBH = T.defaultRestoState(BH);
+const runBH = (t, st, ex, inc, md, pp) => T.runOptimize(BH, t, md || "macros", pp || {}, st || stBH, new Set(ex || []), new Set(inc || []));
+const bhRaw = name => rawBH.items.find(x => x.name === name);
+const bhMain = r => r.parts.find(pt => pt.opt.role === "protein").opt;
+const bhDazu = r => r.parts.filter(pt => pt.opt.group === "dazu");
+const bhIn = (r, ing) => r.items.some(x => x.ing === ing);
+const bhSt = (sw, cats, extra) => Object.assign({}, stBH, { sw: Object.assign({}, stBH.sw, sw || {}), cats: Object.assign({}, stBH.cats, cats || {}), extra: Object.assign({}, stBH.extra, extra || {}) });
+const bhGroup = (m, id) => BHD[m].groups.find(g => g.id === id);
+check("Registry: Block House (Restaurant), Build-Your-Own mit drei Menüs, accurate, in All/Accurate; Schalter „No dressing“ und „No sauces“ AN; Kategorien Steak-Menüs · Klassische Küche · American Bistro · Vegetarische Küche (alle an); Extras-Chip 2 von 0–4; direkt nach Burgermeister",
+  !!BH && BH.kind === "byo" && BH.platform === "Restaurant" && BH.accurate === true && !BH.skipAll && BH.label === "BLOCK HOUSE · RESTAURANT" && BH.exclusionKey === "blockhouse" &&
+  BH.switches.map(x => x.id + ":" + x.def).join() === "noDressing:true,noSauces:true" && BHD.cats.map(c => c.id).join() === "steak,klassisch,bistro,veggie" && BHD.cats.every(c => c.on) &&
+  JSON.stringify(stBH.cats) === '{"steak":true,"klassisch":true,"bistro":true,"veggie":true}' && JSON.stringify(stBH.extra) === '{"maxExtras":2,"build":false,"bmenu":"andere","picks":{}}' && BH.extras.def === 2 && BH.extras.max === 4 &&
+  T.RESTAURANTS.indexOf(BH) === T.RESTAURANTS.indexOf(T.RESTO_BY_KEY.burgermeister) + 1 && T.validateRegistry([BH]).length === 0 && T.blockhouseValidate().length === 0, true);
+check("BLOCKHOUSE-Block = blockhouse-update.js(data/blockhouse-raw.json) (Block aktuell)", (() => {
+  const d = updBH.buildData(rawBH);
+  return ["cats", "ingredients", "info", "blocked", "shellfish", "steak", "klassisch", "andere"].every(k => JSON.stringify(d[k]) === JSON.stringify(BHD[k])) && BHD.asOf === rawBH._meta.asOf && BHD.menuEdition === "08/26";
+})(), true);
+check("Nährwerttabelle (Kennung 6202/80): 65 Produkte in 9 Abschnitten, je 8 Zahlen; jedes der 49 Gerichte der Karte = seine Tabellen-Zeile (kJ, kcal, Fett, gesättigte, KH, Zucker, Eiweiß, Salz; Ballaststoffe nicht deklariert → 0); 16 Produkte (Kinderkarte, Desserts) ohne Gericht auf der Karte", (() => {
+  const rows = fs.readFileSync(__dirname + "/data/blockhouse-naehrwerte.txt", "utf8").split(/\r?\n/).filter(l => l && !/^[#!?]/.test(l));
+  const map = new Map(rows.map(l => { const f = l.split(" | "); return [f[1], f]; })), K = ["kJ", "kcal", "fat", "sat", "carbs", "sugars", "protein", "salt"];
+  const same = x => { const f = map.get(x.table); return !!f && f[2] === "Portion" && K.every((k, i) => (k === "kJ" ? x.kJ : x.values[k]) === U.parseNum(f[3 + i])) && x.values.fibre === 0; };
+  return rows.length === 65 && new Set(rows.map(l => l.split(" | ")[0])).size === 9 && rows.every(l => l.split(" | ").length === 11) && rawBH.items.length === 49 && rawBH.items.every(same) &&
+    rawBH.notOnMenu.length === 16 && rawBH.notOnMenu.every(x => ["KINDERKARTE", "DESSERT"].includes(x.section)) && rawBH.notOnMenu.filter(x => x.basis === "100 ml").length === 4 &&
+    JSON.stringify(rawBH._meta.notDeclared) === '["fibre"]' && rawBH._meta.source.includes("6202/80");
+})(), true);
+check("Speisekarte 08/26: Preise aller Gerichte wie gedruckt, Steak-Gewichte (vor dem Grillen) MRS. RUMPSTEAK 180 g · MR. RUMPSTEAK 230 g · HEREFORD RIB-EYE 250 g · MASTERCUT 330 g · FILET MIGNON 160 g · AMERICAN TENDERLOIN 220 g · T-BONE 500 g; Spaghetti mit Putenbruststeak = 15,00 + 7,00 €; Dressings ohne eigenen Preis", (() => {
+  const S = { "MRS. RUMPSTEAK": [25, 180], "MR. RUMPSTEAK": [31, 230], "HEREFORD RIB-EYE": [31, 250], "RIB-EYE MASTERCUT, 12 oz.": [37, 330], "FILET MIGNON": [31.5, 160], "AMERICAN TENDERLOIN": [40, 220], "T-BONE STEAK, 1.1 lb": [48, 500] };
+  const P = { "Putenbrust": 18, "Salat American": 15, "Filet-Medaillons": 26, "Spaghetti Bolognese": 15, "Norwegischer Fjordlachs": 26, "Lammrücken vom Grill": 26, "Huftsteak": 19,
+    "Classic Block Burger": 18, "New York Cheese Burger": 19, "Barbecue Steak Teller": 18, "Fitness-Pfanne": 18, "Garden Potato": 15, "Spaghetti": 15, "Spaghetti mit Putenbruststeak": 22, "Die drei Klassiker": 15,
+    "BLOCK HOUSE Salat": 5.9, "Caesar Salad": 11, "Tomaten-Bruschetta": 5.9, "Tomaten und Burrata": 8.5, "Carpaccio vom Rind": 12, "Beef Tatar": 12, "Büsumer Nordseekrabben": 12,
+    "Bull Soup": 6.7, "Zwiebelsuppe französische Art": 8.7, "Gulaschsuppe": 6.7, "Kartoffellauchsuppe": 6.7, "BLOCK HOUSE Brot": 1, "Gartengemüse": 4.7, "Baked Potato mit Sour Cream": 4.7,
+    "Blattspinat „Brasserie“": 4.7, "Kartoffel-Gratin": 4.7, "Pommes frites": 4.5, "Knackiges Pfannengemüse": 4.7, "Pfefferrahm-Sauce": 2, "Coleslaw": 4, "BBQ-Steaksauce mit Mango": 1,
+    "Steak-Knoblauchbutter": 1, "Frisch gebratene Pilzvariation": 4.7, "Sour Cream": 1 };
+  return Object.entries(S).every(([n, [p, w]]) => bhRaw(n).price === p && bhRaw(n).weight === w && bhRaw(n).kind === "steak") && Object.entries(P).every(([n, p]) => !!bhRaw(n) && bhRaw(n).price === p) &&
+    ["American Dressing", "French Dressing", "Italian Dressing"].every(n => bhRaw(n).price === null && bhRaw(n).kind === "dressing") && rawBH.items.length === Object.keys(S).length + Object.keys(P).length + 3;
+})(), true);
+check("Beispiele wie gedruckt: MRS. RUMPSTEAK 284,4 kcal / 37,9 g E / 14,4 g F / 0 g KH · T-BONE 520 / 89,6 / 17,6 · Baked Potato mit Sour Cream 367,1 kcal / 13,74 g E / 57,38 g KH / 8,14 g F · BLOCK HOUSE Brot 113,9 kcal mit 7,80 g Fett (Beschriftung „Fett [g]1“ dokumentiert) · Pfefferrahm-Sauce 81,6 kcal · Classic Block Burger 937,55 kcal", (() => {
+  const v = n => bhRaw(n).values;
+  return v("MRS. RUMPSTEAK").kcal === 284.4 && v("MRS. RUMPSTEAK").protein === 37.9 && v("MRS. RUMPSTEAK").fat === 14.4 && v("MRS. RUMPSTEAK").carbs === 0 &&
+    v("T-BONE STEAK, 1.1 lb").kcal === 520 && v("T-BONE STEAK, 1.1 lb").protein === 89.6 && v("T-BONE STEAK, 1.1 lb").fat === 17.6 &&
+    v("Baked Potato mit Sour Cream").kcal === 367.1 && v("Baked Potato mit Sour Cream").protein === 13.74 && v("Baked Potato mit Sour Cream").carbs === 57.38 && v("Baked Potato mit Sour Cream").fat === 8.14 &&
+    v("BLOCK HOUSE Brot").kcal === 113.9 && v("BLOCK HOUSE Brot").fat === 7.8 && rawBH._meta.labelQuirks.length === 1 && /Fett \[g\]1/.test(rawBH._meta.labelQuirks[0]) &&
+    v("Pfefferrahm-Sauce").kcal === 81.6 && v("Classic Block Burger").kcal === 937.55 && bhRaw("Classic Block Burger").variant === "mit gebratenem Pfannengemüse";
+})(), true);
+check("Gesperrt (mit Grund im Datensatz, nicht im Block, nicht in Suche und Listen): Huftsteak, New York Cheese Burger, Barbecue Steak Teller (kcal passen weder zu den eigenen kJ noch zu den Makros), Steak-Knoblauchbutter (627 kcal je Portion unplausibel); dokumentierte Auffälligkeiten: die drei Gerichte, Gartengemüse (kJ ≠ kcal, kcal stimmig zu den Makros → im Tracker), Dessert „Eis und Heiß“", (() => {
+  const blocked = ["Huftsteak", "New York Cheese Burger", "Barbecue Steak Teller", "Steak-Knoblauchbutter"], ids = blocked.map(n => bhRaw(n).id);
+  const inMenus = new Set(T.BLOCKHOUSE_MENUS.flatMap(m => m.groups.flatMap(g => g.options.map(o => o.ing))));
+  return blocked.every(n => bhRaw(n).blocked === true && bhRaw(n).blockReason.length > 20) && rawBH.items.filter(x => x.blocked).length === 4 && ids.every(id => !inMenus.has(id) && !T.BLOCKHOUSE_KIND[id]) &&
+    JSON.stringify(BHD.blocked.map(x => x.name)) === JSON.stringify(blocked) && !T.SEARCH_INDEX.some(x => x.resto === "Block House (Restaurant)" && blocked.some(n => x.name.startsWith(n))) &&
+    !T.blockhouseListEntries().some(x => ids.includes(x.id)) && rawBH._meta.anomalies.map(a => a.name).join() === "Huftsteak,New York Cheese Burger,Barbecue Steak Teller,Gartengemüse,Eis und Heiß" &&
+    /3\.756,8 kJ/.test(bhRaw("Huftsteak").blockReason) && inMenus.has("gartengemuese") && /87 g Butter/.test(bhRaw("Steak-Knoblauchbutter").blockReason) && /Huftsteak/.test(T.BLOCKHOUSE_NOTE);
+})(), true);
+check("Schalentier: Büsumer Nordseekrabben (Krabben) nie — nicht im Block, nicht im Such-Index, nicht in den Listen; Koriander/Minze nennt keine Beschreibung; jedes Gericht im Block besteht checkItem (kcal ↔ Makros)", (() => {
+  const krabben = bhRaw("Büsumer Nordseekrabben");
+  const opts = T.BLOCKHOUSE_MENUS.flatMap(m => m.groups.flatMap(g => g.options));
+  return krabben.shellfish === true && T.isShellfish(krabben) && JSON.stringify(BHD.shellfish) === '["Büsumer Nordseekrabben"]' && !opts.some(o => /krabbe/i.test(o.name)) &&
+    !T.SEARCH_INDEX.some(x => /krabbe/i.test(x.name)) && !T.blockhouseListEntries().some(x => /krabbe/i.test(x.name)) && rawBH._meta.dislikes.length === 0 &&
+    opts.every(o => U.checkItem(o).length === 0);
+})(), true);
+check("Steak-Menü: 7 Steaks (Werte ohne Beilagen); „Salat vorweg“ im Menüpreis: BLOCK HOUSE Salat ohne Dressing und mit American/French/Italian Dressing (= Summe der offiziellen Werte) oder ein Vorgericht statt Salat +3,00 € (Caesar Salad, Bruschetta, Burrata, Carpaccio, Tatar); „Im Steak-Menü“ Baked Potato + Brot im Preis (incl., eigene Gruppe bis 2); Zum Dazubestellen ohne zweites Brot und zweite Baked Potato", (() => {
+  const v = bhGroup("steak", "vorweg"), m = bhGroup("steak", "menu"), dz = bhGroup("steak", "dazu"), salad = bhRaw("BLOCK HOUSE Salat").values;
+  const dOk = ["american_dressing", "french_dressing", "italian_dressing"].every(id => { const o = v.options.find(x => x.dressingIng === id), d = rawBH.items.find(x => x.id === id).values;
+    return !!o && o.ing === "block_house_salat" && o.price === 0 && o.incl === true && T.KEYS.every(k => Math.abs(o[k] - (salad[k] + d[k])) < 1e-9); });
+  const swaps = v.options.filter(o => o.swap);
+  return bhGroup("steak", "steak").options.length === 7 && bhGroup("steak", "steak").options.every(o => o.role === "protein" && o.weight > 0) && dOk &&
+    v.options.filter(o => o.ing === "block_house_salat").length === 4 && swaps.map(o => o.ing).join() === "caesar_salad,tomaten_bruschetta,tomaten_und_burrata,carpaccio_vom_rind,beef_tatar" &&
+    swaps.every(o => o.price === 3 && o.role === "side") && m.own === true && m.max === 2 && m.options.map(o => o.ing + ":" + o.price + ":" + o.incl).join() === "baked_potato_mit_sour_cream:0:true,block_house_brot:0:true" &&
+    !dz.options.some(o => ["baked_potato_mit_sour_cream", "block_house_brot"].includes(o.ing) || o.starter) && dz.options.length === 14;
+})(), true);
+check("Klassische Küche: 6 Gerichte (Huftsteak gesperrt), Salat vorweg auf Wunsch +3,00 € (ohne/mit Dressing); American Bistro + Vegetarisch: 6 Gerichte (Classic Block Burger als Pfannengemüse-Variante, Spaghetti und Spaghetti mit Putenbruststeak 22,00 €), dazu auf Wunsch der BLOCK HOUSE Salat à la carte zum Kartenpreis 5,90 € (ohne/mit Dressing, seit 29.11.2026); Zum Dazubestellen dort mit Brot, Baked Potato, Suppen und Vorspeisen zum vollen Preis", (() => {
+  const k = bhGroup("klassisch", "gericht"), kv = bhGroup("klassisch", "vorweg"), a = bhGroup("andere", "gericht"), dz = bhGroup("andere", "dazu");
+  return k.options.map(o => o.ing).join() === "putenbrust,salat_american,filet_medaillons,spaghetti_bolognese,norwegischer_fjordlachs,lammruecken_vom_grill" &&
+    kv.options.length === 4 && kv.options.every(o => o.price === 3 && o.ing === "block_house_salat") &&
+    a.options.map(o => o.ing + ":" + o.cat).join() === "garden_potato:veggie,spaghetti:veggie,spaghetti_mit_putenbruststeak:veggie,die_drei_klassiker:veggie,classic_block_burger:bistro,fitness_pfanne:bistro" &&
+    a.options.find(o => o.ing === "spaghetti_mit_putenbruststeak").price === 22 && BHD.info.classic_block_burger.variant === "mit gebratenem Pfannengemüse" &&
+    BHD.andere.groups.map(g => g.id).join() === "gericht,vorweg,dazu" && bhGroup("andere", "vorweg").name === "Salat vorweg (€5.90)" && bhGroup("andere", "vorweg").none === "no salad" && bhGroup("andere", "vorweg").max === 1 &&
+    bhGroup("andere", "vorweg").options.length === 4 && bhGroup("andere", "vorweg").options.every(o => o.price === 5.9 && o.ing === "block_house_salat" && o.role === "side" && !o.incl && !o.onRequest) &&
+    JSON.stringify(bhGroup("andere", "vorweg").options.map(o => T.KEYS.map(k => o[k]))) === JSON.stringify(kv.options.map(o => T.KEYS.map(k => o[k]))) && bhRaw("BLOCK HOUSE Salat").price === 5.9 && dz.options.length === 21 && dz.options.find(o => o.ing === "block_house_brot").price === 1 && dz.options.find(o => o.ing === "carpaccio_vom_rind").price === 12 &&
+    JSON.stringify(bhGroup("klassisch", "dazu").options) === JSON.stringify(dz.options);
+})(), true);
+const rBH = runBH(tDef);
+check("Standardziele: Ergebnisse ohne approx; je Bestellung genau ein Hauptgericht, höchstens ein Salat/Vorgericht, ≤ 2 Extras, kein Dressing, keine Sauce (Defaults); Preis = Hauptgericht + Aufpreise + Extras (Teile im Menüpreis 0 €); Nährwerte = Summe der Teile", rBH.length > 0 && !rBH.approx &&
+  rBH.every(r => r.parts.filter(pt => pt.opt.role === "protein").length === 1 && bhDazu(r).length <= 2 && !(r.side && r.side.dressingIng) && r.items.every(x => !x.sauce) &&
+    Math.abs(r.price - (r.parts.reduce((a, pt) => a + pt.opt.price * pt.qty, 0) + (r.side ? r.side.price : 0))) < 1e-9 && JSON.stringify(r.nutrition) === JSON.stringify(T.sumN(r.items, 1))), true);
+check("Schalter aus: „No dressing“ AUS → Salat mit Dressing möglich (fettes Ziel); „No sauces“ AUS → Saucen als Extra möglich (kohlenhydratreiches Ziel)", (() => {
+  const a = runBH(tgt(40, 40, 45), bhSt({ noDressing: false })), b = runBH(tgt(55, 130, 20), bhSt({ noSauces: false }, null, { maxExtras: 4 }));
+  return a.some(r => r.side && r.side.dressingIng) && b.some(r => r.items.some(x => x.sauce));
+})(), true);
+check("Must include: MR. RUMPSTEAK → nur dieses Steak-Menü · Putenbrust → nur Putenbrust, auch mit ausgeschalteter Kategorie · French Dressing → der Salat mit French Dressing (in jedem Menü, auch mit „No dressing“ AN) · Carpaccio → im Steak-Menü statt Salat (+3,00 €), sonst als Extra (12,00 €) · Pfefferrahm-Sauce trotz „No sauces“ · zwei Hauptgerichte oder zwei Dressings → conflict · gesperrtes Gericht → missing", (() => {
+  const s = runBH(tDef, null, [], ["mr_rumpsteak"]), p = runBH(tDef, bhSt(null, { klassisch: false }), [], ["putenbrust"]), d = runBH(tDef, null, [], ["french_dressing"]);
+  const c = runBH(tDef, null, [], ["carpaccio_vom_rind"]), pf = runBH(tDef, null, [], ["pfefferrahm_sauce"]);
+  return s.length > 0 && s.every(r => r.type === "steak" && bhMain(r).ing === "mr_rumpsteak") && p.length > 0 && p.every(r => bhMain(r).ing === "putenbrust") &&
+    d.length > 0 && d.every(r => r.side && r.side.dressingIng === "french_dressing" && ["steak", "klassisch", "andere"].includes(r.type)) &&
+    c.length > 0 && c.every(r => (r.type === "steak" ? r.side && r.side.ing === "carpaccio_vom_rind" && r.side.swap && r.side.price === 3 : bhDazu(r).some(pt => pt.opt.ing === "carpaccio_vom_rind" && pt.opt.price === 12))) &&
+    c.some(r => r.type === "steak") && pf.length > 0 && pf.every(r => bhIn(r, "pfefferrahm_sauce")) &&
+    JSON.stringify(runBH(tDef, null, [], ["mr_rumpsteak", "putenbrust"]).conflict) === '["mr_rumpsteak","putenbrust"]' &&
+    JSON.stringify(runBH(tDef, null, [], ["french_dressing", "italian_dressing"]).conflict) === '["french_dressing","italian_dressing"]' && JSON.stringify(runBH(tDef, null, [], ["huftsteak"]).missing) === '["huftsteak"]';
+})(), true);
+check("Exclude: BLOCK HOUSE Salat → nie ein Salat (auch nicht mit Dressing) · Baked Potato → weder im Steak-Menü noch als Extra · American Dressing (Schalter aus) → nie mit American Dressing · Kategorie-Chips: Steak-Menüs aus → kein Steak; nur Vegetarisch an → nur vegetarische Gerichte", (() => {
+  const a = runBH(tDef, null, ["block_house_salat"]), b = runBH(tDef, null, ["baked_potato_mit_sour_cream"]), c = runBH(tgt(40, 40, 45), bhSt({ noDressing: false }), ["american_dressing"]);
+  const d = runBH(tDef, bhSt(null, { steak: false })), e = runBH(tDef, bhSt(null, { steak: false, klassisch: false, bistro: false }));
+  return a.length > 0 && a.every(r => !(r.side && r.side.ing === "block_house_salat")) && b.length > 0 && b.every(r => !bhIn(r, "baked_potato_mit_sour_cream")) &&
+    c.length > 0 && c.every(r => !(r.side && r.side.dressingIng === "american_dressing")) && d.length > 0 && d.every(r => r.type !== "steak") &&
+    e.length > 0 && e.every(r => bhMain(r).cat === "veggie");
+})(), true);
+check("Preislimit 30 € → keine Bestellung teurer (Steak-Menüs ab 25 €, Gerichte ab 15 €)", (() => { const r = runBH(Object.assign({}, tDef, { maxPrice: 30 })); return r.length > 0 && r.every(x => x.price <= 30 + 1e-9) && rBH.some(x => x.price > 30); })(), true);
+check("Order Guide (im Restaurant): Steak-Menü mit Gewicht und Preis → Salat vorweg (ohne Dressing / mit Dressing / Vorgericht statt Salat +€3.00 / „leave it“) → Baked Potato und Brot („leave … (not counted)“) → Zum Dazubestellen mit Preisen → Hinweis Kräuterbutter (AMERICAN TENDERLOIN); Klassische Küche mit Salat auf Wunsch; Burger mit Variante; Hinweise Salat American und Suppe mit Brot", (() => {
+  const steps = r => T.blockhouseOrderSteps(r), lab = r => steps(r).map(s => s.l).join("|");
+  const ten = runBH(tDef, null, [], ["american_tenderloin"])[0], carp = runBH(tDef, null, [], ["carpaccio_vom_rind", "filet_mignon"])[0];
+  const kl = runBH(tgt(70, 70, 25), null, [], ["putenbrust", "block_house_salat"])[0], bur = runBH(tDef, null, [], ["classic_block_burger", "bull_soup"])[0], sa = runBH(tDef, null, [], ["salat_american"])[0];
+  const ts = steps(ten), cs = steps(carp), ks = steps(kl), bs = steps(bur), ss = steps(sa);
+  return /^Steak-Menü\|Salat vorweg\|In the menu/.test(lab(ten)) && ts[0].v === "AMERICAN TENDERLOIN (220 g) — €40.00" && ts.some(s => s.l === "Note" && /Kräuterbutter/.test(s.v)) &&
+    cs.find(s => s.l === "Salat vorweg").v === "instead of the salad: Carpaccio vom Rind (+€3.00)" && /Baked Potato|leave/.test(cs.find(s => s.l === "In the menu").v) &&
+    ks[0].l === "Klassische Küche" && ks[0].v === "Putenbrust — €18.00" && /^on request: BLOCK HOUSE Salat (without dressing|with .+ Dressing) \(\+€3\.00\)$/.test(ks.find(s => s.l === "Salat vorweg").v) &&
+    bs[0].l === "American Bistro" && bs[0].v === "Classic Block Burger mit gebratenem Pfannengemüse — €18.00" && bs.some(s => s.l === "Zum Dazubestellen" && /Bull Soup \(€6\.70\)/.test(s.v)) &&
+    bs.some(s => s.l === "Note" && /Order it mit gebratenem Pfannengemüse/.test(s.v)) && bs.some(s => s.l === "Note" && /Bull Soup: served with BLOCK HOUSE Brot/.test(s.v)) &&
+    ss.some(s => s.l === "Note" && /American or Italian Dressing/.test(s.v));
+})(), true);
+check("Top 30 = vollständige Durchrechnung (alle drei Menüs gemischt; Makro- und Kalorien-Modus, mit Dressings und Saucen, Preislimit, 3 Extras)", (() => {
+  const ok = (t, md, pp, o) => {
+    const menus = T.blockhouseMenus(stBH), oo = Object.assign({ cap: 1, maxExtras: 2 }, o);
+    const got = T.blockhouseCombos(menus, t, md, pp, Object.assign({ maxMs: Infinity, raw: true }, oo)).map(r => r.rawScore);
+    const ref = menus.flatMap(m => exhaustiveBowl(m, t, md, pp, oo)).sort((a, b) => a - b).slice(0, 30);
+    return sameTop(got, ref);
+  };
+  return ok(tDef, "macros", {}, {}) && ok(tgt(90, 60, 30), "macros", {}, {}) && ok(kcalT(700), "calories", { hp: true, lf: true }, {}) && ok(tgt(60, 100, 25), "macros", {}, { maxPrice: 35 }) &&
+    ok(tgt(40, 40, 35), "macros", {}, { maxExtras: 3 }) && ok(kcalT(500), "calories", {}, { minPrice: 30 });
+})(), true);
+check("Suche, Listen, All und Freunde-Version: 44 Einträge im Such-Index (Steaks „(steak only, … g)“, Dressings „(salad dressing)“), 44 Einträge in Must include/Exclude (Hauptgerichte Rolle dish, Dressings Rolle dip); ein Treffer in „All restaurants“; in ?view=friends sichtbar, nicht in den Compleat-Links", (() => {
+  const idx = T.SEARCH_INDEX.filter(x => x.resto === "Block House (Restaurant)"), L = T.blockhouseListEntries();
+  const all = T.optimizeAll(tDef, "macros", {}, 5, false);
+  return idx.length === 44 && idx.some(x => x.name === "MR. RUMPSTEAK (steak only, 230 g)" && x.kcal === 395) && idx.some(x => x.name === "French Dressing (salad dressing)" && Math.abs(x.kcal - 122) < 1e-9) &&
+    L.length === 44 && L.filter(x => x.role === "dish").length === 19 && L.filter(x => x.role === "dip").length === 3 && L[0].group === "Steak-Menüs" &&
+    all.filter(r => r._resto === "blockhouse").length === 1 && T.visibleTabs(T.SHARE_VIEWS.friends).restos.some(r => r.key === "blockhouse") &&
+    !T.visibleTabs(T.SHARE_VIEWS.compleat).restos.some(r => r.key === "blockhouse") && T.viewSearchIndex(T.SHARE_VIEWS.friends).some(x => x.resto === "Block House (Restaurant)");
+})(), true);
+check("Config-Karte: Hauptgericht-Chips (4), Extras-Chip 0–4 (2 aktiv), Hinweistext; Detail-Panel nennt was auf dem Teller ist (Steak: roh-Gewicht, Werte ohne Beilagen) und die Hinweise; Teile im Menüpreis „incl.“", (() => {
+  global.__h = (type, props, ...children) => ({ type, props: props || {}, children });
+  const texts = n => { const out = []; const walk = x => { if (x == null || x === false || x === true) return; if (Array.isArray(x)) return x.forEach(walk); if (typeof x !== "object") return out.push(String(x)); if (x.props && x.props.label != null) out.push("[" + x.props.label + (x.props.active ? "*" : "") + "]"); walk(x.children); }; walk(n); return out.join(" "); };
+  const cfg = texts(T.blockhouseConfigCard({ R: BH, st: stBH, update: () => {} }));
+  const ten = runBH(tDef, null, [], ["american_tenderloin"])[0], pan = texts(T.blockhousePanel(ten, { inc: new Set() }));
+  global.__h = null;
+  return /\[Steak-Menüs\*\] \[Klassische Küche\*\] \[American Bistro\*\] \[Vegetarische Küche\*\]/.test(cfg) && /\[0\] \[1\] \[2\*\] \[3\] \[4\]/.test(cfg) && /Desserts and the kids' menu aren't on this menu/.test(cfg) &&
+    /Steak \(220 g raw, values without sides\): das beste Stück des Filets/.test(pan) && /Kräuterbutter/.test(pan) && (!bhIn(ten, "baked_potato_mit_sour_cream") || /incl\./.test(pan));
+})(), true);
+check("Salat à la carte bei Bistro/Vegetarisch: Must include Classic Block Burger + BLOCK HOUSE Salat → Salat für 5,90 € (Karte, Order Guide „Salat vorweg … (€5.90)“, Untertitel „salad €5.90“); ohne Salat zeigt das Panel keine leere Salat-Zeile", (() => {
+  const r = runBH(tDef, null, [], ["classic_block_burger", "block_house_salat"])[0], b = runBH(tDef, null, [], ["classic_block_burger"]).find(x => !x.side);
+  global.__h = (type, props, ...children) => ({ type, props: props || {}, children });
+  const texts = n => { const out = []; const walk = x => { if (x == null || x === false || x === true) return; if (Array.isArray(x)) return x.forEach(walk); if (typeof x !== "object") return out.push(String(x)); walk(x.children); }; walk(n); return out.join(" "); };
+  const pr = texts(T.blockhousePanel(r, { inc: new Set() })), pb = b ? texts(T.blockhousePanel(b, { inc: new Set() })) : "";
+  global.__h = null;
+  return !!r && r.type === "andere" && r.side.ing === "block_house_salat" && r.side.price === 5.9 && T.blockhouseOrderSteps(r).find(x => x.l === "Salat vorweg").v === "BLOCK HOUSE Salat without dressing (€5.90)" &&
+    /salad €5\.90/.test(T.blockhouseSub(r)) && /Salat vorweg \(€5\.90\)/.test(pr) && !!b && !/Salat vorweg|no salad/.test(pb) && !T.blockhouseOrderSteps(b).some(x => x.l === "Salat vorweg");
+})(), true);
+// „Build my order“ (User 29.11.2026: „danach baue auch build your own order ein also dass ich einzelne bestandteile der karte selber auswählen kann und nicht von dir die vorschläge basierend auf makros nehmen muss“)
+check("Build my order: Registry-Hooks — Baukasten nur im Modus build (renderExtra), dann kein Optimizer (hideResults) und weder Schalter noch Must include/Exclude (controls); Start mit den Vorschlägen; nur volle App (nicht in den Freundes-Links)", (() => {
+  const stB = bhSt(null, null, { build: true });
+  return T.blockhouseBuildMode(stB) && !T.blockhouseBuildMode(stBH) && BH.hideResults(stB) === true && BH.hideResults(stBH) === false &&
+    JSON.stringify(BH.controls(stB)) === '{"switches":false,"include":false,"exclude":false}' && BH.controls(stBH) === null && typeof BH.renderExtra === "function" && BH.renderExtra({ st: stBH, R: BH }) === null &&
+    stBH.extra.build === false && T.compleatBuilderAvailable(null) === true && T.compleatBuilderAvailable(T.SHARE_VIEWS.friends) === false && T.runOptimize(BH, tDef, "macros", {}, stB, new Set(), new Set()).length > 0;
+})(), true);
+check("Baukasten-Menüs = die Menüs der Vorschläge, Zum Dazubestellen aber je Position bis 3× (die Vorschläge bleiben bei 1×); im Steak-Menü dort zusätzlich die fünf Vorgerichte zum vollen Preis (zusätzlich zum Salat), kein zweites Brot / keine zweite Baked Potato; Hauptgerichte aller vier Kategorien (7 + 6 + 2 + 4)", (() => {
+  const B = T.BLOCKHOUSE_BUILD, dz = t => B[t].groups.find(g => g.id === "dazu"), sdz = dz("steak").options;
+  return ["steak", "klassisch", "andere"].every(t => B[t].groups.map(g => g.id).join() === BHD[t].groups.map(g => g.id).join() && dz(t).options.every(o => o.maxQty === 3) &&
+      B[t].groups.filter(g => g.id !== "dazu").every((g, i) => g === BHD[t].groups.filter(gg => gg.id !== "dazu")[i])) &&
+    sdz.length === 19 && sdz.filter(o => o.starter).map(o => o.ing + ":" + o.price).join() === "caesar_salad:11,tomaten_bruschetta:5.9,tomaten_und_burrata:8.5,carpaccio_vom_rind:12,beef_tatar:12" &&
+    !sdz.some(o => ["baked_potato_mit_sour_cream", "block_house_brot"].includes(o.ing)) && dz("klassisch").options.length === 21 && dz("andere").options.length === 21 &&
+    T.BLOCKHOUSE_BUILD_MAINS.map(c => c.cat.id + ":" + c.mains.length).join() === "steak:7,klassisch:6,bistro:2,veggie:4" && T.BLOCKHOUSE_BUILD_QTY === 3 &&
+    BHD.steak.groups.find(g => g.id === "dazu").options.every(o => o.maxQty === 1) && JSON.stringify(T.BLOCKHOUSE_STEAK_SET) === '["v_block_house_salat","m_baked_potato_mit_sour_cream","m_block_house_brot"]';
+})(), true);
+check("Steak wählen = Steak-Menü: BLOCK HOUSE Salat, Baked Potato mit Sour Cream und Brot sind gesetzt (im Menüpreis) — MR. RUMPSTEAK-Menü = Steak (230 g, Werte ohne Beilagen) + Salat + Baked Potato + Brot = 905,4 kcal für 31,00 €; Werte = Summe der offiziellen Tabellen-Zeilen; Order Guide wie im Restaurant", (() => {
+  const b = T.blockhouseBuildPick({ menu: "andere", picks: {} }, "steak", "s_mr_rumpsteak"), r = T.blockhouseBuildResult(b, tDef, "macros", {});
+  const v = id => rawBH.items.find(x => x.id === id).values, want = ["mr_rumpsteak", "block_house_salat", "baked_potato_mit_sour_cream", "block_house_brot"], st = T.blockhouseOrderSteps(r);
+  return b.menu === "steak" && JSON.stringify(b.picks) === '{"s_mr_rumpsteak":1,"v_block_house_salat":1,"m_baked_potato_mit_sour_cream":1,"m_block_house_brot":1}' &&
+    T.KEYS.every(k => Math.abs(r.nutrition[k] - want.reduce((a, id) => a + v(id)[k], 0)) < 0.051) && Math.abs(r.nutrition.kcal - 905.36) < 0.05 && r.price === 31 && r.type === "steak" && r.menu === T.BLOCKHOUSE_BUILD.steak &&
+    st[0].v === "MR. RUMPSTEAK (230 g) — €31.00" && st[1].v === "BLOCK HOUSE Salat without dressing" && st[2].v === "Baked Potato mit Sour Cream · BLOCK HOUSE Brot" && st.length === 3 &&
+    T.blockhouseSub(r) === "Steak-Menü · potato · bread · 0 extras" && T.blockhouseSummary(r) === "MR. RUMPSTEAK + Salat" && JSON.stringify(r.nutrition) === JSON.stringify(T.sumN(r.items, 1));
+})(), true);
+check("Im Steak-Menü abwählen und tauschen: ohne Baked Potato (Preis bleibt 31,00 €, Order Guide „leave Baked Potato … (not counted)“) · Carpaccio statt Salat +3,00 € · Salat mit French Dressing · Vorgericht zusätzlich zum vollen Preis · 2× Pommes frites + Pfefferrahm-Sauce · höchstens 3× je Position", (() => {
+  const M = T.BLOCKHOUSE_BUILD.steak, step = (p, id, d) => T.compleatPickStep(M, p, id, d), res = p => T.blockhouseBuildResult({ menu: "steak", picks: p }, tDef, "macros", {});
+  const p = step(T.blockhouseBuildPick({ menu: "andere", picks: {} }, "steak", "s_mr_rumpsteak").picks, "m_baked_potato_mit_sour_cream", -1), r1 = res(p);
+  const swap = step(p, "v_carpaccio_vom_rind", 1), r2 = res(swap), fr = step(p, "v_salat_french_dressing", 1), r3 = res(fr);
+  const more = step(step(step(step(fr, "x_pommes_frites", 1), "x_pommes_frites", 1), "x_pfefferrahm_sauce", 1), "x_beef_tatar", 1), r4 = res(more);
+  const g = M.groups.find(gg => gg.id === "dazu"), o = g.options.find(x => x.id === "x_pommes_frites"), three = step(more, "x_pommes_frites", 1);
+  const s1 = T.blockhouseOrderSteps(r1), s2 = T.blockhouseOrderSteps(r2), s4 = T.blockhouseOrderSteps(r4);
+  return r1.price === 31 && !r1.items.some(x => x.ing === "baked_potato_mit_sour_cream") && s1.find(x => x.l === "In the menu").v === "BLOCK HOUSE Brot — leave Baked Potato mit Sour Cream (not counted)" &&
+    T.blockhouseSub(r1) === "Steak-Menü · no potato · bread · 0 extras" &&
+    r2.price === 34 && r2.side.ing === "carpaccio_vom_rind" && !r2.items.some(x => x.ing === "block_house_salat") && s2.find(x => x.l === "Salat vorweg").v === "instead of the salad: Carpaccio vom Rind (+€3.00)" &&
+    T.blockhouseSummary(r2) === "MR. RUMPSTEAK + Carpaccio vom Rind (instead of salad)" && r3.side.id === "v_salat_french_dressing" && r3.price === 31 && !swap.v_block_house_salat && !fr.v_block_house_salat &&
+    Math.abs(r4.price - (31 + 2 * 4.5 + 2 + 12)) < 1e-9 && s4.find(x => x.l === "Zum Dazubestellen").v === "2× Pommes frites (2 × €4.50) · Pfefferrahm-Sauce (€2.00) · Beef Tatar (€12.00)" &&
+    s4.find(x => x.l === "Salat vorweg").v === "BLOCK HOUSE Salat with French Dressing" &&
+    T.blockhouseSummary(r4) === "MR. RUMPSTEAK + Salat (French Dressing) + 2× Pommes frites + Pfefferrahm-Sauce + Beef Tatar" && T.blockhouseSub(r4) === "Steak-Menü · no potato · bread · 4 extras" &&
+    three.x_pommes_frites === 3 && T.compleatCanAdd(M, three, g, o) === false && step(three, "x_pommes_frites", 1).x_pommes_frites === 3 && JSON.stringify(r4.nutrition) === JSON.stringify(T.sumN(r4.items, 1)) &&
+    Math.abs(r4.nutrition.kcal - (r3.nutrition.kcal + 2 * o.kcal + g.options.find(x => x.id === "x_pfefferrahm_sauce").kcal + g.options.find(x => x.id === "x_beef_tatar").kcal)) < 0.15;
+})(), true);
+check("Hauptgericht wechseln: Steak → Putenbrust (Klassische Küche): Zum Dazubestellen bleibt, Salat/Baked Potato/Brot des Steak-Menüs fallen weg; Salat auf Wunsch +3,00 € → Classic Block Burger: der Salat bleibt (jetzt 5,90 € à la carte) → Steak: Salat mit demselben Dressing + Baked Potato + Brot → anderes Steak: alles bleibt → Abwählen: à la carte (ohne die Teile des Steak-Menüs)", (() => {
+  const M = T.BLOCKHOUSE_BUILD;
+  let b = T.blockhouseBuildPick({ menu: "andere", picks: {} }, "steak", "s_filet_mignon");
+  b = { menu: b.menu, picks: T.compleatPickStep(M.steak, T.compleatPickStep(M.steak, b.picks, "x_pommes_frites", 1), "x_beef_tatar", 1) };
+  const k = T.blockhouseBuildPick(b, "klassisch", "d_putenbrust"), k2 = { menu: "klassisch", picks: T.compleatPickStep(M.klassisch, k.picks, "v_salat_italian_dressing", 1) }, rk = T.blockhouseBuildResult(k2, tDef, "macros", {});
+  const a = T.blockhouseBuildPick(k2, "andere", "d_classic_block_burger"), ra = T.blockhouseBuildResult(a, tDef, "macros", {});
+  const s1 = T.blockhouseBuildPick(a, "steak", "s_hereford_rib_eye"), s2 = T.blockhouseBuildPick(s1, "steak", "s_mrs_rumpsteak");
+  const none = T.blockhouseBuildPick(s2, null, null), rn = T.blockhouseBuildResult(none, tDef, "macros", {});
+  const ks = T.blockhouseOrderSteps(rk), as = T.blockhouseOrderSteps(ra), ns = T.blockhouseOrderSteps(rn);
+  return k.menu === "klassisch" && JSON.stringify(k.picks) === '{"d_putenbrust":1,"x_pommes_frites":1,"x_beef_tatar":1}' &&
+    rk.price === 37.5 && ks.find(x => x.l === "Salat vorweg").v === "on request: BLOCK HOUSE Salat with Italian Dressing (+€3.00)" && T.blockhouseSub(rk) === "Klassische Küche · salad +€3.00 · 2 extras" &&
+    a.menu === "andere" && JSON.stringify(a.picks) === '{"d_classic_block_burger":1,"v_salat_italian_dressing":1,"x_pommes_frites":1,"x_beef_tatar":1}' &&
+    Math.abs(ra.price - 40.4) < 1e-9 && as.find(x => x.l === "Salat vorweg").v === "BLOCK HOUSE Salat with Italian Dressing (€5.90)" && T.blockhouseSub(ra) === "American Bistro · salad €5.90 · 2 extras" &&
+    s1.menu === "steak" && JSON.stringify(s1.picks) === '{"s_hereford_rib_eye":1,"v_salat_italian_dressing":1,"m_baked_potato_mit_sour_cream":1,"m_block_house_brot":1,"x_pommes_frites":1,"x_beef_tatar":1}' &&
+    JSON.stringify(s2.picks) === JSON.stringify(Object.assign({ s_mrs_rumpsteak: 1 }, Object.fromEntries(Object.entries(s1.picks).slice(1)))) &&
+    none.menu === "andere" && JSON.stringify(none.picks) === '{"x_pommes_frites":1,"x_beef_tatar":1}' && !T.blockhouseMain(rn) &&
+    ns.map(x => x.l).join("|") === "À la carte" && ns[0].v === "Pommes frites (€4.50) · Beef Tatar (€12.00)" && T.blockhouseSub(rn) === "à la carte · 2 extras" && rn.price === 16.5 &&
+    T.blockhouseBuildMain("steak", s2.picks).ing === "mrs_rumpsteak" && T.blockhouseBuildMain("andere", none.picks) === null;
+})(), true);
+check("Ohne Hauptgericht: BLOCK HOUSE Salat à la carte (5,90 €) + Bull Soup = 12,60 € → Order Guide „Salat“, „À la carte“ und der Hinweis zum Brot der Suppe", (() => {
+  const M = T.BLOCKHOUSE_BUILD.andere, p = T.compleatPickStep(M, T.compleatPickStep(M, {}, "v_block_house_salat", 1), "x_bull_soup", 1);
+  const r = T.blockhouseBuildResult({ menu: "andere", picks: p }, tDef, "macros", {}), st = T.blockhouseOrderSteps(r);
+  return r.price === 12.6 && st.map(x => x.l).join("|") === "Salat|À la carte|Note" && st[0].v === "BLOCK HOUSE Salat without dressing (€5.90)" && st[1].v === "Bull Soup (€6.70)" &&
+    /Bull Soup: served with BLOCK HOUSE Brot/.test(st[2].v) && T.blockhouseSummary(r) === "Salat + Bull Soup" && T.blockhouseSub(r) === "à la carte · salad €5.90 · 1 extra";
+})(), true);
+check("Speichern und Laden (fra_blockhouse_build): Menü + Auswahl, nicht der Modus; beim Laden bereinigt — unbekannte Optionen raus, Mengen auf die Grenzen (Pommes 9 → 3, zweites Vorgericht weg), ein Steak-Menü ohne (gesperrtes) Steak → à la carte, unbekanntes Menü → à la carte", (() => {
+  const before = lsStore.has("fra_blockhouse_build") ? lsStore.get("fra_blockhouse_build") : null;
+  let st = { extra: { maxExtras: 2, build: false, bmenu: "andere", picks: {} }, sel: { key: "x" } };
+  const ctx = { update: fn => { st = Object.assign({}, st, fn(st)); } };
+  const b = T.blockhouseBuildPick({ menu: "andere", picks: {} }, "steak", "s_filet_mignon");
+  T.blockhouseBuildSet(ctx, { build: true, bmenu: b.menu, picks: b.picks });
+  const saved = JSON.parse(lsStore.get("fra_blockhouse_build")), l1 = T.blockhouseBuildLoad();
+  lsStore.set("fra_blockhouse_build", JSON.stringify({ menu: "steak", picks: { s_filet_mignon: 1, x_pommes_frites: 9, x_gibts_nicht: 1, v_block_house_salat: 1, v_beef_tatar: 1 } }));
+  const l2 = T.blockhouseBuildLoad();
+  lsStore.set("fra_blockhouse_build", JSON.stringify({ menu: "steak", picks: { s_huftsteak: 1, v_block_house_salat: 1, m_block_house_brot: 1, x_coleslaw: 2 } }));
+  const l3 = T.blockhouseBuildLoad();
+  lsStore.set("fra_blockhouse_build", JSON.stringify({ menu: "quatsch", picks: { x_coleslaw: 1 } }));
+  const l4 = T.blockhouseBuildLoad();
+  if (before == null) lsStore.delete("fra_blockhouse_build"); else lsStore.set("fra_blockhouse_build", before);
+  return st.extra.build === true && st.sel === null && JSON.stringify(saved) === JSON.stringify({ menu: "steak", picks: b.picks }) && T.LS.blockhouseBuild === "blockhouse_build" &&
+    l1.bmenu === "steak" && JSON.stringify(l1.picks) === JSON.stringify(b.picks) && JSON.stringify(l2.picks) === '{"s_filet_mignon":1,"v_block_house_salat":1,"x_pommes_frites":3}' &&
+    l3.bmenu === "andere" && JSON.stringify(l3.picks) === '{"x_coleslaw":2}' && l4.bmenu === "andere" && JSON.stringify(l4.picks) === '{"x_coleslaw":1}';
+})(), true);
+check("Baukasten und Config-Karte (gerendert): Umschalter „🎯 Suggest orders“ | „🛠 Build my order“, im Baukasten statt der Chips sein Hinweis; Hauptgericht nach Kategorien (nach dem Wählen zugeklappt), Hinweis „Werte ohne Beilagen“ beim Steak, Gruppen des Steak-Menüs (gesetzte offen), „Your order“ mit MacroBars, Kopier-Text, Aufschlüsselung ohne ★ und Order Guide; ohne Auswahl „Nothing picked yet“", (() => {
+  global.__h = (type, props, ...children) => ({ type, props: props || {}, children });
+  const texts = n => { const out = []; const walk = x => { if (x == null || x === false || x === true) return; if (Array.isArray(x)) return x.forEach(walk); if (typeof x !== "object") return out.push(String(x)); if (x.props && x.props.label != null) out.push("[" + x.props.label + (x.props.active ? "*" : "") + "]"); walk(x.children); }; walk(n); return out.join(" "); };
+  const find = (n, type) => { let hit = null; const walk = x => { if (hit || x == null || typeof x !== "object") return; if (Array.isArray(x)) return x.forEach(walk); if (x.type === type) { hit = x; return; } walk(x.children); }; walk(n); return hit; };
+  const b = T.blockhouseBuildPick({ menu: "andere", picks: {} }, "steak", "s_american_tenderloin");
+  const ctx = { R: BH, st: bhSt(null, null, { build: true, bmenu: b.menu, picks: b.picks }), tg: { carbs: 85, protein: 65, fat: 20, kcal: 780 }, targets: tDef, mode: "macros", prefs: {}, inc: new Set(["american_tenderloin"]), ex: new Set(), update: () => {} };
+  const tree = T.blockhouseBuilder(ctx, BH), ui = texts(tree), cfg = texts(T.blockhouseConfigCard(ctx)), cfg0 = texts(T.blockhouseConfigCard({ R: BH, st: stBH, update: () => {} }));
+  const empty = texts(T.blockhouseBuilder(Object.assign({}, ctx, { st: bhSt(null, null, { build: true, bmenu: "andere", picks: {} }) }), BH));
+  const og = find(tree, T.OrderGuide), cn = find(tree, T.CopyNutrition), mb = find(tree, T.MacroBars), res = T.blockhouseBuildResult(b, tDef, "macros", {});
+  global.__h = null;
+  return /Build my order · Steak-Menü · 4 picked/.test(ui) && /▸ Main dish/.test(ui) && /AMERICAN TENDERLOIN/.test(ui) && /for the steak alone \(220 g raw, without sides/.test(ui) &&
+    /▾ Salat vorweg/.test(ui) && /▾ Im Steak-Menü/.test(ui) && /▸ Zum Dazubestellen/.test(ui) && /19 options · up to 3 each/.test(ui) && /Your order/.test(ui) && /Kräuterbutter/.test(ui) && !/★/.test(ui) &&
+    !!og && og.props.platform === "Restaurant" && JSON.stringify(og.props.steps) === JSON.stringify(T.blockhouseOrderSteps(res)) && !!cn && JSON.stringify(cn.props.n) === JSON.stringify(res.nutrition) && !!mb &&
+    /🎯 Suggest orders/.test(cfg) && /🛠 Build my order/.test(cfg) && /Pick your order item by item/.test(cfg) && !/\[Steak-Menüs/.test(cfg) && /\[Steak-Menüs\*\]/.test(cfg0) && /🎯 Suggest orders/.test(cfg0) &&
+    /▾ Main dish/.test(empty) && /Steak-Menüs/.test(empty) && /Vegetarische Küche/.test(empty) && /Nothing picked yet/.test(empty) && /Build my order · à la carte/.test(empty) && /▸ Salat vorweg \(€5\.90\)/.test(empty) &&
+    /steak only, 230 g · 395 kcal/.test(empty) && /Classic Block Burger mit gebratenem Pfannengemüse/.test(empty);
+})(), true);
+check("Laufzeit: Standard, Kalorien-Modus und schwere Einstellung (alle Schalter aus, 4 Extras, hohe Ziele) im Zeitbudget (kein approx)", (() => {
+  const a = runBH(tgt(120, 160, 60), bhSt({ noDressing: false, noSauces: false }, null, { maxExtras: 4 })), b = runBH(kcalT(1200), bhSt({ noDressing: false, noSauces: false }, null, { maxExtras: 4 }), [], [], "calories", { hp: true });
+  return !rBH.approx && !a.approx && !b.approx && a.length > 0 && b.length > 0;
+})(), true);
+
 // ── EDEKA Graf (In-Store): Supermarkt-Tab mit Build order + Track basket ──
 sect("EDEKA Graf (In-Store, Supermarkt)");
 const ED = T.RESTO_BY_KEY.edeka, EDD = T.EDEKA;
@@ -4368,7 +4633,7 @@ check("Ein Pre-selected meal als Kopier-Text: die Werte der Bestellung, gerundet
   const r = mealRes().find(x => x.key === "m27");
   return T.nutritionCopyText(r.nutrition) === "Genaue Daten der Mahlzeit, bitte exakt so übernehmen:\nKalorien 878.7\nProtein 58.0g\nKohlenhydrate 107.1g\nFett 22.2g";
 })(), true);
-check("Textfeld + „📋 Copy“: schreibgeschützt, enthält genau den Kopier-Text; steht unter jeder Bestellung (Detail-Panel aller Tabs), unter „Order total“ (Add own order), unter Warenkorb/Picks im Edeka-Tab und unter der eigenen Compleat-Bestellung (Build my order)", (() => {
+check("Textfeld + „📋 Copy“: schreibgeschützt, enthält genau den Kopier-Text; steht unter jeder Bestellung (Detail-Panel aller Tabs), unter „Order total“ (Add own order), unter Warenkorb/Picks im Edeka-Tab und unter der eigenen Bestellung in „Build my order“ (Compleat, seit 29.11.2026 auch Block House)", (() => {
   global.__h = (type, props, ...children) => ({ type, props: props || {}, children });
   const find = (n, pred, out = []) => { if (n == null || typeof n !== "object") return out; if (Array.isArray(n)) { n.forEach(x => find(x, pred, out)); return out; } if (pred(n)) out.push(n); find(n.children, pred, out); return out; };
   const texts = n => { const out = []; const walk = x => { if (x == null || x === false || x === true) return; if (Array.isArray(x)) return x.forEach(walk); if (typeof x !== "object") return out.push(String(x)); walk(x.children); }; walk(n); return out; };
@@ -4386,7 +4651,7 @@ check("Textfeld + „📋 Copy“: schreibgeschützt, enthält genau den Kopier-
     copyInBasket.length === 1 && Math.abs(copyInBasket[0].props.n.kcal - 460) < 0.05 && copyInPicks.length === 1 && Math.abs(copyInPicks[0].props.n.kcal - 230) < 0.05 &&
     find(empty, x => x.type === T.CopyNutrition).length === 0 &&
     // Platzierung im App-Code: Detail-Panel (nach den MacroBars der Bestellung), Order total, Edeka-Summe
-    (SCRIPT.match(/h\(CopyNutrition,/g) || []).length === 4 && /h\(MacroBars, \{ n, tg: ctx\.tg \}\),\s*h\(CopyNutrition, \{ n \}\)/.test(SCRIPT) && /h\(MacroBars,\{n:sel\.nutrition,tg\}\),\s*h\(CopyNutrition,\{n:sel\.nutrition\}\)/.test(SCRIPT) &&
+    (SCRIPT.match(/h\(CopyNutrition,/g) || []).length === 5 && (SCRIPT.match(/h\(MacroBars, \{ n, tg: ctx\.tg \}\),\s*h\(CopyNutrition, \{ n \}\)/g) || []).length === 2 && /h\(MacroBars,\{n:sel\.nutrition,tg\}\),\s*h\(CopyNutrition,\{n:sel\.nutrition\}\)/.test(SCRIPT) &&
     /h\(MacroBars,\{n:moTotal,tg,mb:0\}\),\s*h\(CopyNutrition,\{n:moTotal/.test(SCRIPT) && /h\(MacroBars, \{ n:total, tg, mb:0 \}\),\s*h\(CopyNutrition, \{ n:total/.test(SCRIPT);
 })(), true);
 

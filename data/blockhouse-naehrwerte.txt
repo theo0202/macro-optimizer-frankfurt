@@ -1,0 +1,78 @@
+# Quelle: block-house-naehrwerttabelle.pdf · 9 Seiten · Kennung 6202/80 (Fußzeile jeder Seite)
+## FRISCHES VORWEG
+FRISCHES VORWEG | American Dressing | Portion | 428,40 | 103,60 | 9,48 | 0,68 | 3,92 | 3,72 | 0,28 | 0,80
+FRISCHES VORWEG | BLOCK HOUSE Salat | Portion | 121,00 | 29,36 | 0,46 | 0,00 | 2,87 | 1,01 | 3,12 | 0,25
+FRISCHES VORWEG | Caesar Salad | Portion | 1.703,00 | 408,10 | 33,44 | 7,34 | 12,04 | 2,92 | 13,66 | 2,19
+FRISCHES VORWEG | French Dressing | Portion | 503,50 | 122,00 | 12,65 | 1,10 | 1,20 | 1,10 | 0,55 | 0,75
+FRISCHES VORWEG | Tomaten-Bruschetta | Portion | 755,60 | 180,80 | 13,72 | 1,23 | 11,43 | 3,09 | 2,33 | 2,94
+FRISCHES VORWEG | Carpaccio vom Rind | Portion | 1.930,50 | 465,20 | 29,57 | 2,61 | 30,65 | 4,80 | 21,50 | 2,68
+FRISCHES VORWEG | Italian Dressing | Portion | 830,00 | 201,60 | 21,68 | 1,52 | 1,32 | 1,28 | 0,10 | 0,92
+FRISCHES VORWEG | Tomaten und Burrata | Portion | 1.363,30 | 327,75 | 27,68 | 9,28 | 12,08 | 3,02 | 6,97 | 2,18
+FRISCHES VORWEG | Beef Tatar | Portion | 1.529,90 | 366,40 | 16,41 | 2,13 | 36,45 | 9,25 | 20,65 | 3,58
+FRISCHES VORWEG | Büsumer Nordseekrabben | Portion | 1.143,00 | 274,50 | 12,10 | 1,16 | 29,20 | 3,60 | 14,80 | 2,40
+## FEINE SUPPEN
+FEINE SUPPEN | Bull Soup | Portion | 952,00 | 227,90 | 16,00 | 3,96 | 16,02 | 2,70 | 4,94 | 4,00
+FEINE SUPPEN | Zwiebelsuppe französische Art | Portion | 729,00 | 174,40 | 11,40 | 7,20 | 5,40 | 1,80 | 11,40 | 4,30
+FEINE SUPPEN | Gulaschsuppe | Portion | 940,00 | 223,90 | 11,00 | 0,76 | 15,90 | 5,10 | 14,70 | 2,80
+FEINE SUPPEN | Kartoffellauchsuppe | Portion | 942,00 | 225,90 | 13,00 | 3,56 | 21,66 | 5,30 | 4,34 | 2,90
+## VEGETARISCHE KÜCHE
+VEGETARISCHE KÜCHE | Garden Potato | Portion | 3.141,10 | 747,40 | 39,41 | 12,67 | 74,21 | 9,02 | 19,07 | 6,29
+VEGETARISCHE KÜCHE | Spaghetti vegetarisch | Portion | 3.075,10 | 739,80 | 52,32 | 16,73 | 51,75 | 4,62 | 13,69 | 5,86
+VEGETARISCHE KÜCHE | Die drei Klassiker | Portion | 3.658,60 | 874,40 | 52,00 | 10,03 | 75,25 | 7,27 | 23,08 | 5,00
+VEGETARISCHE KÜCHE | Spaghetti mit Putenbruststeak | Portion | 3.474,60 | 832,30 | 49,28 | 13,41 | 45,80 | 3,39 | 48,18 | 5,42
+## UNSERE STEAK-MENÜS
+! UNSERE STEAK-MENÜS | Die Nährwertangaben der folgenden Steak-Menüs gelten nur für das jeweilige Steak OHNE die Beilagen.
+! UNSERE STEAK-MENÜS | Für die Angaben zu den Beilagen schauen Sie bitte unter „Zum Dazubestellen“.
+UNSERE STEAK-MENÜS | MRS. RUMPSTEAK | Portion | 1.191,60 | 284,40 | 14,40 | 6,30 | 0,00 | 0,00 | 37,90 | 0,20
+UNSERE STEAK-MENÜS | FILET MIGNON | Portion | 940,40 | 224,00 | 9,60 | 4,80 | 0,00 | 0,00 | 36,60 | 0,16
+UNSERE STEAK-MENÜS | MR. RUMPSTEAK | Portion | 1.655,00 | 395,00 | 20,00 | 8,75 | 0,00 | 0,00 | 52,70 | 0,25
+UNSERE STEAK-MENÜS | AMERICAN TENDERLOIN | Portion | 1.352,40 | 322,00 | 13,80 | 6,90 | 0,00 | 0,00 | 48,30 | 0,20
+UNSERE STEAK-MENÜS | HEREFORD RIB-EYE | Portion | 2.310,00 | 555,00 | 39,00 | 20,25 | 0,00 | 0,00 | 50,00 | 0,25
+UNSERE STEAK-MENÜS | T-BONE STEAK, 1.1 lb | Portion | 2.184,00 | 520,00 | 17,60 | 7,60 | 0,00 | 0,00 | 89,60 | 0,40
+UNSERE STEAK-MENÜS | RIB-EYE MASTERCUT, 12 oz. | Portion | 3.049,20 | 732,60 | 51,50 | 26,70 | 0,00 | 0,00 | 66,00 | 0,30
+## KLASSISCHE KÜCHE
+KLASSISCHE KÜCHE | Putenbrust | Portion | 3.146,75 | 746,10 | 27,62 | 8,18 | 66,73 | 3,62 | 52,26 | 2,44
+KLASSISCHE KÜCHE | Salat American | Portion | 2.455,02 | 589,09 | 34,45 | 2,24 | 22,57 | 11,21 | 43,08 | 2,80
+KLASSISCHE KÜCHE | Filet-Medaillons vom zarten Rind | Portion | 3.178,70 | 764,00 | 47,18 | 28,98 | 36,90 | 13,31 | 41,07 | 5,73
+KLASSISCHE KÜCHE | Spaghetti Bolognese | Portion | 2.358,00 | 560,00 | 22,40 | 5,20 | 62,00 | 9,40 | 24,20 | 3,26
+KLASSISCHE KÜCHE | Huftsteak | Portion | 3.756,80 | 988,90 | 37,30 | 4,46 | 77,72 | 6,33 | 58,13 | 2,59
+KLASSISCHE KÜCHE | Norwegischer Fjordlachs | Portion | 4.590,80 | 1.106,10 | 92,24 | 34,67 | 22,26 | 6,38 | 41,59 | 4,43
+KLASSISCHE KÜCHE | Lammrücken vom Grill | Portion | 2.553,00 | 612,50 | 39,97 | 22,71 | 20,13 | 4,62 | 41,36 | 3,26
+## AMERICAN BISTRO
+AMERICAN BISTRO | Classic Block Burger | Portion | 3.916,30 | 937,55 | 74,59 | 28,74 | 24,47 | 5,58 | 41,68 | 4,83
+AMERICAN BISTRO | New York Cheese Burger | Portion | 4.501,40 | 1.178,00 | 61,84 | 7,30 | 83,40 | 8,73 | 40,73 | 3,69
+AMERICAN BISTRO | Barbecue Steak Teller | Portion | 3.893,00 | 1.024,20 | 41,12 | 5,58 | 83,36 | 10,41 | 52,75 | 3,80
+AMERICAN BISTRO | Fitness-Pfanne | Portion | 3.018,90 | 723,75 | 42,92 | 21,03 | 31,56 | 9,80 | 48,69 | 7,97
+## ZUM DAZUBESTELLEN
+ZUM DAZUBESTELLEN | BLOCK HOUSE Brot | Portion | 474,00 | 113,90 | 7,80 | 0,56 | 9,06 | 0,90 | 1,54 | 0,60
+? ZUM DAZUBESTELLEN | BLOCK HOUSE Brot | fat | Fett [g]1
+ZUM DAZUBESTELLEN | Pfefferrahm-Sauce | Portion | 344,00 | 81,60 | 3,92 | 2,56 | 9,36 | 5,20 | 1,04 | 1,98
+ZUM DAZUBESTELLEN | Blattspinat „Brasserie“ | Portion | 567,00 | 136,50 | 12,00 | 5,85 | 3,30 | 1,50 | 3,45 | 1,65
+ZUM DAZUBESTELLEN | Baked Potato mit Sour Cream | Portion | 1.562,00 | 367,10 | 8,14 | 0,64 | 57,38 | 2,48 | 13,74 | 1,04
+ZUM DAZUBESTELLEN | BBQ-Steaksauce mit Mango | Portion | 769,00 | 182,00 | 4,4 | 0,3 | 32,70 | 27,90 | 1,60 | 1,97
+ZUM DAZUBESTELLEN | Knackiges Pfannengemüse | Portion | 689,00 | 167,00 | 10,08 | 6,63 | 11,89 | 2,46 | 4,61 | 1,49
+ZUM DAZUBESTELLEN | Kartoffel-Gratin | Portion | 766,00 | 184,00 | 10,24 | 6,72 | 16,32 | 2,88 | 5,12 | 1,28
+ZUM DAZUBESTELLEN | Steak-Knoblauchbutter | Portion | 2.581,00 | 627,00 | 68,30 | 45,80 | 1,90 | 1,40 | 1,00 | 2,72
+ZUM DAZUBESTELLEN | Coleslaw | Portion | 1.332,00 | 315,90 | 31,90 | 2,37 | 9,75 | 6,48 | 1,34 | 0,73
+ZUM DAZUBESTELLEN | Pommes frites | Portion | 982,00 | 233,00 | 8,64 | 0,96 | 33,60 | 0,16 | 3,84 | 0,48
+ZUM DAZUBESTELLEN | Sour Cream | Portion | 467,20 | 112,00 | 7,84 | 0,64 | 3,68 | 2,48 | 6,24 | 1,04
+ZUM DAZUBESTELLEN | Frisch gebratene Pilzvariation | Portion | 1.714,10 | 413,95 | 37,69 | 25,49 | 8,70 | 6,06 | 5,79 | 3,9
+ZUM DAZUBESTELLEN | Gartengemüse | Portion | 595,50 | 154,50 | 13,05 | 8,70 | 7,20 | 2,85 | 2,25 | 2,40
+## KINDERKARTE
+KINDERKARTE | Toni Tomato | Portion | 1.816,00 | 430,00 | 10,04 | 0,80 | 70,24 | 8,36 | 13,73 | 1,02
+KINDERKARTE | Puty the Kid | Portion | 2.200,00 | 522,90 | 18,44 | 1,52 | 42,66 | 1,06 | 42,18 | 1,45
+KINDERKARTE | Magic B.U.R.G.E.R. | Portion | 2.744,70 | 656,90 | 39,94 | 13,02 | 42,66 | 1,06 | 29,51 | 1,58
+KINDERKARTE | Käpt‘n Sigi | Portion | 3.036,80 | 719,80 | 26,98 | 2,52 | 84,92 | 5,78 | 30,64 | 2,83
+KINDERKARTE | Western Teller | Portion | 2.064,40 | 492,10 | 21,48 | 3,80 | 42,60 | 1,06 | 30,10 | 1,20
+KINDERKARTE | Pommes Fritz | Portion | 982,00 | 233,00 | 8,64 | 0,96 | 33,60 | 0,16 | 3,84 | 0,48
+## DESSERT
+DESSERT | Chocolate Lava Cake | Portion | 2.538,00 | 609,00 | 40,70 | 30,00 | 52,70 | 37,70 | 6,39 | 0,02
+DESSERT | Vanilleeis | 100 ml | 510,00 | 121,00 | 4,00 | 3,00 | 19,00 | 16,00 | 2,40 | 0,12
+DESSERT | Sahne | Portion | 918,00 | 223,00 | 23,10 | 15,20 | 2,18 | 2,18 | 1,59 | 0,05
+DESSERT | Eis und Heiß | Portion | 1.802,00 | 299,00 | 15,80 | 13,00 | 33,60 | 29,30 | 3,50 | 0,18
+DESSERT | Walnusseis Caramel | 100 ml | 670,00 | 160,00 | 6,80 | 3,60 | 22,00 | 19,00 | 2,80 | 0,15
+DESSERT | Eis und Schoko | Portion | 2.599,00 | 622,00 | 44,50 | 42,30 | 47,20 | 41,40 | 6,30 | 0,20
+DESSERT | Schoko Vic | 100 ml | 533,00 | 127,00 | 4,00 | 2,30 | 21,00 | 18,00 | 1,50 | 0,01
+DESSERT | Crème Caramel | Portion | 1.273,00 | 303,00 | 13,00 | 6,70 | 44,00 | 44,00 | 2,60 | 0,07
+DESSERT | Erdbeereis | 100 ml | 327,00 | 77,00 | 0,30 | 0,10 | 18,00 | 15,00 | 0,30 | 0,04
+DESSERT | Apfelstrudel | Portion | 1457,00 | 343,00 | 11,00 | 4,48 | 55,00 | 38,03 | 4,92 | 0,36
