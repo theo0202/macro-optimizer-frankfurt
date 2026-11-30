@@ -2,7 +2,7 @@
   "_meta": {
     "restaurant": "Compleat",
     "store": "Frankfurt Nordend (Glauburgstraße 5, 60318 Frankfurt am Main)",
-    "fetchedAt": "2026-11-25T10:23:34.677Z",
+    "fetchedAt": "2026-11-30T07:15:29.181Z",
     "sources": {
       "shop": {
         "url": "https://compleat.vmos.io",
@@ -26,14 +26,14 @@
       "ubereats": {
         "page": "https://www.ubereats.com/de-en/store/compleat-frankfurt-nordend/eYMk_k0wVIWdpa9-gxeDhg/aabb7948-0359-5803-84b7-977f85d0c2a4/75af6782-2b0f-54a2-833f-27881b849267/04ac2ecb-2761-58c9-ae0f-7719ec443440",
         "file": "data/compleat-ubereats-menu.json",
-        "capturedAt": "2026-11-25T10:22:28.473Z",
+        "capturedAt": "2026-11-30T07:14:31.638Z",
         "item": "Selbst zusammenstellen",
         "itemPrice": 3,
         "cardPrice": 3,
         "how": "Uber Eats blockt Skript-Abrufe (Cloudflare) → Produktseite im Browser geöffnet, __REACT_QUERY_STATE__ gelesen (ubereats-capture.js)"
       },
       "word": "data/compleat-word.txt = Word-Copy-Paste des Users (Shop-Anzeige, 15.09.2026) → Abgleich: node verify-compleat.js",
-      "shopDisplay": "data/compleat-shop-anzeige.json = jede Zutat einzeln im Shop ausgewählt und die Anzeige abgelesen (compleat-shop-capture.js, 2026-11-25) → Abgleich: node verify-compleat-shop.js",
+      "shopDisplay": "data/compleat-shop-anzeige.json = jede Zutat einzeln im Shop ausgewählt und die Anzeige abgelesen (compleat-shop-capture.js, 2026-11-30) → Abgleich: node verify-compleat-shop.js",
       "stock": "Ausverkauft = mit ?forceStockStatus=1 im Bundle, ohne den Parameter nicht (27.09.2026 an den „Ausverkauft“-Karten des Shops bestätigt)"
     },
     "basis": "Shop-Werte pro 100 g/ml (nutritionalMeta); Portionswerte = pro 100 × Portion / 100, Portion = Mengenangabe im Shop-Namen (= defaultQuantity). Gerechnet wird immer mit der Menge der jeweiligen Plattform: Wolt nennt seit 02.11.2026 dieselben Mengen wie der Shop (außer dem Ei, 50 statt 40 g; der Salat-Mix hatte bis dahin 100 statt 80 g), Uber Eats nutzt die Namen des Shops, kann aber hinterherhinken (am 02./03.11.2026 noch 100 g bei Hühnchen, Vegane Hackbällchen, Rinderhackbällchen und Pulled Salmon, seit der Erfassung vom 10.11.2026 dieselben Mengen wie der Shop; _meta.ubereats.portionDiffs). Ausnahme Ei bei Uber Eats: Name „(40g)“, kcal-Angabe = 50 g → 50 g (UE_AMOUNT, _meta.ubereats.amountFixed). Ausnahme (User 27.10.2026): Sojasauce mit typischen Werten (USDA FoodData Central, _meta.referenceValues) statt der unplausiblen Shop-Werte. Ausnahme (User 11.11.2026): Pulled Salmon mit 0 statt 6 g Ballaststoffen je 100 g (Lachs, Salz, Rauch — sonst die Shop-Werte; _meta.corrections).",
@@ -73,6 +73,7 @@
       "„Power Peanut Dip“: Menge bei Wolt nicht angegeben → Shop-Portion 80 g",
       "„Sexy Sesame Dip“: Menge bei Wolt nicht angegeben → Shop-Portion 80 g",
       "„Champion Chili-Dip“: Menge bei Wolt nicht angegeben → Shop-Portion 80 g",
+      "„Protein Tsatsiki Dip“: Menge bei Wolt nicht angegeben → Shop-Portion 100 g",
       "„Guacamole“: Menge bei Wolt nicht angegeben → Shop-Portion 100 g",
       "„Olivenöl und halbe Zitrone“: Menge bei Wolt nicht angegeben → Shop-Portion 20 ml"
     ],
@@ -184,22 +185,15 @@
     ],
     "notOnWolt": [
       "Kürbiswürfel mariniert (50g)",
-      "Gemüsemix (100g)",
-      "Chili Gewürz (1g)",
-      "Protein Tzatziki (100g)",
-      "Sriracha Light (Inlead) (80g)"
+      "Gemüsemix (100g)"
     ],
-    "woltMapUnused": [
-      "Chili Gewürz, 1 g",
-      "Protein Tsatsiki Dip",
-      "Siracha Mayo Light (Inlead), 80 g"
-    ],
+    "woltMapUnused": [],
     "dislikes": [
       "Guacamole (100g): Koriander in den Zutaten"
     ],
     "shellfish": [],
     "soldOut": [
-      "Chili Gewürz (1g)"
+      "Trüffel Light (Inlead) (80g)"
     ],
     "removedIngredients": [
       {
@@ -541,19 +535,20 @@
       }
     ],
     "lastChanges": {
-      "since": "2026-11-19T07:44:15.832Z",
+      "since": "2026-11-25T10:23:34.677Z",
       "shopAdded": [],
       "shopRemoved": [],
-      "woltAdded": [],
-      "woltRemoved": [
+      "woltAdded": [
         "Deine Extras: Chili Gewürz, 1 g",
-        "Dein Dip: Protein Tsatsiki Dip"
+        "Dein Dip: Protein Tsatsiki Dip",
+        "Dein Dip: Siracha Mayo Light (Inlead), 80 g"
       ],
+      "woltRemoved": [],
       "ubereatsAdded": [
-        "Dips: Protein Tzatziki (100g)"
+        "Toppings: Chili Gewürz (1g)"
       ],
       "ubereatsRemoved": [
-        "Toppings: Chili Gewürz (1g)"
+        "Dips: Trüffel Light (Inlead) (80g)"
       ],
       "prices": [],
       "values": [],
@@ -614,7 +609,7 @@
     ],
     "woltProductInfo": {
       "url": "https://prodinfo.wolt.com/de/6537b03e8fb9ce1db9714e2d/21e057f4508797cc8ef70efe?lang=de",
-      "options": 44,
+      "options": 46,
       "values": [
         {
           "group": "Deine Basis",
@@ -807,6 +802,33 @@
         },
         {
           "group": "Dein Dip",
+          "name": "Siracha Mayo Light (Inlead), 80 g",
+          "amount": 80,
+          "unit": "g",
+          "label": "pro 80 g",
+          "wolt": {
+            "kcal": 76,
+            "fat": 4.6,
+            "sat": 0.7,
+            "carbs": 7.6,
+            "sugars": 3.5,
+            "fibre": 0.2,
+            "protein": 0.7,
+            "salt": 1.5
+          },
+          "ours": {
+            "kcal": 76,
+            "fat": 4.64,
+            "sat": 0.72,
+            "carbs": 7.6,
+            "sugars": 3.52,
+            "fibre": 0.16,
+            "protein": 0.72,
+            "salt": 1.52
+          }
+        },
+        {
+          "group": "Dein Dip",
           "name": "Aioli Light (Inlead), 80 g",
           "amount": 80,
           "unit": "g",
@@ -835,28 +857,12 @@
       ]
     },
     "notListed": {
-      "wolt": [
-        {
-          "group": "Deine Extras",
-          "name": "Chili Gewürz, 1 g",
-          "since": "2026-11-25"
-        },
-        {
-          "group": "Dein Dip",
-          "name": "Protein Tsatsiki Dip",
-          "since": "2026-11-25"
-        },
-        {
-          "group": "Dein Dip",
-          "name": "Siracha Mayo Light (Inlead), 80 g",
-          "since": "2026-11-19"
-        }
-      ],
+      "wolt": [],
       "ubereats": [
         {
-          "group": "Toppings",
-          "name": "Chili Gewürz (1g)",
-          "since": "2026-11-25"
+          "group": "Dips",
+          "name": "Trüffel Light (Inlead) (80g)",
+          "since": "2026-11-30"
         }
       ]
     },
@@ -864,13 +870,13 @@
       "Kürbiswürfel mariniert - halbe Portion: Zucker 1,7 statt 1,5 g je 100 g (sonst identisch) → +0,2 g Zucker je halbe Portion; der Rechner nutzt die Werte der ganzen Portion (27.09.2026)"
     ],
     "shopControl": {
-      "readAt": "2026-11-25",
+      "readAt": "2026-11-30",
       "checked": 65,
       "values": 520,
       "earlier": [
         {
-          "name": "Chili Gewürz (1g)",
-          "readAt": "2026-11-19"
+          "name": "Trüffel Light (Inlead) (80g)",
+          "readAt": "2026-11-25"
         }
       ],
       "soldOutNotChecked": [],
@@ -905,7 +911,7 @@
         }
       ],
       "notOnUberEats": [
-        "Chili Gewürz (1g)"
+        "Trüffel Light (Inlead) (80g)"
       ],
       "halfNotDouble": [
         "Rinderhackbällchen - Halbe Portion (50g) — Rinderhackbällchen - Halbe Portion = 50 g für 1,50 €, ganze Portion 90 g für 3,00 € (2 halbe = 100 g / 3,00 €; seit Uber Eats am 10.11.2026 die neue ganze Portion nennt, die halbe blieb bei 50 g wie im Shop) → der Rechner nimmt höchstens eine halbe neben der ganzen; 2 halbe statt einer ganzen schlägt er nicht vor (10.11.2026)",
@@ -2252,8 +2258,7 @@
       "vmos": {
         "uuid": "640972df-0ad3-4ca2-8d1c-23f61cb997b6",
         "displayAmount": 1
-      },
-      "soldOut": true
+      }
     },
     {
       "id": "erdnuesse",
@@ -2363,7 +2368,8 @@
       "vmos": {
         "uuid": "c37abacb-445d-4be6-8556-c6b0179b08ed",
         "displayAmount": 80
-      }
+      },
+      "soldOut": true
     },
     {
       "id": "ajvar",
@@ -3621,8 +3627,7 @@
         "protein": 0,
         "salt": 0
       },
-      "displayAmount": 1,
-      "soldOut": true
+      "displayAmount": 1
     },
     {
       "name": "Erdnüsse (20g)",
@@ -3667,7 +3672,8 @@
         "protein": 0.7,
         "salt": 1.89
       },
-      "displayAmount": 80
+      "displayAmount": 80,
+      "soldOut": true
     },
     {
       "name": "Ajvar (100g)",
@@ -4272,6 +4278,15 @@
             "price": 1
           },
           {
+            "name": "Chili Gewürz, 1 g",
+            "ingredient": "chili_gewuerz",
+            "role": "extra",
+            "amount": 1,
+            "unit": "g",
+            "maxQty": 1,
+            "price": 0
+          },
+          {
             "name": "Grana Padano, 20 g",
             "ingredient": "grana_padano",
             "role": "extra",
@@ -4279,17 +4294,6 @@
             "unit": "g",
             "maxQty": 1,
             "price": 1
-          },
-          {
-            "name": "Chili Gewürz, 1 g",
-            "ingredient": "chili_gewuerz",
-            "role": "extra",
-            "amount": 1,
-            "unit": "g",
-            "maxQty": 1,
-            "price": 0,
-            "notListed": true,
-            "notListedSince": "2026-11-25"
           }
         ],
         "defaultOption": {
@@ -4359,6 +4363,15 @@
             "price": 2
           },
           {
+            "name": "Protein Tsatsiki Dip",
+            "ingredient": "protein_tzatziki",
+            "role": "dip",
+            "amount": 100,
+            "unit": "g",
+            "maxQty": 1,
+            "price": 3
+          },
+          {
             "name": "Guacamole",
             "ingredient": "guacamole",
             "role": "dip",
@@ -4422,8 +4435,8 @@
             "price": 3
           },
           {
-            "name": "Aioli Light (Inlead), 80 g",
-            "ingredient": "aioli_light_inlead",
+            "name": "Siracha Mayo Light (Inlead), 80 g",
+            "ingredient": "sriracha_light_inlead",
             "role": "dip",
             "amount": 80,
             "unit": "g",
@@ -4431,26 +4444,13 @@
             "price": 3
           },
           {
-            "name": "Protein Tsatsiki Dip",
-            "ingredient": "protein_tzatziki",
-            "role": "dip",
-            "amount": 100,
-            "unit": "g",
-            "maxQty": 1,
-            "price": 3,
-            "notListed": true,
-            "notListedSince": "2026-11-25"
-          },
-          {
-            "name": "Siracha Mayo Light (Inlead), 80 g",
-            "ingredient": "sriracha_light_inlead",
+            "name": "Aioli Light (Inlead), 80 g",
+            "ingredient": "aioli_light_inlead",
             "role": "dip",
             "amount": 80,
             "unit": "g",
             "maxQty": 1,
-            "price": 3,
-            "notListed": true,
-            "notListedSince": "2026-11-19"
+            "price": 3
           }
         ]
       }
@@ -4462,7 +4462,7 @@
     "itemPrice": 3,
     "cardPrice": 3,
     "preselected": [],
-    "capturedAt": "2026-11-25T10:22:28.473Z",
+    "capturedAt": "2026-11-30T07:14:31.638Z",
     "groups": [
       {
         "id": "dip",
@@ -4589,15 +4589,6 @@
             "price": 3
           },
           {
-            "name": "Trüffel Light (Inlead) (80g)",
-            "ingredient": "trueffel_light_inlead",
-            "role": "dip",
-            "amount": 80,
-            "unit": "g",
-            "maxQty": 5,
-            "price": 3
-          },
-          {
             "name": "Sriracha Light (Inlead) (80g)",
             "ingredient": "sriracha_light_inlead",
             "role": "dip",
@@ -4614,6 +4605,121 @@
             "unit": "g",
             "maxQty": 5,
             "price": 3
+          },
+          {
+            "name": "Trüffel Light (Inlead) (80g)",
+            "ingredient": "trueffel_light_inlead",
+            "role": "dip",
+            "amount": 80,
+            "unit": "g",
+            "maxQty": 5,
+            "price": 3,
+            "notListed": true,
+            "notListedSince": "2026-11-30"
+          }
+        ]
+      },
+      {
+        "id": "base",
+        "name": "Base",
+        "min": 0,
+        "max": 100,
+        "noneOption": null,
+        "options": [
+          {
+            "name": "Basmati Reis (250g)",
+            "ingredient": "basmati_reis",
+            "role": "base",
+            "amount": 250,
+            "unit": "g",
+            "maxQty": 10,
+            "price": 2.5
+          },
+          {
+            "name": "Kürbiswürfel mariniert (200g)",
+            "ingredient": "kuerbiswuerfel_mariniert",
+            "role": "base",
+            "amount": 200,
+            "unit": "g",
+            "maxQty": 10,
+            "price": 3.5
+          },
+          {
+            "name": "Salatmix (80g)",
+            "ingredient": "salatmix",
+            "role": "base",
+            "amount": 80,
+            "unit": "g",
+            "maxQty": 10,
+            "price": 2.5
+          },
+          {
+            "name": "Bunter Bio Quinoa (250g)",
+            "ingredient": "bunter_bio_quinoa",
+            "role": "base",
+            "amount": 250,
+            "unit": "g",
+            "maxQty": 10,
+            "price": 3.5
+          },
+          {
+            "name": "Protein-Pasta (200g)",
+            "ingredient": "protein_pasta",
+            "role": "base",
+            "amount": 200,
+            "unit": "g",
+            "maxQty": 10,
+            "price": 3.5
+          },
+          {
+            "name": "Bunter Bio Quinoa - Halbe Portion (125g)",
+            "ingredient": "bunter_bio_quinoa",
+            "role": "base",
+            "amount": 125,
+            "unit": "g",
+            "maxQty": 10,
+            "price": 1.75,
+            "half": true
+          },
+          {
+            "name": "Basmati Reis - Halbe Portion (125g)",
+            "ingredient": "basmati_reis",
+            "role": "base",
+            "amount": 125,
+            "unit": "g",
+            "maxQty": 10,
+            "price": 1.25,
+            "half": true
+          },
+          {
+            "name": "Protein-Pasta - Halbe Portion (100g)",
+            "ingredient": "protein_pasta",
+            "role": "base",
+            "amount": 100,
+            "unit": "g",
+            "maxQty": 10,
+            "price": 1.75,
+            "half": true
+          },
+          {
+            "name": "Salatmix - Halbe Portion (40g)",
+            "ingredient": "salatmix",
+            "role": "base",
+            "amount": 40,
+            "unit": "g",
+            "maxQty": 10,
+            "price": 1.25,
+            "half": true
+          },
+          {
+            "name": "Kürbiswürfel mariniert - halbe Portion (100g)",
+            "ingredient": "kuerbiswuerfel_mariniert",
+            "role": "base",
+            "amount": 100,
+            "unit": "g",
+            "maxQty": 10,
+            "price": 1.75,
+            "half": true
           }
         ]
       },
@@ -4782,110 +4888,6 @@
             "unit": "g",
             "maxQty": 5,
             "price": 2,
-            "half": true
-          }
-        ]
-      },
-      {
-        "id": "base",
-        "name": "Base",
-        "min": 0,
-        "max": 100,
-        "noneOption": null,
-        "options": [
-          {
-            "name": "Basmati Reis (250g)",
-            "ingredient": "basmati_reis",
-            "role": "base",
-            "amount": 250,
-            "unit": "g",
-            "maxQty": 10,
-            "price": 2.5
-          },
-          {
-            "name": "Kürbiswürfel mariniert (200g)",
-            "ingredient": "kuerbiswuerfel_mariniert",
-            "role": "base",
-            "amount": 200,
-            "unit": "g",
-            "maxQty": 10,
-            "price": 3.5
-          },
-          {
-            "name": "Salatmix (80g)",
-            "ingredient": "salatmix",
-            "role": "base",
-            "amount": 80,
-            "unit": "g",
-            "maxQty": 10,
-            "price": 2.5
-          },
-          {
-            "name": "Bunter Bio Quinoa (250g)",
-            "ingredient": "bunter_bio_quinoa",
-            "role": "base",
-            "amount": 250,
-            "unit": "g",
-            "maxQty": 10,
-            "price": 3.5
-          },
-          {
-            "name": "Protein-Pasta (200g)",
-            "ingredient": "protein_pasta",
-            "role": "base",
-            "amount": 200,
-            "unit": "g",
-            "maxQty": 10,
-            "price": 3.5
-          },
-          {
-            "name": "Bunter Bio Quinoa - Halbe Portion (125g)",
-            "ingredient": "bunter_bio_quinoa",
-            "role": "base",
-            "amount": 125,
-            "unit": "g",
-            "maxQty": 10,
-            "price": 1.75,
-            "half": true
-          },
-          {
-            "name": "Basmati Reis - Halbe Portion (125g)",
-            "ingredient": "basmati_reis",
-            "role": "base",
-            "amount": 125,
-            "unit": "g",
-            "maxQty": 10,
-            "price": 1.25,
-            "half": true
-          },
-          {
-            "name": "Protein-Pasta - Halbe Portion (100g)",
-            "ingredient": "protein_pasta",
-            "role": "base",
-            "amount": 100,
-            "unit": "g",
-            "maxQty": 10,
-            "price": 1.75,
-            "half": true
-          },
-          {
-            "name": "Salatmix - Halbe Portion (40g)",
-            "ingredient": "salatmix",
-            "role": "base",
-            "amount": 40,
-            "unit": "g",
-            "maxQty": 10,
-            "price": 1.25,
-            "half": true
-          },
-          {
-            "name": "Kürbiswürfel mariniert - halbe Portion (100g)",
-            "ingredient": "kuerbiswuerfel_mariniert",
-            "role": "base",
-            "amount": 100,
-            "unit": "g",
-            "maxQty": 10,
-            "price": 1.75,
             "half": true
           }
         ]
@@ -5087,6 +5089,15 @@
             "price": 1
           },
           {
+            "name": "Chili Gewürz (1g)",
+            "ingredient": "chili_gewuerz",
+            "role": "extra",
+            "amount": 1,
+            "unit": "g",
+            "maxQty": 5,
+            "price": 0
+          },
+          {
             "name": "Functional Fall Crunch (20g)",
             "ingredient": "functional_fall_crunch",
             "role": "extra",
@@ -5094,17 +5105,6 @@
             "unit": "g",
             "maxQty": 5,
             "price": 1
-          },
-          {
-            "name": "Chili Gewürz (1g)",
-            "ingredient": "chili_gewuerz",
-            "role": "extra",
-            "amount": 1,
-            "unit": "g",
-            "maxQty": 5,
-            "price": 0,
-            "notListed": true,
-            "notListedSince": "2026-11-25"
           }
         ]
       }
