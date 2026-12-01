@@ -260,6 +260,146 @@ const COMPLEAT = {
   },
 };
 // __COMPLEAT_DATA_END__
+// __COMPLEATWINTER_DATA_START__ (generiert via: node compleatwinter-update.js aus data/compleatwinter-raw.json — nicht von Hand editieren)
+// Quelle: Compleat-Onlineshop (compleat.vmos.io, Frankfurt Nordend, „Cozy Winter Specials“), Stand 2026-12-01 · Shop-Werte je 100 g × Menge laut Name · Preise des Shops (Abholen & hier essen) · Shop-Anzeige abgelesen 2026-12-01
+// Nicht bei Wolt und Uber Eats (01.12.2026). Ballaststoffe nicht angegeben (→ 0): Chili sin Carne (200g), Kokos Curry (200g)
+const COMPLEATWINTER = {
+  asOf: "2026-12-01", shopCheckedAt: "2026-12-01", store: "Frankfurt Nordend (Glauburgstraße 5)", category: "Cozy Winter Specials", happyHour: {"from":"12:00","to":"14:00","daily":true},
+  dishes: [
+    {id:"gericht_chili_sin_carne",name:"Chili sin Carne",price:10.9,hhName:"Chili sin Carne \"Happy Hour\"",hhPrice:9.9,proteinGroup:"Wähle deine Proteine - Unsere Empfehlung: Rinderhackbällchen",removeGroup:null,extrasGroup:"Wähle deine Extras",parts:[{ing:"basmati_reis",name:"Basmati Reis (250g)",amount:250,unit:"g",kcal:330,fat:0.75,sat:0,carbs:70,sugars:0.25,fibre:1.5,protein:7.5,salt:2.5},{ing:"chili_sin_carne",name:"Chili sin Carne (200g)",amount:200,unit:"g",kcal:108,fat:5.4,sat:0.6,carbs:12.2,sugars:5.6,fibre:0,protein:4,salt:1.26},{ing:"mais",name:"Mais (25g)",amount:25,unit:"g",kcal:17.25,fat:0.3,sat:0.08,carbs:2.75,sugars:1.75,fibre:0.78,protein:0.63,salt:0.13}],standard:{kcal:455.25,fat:6.45,sat:0.68,carbs:84.95,sugars:7.6,fibre:2.28,protein:12.13,salt:3.89},allergens:["Sellerie","Soja"]},
+    {id:"gericht_thai_lemon_curry",name:"Thai Lemon Curry",price:10.9,hhName:"Thai Lemon Curry \"Happy Hour\"",hhPrice:9.9,proteinGroup:"Wähle deine Proteine - Unsere Empfehlung: Hühnchen",removeGroup:"Entferne den Haken bei Zutaten, die du nicht möchtest",extrasGroup:"Wähle deine Extras",parts:[{ing:"basmati_reis",name:"Basmati Reis (200g)",amount:200,unit:"g",kcal:264,fat:0.6,sat:0,carbs:56,sugars:0.2,fibre:1.2,protein:6,salt:2},{ing:"kokos_curry",name:"Kokos Curry (200g)",amount:200,unit:"g",kcal:174,fat:6.4,sat:1.6,carbs:24,sugars:5.2,fibre:0,protein:7.4,salt:5.6},{ing:"rotkohl_geraspelt",name:"Rotkohl geraspelt (25g)",amount:25,unit:"g",removable:true,kcal:6.75,fat:0.03,sat:0.03,carbs:1,sugars:0.75,fibre:0.63,protein:0.5,salt:0.01},{ing:"erbsen",name:"Erbsen (25g)",amount:25,unit:"g",removable:true,kcal:17.25,fat:0.08,sat:0.03,carbs:2.25,sugars:0.78,fibre:1.25,protein:1.3,salt:0.25},{ing:"erdnuesse",name:"Erdnüsse (20g)",amount:20,unit:"g",removable:true,kcal:125.4,fat:10.6,sat:1.74,carbs:1.18,sugars:0.84,fibre:2.2,protein:5.6,salt:0.18},{ing:"schwarzer_sesam",name:"Schwarzer Sesam (3g)",amount:3,unit:"g",removable:true,kcal:17.79,fat:1.5,sat:0.24,carbs:0.3,sugars:0.01,fibre:0.33,protein:0.63,salt:0}],standard:{kcal:605.19,fat:19.2,sat:3.63,carbs:84.73,sugars:7.77,fibre:5.61,protein:21.43,salt:8.04},allergens:["Weizen","Glutenhaltig","Soja","Erdnüsse","Sesam"]},
+  ],
+  ingredients: [
+    {id:"gericht_chili_sin_carne",name:"Chili sin Carne",kind:"dish",valuesOnOptions:true},
+    {id:"gericht_thai_lemon_curry",name:"Thai Lemon Curry",kind:"dish",valuesOnOptions:true},
+    {id:"rinderhackbaellchen",name:"Rinderhackbällchen",kind:"extra",group:"proteine",unit:"g",per100:{kcal:222,fat:14,sat:5.2,carbs:10,sugars:1,fibre:2,protein:14,salt:1.8}},
+    {id:"vegane_hackbaellchen",name:"Vegane Hackbällchen",kind:"extra",group:"proteine",unit:"g",per100:{kcal:154,fat:4.5,sat:0.5,carbs:7,sugars:1,fibre:7.5,protein:17.7,salt:1.4}},
+    {id:"ziegenkaese",name:"Ziegenkäse",kind:"extra",group:"proteine",unit:"g",per100:{kcal:291,fat:23,sat:16.1,carbs:1,sugars:1,fibre:0,protein:20,salt:1.5}},
+    {id:"power_peanut",name:"Power Peanut",kind:"extra",group:"dips",unit:"g",per100:{kcal:312,fat:27,sat:2.7,carbs:13.8,sugars:2.4,fibre:0,protein:3.7,salt:2.7}},
+    {id:"erdnuesse",name:"Erdnüsse",kind:"extra",group:"toppings",unit:"g",per100:{kcal:627,fat:53,sat:8.7,carbs:5.9,sugars:4.2,fibre:11,protein:28,salt:0.9},crunch:true},
+    {id:"rotkohl_geraspelt",name:"Rotkohl geraspelt",kind:"extra",group:"vitamine",unit:"g",per100:{kcal:27,fat:0.1,sat:0.1,carbs:4,sugars:3,fibre:2.5,protein:2,salt:0.03}},
+    {id:"honey_muscle_mustard",name:"Honey Muscle Mustard",kind:"extra",group:"dips",unit:"g",per100:{kcal:250,fat:23,sat:1.6,carbs:10.6,sugars:2.3,fibre:35,protein:0.7,salt:2.4}},
+    {id:"rotes_pesto",name:"Rotes Pesto",kind:"extra",group:"dips",unit:"g",per100:{kcal:330,fat:28.7,sat:3.9,carbs:12.8,sugars:8.2,fibre:1.97,protein:4.6,salt:2.4}},
+    {id:"sojasauce",name:"Sojasauce",kind:"extra",group:"dips",unit:"ml",per100:{kcal:57.35,fat:0.62,sat:0.08,carbs:4.47,sugars:0.43,fibre:0.87,protein:8.81,salt:14.85},shopPer100:{kcal:21,fat:0.2,sat:0.1,carbs:2.3,sugars:0.6,fibre:0,protein:2.4,salt:14.35}},
+    {id:"grana_padano",name:"Grana Padano",kind:"extra",group:"toppings",unit:"g",per100:{kcal:398,fat:29,sat:18,carbs:0,sugars:0,fibre:0,protein:33,salt:1.5}},
+    {id:"granatapfelkerne",name:"Granatapfelkerne",kind:"extra",group:"toppings",unit:"g",per100:{kcal:74,fat:0.6,sat:0,carbs:17,sugars:16.7,fibre:2.2,protein:0.7,salt:0}},
+    {id:"pulled_salmon",name:"Pulled Salmon",kind:"extra",group:"proteine",unit:"g",per100:{kcal:215,fat:14.4,sat:3.5,carbs:0,sugars:0,fibre:0,protein:20.3,salt:2.2},shopPer100:{kcal:215,fat:14.4,sat:3.5,carbs:0,sugars:0,fibre:6,protein:20.3,salt:2.2}},
+    {id:"mais",name:"Mais",kind:"extra",group:"vitamine",unit:"g",per100:{kcal:69,fat:1.2,sat:0.3,carbs:11,sugars:7,fibre:3.1,protein:2.5,salt:0.5}},
+    {id:"guacamole",name:"Guacamole",kind:"extra",group:"dips",unit:"g",per100:{kcal:194,fat:17,sat:2.7,carbs:8.4,sugars:2.3,fibre:6,protein:1.7,salt:0.42}},
+    {id:"walnusskerne",name:"Walnusskerne",kind:"extra",group:"toppings",unit:"g",per100:{kcal:704,fat:67,sat:6.3,carbs:7,sugars:2,fibre:6.7,protein:16,salt:0},crunch:true},
+    {id:"avocado",name:"Avocado",kind:"extra",group:"vitamine",unit:"g",per100:{kcal:217,fat:12.5,sat:10,carbs:3.6,sugars:1.4,fibre:4.1,protein:1.5,salt:0}},
+    {id:"joghurt_salatdressing",name:"Joghurt-Salatdressing",kind:"extra",group:"dips",unit:"g",per100:{kcal:143,fat:13.6,sat:1.6,carbs:4.6,sugars:2.5,fibre:0,protein:1.1,salt:1.3}},
+    {id:"kuerbiswuerfel_mariniert_50g",name:"Kürbiswürfel mariniert (50 g)",kind:"extra",group:"vitamine",unit:"g",per100:{kcal:56.4,fat:2.6,sat:0.4,carbs:5.7,sugars:1.5,fibre:1.6,protein:0.8,salt:0.6}},
+    {id:"veganes_huehnchen_planted_chicken",name:"Veganes Hühnchen planted.chicken",kind:"extra",group:"proteine",unit:"g",per100:{kcal:195,fat:10,sat:1,carbs:2.2,sugars:0.5,fibre:4,protein:21,salt:1.9}},
+    {id:"functional_fall_crunch",name:"Functional Fall Crunch",kind:"extra",group:"toppings",unit:"g",per100:{kcal:507,fat:24,sat:3.3,carbs:61,sugars:16,fibre:8,protein:16,salt:0.4},crunch:true},
+    {id:"roestzwiebeln",name:"Röstzwiebeln",kind:"extra",group:"toppings",unit:"g",per100:{kcal:590,fat:44,sat:21,carbs:40,sugars:9,fibre:4.5,protein:6,salt:1.2},crunch:true},
+    {id:"sriracha_light_inlead",name:"Sriracha Light (Inlead)",kind:"extra",group:"dips",unit:"g",per100:{kcal:95,fat:5.8,sat:0.9,carbs:9.5,sugars:4.4,fibre:0.2,protein:0.9,salt:1.9}},
+    {id:"schwarzer_sesam",name:"Schwarzer Sesam",kind:"extra",group:"toppings",unit:"g",per100:{kcal:593,fat:50,sat:8,carbs:10,sugars:0.2,fibre:11,protein:21,salt:0.1},crunch:true},
+    {id:"erbsen",name:"Erbsen",kind:"extra",group:"proteine",unit:"g",per100:{kcal:69,fat:0.3,sat:0.1,carbs:9,sugars:3.1,fibre:5,protein:5.2,salt:1}},
+    {id:"baby_spinat",name:"Baby Spinat",kind:"extra",group:"vitamine",unit:"g",per100:{kcal:18,fat:0.6,sat:0.1,carbs:0.6,sugars:0,fibre:2,protein:4.4,salt:0}},
+    {id:"rote_bete_falafel",name:"Rote Bete Falafel",kind:"extra",group:"vitamine",unit:"g",per100:{kcal:216,fat:13,sat:1.1,carbs:15,sugars:5,fibre:6.7,protein:6.5,salt:1.1}},
+    {id:"trueffel_light_inlead",name:"Trüffel Light (Inlead)",kind:"extra",group:"dips",unit:"g",per100:{kcal:98,fat:6,sat:0.9,carbs:10,sugars:3.3,fibre:0.2,protein:0.7,salt:1.89}},
+    {id:"rote_beete",name:"Rote Beete",kind:"extra",group:"vitamine",unit:"g",per100:{kcal:43,fat:0.1,sat:0,carbs:8.4,sugars:6.8,fibre:2.5,protein:1.5,salt:0}},
+    {id:"basmati_reis",name:"Basmati Reis",kind:"extra",group:"base",unit:"g",per100:{kcal:132,fat:0.3,sat:0,carbs:28,sugars:0.1,fibre:0.6,protein:3,salt:1}},
+    {id:"sexy_sesame",name:"Sexy Sesame",kind:"extra",group:"dips",unit:"g",per100:{kcal:367,fat:34.5,sat:3.2,carbs:11.9,sugars:0.7,fibre:0,protein:2.4,salt:3}},
+    {id:"tomaten",name:"Tomaten",kind:"extra",group:"vitamine",unit:"g",per100:{kcal:19,fat:0.1,sat:0,carbs:3.5,sugars:3.2,fibre:1,protein:0.7,salt:0}},
+    {id:"chili_gewuerz",name:"Chili Gewürz",kind:"extra",group:"toppings",unit:"g",per100:{kcal:0,fat:0,sat:0,carbs:0,sugars:0,fibre:0,protein:0,salt:0}},
+    {id:"olivenoel_salz_halbe_zitrone",name:"Olivenöl, Salz & halbe Zitrone",kind:"extra",group:"dips",unit:"ml",per100:{kcal:900,fat:100,sat:13,carbs:0,sugars:0,fibre:0,protein:0,salt:0}},
+    {id:"bunter_bio_quinoa",name:"Bunter Bio Quinoa",kind:"extra",group:"base",unit:"g",per100:{kcal:122,fat:2,sat:0.2,carbs:19.4,sugars:0.7,fibre:2.3,protein:4.7,salt:0.7}},
+    {id:"karotten",name:"Karotten",kind:"extra",group:"vitamine",unit:"g",per100:{kcal:32,fat:0.1,sat:0,carbs:5,sugars:5,fibre:4,protein:1,salt:0.15}},
+    {id:"mushroots_pilzbaellchen",name:"Mushroots Pilzbällchen",kind:"extra",group:"proteine",unit:"g",per100:{kcal:207,fat:10,sat:0.8,carbs:5.6,sugars:1.5,fibre:3.3,protein:22,salt:1.5}},
+    {id:"brokkoli",name:"Brokkoli",kind:"extra",group:"vitamine",unit:"g",per100:{kcal:25,fat:0.2,sat:0,carbs:4.4,sugars:4.2,fibre:3,protein:3,salt:0.1}},
+    {id:"champion_chili",name:"Champion Chili",kind:"extra",group:"dips",unit:"g",per100:{kcal:273,fat:25.6,sat:1.9,carbs:9.7,sugars:2.4,fibre:2.5,protein:1.3,salt:3}},
+    {id:"gurke",name:"Gurke",kind:"extra",group:"vitamine",unit:"g",per100:{kcal:14,fat:0.1,sat:0,carbs:1.8,sugars:1.2,fibre:0.9,protein:0.6,salt:0}},
+    {id:"gemuesemix",name:"Gemüsemix",kind:"extra",group:"vitamine",unit:"g",per100:{kcal:43,fat:0.3,sat:0.1,carbs:6.3,sugars:5.4,fibre:0.5,protein:2.1,salt:0.02}},
+    {id:"aioli_light_inlead",name:"Aioli Light (Inlead)",kind:"extra",group:"dips",unit:"g",per100:{kcal:97,fat:6,sat:0.9,carbs:9.7,sugars:5.1,fibre:0.2,protein:0.1,salt:1.9}},
+    {id:"huehnchen",name:"Hühnchen",kind:"extra",group:"proteine",unit:"g",per100:{kcal:125,fat:2.7,sat:1.2,carbs:1.6,sugars:0.73,fibre:0,protein:23.2,salt:1.07}},
+    {id:"edamame",name:"Edamame",kind:"extra",group:"proteine",unit:"g",per100:{kcal:110,fat:0,sat:0,carbs:8.5,sugars:2.4,fibre:2.4,protein:10,salt:2}},
+    {id:"ajvar",name:"Ajvar",kind:"extra",group:"dips",unit:"g",per100:{kcal:105,fat:5.3,sat:0.6,carbs:11,sugars:9.2,fibre:3,protein:1.4,salt:1.4}},
+    {id:"mango",name:"Mango",kind:"extra",group:"vitamine",unit:"g",per100:{kcal:66,fat:0,sat:0,carbs:14.1,sugars:12.2,fibre:1.4,protein:1.6,salt:0.01}},
+    {id:"protein_tzatziki",name:"Protein Tzatziki",kind:"extra",group:"dips",unit:"g",per100:{kcal:66.8,fat:0.21,sat:0.1,carbs:4.95,sugars:4.67,fibre:0.1,protein:10.85,salt:1.13}},
+    {id:"curvy_curry",name:"Curvy Curry",kind:"extra",group:"dips",unit:"g",per100:{kcal:377,fat:37.5,sat:2.7,carbs:10.6,sugars:2.1,fibre:1,protein:0.4,salt:1.4}},
+    {id:"baby_gruenkohl",name:"Baby-Grünkohl",kind:"extra",group:"vitamine",unit:"g",per100:{kcal:37,fat:0.9,sat:0,carbs:2.5,sugars:0,fibre:4.2,protein:4.3,salt:0}},
+    {id:"balsamico_dressing",name:"Balsamico Dressing",kind:"extra",group:"dips",unit:"g",per100:{kcal:58,fat:2.3,sat:0.2,carbs:8.8,sugars:8.4,fibre:0.21,protein:0.1,salt:2}},
+    {id:"hart_gekochtes_ei",name:"Hart gekochtes Ei",kind:"extra",group:"proteine",unit:"g",per100:{kcal:155,fat:11.2,sat:3.3,carbs:0.6,sugars:0.3,fibre:0.5,protein:13.1,salt:0.75}},
+    {id:"feta_kaese",name:"Feta Käse",kind:"extra",group:"proteine",unit:"g",per100:{kcal:280,fat:23.5,sat:14,carbs:0.3,sugars:0.3,fibre:0,protein:16.8,salt:2.4}},
+    {id:"chili_sin_carne",name:"Chili sin Carne",kind:"part",group:"gericht",unit:"g",per100:{kcal:54,fat:2.7,sat:0.3,carbs:6.1,sugars:2.8,fibre:0,protein:2,salt:0.63},fibreNotDeclared:true},
+    {id:"kokos_curry",name:"Kokos Curry",kind:"part",group:"gericht",unit:"g",per100:{kcal:87,fat:3.2,sat:0.8,carbs:12,sugars:2.6,fibre:0,protein:3.7,salt:2.8},fibreNotDeclared:true},
+  ],
+  menu: {
+    item: "Chili sin Carne · Thai Lemon Curry", basePrice: 0, require: {base:false,protein:true},
+    groups: [
+      { id:"gericht",name:"Gericht",min:1,max:1,none:null,options:[
+        {id:"chili_sin_carne_keine_proteine",name:"Chili sin Carne · Keine Proteine",short:"Chili sin Carne",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:10.9,proteinName:"Keine Proteine",proteinPrice:0,contains:{basmati_reis:250,chili_sin_carne:200,mais:25},kcal:455.25,fat:6.45,sat:0.68,carbs:84.95,sugars:7.6,fibre:2.28,protein:12.13,salt:3.89},
+        {id:"chili_sin_carne_rinderhackbaellchen_90g",name:"Chili sin Carne · Rinderhackbällchen (90g)",short:"Chili sin Carne · Rinderhackbällchen 90 g",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:12.9,proteinName:"Rinderhackbällchen (90g)",proteinPrice:2,proteinIng:"rinderhackbaellchen",proteinGrams:90,contains:{basmati_reis:250,chili_sin_carne:200,mais:25,rinderhackbaellchen:90},kcal:655.05,fat:19.05,sat:5.36,carbs:93.95,sugars:8.5,fibre:4.08,protein:24.73,salt:5.51},
+        {id:"chili_sin_carne_vegane_hackbaellchen_80g",name:"Chili sin Carne · Vegane Hackbällchen (80g)",short:"Chili sin Carne · Vegane Hackbällchen 80 g",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:12.9,proteinName:"Vegane Hackbällchen (80g)",proteinPrice:2,proteinIng:"vegane_hackbaellchen",proteinGrams:80,contains:{basmati_reis:250,chili_sin_carne:200,mais:25,vegane_hackbaellchen:80},kcal:578.45,fat:10.05,sat:1.08,carbs:90.55,sugars:8.4,fibre:8.28,protein:26.29,salt:5.01},
+        {id:"chili_sin_carne_doppelt_rinderhackbaellchen_200g",name:"Chili sin Carne · Doppelt Rinderhackbällchen (200g)",short:"Chili sin Carne · Doppelt Rinderhackbällchen 200 g",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:15.9,proteinName:"Doppelt Rinderhackbällchen (200g)",proteinPrice:5,proteinIng:"rinderhackbaellchen",proteinGrams:200,contains:{basmati_reis:250,chili_sin_carne:200,mais:25,rinderhackbaellchen:200},kcal:899.25,fat:34.45,sat:11.08,carbs:104.95,sugars:9.6,fibre:6.28,protein:40.13,salt:7.49},
+        {id:"chili_sin_carne_doppelt_vegane_hackbaellchen_200g",name:"Chili sin Carne · Doppelt Vegane Hackbällchen (200g)",short:"Chili sin Carne · Doppelt Vegane Hackbällchen 200 g",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:15.9,proteinName:"Doppelt Vegane Hackbällchen (200g)",proteinPrice:5,proteinIng:"vegane_hackbaellchen",proteinGrams:200,contains:{basmati_reis:250,chili_sin_carne:200,mais:25,vegane_hackbaellchen:200},kcal:763.25,fat:15.45,sat:1.67,carbs:98.95,sugars:9.6,fibre:17.27,protein:47.53,salt:6.69},
+        {id:"thai_lemon_curry_keine_proteine",name:"Thai Lemon Curry · Keine Proteine",short:"Thai Lemon Curry",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:10.9,proteinName:"Keine Proteine",proteinPrice:0,contains:{basmati_reis:200,kokos_curry:200,rotkohl_geraspelt:25,erbsen:25,erdnuesse:20,schwarzer_sesam:3},kcal:605.19,fat:19.2,sat:3.63,carbs:84.73,sugars:7.77,fibre:5.61,protein:21.43,salt:8.04},
+        {id:"thai_lemon_curry_huehnchen_80g",name:"Thai Lemon Curry · Hühnchen (80g)",short:"Thai Lemon Curry · Hühnchen 80 g",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:12.9,proteinName:"Hühnchen (80g)",proteinPrice:2,proteinIng:"huehnchen",proteinGrams:80,contains:{basmati_reis:200,kokos_curry:200,rotkohl_geraspelt:25,erbsen:25,erdnuesse:20,schwarzer_sesam:3,huehnchen:80},kcal:705.19,fat:21.36,sat:4.59,carbs:86.01,sugars:8.36,fibre:5.61,protein:39.99,salt:8.9},
+        {id:"thai_lemon_curry_veganes_huehnchen_planted_chicken_80g",name:"Thai Lemon Curry · Veganes Hühnchen planted.chicken (80g)",short:"Thai Lemon Curry · Veganes Hühnchen 80 g",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:12.9,proteinName:"Veganes Hühnchen planted.chicken (80g)",proteinPrice:2,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:80,contains:{basmati_reis:200,kokos_curry:200,rotkohl_geraspelt:25,erbsen:25,erdnuesse:20,schwarzer_sesam:3,veganes_huehnchen_planted_chicken:80},kcal:761.19,fat:27.2,sat:4.43,carbs:86.49,sugars:8.17,fibre:8.81,protein:38.23,salt:9.56},
+        {id:"thai_lemon_curry_doppelt_veganes_huehnchen_planted_chicken_160g",name:"Thai Lemon Curry · Doppelt Veganes Hühnchen planted.chicken (160g)",short:"Thai Lemon Curry · Doppelt Veganes Hühnchen 160 g",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Doppelt Veganes Hühnchen planted.chicken (160g)",proteinPrice:5,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:160,contains:{basmati_reis:200,kokos_curry:200,rotkohl_geraspelt:25,erbsen:25,erdnuesse:20,schwarzer_sesam:3,veganes_huehnchen_planted_chicken:160},kcal:917.19,fat:35.2,sat:5.23,carbs:88.25,sugars:8.57,fibre:12.01,protein:55.03,salt:11.08},
+        {id:"thai_lemon_curry_doppelt_huehnchen_200g",name:"Thai Lemon Curry · Doppelt Hühnchen (200g)",short:"Thai Lemon Curry · Doppelt Hühnchen 200 g",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Doppelt Hühnchen (200g)",proteinPrice:5,proteinIng:"huehnchen",proteinGrams:200,contains:{basmati_reis:200,kokos_curry:200,rotkohl_geraspelt:25,erbsen:25,erdnuesse:20,schwarzer_sesam:3,huehnchen:200},kcal:855.19,fat:24.6,sat:6.03,carbs:87.93,sugars:9.23,fibre:5.61,protein:67.83,salt:10.18},
+      ] },
+      { id:"xprot",name:"Wähle deine Extras (Proteine)",min:0,max:6,none:null,options:[
+        {id:"x_pulled_salmon",name:"Pulled Salmon (80g)",short:"Pulled Salmon",group:"xprot",role:"base",ing:"pulled_salmon",amount:80,unit:"g",maxQty:1,price:4,kcal:172,fat:11.52,sat:2.8,carbs:0,sugars:0,fibre:0,protein:16.24,salt:1.76},
+        {id:"x_veganes_huehnchen_planted_chicken",name:"Veganes Hühnchen planted.chicken (80g)",short:"Veganes Hühnchen",group:"xprot",role:"base",ing:"veganes_huehnchen_planted_chicken",amount:80,unit:"g",maxQty:1,price:3,kcal:156,fat:8,sat:0.8,carbs:1.76,sugars:0.4,fibre:3.2,protein:16.8,salt:1.52},
+        {id:"x_rinderhackbaellchen",name:"Rinderhackbällchen (90g)",short:"Rinderhackbällchen",group:"xprot",role:"base",ing:"rinderhackbaellchen",amount:90,unit:"g",maxQty:1,price:3,kcal:199.8,fat:12.6,sat:4.68,carbs:9,sugars:0.9,fibre:1.8,protein:12.6,salt:1.62},
+        {id:"x_vegane_hackbaellchen",name:"Vegane Hackbällchen (80g)",short:"Vegane Hackbällchen",group:"xprot",role:"base",ing:"vegane_hackbaellchen",amount:80,unit:"g",maxQty:1,price:3,kcal:123.2,fat:3.6,sat:0.4,carbs:5.6,sugars:0.8,fibre:6,protein:14.16,salt:1.12},
+        {id:"x_mushroots_pilzbaellchen",name:"Mushroots Pilzbällchen (75g)",short:"Mushroots Pilzbällchen",group:"xprot",role:"base",ing:"mushroots_pilzbaellchen",amount:75,unit:"g",maxQty:1,price:3,kcal:155.25,fat:7.5,sat:0.6,carbs:4.2,sugars:1.13,fibre:2.48,protein:16.5,salt:1.13},
+        {id:"x_huehnchen",name:"Hühnchen (80g)",short:"Hühnchen",group:"xprot",role:"base",ing:"huehnchen",amount:80,unit:"g",maxQty:1,price:3,kcal:100,fat:2.16,sat:0.96,carbs:1.28,sugars:0.58,fibre:0,protein:18.56,salt:0.86},
+      ] },
+      { id:"extras",name:"Wähle deine Extras",min:0,max:41,none:null,options:[
+        {id:"x_ziegenkaese",name:"Ziegenkäse (60g)",short:"Ziegenkäse",group:"extras",role:"extra",ing:"ziegenkaese",amount:60,unit:"g",maxQty:1,price:2.5,kcal:174.6,fat:13.8,sat:9.66,carbs:0.6,sugars:0.6,fibre:0,protein:12,salt:0.9},
+        {id:"x_power_peanut",name:"Power Peanut (80g)",short:"Power Peanut",group:"extras",role:"dip",ing:"power_peanut",amount:80,unit:"g",maxQty:1,price:2.5,kcal:249.6,fat:21.6,sat:2.16,carbs:11.04,sugars:1.92,fibre:0,protein:2.96,salt:2.16},
+        {id:"x_erdnuesse",name:"Erdnüsse (20g)",short:"Erdnüsse",group:"extras",role:"extra",ing:"erdnuesse",amount:20,unit:"g",maxQty:1,price:1,crunch:true,kcal:125.4,fat:10.6,sat:1.74,carbs:1.18,sugars:0.84,fibre:2.2,protein:5.6,salt:0.18},
+        {id:"x_rotkohl_geraspelt",name:"Rotkohl geraspelt (50g)",short:"Rotkohl geraspelt",group:"extras",role:"extra",ing:"rotkohl_geraspelt",amount:50,unit:"g",maxQty:1,price:1,kcal:13.5,fat:0.05,sat:0.05,carbs:2,sugars:1.5,fibre:1.25,protein:1,salt:0.02},
+        {id:"x_honey_muscle_mustard",name:"Honey Muscle Mustard (80g)",short:"Honey Muscle Mustard",group:"extras",role:"dip",ing:"honey_muscle_mustard",amount:80,unit:"g",maxQty:1,price:2.5,soldOut:true,kcal:200,fat:18.4,sat:1.28,carbs:8.48,sugars:1.84,fibre:28,protein:0.56,salt:1.92},
+        {id:"x_rotes_pesto",name:"Rotes Pesto (80g)",short:"Rotes Pesto",group:"extras",role:"dip",ing:"rotes_pesto",amount:80,unit:"g",maxQty:1,price:3.5,kcal:264,fat:22.96,sat:3.12,carbs:10.24,sugars:6.56,fibre:1.58,protein:3.68,salt:1.92},
+        {id:"x_sojasauce",name:"Sojasauce (20ml)",short:"Sojasauce",group:"extras",role:"dip",ing:"sojasauce",amount:20,unit:"ml",maxQty:1,price:1,kcal:11.47,fat:0.12,sat:0.02,carbs:0.89,sugars:0.09,fibre:0.17,protein:1.76,salt:2.97},
+        {id:"x_grana_padano",name:"Grana Padano (20g)",short:"Grana Padano",group:"extras",role:"extra",ing:"grana_padano",amount:20,unit:"g",maxQty:1,price:1,kcal:79.6,fat:5.8,sat:3.6,carbs:0,sugars:0,fibre:0,protein:6.6,salt:0.3},
+        {id:"x_granatapfelkerne",name:"Granatapfelkerne (15g)",short:"Granatapfelkerne",group:"extras",role:"extra",ing:"granatapfelkerne",amount:15,unit:"g",maxQty:1,price:1,kcal:11.1,fat:0.09,sat:0,carbs:2.55,sugars:2.51,fibre:0.33,protein:0.11,salt:0},
+        {id:"x_mais",name:"Mais (50g)",short:"Mais",group:"extras",role:"extra",ing:"mais",amount:50,unit:"g",maxQty:1,price:1,kcal:34.5,fat:0.6,sat:0.15,carbs:5.5,sugars:3.5,fibre:1.55,protein:1.25,salt:0.25},
+        {id:"x_guacamole",name:"Guacamole (100g)",short:"Guacamole",group:"extras",role:"dip",ing:"guacamole",amount:100,unit:"g",maxQty:1,price:3.5,kcal:194,fat:17,sat:2.7,carbs:8.4,sugars:2.3,fibre:6,protein:1.7,salt:0.42},
+        {id:"x_walnusskerne",name:"Walnusskerne (20g)",short:"Walnusskerne",group:"extras",role:"extra",ing:"walnusskerne",amount:20,unit:"g",maxQty:1,price:1,crunch:true,kcal:140.8,fat:13.4,sat:1.26,carbs:1.4,sugars:0.4,fibre:1.34,protein:3.2,salt:0},
+        {id:"x_avocado",name:"Avocado (35g)",short:"Avocado",group:"extras",role:"extra",ing:"avocado",amount:35,unit:"g",maxQty:1,price:1.5,kcal:75.95,fat:4.38,sat:3.5,carbs:1.26,sugars:0.49,fibre:1.44,protein:0.53,salt:0},
+        {id:"x_joghurt_salatdressing",name:"Joghurt-Salatdressing (80g)",short:"Joghurt-Salatdressing",group:"extras",role:"dip",ing:"joghurt_salatdressing",amount:80,unit:"g",maxQty:1,price:2.5,kcal:114.4,fat:10.88,sat:1.28,carbs:3.68,sugars:2,fibre:0,protein:0.88,salt:1.04},
+        {id:"x_kuerbiswuerfel_mariniert_50g",name:"Kürbiswürfel mariniert (50g)",short:"Kürbiswürfel mariniert",group:"extras",role:"extra",ing:"kuerbiswuerfel_mariniert_50g",amount:50,unit:"g",maxQty:1,price:1.5,kcal:28.2,fat:1.3,sat:0.2,carbs:2.85,sugars:0.75,fibre:0.8,protein:0.4,salt:0.3},
+        {id:"x_functional_fall_crunch",name:"Functional Fall Crunch (20g)",short:"Functional Fall Crunch",group:"extras",role:"extra",ing:"functional_fall_crunch",amount:20,unit:"g",maxQty:1,price:1,crunch:true,kcal:101.4,fat:4.8,sat:0.66,carbs:12.2,sugars:3.2,fibre:1.6,protein:3.2,salt:0.08},
+        {id:"x_roestzwiebeln",name:"Röstzwiebeln (20g)",short:"Röstzwiebeln",group:"extras",role:"extra",ing:"roestzwiebeln",amount:20,unit:"g",maxQty:1,price:1,crunch:true,kcal:118,fat:8.8,sat:4.2,carbs:8,sugars:1.8,fibre:0.9,protein:1.2,salt:0.24},
+        {id:"x_sriracha_light_inlead",name:"Sriracha Light (Inlead) (80g)",short:"Sriracha Light (Inlead)",group:"extras",role:"dip",ing:"sriracha_light_inlead",amount:80,unit:"g",maxQty:1,price:3,kcal:76,fat:4.64,sat:0.72,carbs:7.6,sugars:3.52,fibre:0.16,protein:0.72,salt:1.52},
+        {id:"x_schwarzer_sesam",name:"Schwarzer Sesam (3g)",short:"Schwarzer Sesam",group:"extras",role:"extra",ing:"schwarzer_sesam",amount:3,unit:"g",maxQty:1,price:1,crunch:true,kcal:17.79,fat:1.5,sat:0.24,carbs:0.3,sugars:0.01,fibre:0.33,protein:0.63,salt:0},
+        {id:"x_erbsen",name:"Erbsen (50g)",short:"Erbsen",group:"extras",role:"extra",ing:"erbsen",amount:50,unit:"g",maxQty:1,price:1,kcal:34.5,fat:0.15,sat:0.05,carbs:4.5,sugars:1.55,fibre:2.5,protein:2.6,salt:0.5},
+        {id:"x_baby_spinat",name:"Baby Spinat (20g)",short:"Baby Spinat",group:"extras",role:"extra",ing:"baby_spinat",amount:20,unit:"g",maxQty:1,price:1.5,kcal:3.6,fat:0.12,sat:0.02,carbs:0.12,sugars:0,fibre:0.4,protein:0.88,salt:0},
+        {id:"x_rote_bete_falafel",name:"Rote Bete Falafel (100g)",short:"Rote Bete Falafel",group:"extras",role:"extra",ing:"rote_bete_falafel",amount:100,unit:"g",maxQty:1,price:3,kcal:216,fat:13,sat:1.1,carbs:15,sugars:5,fibre:6.7,protein:6.5,salt:1.1},
+        {id:"x_trueffel_light_inlead",name:"Trüffel Light (Inlead) (80g)",short:"Trüffel Light (Inlead)",group:"extras",role:"dip",ing:"trueffel_light_inlead",amount:80,unit:"g",maxQty:1,price:3,soldOut:true,kcal:78.4,fat:4.8,sat:0.72,carbs:8,sugars:2.64,fibre:0.16,protein:0.56,salt:1.51},
+        {id:"x_rote_beete",name:"Rote Beete (70g)",short:"Rote Beete",group:"extras",role:"extra",ing:"rote_beete",amount:70,unit:"g",maxQty:1,price:1,kcal:30.1,fat:0.07,sat:0,carbs:5.88,sugars:4.76,fibre:1.75,protein:1.05,salt:0},
+        {id:"x_basmati_reis",name:"Basmati Reis (250g)",short:"Basmati Reis",group:"extras",role:"extra",ing:"basmati_reis",amount:250,unit:"g",maxQty:1,price:2.5,kcal:330,fat:0.75,sat:0,carbs:70,sugars:0.25,fibre:1.5,protein:7.5,salt:2.5},
+        {id:"x_sexy_sesame",name:"Sexy Sesame (80g)",short:"Sexy Sesame",group:"extras",role:"dip",ing:"sexy_sesame",amount:80,unit:"g",maxQty:1,price:2.5,kcal:293.6,fat:27.6,sat:2.56,carbs:9.52,sugars:0.56,fibre:0,protein:1.92,salt:2.4},
+        {id:"x_tomaten",name:"Tomaten (50g)",short:"Tomaten",group:"extras",role:"extra",ing:"tomaten",amount:50,unit:"g",maxQty:1,price:1.5,kcal:9.5,fat:0.05,sat:0,carbs:1.75,sugars:1.6,fibre:0.5,protein:0.35,salt:0},
+        {id:"x_chili_gewuerz",name:"Chili Gewürz (1g)",short:"Chili Gewürz",group:"extras",role:"extra",ing:"chili_gewuerz",amount:1,unit:"g",maxQty:1,price:0,kcal:0,fat:0,sat:0,carbs:0,sugars:0,fibre:0,protein:0,salt:0},
+        {id:"x_olivenoel_salz_halbe_zitrone",name:"Olivenöl (20ml), Salz & halbe Zitrone",short:"Olivenöl, Salz & halbe Zitrone",group:"extras",role:"dip",ing:"olivenoel_salz_halbe_zitrone",amount:20,unit:"ml",maxQty:1,price:2,kcal:180,fat:20,sat:2.6,carbs:0,sugars:0,fibre:0,protein:0,salt:0},
+        {id:"x_bunter_bio_quinoa",name:"Bunter Bio Quinoa (250g)",short:"Bunter Bio Quinoa",group:"extras",role:"extra",ing:"bunter_bio_quinoa",amount:250,unit:"g",maxQty:1,price:3.5,kcal:305,fat:5,sat:0.5,carbs:48.5,sugars:1.75,fibre:5.75,protein:11.75,salt:1.75},
+        {id:"x_karotten",name:"Karotten (50g)",short:"Karotten",group:"extras",role:"extra",ing:"karotten",amount:50,unit:"g",maxQty:1,price:1,kcal:16,fat:0.05,sat:0,carbs:2.5,sugars:2.5,fibre:2,protein:0.5,salt:0.08},
+        {id:"x_brokkoli",name:"Brokkoli (100g)",short:"Brokkoli",group:"extras",role:"extra",ing:"brokkoli",amount:100,unit:"g",maxQty:1,price:2.5,kcal:25,fat:0.2,sat:0,carbs:4.4,sugars:4.2,fibre:3,protein:3,salt:0.1},
+        {id:"x_champion_chili",name:"Champion Chili (80g)",short:"Champion Chili",group:"extras",role:"dip",ing:"champion_chili",amount:80,unit:"g",maxQty:1,price:2.5,kcal:218.4,fat:20.48,sat:1.52,carbs:7.76,sugars:1.92,fibre:2,protein:1.04,salt:2.4},
+        {id:"x_gurke",name:"Gurke (50g)",short:"Gurke",group:"extras",role:"extra",ing:"gurke",amount:50,unit:"g",maxQty:1,price:1,kcal:7,fat:0.05,sat:0,carbs:0.9,sugars:0.6,fibre:0.45,protein:0.3,salt:0},
+        {id:"x_gemuesemix",name:"Gemüsemix (100g)",short:"Gemüsemix",group:"extras",role:"extra",ing:"gemuesemix",amount:100,unit:"g",maxQty:1,price:3,kcal:43,fat:0.3,sat:0.1,carbs:6.3,sugars:5.4,fibre:0.5,protein:2.1,salt:0.02},
+        {id:"x_aioli_light_inlead",name:"Aioli Light (Inlead) (80g)",short:"Aioli Light (Inlead)",group:"extras",role:"dip",ing:"aioli_light_inlead",amount:80,unit:"g",maxQty:1,price:3,kcal:77.6,fat:4.8,sat:0.72,carbs:7.76,sugars:4.08,fibre:0.16,protein:0.08,salt:1.52},
+        {id:"x_edamame",name:"Edamame (50g)",short:"Edamame",group:"extras",role:"extra",ing:"edamame",amount:50,unit:"g",maxQty:1,price:1.5,kcal:55,fat:0,sat:0,carbs:4.25,sugars:1.2,fibre:1.2,protein:5,salt:1},
+        {id:"x_ajvar",name:"Ajvar (100g)",short:"Ajvar",group:"extras",role:"dip",ing:"ajvar",amount:100,unit:"g",maxQty:1,price:3.5,kcal:105,fat:5.3,sat:0.6,carbs:11,sugars:9.2,fibre:3,protein:1.4,salt:1.4},
+        {id:"x_mango",name:"Mango (70g)",short:"Mango",group:"extras",role:"extra",ing:"mango",amount:70,unit:"g",maxQty:1,price:2,kcal:46.2,fat:0,sat:0,carbs:9.87,sugars:8.54,fibre:0.98,protein:1.12,salt:0.01},
+        {id:"x_protein_tzatziki",name:"Protein Tzatziki (100g)",short:"Protein Tzatziki",group:"extras",role:"dip",ing:"protein_tzatziki",amount:100,unit:"g",maxQty:1,price:3.5,kcal:66.8,fat:0.21,sat:0.1,carbs:4.95,sugars:4.67,fibre:0.1,protein:10.85,salt:1.13},
+        {id:"x_curvy_curry",name:"Curvy Curry (80g)",short:"Curvy Curry",group:"extras",role:"dip",ing:"curvy_curry",amount:80,unit:"g",maxQty:1,price:2.5,kcal:301.6,fat:30,sat:2.16,carbs:8.48,sugars:1.68,fibre:0.8,protein:0.32,salt:1.12},
+        {id:"x_baby_gruenkohl",name:"Baby-Grünkohl (20g)",short:"Baby-Grünkohl",group:"extras",role:"extra",ing:"baby_gruenkohl",amount:20,unit:"g",maxQty:1,price:1.5,kcal:7.4,fat:0.18,sat:0,carbs:0.5,sugars:0,fibre:0.84,protein:0.86,salt:0},
+        {id:"x_balsamico_dressing",name:"Balsamico Dressing (80g)",short:"Balsamico Dressing",group:"extras",role:"dip",ing:"balsamico_dressing",amount:80,unit:"g",maxQty:1,price:2.5,kcal:46.4,fat:1.84,sat:0.16,carbs:7.04,sugars:6.72,fibre:0.17,protein:0.08,salt:1.6},
+        {id:"x_hart_gekochtes_ei",name:"Hart gekochtes Ei (40g)",short:"Hart gekochtes Ei",group:"extras",role:"extra",ing:"hart_gekochtes_ei",amount:40,unit:"g",maxQty:1,price:1,kcal:62,fat:4.48,sat:1.32,carbs:0.24,sugars:0.12,fibre:0.2,protein:5.24,salt:0.3},
+        {id:"x_feta_kaese",name:"Feta Käse (50g)",short:"Feta Käse",group:"extras",role:"extra",ing:"feta_kaese",amount:50,unit:"g",maxQty:1,price:2.5,kcal:140,fat:11.75,sat:7,carbs:0.15,sugars:0.15,fibre:0,protein:8.4,salt:1.2},
+      ] },
+    ],
+  },
+};
+// __COMPLEATWINTER_DATA_END__
 // __DEANDAVID_DATA_START__ (generiert via: node deandavid-update.js aus data/deandavid-raw.json — nicht von Hand editieren)
 // Quelle: dean&david Nährwerttabelle (August 2026, Werte pro Portion) + Allergenliste (bis Dezember 2026) · Menüs + Preise: Wolt deandavid-frankfurt-welle, Stand 2026-09-16
 const DEANDAVID = {
@@ -4460,8 +4600,10 @@ function stadtsalatSameKey(r) {
   for (const pt of r.parts) if (pt.opt.group === "extras") cnt[pt.opt.ing] = (cnt[pt.opt.ing] || 0) + pt.qty;
   return dish.ing + "|" + Object.keys(cnt).sort().map(k => k + ":" + cnt[k]).join(",") + "|" + (r.dip ? r.dip.id : "-");
 }
-// Exakte Suche je Menü (bowlCombos), Ranglisten gemischt, gemeinsames Zeitbudget; Ergebnisse tragen type (bowl/snack)
-function stadtsalatCombos(menus, t, mode, p, o) {
+// Exakte Suche je Menü (bowlCombos) für Varianten-Menüs (Stadtsalat, Compleat Chili & Curry): Ranglisten gemischt, gemeinsames Zeitbudget, Doppel-Anordnungen
+// über sameKey zusammengefasst (die günstigste bleibt, bei gleichem Preis die zuerst gereihte); Ergebnisse tragen type (Menü-Art). Ein Menü kann den
+// Extras-Chip für sich setzen (m.maxExtras, Compleat Chili & Curry: Chip minus Extra-Proteine); dieselbe Bowl aus zwei Menüs zählt einmal
+function variantMenuCombos(menus, t, mode, p, o, sameKey) {
   o = o || {};
   const clock = typeof performance !== "undefined" && performance.now ? () => performance.now() : () => Date.now(), t0 = clock();
   const msMax = o.maxMs == null ? BOWL_MAX_MS : o.maxMs;
@@ -4469,7 +4611,7 @@ function stadtsalatCombos(menus, t, mode, p, o) {
   for (const m of menus) {
     const left = msMax - (clock() - t0);
     if (!(left > 0) && out.length) { approx = true; break; }
-    const res = bowlCombos(m, t, mode, p, Object.assign({}, o, { maxMs: Math.max(0, left), include: m.include }));
+    const res = bowlCombos(m, t, mode, p, Object.assign({}, o, { maxMs: Math.max(0, left), include: m.include }, m.maxExtras != null ? { maxExtras: m.maxExtras } : {}));
     if (res.approx) approx = true;
     if (res.conflict) conflict = res.conflict;
     if (res.missing) missing = missing ? missing.filter(id => res.missing.includes(id)) : res.missing.slice();
@@ -4477,11 +4619,11 @@ function stadtsalatCombos(menus, t, mode, p, o) {
     if (!o.raw) for (const r of res) r.type = m.type;
     out = out.concat(res);
   }
-  if (o.raw) out.sort((a, b) => a.rawScore - b.rawScore);
+  if (o.raw) { out.sort((a, b) => a.rawScore - b.rawScore); const seen = new Set(); out = out.filter(r => !seen.has(r.key) && seen.add(r.key)); }
   else {
     out.sort((a, b) => a.score - b.score || a.rawScore - b.rawScore);
     const best = new Map(), order = [];
-    for (const r of out) { const k = stadtsalatSameKey(r), cur = best.get(k); if (!cur) { best.set(k, r); order.push(k); } else if (r.price < cur.price - 1e-9) best.set(k, r); }
+    for (const r of out) { const k = sameKey(r), cur = best.get(k); if (!cur) { best.set(k, r); order.push(k); } else if (r.price < cur.price - 1e-9) best.set(k, r); }
     out = order.map(k => best.get(k));
   }
   out = out.slice(0, o.raw ? 30 : 20);
@@ -4490,6 +4632,7 @@ function stadtsalatCombos(menus, t, mode, p, o) {
   if (approx) out.approx = true;
   return out;
 }
+function stadtsalatCombos(menus, t, mode, p, o) { return variantMenuCombos(menus, t, mode, p, o, stadtsalatSameKey); }
 // Stadtsalat optimieren: Extras-Chip (st.extra), Schalter, Ausschluss-Liste, Pflicht-Liste (gehen an Schaltern vorbei), Preislimit
 function stadtsalatOptimize(t, mode, p, st, ex, r, inc) {
   const x0 = (st && st.extra) || {};
@@ -4574,6 +4717,163 @@ function stadtsalatValidate() {
     if (d.proteinGroup && STADTSALAT_KIND[d.defaultProtein] !== "extra") P.push(d.id + ": Standard-Protein ist keine Extra-Zutat");
   }
   for (const g of STADTSALAT.bowl.groups) for (const o of g.options) if (/minze/i.test(o.name)) P.push("Minze im Menü: " + o.name);
+  return P;
+}
+
+// ═══ Compleat Chili & Curry (Compleat-Onlineshop, Abholen & hier essen; User 01.12.2026: „Baue bei compleat separat die neuen Chili sin carne und
+// Thai lemon Curry ein (separater Tab, nicht beim normalen compleat Build your order). Schaue auf Website nach alle Daten zu denen“) ═══
+// Die beiden Gerichte der Kategorie „Cozy Winter Specials“ gibt es nur im Compleat-Shop (bei Wolt und Uber Eats nicht gelistet, 01.12.2026) → eigener Tab
+// mit den Preisen des Shops. Je Bestellung genau ein Gericht mit genau einer Option aus „Wähle deine Proteine …“ (auch „Keine Proteine“; je Gericht ×
+// Option eine Variante: Werte der Standard-Zutaten + Protein, Preis = Grundpreis + Aufpreis) und Extras aus „Wähle deine Extras“ (je 1×, Extras-Chip
+// Default 2 von 0–6; Dips/Dressings höchstens einer, „No dip“ Default AN). Die Haupt-Proteine unter den Extras (Hühnchen, Hackbällchen, Pulled Salmon …)
+// stehen in der Engine in einer eigenen Gruppe „xprot“ (Rolle base; der Extras-Index fasst höchstens 30 Extras) und zählen trotzdem zum Extras-Chip:
+// compleatWinterMenus baut je Anzahl k Extra-Proteine ein Menü mit Extras-Chip minus k. Die Standard-Zutaten zählen immer (wie geliefert; beim Thai Lemon
+// Curry lassen sich Rotkohl, Erbsen, Erdnüsse und Sesam im Shop abwählen — der Tracker zählt sie). Must include: Gericht oder Zutat — eine Zutat, die das
+// Gericht schon enthält (Standard oder Protein-Wahl), gilt als erfüllt, sonst kommt sie als Extra dazu; Exclude: eine Zutat schließt auch die Varianten aus,
+// die sie enthalten. Eigene Ausschluss-/Pflicht-Liste (nicht die der übrigen Compleat-Tabs).
+const CW = COMPLEATWINTER;
+const CW_EXTRAS = { def: 2, max: 6 };
+const CW_KIND = Object.fromEntries(CW.ingredients.map(x => [x.id, x.kind]));
+const CW_DISH = Object.fromEntries(CW.dishes.map(d => [d.id, d]));
+const CW_GERICHT = CW.menu.groups.find(g => g.id === "gericht");
+const CW_XPROT = CW.menu.groups.find(g => g.id === "xprot");
+const CW_EXTRAS_GROUP = CW.menu.groups.find(g => g.id === "extras");
+const CW_EXTRA_OPTS = [...CW_XPROT.options, ...CW_EXTRAS_GROUP.options]; // alle Extras des Shops (Haupt-Proteine zuerst)
+const cwIsExtra = pt => pt.opt.group === "xprot" || pt.opt.group === "extras";
+const CW_SWITCHES = [
+  { id:"noDip", label:"No dip", def:true, filter:x=>bowlRole(x)!=="dip" },                          // wie die übrigen Compleat-Tabs: Default AN
+  { id:"noCrunch", label:"No crunch", def:false, filter:x=>!x.crunch,                                 // wie die übrigen Compleat-Tabs: Default AUS
+    hint:"Hides Erdnüsse, Walnusskerne, Röstzwiebeln, Schwarzer Sesam and the Functional Fall Crunch as extras — the peanuts and sesame that come with the Thai Lemon Curry stay." },
+];
+const cwHappyHour = () => CW.happyHour ? CW.happyHour.from + "–" + CW.happyHour.to + (CW.happyHour.daily ? " daily" : "") : "";
+// Beim letzten Abruf im Shop ausverkaufte Extras: nur ein Hinweis (die App weiß nicht täglich live, was ausverkauft ist — wie in den übrigen Compleat-Tabs)
+function compleatWinterSoldOutNote() {
+  const names = CW_EXTRA_OPTS.filter(o => o.soldOut).map(o => o.short);
+  return names.length ? " Sold out in the shop on " + deDate(CW.asOf) + ": " + names.join(", ") + " — this may be out of date, so they stay in the suggestions; exclude them below if they're still out." : "";
+}
+const CW_NOTE = "Cozy Winter Specials in the Compleat shop " + CW.store + " — pickup or eat in, not on Wolt or Uber Eats: " + CW.dishes.map(d => d.name).join(" and ") +
+  ", " + bowlEuro(CW.dishes[0].price) + " each" + (CW.happyHour ? " (" + cwHappyHour() + " as “Happy Hour” for " + bowlEuro(CW.dishes[0].hhPrice) + ", same values)" : "") +
+  ". One dish per order with one protein option (none, single +" + bowlEuro(CW_GERICHT.options.find(o => o.proteinIng && !/^Doppelt/.test(o.proteinName)).proteinPrice) +
+  " or double +" + bowlEuro(CW_GERICHT.options.find(o => /^Doppelt/.test(o.proteinName)).proteinPrice) + ") and extras once each (one dip at most). The dish comes as listed: rice, chili or curry and its toppings always count. " +
+  "Official shop values per 100 g × portion, checked in the shop; fibre isn't declared for the chili and the coconut curry (counted as 0 — the beans, chickpeas and lentils in them have some), and the Thai Lemon Curry has about 8 g salt. " +
+  "Must include: an ingredient the dish already contains counts; Exclude: also hides dishes that contain it." + compleatWinterSoldOutNote();
+const compleatWinterDishOpt = res => { const pt = res && res.parts.find(x => x.opt.group === "gericht"); return pt ? pt.opt : null; };
+// Menüs einer Suche: Varianten ohne ausgeschlossenes Gericht und ohne ausgeschlossene enthaltene Zutat (Pflicht-Gericht → nur dessen Varianten), aufgeteilt
+// nach den Pflicht-Zutaten, die die Variante nicht schon enthält (include); je Aufteilung ein Menü je Anzahl k Extra-Proteine (Gruppe xprot mit höchstens k,
+// ab k ≥ 1 mindestens eins) mit Extras-Chip minus k — so zählen die Extra-Proteine zum Chip. Pflicht-Extras gehen vor (wie in der Bowl-Engine): freie Plätze
+// = Chip minus Pflicht-Extras (Dips zählen nicht), die freien Extra-Proteine nehmen davon
+const CW_ROLE = Object.fromEntries(CW_EXTRA_OPTS.map(o => [o.ing, o.role]));
+function compleatWinterMenus(ex, picks, chip) {
+  const allowed = id => !(ex && ex.has(id)), P = [...(picks || [])];
+  const dishPick = P.find(id => CW_KIND[id] === "dish"), ingPicks = P.filter(id => CW_KIND[id] === "extra");
+  const nX = CW_XPROT.options.filter(o => allowed(o.ing)).length;
+  const split = new Map();
+  for (const v of CW_GERICHT.options) {
+    if (!allowed(v.ing) || Object.keys(v.contains).some(id => !allowed(id)) || (dishPick && v.ing !== dishPick)) continue;
+    const forced = ingPicks.filter(id => !v.contains[id]), k = forced.join(",");
+    if (!split.has(k)) split.set(k, { forced, options: [] });
+    split.get(k).options.push(v);
+  }
+  const out = [];
+  for (const { forced, options } of split.values()) {
+    const fx = forced.filter(id => CW_ROLE[id] === "base").length, fo = forced.filter(id => CW_ROLE[id] === "extra").length;
+    const kMax = Math.min(nX, fx + Math.max(0, chip - fx - fo));
+    for (let k = fx; k <= kMax; k++) {
+      const groups = [];
+      for (const g of CW.menu.groups) {
+        if (g.id === "gericht") groups.push(Object.assign({}, g, { options }));
+        else if (g.id === "xprot") { if (k > 0) groups.push(Object.assign({}, g, { max: k })); }
+        else groups.push(g);
+      }
+      out.push(Object.assign({}, CW.menu, { type: "dish", groups, require: { base: k > 0, protein: true }, include: forced, maxExtras: Math.max(0, chip - k), xprot: k }));
+    }
+  }
+  return out;
+}
+// Gleiche Bestellung in anderer Anordnung: dasselbe Gericht mit denselben Gramm je Zutat und demselben Dip, z.B. Thai Lemon Curry mit „Keine Proteine“
+// + Extra Hühnchen (80g) = Thai Lemon Curry mit „Hühnchen (80g)“ → nur die günstigste bleibt (Protein-Option 2 € statt Extra 3 €)
+function compleatWinterSameKey(r) {
+  const d = compleatWinterDishOpt(r), g = Object.assign({}, d.contains);
+  for (const pt of r.parts) if (cwIsExtra(pt)) g[pt.opt.ing] = (g[pt.opt.ing] || 0) + pt.opt.amount * pt.qty;
+  return d.ing + "|" + Object.keys(g).sort().map(k => k + ":" + g[k]).join(",") + "|" + (r.dip ? r.dip.id : "-");
+}
+// Optimieren: Extras-Chip (st.extra), Schalter, Ausschluss-Liste, Pflicht-Liste (geht an den Schaltern vorbei), Preislimit
+function compleatWinterOptimize(t, mode, p, st, ex, r, inc) {
+  const x0 = (st && st.extra) || {};
+  const allowed = id => !(ex && ex.has(id));
+  const picks = new Set([...(inc || [])].filter(allowed));
+  const unknown = [...picks].filter(id => CW_KIND[id] !== "dish" && CW_KIND[id] !== "extra");
+  if (unknown.length) return Object.assign([], { missing: unknown });
+  const dishPicks = [...picks].filter(id => CW_KIND[id] === "dish");
+  if (dishPicks.length > 1) return Object.assign([], { conflict: dishPicks });
+  const pass = switchPass(r, st), chip = x0.maxExtras == null ? CW_EXTRAS.def : x0.maxExtras;
+  return variantMenuCombos(compleatWinterMenus(ex, picks, chip), t, mode, p, {
+    cap: 1, maxExtras: chip, maxPrice: t && t.maxPrice,
+    keep: x => allowed(x.ing) && (picks.has(x.ing) || pass(x)),
+  }, compleatWinterSameKey);
+}
+// Kurzname: Gericht · Protein + Extras + Dip
+function compleatWinterSummary(res) {
+  const d = compleatWinterDishOpt(res);
+  return [d ? d.short : "", ...res.parts.filter(cwIsExtra).map(pt => pt.opt.short), res.dip ? res.dip.short : ""].filter(Boolean).join(" + ");
+}
+function compleatWinterCard(res, ctx) {
+  const d = compleatWinterDishOpt(res), n = res.parts.filter(cwIsExtra).length;
+  const bits = [d && d.proteinIng ? "protein +" + bowlEuro(d.proteinPrice) : "no protein", n + (n === 1 ? " extra" : " extras"), res.dip ? "dip" : "no dip"];
+  return h(ResultCard, { key: res.key, title: compleatWinterSummary(res), sub: bits.join(" · "), n: res.nutrition, price: res.price, selected: ctx.selected, onClick: ctx.onSelect });
+}
+// Detail-Panel: Aufschlüsselung (bowlPanel), darunter die Standard-Zutaten des Gerichts und Pflicht-Zutaten, die es schon enthält
+function compleatWinterPanel(sel, ctx) {
+  const d = compleatWinterDishOpt(sel), dish = d && CW_DISH[d.ing], inc = (ctx && ctx.inc) || new Set();
+  const inDish = d ? Object.keys(d.contains).filter(id => inc.has(id) && !sel.parts.some(pt => cwIsExtra(pt) && pt.opt.ing === id)) : [];
+  const name = id => (CW.ingredients.find(x => x.id === id) || { name: id }).name;
+  // ohne übrige Extras und ohne Dip keine leere Zeile „Wähle deine Extras —“ (die Gruppe enthält die Dips und gälte sonst als Einzelauswahl)
+  const menu = sel.dip || sel.parts.some(pt => pt.opt.group === "extras") ? CW.menu : Object.assign({}, CW.menu, { groups: CW.menu.groups.filter(g => g.id !== "extras") });
+  return h("div", null,
+    bowlPanel(menu, sel, ctx),
+    dish && h("div", { style: { fontSize: 11, color: "#999", fontFamily: S.mono, margin: "-8px 0 16px", lineHeight: 1.4 } },
+      "In the dish: " + dish.parts.map(p => p.name).join(" · ") + (d.proteinIng ? " + " + d.proteinName : "") + (inDish.length ? " · ★ already in the dish: " + inDish.map(name).join(", ") : "")));
+}
+// Order Guide im Compleat-Shop: Gericht (Kategorie, Preis, Happy Hour) → „Wähle deine Proteine …“ → „Wähle deine Extras“ (Menge 1, der Shop hat Stepper)
+// → beim Thai Lemon Curry alle Häkchen lassen
+function compleatWinterOrderSteps(sel) {
+  const d = compleatWinterDishOpt(sel), dish = CW_DISH[d.ing];
+  const steps = [{ l: "Item", v: dish.name + " (" + CW.category + ") — " + bowlEuro(dish.price) + (dish.hhName ? "; " + cwHappyHour() + " as “" + dish.hhName + "” " + bowlEuro(dish.hhPrice) : "") }];
+  steps.push({ l: dish.proteinGroup, v: d.proteinName + (d.proteinPrice ? " (+" + bowlEuro(d.proteinPrice) + ")" : "") });
+  const ex = sel.parts.filter(cwIsExtra).map(pt => pt.qty + "× " + pt.opt.name);
+  if (sel.dip) ex.push("1× " + sel.dip.name);
+  steps.push({ l: dish.extrasGroup, v: ex.length ? ex.join(" · ") : "none" });
+  if (dish.removeGroup) steps.push({ l: dish.removeGroup, v: "leave all ticked (" + dish.parts.filter(p => p.removable).map(p => p.name).join(", ") + ") — they're counted" });
+  return steps;
+}
+// Such-Index: die Varianten (Gericht · Protein-Option); die Extras stehen schon unter Compleat (Wolt/Uber Eats)
+function compleatWinterSearchEntries() { return CW_GERICHT.options; }
+// Ausschluss- und Pflicht-Liste: Gerichte (Rolle dish = eine Pflicht ersetzt die andere) und jede Zutat aus „Wähle deine Extras“ (Dips Rolle dip)
+function compleatWinterListEntries() {
+  return [
+    ...CW.dishes.map(d => ({ id: d.id, name: d.name, group: "Dish", role: "dish" })),
+    ...CW_EXTRA_OPTS.map(o => ({ id: o.ing, name: o.short, group: o.role === "dip" ? "Dips" : CW_EXTRAS_GROUP.name, role: o.role })),
+  ];
+}
+// Datenprüfung: Menü gültig (bowlValidate), je Gericht alle Protein-Optionen als Variante, Varianten = Standard + Protein, Standard-Zutaten mit Werten,
+// Extra-Proteine = Haupt-Proteine des Wolt-Tabs
+function compleatWinterValidate() {
+  const P = bowlValidate(CW, ["menu"], CW_EXTRAS.max);
+  for (const d of CW.dishes) {
+    const mine = CW_GERICHT.options.filter(v => v.ing === d.id);
+    if (!mine.length) P.push(d.id + ": keine Variante");
+    if (!mine.some(v => !v.proteinIng)) P.push(d.id + ": Variante ohne Protein fehlt");
+    if (!d.parts.length) P.push(d.id + ": keine Standard-Zutaten");
+    for (const p of d.parts) if (!CW_KIND[p.ing]) P.push(d.id + ": unbekannte Standard-Zutat " + p.ing);
+    for (const v of mine) {
+      for (const p of d.parts) if (!(v.contains[p.ing] >= p.amount)) P.push(v.id + ": " + p.ing + " fehlt in contains");
+      if (v.proteinIng && CW_KIND[v.proteinIng] !== "extra") P.push(v.id + ": Protein " + v.proteinIng + " ist keine Extra-Zutat");
+      for (const k of KEYS) { const want = d.parts.reduce((s, p) => s + p[k], 0); if (!v.proteinIng && Math.abs(v[k] - want) > 0.05) P.push(v.id + ": " + k + " ≠ Summe der Standard-Zutaten"); }
+    }
+  }
+  const main = new Set(COMPLEAT.wolt.groups.flatMap(g => g.options.filter(o => bowlRole(o) === "protein").map(o => o.ing)));
+  if (CW_XPROT.options.some(o => !main.has(o.ing)) || CW_EXTRAS_GROUP.options.some(o => main.has(o.ing))) P.push("Extra-Proteine (xprot) ≠ Haupt-Proteine des Wolt-Tabs");
+  if (CW_EXTRAS_GROUP.options.filter(o => bowlRole(o) === "extra").length > 30) P.push("mehr als 30 Extras im Extras-Index");
   return P;
 }
 
@@ -6244,6 +6544,26 @@ const RESTAURANTS = [
     gradient:["#b3121d","#141414"],
     footer:"Data: Compleat online shop (official, per 100 g × Uber Eats portion; every ingredient selected one by one in the shop, last on "+deDate(COMPLEAT.shopCheckedAt)+")"+compleatRefFooter("ubereats")+compleatFixFooter("ubereats")+" · menu & prices: Uber Eats, captured "+deDate(COMPLEAT.ubereats.capturedAt),
     note:m=>"Selbst zusammenstellen on Uber Eats (base price "+bowlEuro(m.basePrice)+"): no group is required — the optimizer also suggests bowls without a base or without a main protein when that fits your target; one dip or none. Egg, edamame, peas, feta and goat cheese count as extras; extras at most once each."+bowlPreselectNote(m,"Uber Eats")+compleatStaleNote(m,"Uber Eats")+compleatAmountNote(m,"Uber Eats")+compleatRefNote(m)+compleatFixNote(m)+compleatUnavailableNote(m,"Uber Eats")+compleatSoldOutNote(m) }),
+  // Compleat Chili & Curry — „Cozy Winter Specials“ im Compleat-Onlineshop, Frankfurt Nordend (User 01.12.2026; nur im Shop, nicht bei Wolt/Uber Eats).
+  // Daten: node compleatwinter-crawl.js (vmos-API + Kontrolle gegen die abgelesene Shop-Anzeige data/compleatwinter-shop-anzeige.json → data/compleatwinter-raw.json)
+  // → node compleatwinter-update.js. Eigene Ausschluss-/Pflicht-Liste; nicht im Baukasten „Build my order“ der übrigen Compleat-Tabs
+  { key:"compleatwinter", name:"Compleat Chili & Curry (Shop)", kind:"byo", data:COMPLEATWINTER, menu:COMPLEATWINTER.menu,
+    gradient:["#c2410c","#3b0d0c"], label:"COMPLEAT · COZY WINTER · SHOP", platform:"Compleat shop", accurate:true, maxN:5,
+    footer:"Data: Compleat online shop (official, per 100 g × portion; every protein option and extra selected in the shop on "+deDate(COMPLEATWINTER.shopCheckedAt)+") · prices: Compleat shop "+COMPLEATWINTER.store+" (pickup) · "+deDate(COMPLEATWINTER.asOf),
+    switches:CW_SWITCHES, extras:CW_EXTRAS,
+    initState:() => ({ maxExtras:CW_EXTRAS.def }),
+    optimize:compleatWinterOptimize,
+    renderConfig:ctx => bowlConfigCard(ctx, CW_NOTE, COMPLEATWINTER.menu, null, CW_EXTRAS.max),
+    renderCard:compleatWinterCard,
+    renderPanel:compleatWinterPanel,
+    orderSteps:compleatWinterOrderSteps,
+    searchEntries:compleatWinterSearchEntries,
+    excludables:() => compleatWinterListEntries().map(({ role, ...x }) => x),
+    includables:compleatWinterListEntries,
+    summary:compleatWinterSummary,
+    panelSubtitle:sel => "Compleat shop · " + CW_DISH[compleatWinterDishOpt(sel).ing].name + " · " + bowlEuro(sel.price),
+    inputHint:() => "Compleat shop: 1 dish (Chili sin Carne or Thai Lemon Curry) + extras",
+    validate:compleatWinterValidate },
   // Dean & David Frankfurt (Wolt; Menü identisch in Welle, Mainzer Landstraße und Tower 185 — MyZeil ohne Marinierte Zwiebeln, Bockenheim nur Bowl).
   // Daten: py -3 deandavid-pdf.py (PDFs → data/) → node deandavid-crawl.js (→ data/deandavid-raw.json) → node deandavid-update.js
   deanDavidEntry({ key:"deandavidsalad", menuKey:"salad", name:"Dean & David Salad (Wolt)", platform:"Wolt", label:"DEAN&DAVID · MIX YOUR OWN SALAD · WOLT",

@@ -1,0 +1,2524 @@
+{
+  "store": {
+    "name": "Frankfurt Nordend",
+    "address": "Glauburgstraße 5, 60318 Frankfurt am Main",
+    "uuid": "bb51e8b9-3301-4bee-bb33-e063fac5ec64",
+    "menu": "9a7bd18b-9542-4768-b85a-c48740da87e9",
+    "ordering": "Abholen & hier essen (Compleat-Onlineshop/App, keine Lieferung)",
+    "hours": "11:00–21:00 (Shop-Übersicht 01.12.2026)"
+  },
+  "dishes": [
+    {
+      "id": "gericht_chili_sin_carne",
+      "name": "Chili sin Carne",
+      "bundle": "05b7d2a4-c90f-4acb-9aae-1f6026c7d0ce",
+      "bundles": [
+        {
+          "name": "Chili sin Carne",
+          "uuid": "05b7d2a4-c90f-4acb-9aae-1f6026c7d0ce",
+          "price": 10.9,
+          "hours": [
+            {
+              "day": 1,
+              "from": "00:00",
+              "to": "11:59"
+            },
+            {
+              "day": 2,
+              "from": "00:00",
+              "to": "11:59"
+            },
+            {
+              "day": 3,
+              "from": "00:00",
+              "to": "11:59"
+            },
+            {
+              "day": 4,
+              "from": "00:00",
+              "to": "11:59"
+            },
+            {
+              "day": 5,
+              "from": "00:00",
+              "to": "11:59"
+            },
+            {
+              "day": 6,
+              "from": "00:00",
+              "to": "11:59"
+            },
+            {
+              "day": 7,
+              "from": "00:00",
+              "to": "11:59"
+            }
+          ],
+          "cats": [
+            "Ausgewogen/Balanced",
+            "Cozy Winter Specials"
+          ]
+        },
+        {
+          "name": "Chili sin Carne",
+          "uuid": "14a40e28-cd09-484a-b34c-f75afd5395a6",
+          "price": 10.9,
+          "hours": [
+            {
+              "day": 1,
+              "from": "14:01",
+              "to": "23:59"
+            },
+            {
+              "day": 2,
+              "from": "14:01",
+              "to": "23:59"
+            },
+            {
+              "day": 3,
+              "from": "14:01",
+              "to": "23:59"
+            },
+            {
+              "day": 4,
+              "from": "14:01",
+              "to": "23:59"
+            },
+            {
+              "day": 5,
+              "from": "14:01",
+              "to": "23:59"
+            },
+            {
+              "day": 6,
+              "from": "14:01",
+              "to": "23:59"
+            },
+            {
+              "day": 7,
+              "from": "14:01",
+              "to": "23:59"
+            }
+          ],
+          "cats": [
+            "Ausgewogen/Balanced",
+            "Cozy Winter Specials"
+          ]
+        },
+        {
+          "name": "Chili sin Carne \"Happy Hour\"",
+          "uuid": "4f56b0d9-bd33-4fc4-9f04-aca51b42fda8",
+          "price": 9.9,
+          "hours": [
+            {
+              "day": 1,
+              "from": "12:00",
+              "to": "14:00"
+            },
+            {
+              "day": 2,
+              "from": "12:00",
+              "to": "14:00"
+            },
+            {
+              "day": 3,
+              "from": "12:00",
+              "to": "14:00"
+            },
+            {
+              "day": 4,
+              "from": "12:00",
+              "to": "14:00"
+            },
+            {
+              "day": 5,
+              "from": "12:00",
+              "to": "14:00"
+            },
+            {
+              "day": 6,
+              "from": "12:00",
+              "to": "14:00"
+            },
+            {
+              "day": 7,
+              "from": "12:00",
+              "to": "14:00"
+            }
+          ],
+          "cats": [
+            "Ausgewogen/Balanced",
+            "Cozy Winter Specials"
+          ]
+        }
+      ],
+      "price": 10.9,
+      "happyHour": {
+        "name": "Chili sin Carne \"Happy Hour\"",
+        "price": 9.9,
+        "hours": "12:00–14:00 täglich",
+        "bundle": "4f56b0d9-bd33-4fc4-9f04-aca51b42fda8"
+      },
+      "category": "Cozy Winter Specials",
+      "description": "Chili sin Carne: Unser Chili sin Carne vereint ein herzhaft-würziges, veganes Chili mit lockerem Basmati-Reis und knackigem Mais zu einer ausgewogenen, sättigenden Mahlzeit. Die aromatische Würzung sorgt für einen angenehm pikanten Geschmack und macht das Gericht zu einer pflanzlichen Alternative zum klassischen Chili con Carne - nach Belieben kann es mit Rinderhackbällchen für extra Proteine ergänzt werden. Wärmend, vielseitig und voller Geschmack – ideal als Ballaststoffquelle und für alle, die diesen Winter bewusst genießen möchten. Zutaten: Base: 🍚 Basmati-Reis – 250g Proteine: Rinderhackbällchen - 90g oder vegane Hackbällchen - 80g Vitamine & Greens: Chili sin Carne - 200g 🌽 Mais - 25g",
+      "parts": [
+        {
+          "ing": "basmati_reis",
+          "name": "Basmati Reis (250g)",
+          "amount": 250,
+          "unit": "g",
+          "displayAmount": 250,
+          "group": "Entferne den Haken bei Zutaten, die du nicht möchtest",
+          "removable": false,
+          "soldOut": false
+        },
+        {
+          "ing": "chili_sin_carne",
+          "name": "Chili sin Carne (200g)",
+          "amount": 200,
+          "unit": "g",
+          "displayAmount": 200,
+          "group": "Entferne den Haken bei Zutaten, die du nicht möchtest",
+          "removable": false,
+          "soldOut": false
+        },
+        {
+          "ing": "mais",
+          "name": "Mais (25g)",
+          "amount": 25,
+          "unit": "g",
+          "displayAmount": 25,
+          "group": "Entferne den Haken bei Zutaten, die du nicht möchtest",
+          "removable": false,
+          "soldOut": false
+        }
+      ],
+      "proteinGroup": {
+        "name": "Wähle deine Proteine - Unsere Empfehlung: Rinderhackbällchen",
+        "min": 1,
+        "max": 1
+      },
+      "proteins": [
+        {
+          "name": "Keine Proteine",
+          "ing": null,
+          "amount": 0,
+          "price": 0,
+          "preselected": true
+        },
+        {
+          "name": "Rinderhackbällchen (90g)",
+          "ing": "rinderhackbaellchen",
+          "amount": 90,
+          "unit": "g",
+          "displayAmount": 90,
+          "price": 2,
+          "preselected": false,
+          "soldOut": false
+        },
+        {
+          "name": "Vegane Hackbällchen (80g)",
+          "ing": "vegane_hackbaellchen",
+          "amount": 80,
+          "unit": "g",
+          "displayAmount": 80,
+          "price": 2,
+          "preselected": false,
+          "soldOut": false
+        },
+        {
+          "name": "Doppelt Rinderhackbällchen (200g)",
+          "ing": "rinderhackbaellchen",
+          "amount": 200,
+          "unit": "g",
+          "displayAmount": 200,
+          "price": 5,
+          "preselected": false,
+          "soldOut": false
+        },
+        {
+          "name": "Doppelt Vegane Hackbällchen (200g)",
+          "ing": "vegane_hackbaellchen",
+          "amount": 200,
+          "unit": "g",
+          "displayAmount": 200,
+          "price": 5,
+          "preselected": false,
+          "soldOut": false
+        }
+      ],
+      "removeGroup": {
+        "name": "Entferne den Haken bei Zutaten, die du nicht möchtest",
+        "visible": false,
+        "min": 0,
+        "max": 3
+      },
+      "extrasGroup": {
+        "name": "Wähle deine Extras",
+        "min": 0,
+        "max": 41
+      },
+      "allergens": [
+        "Sellerie",
+        "Soja"
+      ],
+      "standard": {
+        "kcal": 455.25,
+        "fat": 6.45,
+        "sat": 0.68,
+        "carbs": 84.95,
+        "sugars": 7.6,
+        "fibre": 2.28,
+        "protein": 12.13,
+        "salt": 3.89
+      }
+    },
+    {
+      "id": "gericht_thai_lemon_curry",
+      "name": "Thai Lemon Curry",
+      "bundle": "86577303-cb04-425c-b5e6-3b4fb970ec74",
+      "bundles": [
+        {
+          "name": "Thai Lemon Curry",
+          "uuid": "86577303-cb04-425c-b5e6-3b4fb970ec74",
+          "price": 10.9,
+          "hours": [
+            {
+              "day": 1,
+              "from": "00:00",
+              "to": "11:59"
+            },
+            {
+              "day": 2,
+              "from": "00:00",
+              "to": "11:59"
+            },
+            {
+              "day": 3,
+              "from": "00:00",
+              "to": "11:59"
+            },
+            {
+              "day": 4,
+              "from": "00:00",
+              "to": "11:59"
+            },
+            {
+              "day": 5,
+              "from": "00:00",
+              "to": "11:59"
+            },
+            {
+              "day": 6,
+              "from": "00:00",
+              "to": "11:59"
+            },
+            {
+              "day": 7,
+              "from": "00:00",
+              "to": "11:59"
+            }
+          ],
+          "cats": [
+            "Ausgewogen/Balanced",
+            "Cozy Winter Specials"
+          ]
+        },
+        {
+          "name": "Thai Lemon Curry",
+          "uuid": "77f00a3e-0d74-487d-ba6c-6c127a9220c5",
+          "price": 10.9,
+          "hours": [
+            {
+              "day": 1,
+              "from": "14:01",
+              "to": "23:59"
+            },
+            {
+              "day": 2,
+              "from": "14:01",
+              "to": "23:59"
+            },
+            {
+              "day": 3,
+              "from": "14:01",
+              "to": "23:59"
+            },
+            {
+              "day": 4,
+              "from": "14:01",
+              "to": "23:59"
+            },
+            {
+              "day": 5,
+              "from": "14:01",
+              "to": "23:59"
+            },
+            {
+              "day": 6,
+              "from": "14:01",
+              "to": "23:59"
+            },
+            {
+              "day": 7,
+              "from": "14:01",
+              "to": "23:59"
+            }
+          ],
+          "cats": [
+            "Ausgewogen/Balanced",
+            "Cozy Winter Specials"
+          ]
+        },
+        {
+          "name": "Thai Lemon Curry \"Happy Hour\"",
+          "uuid": "cda5621d-1d0b-4c84-90cf-7e4ea071db8a",
+          "price": 9.9,
+          "hours": [
+            {
+              "day": 1,
+              "from": "12:00",
+              "to": "14:00"
+            },
+            {
+              "day": 2,
+              "from": "12:00",
+              "to": "14:00"
+            },
+            {
+              "day": 3,
+              "from": "12:00",
+              "to": "14:00"
+            },
+            {
+              "day": 4,
+              "from": "12:00",
+              "to": "14:00"
+            },
+            {
+              "day": 5,
+              "from": "12:00",
+              "to": "14:00"
+            },
+            {
+              "day": 6,
+              "from": "12:00",
+              "to": "14:00"
+            },
+            {
+              "day": 7,
+              "from": "12:00",
+              "to": "14:00"
+            }
+          ],
+          "cats": [
+            "Ausgewogen/Balanced",
+            "Cozy Winter Specials"
+          ]
+        }
+      ],
+      "price": 10.9,
+      "happyHour": {
+        "name": "Thai Lemon Curry \"Happy Hour\"",
+        "price": 9.9,
+        "hours": "12:00–14:00 täglich",
+        "bundle": "cda5621d-1d0b-4c84-90cf-7e4ea071db8a"
+      },
+      "category": "Cozy Winter Specials",
+      "description": "Thai Lemon Curry: Unser winterliches Thai-Curry vereint aromatische Kokosnoten mit lockerem Basmati-Reis, knackigen Erbsen und frischem Rotkraut. Geröstete Erdnüsse und Sesam sorgen für einen angenehmen Crunch und runden das asiatisch inspirierte Gericht geschmacklich ab. Die mild-würzige Kombination aus verschiedenen Gemüse- und Pflanzenzutaten bietet eine vegane Basis, die nach Belieben mit extra Protein ergänzt werden kann. Erbsen, Erdnüsse und Sesam liefern pflanzliches Protein, Ballaststoffe sowie überwiegend ungesättigte Fettsäuren. Cremiges Comfort Food, das perfekt zu der kalten Jahreszeit passt. Zutaten: Base: 🍚 Basmati-Reis - 200 g Kokos Curry - 200g Proteine: 🍗 Hühnchen - 90g oder planted - 80g Vitamine & Greens: 🟣 Rotkraut - 25g 🫛 Erbsen - 25g Toppings: 🥜 Erdnüsse - 20g ⚫️ Sesam - 3g",
+      "parts": [
+        {
+          "ing": "basmati_reis",
+          "name": "Basmati Reis (200g)",
+          "amount": 200,
+          "unit": "g",
+          "displayAmount": 200,
+          "group": "Base",
+          "removable": false,
+          "soldOut": false
+        },
+        {
+          "ing": "kokos_curry",
+          "name": "Kokos Curry (200g)",
+          "amount": 200,
+          "unit": "g",
+          "displayAmount": 200,
+          "group": "Base",
+          "removable": false,
+          "soldOut": false
+        },
+        {
+          "ing": "rotkohl_geraspelt",
+          "name": "Rotkohl geraspelt (25g)",
+          "amount": 25,
+          "unit": "g",
+          "displayAmount": 25,
+          "group": "Entferne den Haken bei Zutaten, die du nicht möchtest",
+          "removable": true,
+          "soldOut": false
+        },
+        {
+          "ing": "erbsen",
+          "name": "Erbsen (25g)",
+          "amount": 25,
+          "unit": "g",
+          "displayAmount": 25,
+          "group": "Entferne den Haken bei Zutaten, die du nicht möchtest",
+          "removable": true,
+          "soldOut": false
+        },
+        {
+          "ing": "erdnuesse",
+          "name": "Erdnüsse (20g)",
+          "amount": 20,
+          "unit": "g",
+          "displayAmount": 20,
+          "group": "Entferne den Haken bei Zutaten, die du nicht möchtest",
+          "removable": true,
+          "soldOut": false
+        },
+        {
+          "ing": "schwarzer_sesam",
+          "name": "Schwarzer Sesam (3g)",
+          "amount": 3,
+          "unit": "g",
+          "displayAmount": 3,
+          "group": "Entferne den Haken bei Zutaten, die du nicht möchtest",
+          "removable": true,
+          "soldOut": false
+        }
+      ],
+      "proteinGroup": {
+        "name": "Wähle deine Proteine - Unsere Empfehlung: Hühnchen",
+        "min": 1,
+        "max": 1
+      },
+      "proteins": [
+        {
+          "name": "Keine Proteine",
+          "ing": null,
+          "amount": 0,
+          "price": 0,
+          "preselected": true
+        },
+        {
+          "name": "Hühnchen (80g)",
+          "ing": "huehnchen",
+          "amount": 80,
+          "unit": "g",
+          "displayAmount": 80,
+          "price": 2,
+          "preselected": false,
+          "soldOut": false
+        },
+        {
+          "name": "Veganes Hühnchen planted.chicken (80g)",
+          "ing": "veganes_huehnchen_planted_chicken",
+          "amount": 80,
+          "unit": "g",
+          "displayAmount": 80,
+          "price": 2,
+          "preselected": false,
+          "soldOut": false
+        },
+        {
+          "name": "Doppelt Veganes Hühnchen planted.chicken (160g)",
+          "ing": "veganes_huehnchen_planted_chicken",
+          "amount": 160,
+          "unit": "g",
+          "displayAmount": 160,
+          "price": 5,
+          "preselected": false,
+          "soldOut": false
+        },
+        {
+          "name": "Doppelt Hühnchen (200g)",
+          "ing": "huehnchen",
+          "amount": 200,
+          "unit": "g",
+          "displayAmount": 200,
+          "price": 5,
+          "preselected": false,
+          "soldOut": false
+        }
+      ],
+      "removeGroup": {
+        "name": "Entferne den Haken bei Zutaten, die du nicht möchtest",
+        "visible": true,
+        "min": 0,
+        "max": 4
+      },
+      "extrasGroup": {
+        "name": "Wähle deine Extras",
+        "min": 0,
+        "max": 41
+      },
+      "allergens": [
+        "Weizen",
+        "Glutenhaltig",
+        "Soja",
+        "Erdnüsse",
+        "Sesam"
+      ],
+      "standard": {
+        "kcal": 605.19,
+        "fat": 19.2,
+        "sat": 3.63,
+        "carbs": 84.73,
+        "sugars": 7.77,
+        "fibre": 5.61,
+        "protein": 21.43,
+        "salt": 8.04
+      }
+    }
+  ],
+  "extras": [
+    {
+      "name": "Ziegenkäse (60g)",
+      "ing": "ziegenkaese",
+      "amount": 60,
+      "unit": "g",
+      "displayAmount": 60,
+      "price": 2.5,
+      "maxQty": 10,
+      "group": "proteine",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Power Peanut (80g)",
+      "ing": "power_peanut",
+      "amount": 80,
+      "unit": "g",
+      "displayAmount": 80,
+      "price": 2.5,
+      "maxQty": 10,
+      "group": "dips",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Erdnüsse (20g)",
+      "ing": "erdnuesse",
+      "amount": 20,
+      "unit": "g",
+      "displayAmount": 20,
+      "price": 1,
+      "maxQty": 10,
+      "group": "toppings",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Rotkohl geraspelt (50g)",
+      "ing": "rotkohl_geraspelt",
+      "amount": 50,
+      "unit": "g",
+      "displayAmount": 50,
+      "price": 1,
+      "maxQty": 10,
+      "group": "vitamine",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Honey Muscle Mustard (80g)",
+      "ing": "honey_muscle_mustard",
+      "amount": 80,
+      "unit": "g",
+      "displayAmount": 80,
+      "price": 2.5,
+      "maxQty": 10,
+      "group": "dips",
+      "proteinMain": false,
+      "soldOut": true
+    },
+    {
+      "name": "Rotes Pesto (80g)",
+      "ing": "rotes_pesto",
+      "amount": 80,
+      "unit": "g",
+      "displayAmount": 80,
+      "price": 3.5,
+      "maxQty": 10,
+      "group": "dips",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Sojasauce (20ml)",
+      "ing": "sojasauce",
+      "amount": 20,
+      "unit": "ml",
+      "displayAmount": 20,
+      "price": 1,
+      "maxQty": 10,
+      "group": "dips",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Grana Padano (20g)",
+      "ing": "grana_padano",
+      "amount": 20,
+      "unit": "g",
+      "displayAmount": 20,
+      "price": 1,
+      "maxQty": 10,
+      "group": "toppings",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Granatapfelkerne (15g)",
+      "ing": "granatapfelkerne",
+      "amount": 15,
+      "unit": "g",
+      "displayAmount": 20,
+      "price": 1,
+      "maxQty": 10,
+      "group": "toppings",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Pulled Salmon (80g)",
+      "ing": "pulled_salmon",
+      "amount": 80,
+      "unit": "g",
+      "displayAmount": 80,
+      "price": 4,
+      "maxQty": 10,
+      "group": "proteine",
+      "proteinMain": true,
+      "soldOut": false
+    },
+    {
+      "name": "Mais (50g)",
+      "ing": "mais",
+      "amount": 50,
+      "unit": "g",
+      "displayAmount": 50,
+      "price": 1,
+      "maxQty": 10,
+      "group": "vitamine",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Guacamole (100g)",
+      "ing": "guacamole",
+      "amount": 100,
+      "unit": "g",
+      "displayAmount": 100,
+      "price": 3.5,
+      "maxQty": 10,
+      "group": "dips",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Walnusskerne (20g)",
+      "ing": "walnusskerne",
+      "amount": 20,
+      "unit": "g",
+      "displayAmount": 20,
+      "price": 1,
+      "maxQty": 10,
+      "group": "toppings",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Avocado (35g)",
+      "ing": "avocado",
+      "amount": 35,
+      "unit": "g",
+      "displayAmount": 35,
+      "price": 1.5,
+      "maxQty": 10,
+      "group": "vitamine",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Joghurt-Salatdressing (80g)",
+      "ing": "joghurt_salatdressing",
+      "amount": 80,
+      "unit": "g",
+      "displayAmount": 80,
+      "price": 2.5,
+      "maxQty": 10,
+      "group": "dips",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Kürbiswürfel mariniert (50g)",
+      "ing": "kuerbiswuerfel_mariniert_50g",
+      "amount": 50,
+      "unit": "g",
+      "displayAmount": 50,
+      "price": 1.5,
+      "maxQty": 10,
+      "group": "vitamine",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Veganes Hühnchen planted.chicken (80g)",
+      "ing": "veganes_huehnchen_planted_chicken",
+      "amount": 80,
+      "unit": "g",
+      "displayAmount": 80,
+      "price": 3,
+      "maxQty": 10,
+      "group": "proteine",
+      "proteinMain": true,
+      "soldOut": false
+    },
+    {
+      "name": "Functional Fall Crunch (20g)",
+      "ing": "functional_fall_crunch",
+      "amount": 20,
+      "unit": "g",
+      "displayAmount": 20,
+      "price": 1,
+      "maxQty": 10,
+      "group": "toppings",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Rinderhackbällchen (90g)",
+      "ing": "rinderhackbaellchen",
+      "amount": 90,
+      "unit": "g",
+      "displayAmount": 90,
+      "price": 3,
+      "maxQty": 10,
+      "group": "proteine",
+      "proteinMain": true,
+      "soldOut": false
+    },
+    {
+      "name": "Röstzwiebeln (20g)",
+      "ing": "roestzwiebeln",
+      "amount": 20,
+      "unit": "g",
+      "displayAmount": 20,
+      "price": 1,
+      "maxQty": 10,
+      "group": "toppings",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Sriracha Light (Inlead) (80g)",
+      "ing": "sriracha_light_inlead",
+      "amount": 80,
+      "unit": "g",
+      "displayAmount": 80,
+      "price": 3,
+      "maxQty": 10,
+      "group": "dips",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Schwarzer Sesam (3g)",
+      "ing": "schwarzer_sesam",
+      "amount": 3,
+      "unit": "g",
+      "displayAmount": 3,
+      "price": 1,
+      "maxQty": 10,
+      "group": "toppings",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Erbsen (50g)",
+      "ing": "erbsen",
+      "amount": 50,
+      "unit": "g",
+      "displayAmount": 50,
+      "price": 1,
+      "maxQty": 10,
+      "group": "proteine",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Baby Spinat (20g)",
+      "ing": "baby_spinat",
+      "amount": 20,
+      "unit": "g",
+      "displayAmount": 20,
+      "price": 1.5,
+      "maxQty": 10,
+      "group": "vitamine",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Rote Bete Falafel (100g)",
+      "ing": "rote_bete_falafel",
+      "amount": 100,
+      "unit": "g",
+      "displayAmount": 100,
+      "price": 3,
+      "maxQty": 10,
+      "group": "vitamine",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Vegane Hackbällchen (80g)",
+      "ing": "vegane_hackbaellchen",
+      "amount": 80,
+      "unit": "g",
+      "displayAmount": 80,
+      "price": 3,
+      "maxQty": 10,
+      "group": "proteine",
+      "proteinMain": true,
+      "soldOut": false
+    },
+    {
+      "name": "Trüffel Light (Inlead) (80g)",
+      "ing": "trueffel_light_inlead",
+      "amount": 80,
+      "unit": "g",
+      "displayAmount": 80,
+      "price": 3,
+      "maxQty": 10,
+      "group": "dips",
+      "proteinMain": false,
+      "soldOut": true
+    },
+    {
+      "name": "Rote Beete (70g)",
+      "ing": "rote_beete",
+      "amount": 70,
+      "unit": "g",
+      "displayAmount": 70,
+      "price": 1,
+      "maxQty": 10,
+      "group": "vitamine",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Basmati Reis (250g)",
+      "ing": "basmati_reis",
+      "amount": 250,
+      "unit": "g",
+      "displayAmount": 250,
+      "price": 2.5,
+      "maxQty": 10,
+      "group": "base",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Sexy Sesame (80g)",
+      "ing": "sexy_sesame",
+      "amount": 80,
+      "unit": "g",
+      "displayAmount": 80,
+      "price": 2.5,
+      "maxQty": 10,
+      "group": "dips",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Tomaten (50g)",
+      "ing": "tomaten",
+      "amount": 50,
+      "unit": "g",
+      "displayAmount": 50,
+      "price": 1.5,
+      "maxQty": 9,
+      "group": "vitamine",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Chili Gewürz (1g)",
+      "ing": "chili_gewuerz",
+      "amount": 1,
+      "unit": "g",
+      "displayAmount": 1,
+      "price": 0,
+      "maxQty": 10,
+      "group": "toppings",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Olivenöl (20ml), Salz & halbe Zitrone",
+      "ing": "olivenoel_salz_halbe_zitrone",
+      "amount": 20,
+      "unit": "ml",
+      "displayAmount": 20,
+      "price": 2,
+      "maxQty": 10,
+      "group": "dips",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Bunter Bio Quinoa (250g)",
+      "ing": "bunter_bio_quinoa",
+      "amount": 250,
+      "unit": "g",
+      "displayAmount": 250,
+      "price": 3.5,
+      "maxQty": 10,
+      "group": "base",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Karotten (50g)",
+      "ing": "karotten",
+      "amount": 50,
+      "unit": "g",
+      "displayAmount": 50,
+      "price": 1,
+      "maxQty": 10,
+      "group": "vitamine",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Mushroots Pilzbällchen (75g)",
+      "ing": "mushroots_pilzbaellchen",
+      "amount": 75,
+      "unit": "g",
+      "displayAmount": 75,
+      "price": 3,
+      "maxQty": 10,
+      "group": "proteine",
+      "proteinMain": true,
+      "soldOut": false
+    },
+    {
+      "name": "Brokkoli (100g)",
+      "ing": "brokkoli",
+      "amount": 100,
+      "unit": "g",
+      "displayAmount": 100,
+      "price": 2.5,
+      "maxQty": 10,
+      "group": "vitamine",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Champion Chili (80g)",
+      "ing": "champion_chili",
+      "amount": 80,
+      "unit": "g",
+      "displayAmount": 80,
+      "price": 2.5,
+      "maxQty": 10,
+      "group": "dips",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Gurke (50g)",
+      "ing": "gurke",
+      "amount": 50,
+      "unit": "g",
+      "displayAmount": 50,
+      "price": 1,
+      "maxQty": 10,
+      "group": "vitamine",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Gemüsemix (100g)",
+      "ing": "gemuesemix",
+      "amount": 100,
+      "unit": "g",
+      "displayAmount": 100,
+      "price": 3,
+      "maxQty": 10,
+      "group": "vitamine",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Aioli Light (Inlead) (80g)",
+      "ing": "aioli_light_inlead",
+      "amount": 80,
+      "unit": "g",
+      "displayAmount": 80,
+      "price": 3,
+      "maxQty": 10,
+      "group": "dips",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Hühnchen (80g)",
+      "ing": "huehnchen",
+      "amount": 80,
+      "unit": "g",
+      "displayAmount": 80,
+      "price": 3,
+      "maxQty": 10,
+      "group": "proteine",
+      "proteinMain": true,
+      "soldOut": false
+    },
+    {
+      "name": "Edamame (50g)",
+      "ing": "edamame",
+      "amount": 50,
+      "unit": "g",
+      "displayAmount": 50,
+      "price": 1.5,
+      "maxQty": 10,
+      "group": "proteine",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Ajvar (100g)",
+      "ing": "ajvar",
+      "amount": 100,
+      "unit": "g",
+      "displayAmount": 100,
+      "price": 3.5,
+      "maxQty": 10,
+      "group": "dips",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Mango (70g)",
+      "ing": "mango",
+      "amount": 70,
+      "unit": "g",
+      "displayAmount": 70,
+      "price": 2,
+      "maxQty": 10,
+      "group": "vitamine",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Protein Tzatziki (100g)",
+      "ing": "protein_tzatziki",
+      "amount": 100,
+      "unit": "g",
+      "displayAmount": 100,
+      "price": 3.5,
+      "maxQty": 10,
+      "group": "dips",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Curvy Curry (80g)",
+      "ing": "curvy_curry",
+      "amount": 80,
+      "unit": "g",
+      "displayAmount": 80,
+      "price": 2.5,
+      "maxQty": 10,
+      "group": "dips",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Baby-Grünkohl (20g)",
+      "ing": "baby_gruenkohl",
+      "amount": 20,
+      "unit": "g",
+      "displayAmount": 20,
+      "price": 1.5,
+      "maxQty": 10,
+      "group": "vitamine",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Balsamico Dressing (80g)",
+      "ing": "balsamico_dressing",
+      "amount": 80,
+      "unit": "g",
+      "displayAmount": 80,
+      "price": 2.5,
+      "maxQty": 10,
+      "group": "dips",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Hart gekochtes Ei (40g)",
+      "ing": "hart_gekochtes_ei",
+      "amount": 40,
+      "unit": "g",
+      "displayAmount": 50,
+      "price": 1,
+      "maxQty": 10,
+      "group": "proteine",
+      "proteinMain": false,
+      "soldOut": false
+    },
+    {
+      "name": "Feta Käse (50g)",
+      "ing": "feta_kaese",
+      "amount": 50,
+      "unit": "g",
+      "displayAmount": 50,
+      "price": 2.5,
+      "maxQty": 10,
+      "group": "proteine",
+      "proteinMain": false,
+      "soldOut": false
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "rinderhackbaellchen",
+      "name": "Rinderhackbällchen",
+      "shopName": "Rinderhackbällchen (90g)",
+      "kind": "extra",
+      "group": "proteine",
+      "unit": "g",
+      "per100": {
+        "kcal": 222,
+        "fat": 14,
+        "sat": 5.2,
+        "carbs": 10,
+        "sugars": 1,
+        "fibre": 2,
+        "protein": 14,
+        "salt": 1.8
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Glutenhaltig"
+      ],
+      "ingredients": "Rinderhackbällchen",
+      "crunch": false
+    },
+    {
+      "id": "vegane_hackbaellchen",
+      "name": "Vegane Hackbällchen",
+      "shopName": "Vegane Hackbällchen (80g)",
+      "kind": "extra",
+      "group": "proteine",
+      "unit": "g",
+      "per100": {
+        "kcal": 154,
+        "fat": 4.5,
+        "sat": 0.5,
+        "carbs": 7,
+        "sugars": 1,
+        "fibre": 7.5,
+        "protein": 17.7,
+        "salt": 1.4
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Glutenhaltig"
+      ],
+      "ingredients": "Vegane Hackbällchen",
+      "crunch": false
+    },
+    {
+      "id": "ziegenkaese",
+      "name": "Ziegenkäse",
+      "shopName": "Ziegenkäse (60g)",
+      "kind": "extra",
+      "group": "proteine",
+      "unit": "g",
+      "per100": {
+        "kcal": 291,
+        "fat": 23,
+        "sat": 16.1,
+        "carbs": 1,
+        "sugars": 1,
+        "fibre": 0,
+        "protein": 20,
+        "salt": 1.5
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Milch"
+      ],
+      "ingredients": "Ziegenkäse",
+      "crunch": false
+    },
+    {
+      "id": "power_peanut",
+      "name": "Power Peanut",
+      "shopName": "Power Peanut (80g)",
+      "kind": "extra",
+      "group": "dips",
+      "unit": "g",
+      "per100": {
+        "kcal": 312,
+        "fat": 27,
+        "sat": 2.7,
+        "carbs": 13.8,
+        "sugars": 2.4,
+        "fibre": 0,
+        "protein": 3.7,
+        "salt": 2.7
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Weizen",
+        "Glutenhaltig",
+        "Soja",
+        "Erdnüsse"
+      ],
+      "ingredients": "Trinkwasser, Rapsöl, geröstete ERDNÜSSE 10,5%, Maltodextrin, SOJAsauce (Wasser, SOJAbohnen, WEIZEN, Salz), Tomatenmark, Branntweinessig, Speisesalz, ERDNUSSöl 1,5%, Knoblauch, Gewürze, Zitronensaft aus Zitronensaftkonzentrat, modifizierte Stärke, Karamell, Verdickungsmittel: Xanthan, Süßungsmittel: Sucralose, Konservierungsstoff: Kaliumsorbat.",
+      "crunch": false
+    },
+    {
+      "id": "erdnuesse",
+      "name": "Erdnüsse",
+      "shopName": "Erdnüsse (20g)",
+      "kind": "extra",
+      "group": "toppings",
+      "unit": "g",
+      "per100": {
+        "kcal": 627,
+        "fat": 53,
+        "sat": 8.7,
+        "carbs": 5.9,
+        "sugars": 4.2,
+        "fibre": 11,
+        "protein": 28,
+        "salt": 0.9
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Erdnüsse"
+      ],
+      "ingredients": "Erdnüsse",
+      "crunch": true
+    },
+    {
+      "id": "rotkohl_geraspelt",
+      "name": "Rotkohl geraspelt",
+      "shopName": "Rotkohl geraspelt (50g)",
+      "kind": "extra",
+      "group": "vitamine",
+      "unit": "g",
+      "per100": {
+        "kcal": 27,
+        "fat": 0.1,
+        "sat": 0.1,
+        "carbs": 4,
+        "sugars": 3,
+        "fibre": 2.5,
+        "protein": 2,
+        "salt": 0.03
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Rotkohl geraspelt",
+      "crunch": false
+    },
+    {
+      "id": "honey_muscle_mustard",
+      "name": "Honey Muscle Mustard",
+      "shopName": "Honey Muscle Mustard (80g)",
+      "kind": "extra",
+      "group": "dips",
+      "unit": "g",
+      "per100": {
+        "kcal": 250,
+        "fat": 23,
+        "sat": 1.6,
+        "carbs": 10.6,
+        "sugars": 2.3,
+        "fibre": 35,
+        "protein": 0.7,
+        "salt": 2.4
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Senf"
+      ],
+      "ingredients": "Trinkwasser, Rapsöl, SENF 10% (Wasser, SENFsaaten, Branntweinessig, Weißweinessig, Salz, Zucker, Sherryessig, Gewürze), Maltodextrin, modifizierte Stärke, Zitronensaft aus Zitronensaftkonzentrat, Branntweinessig, Speisesalz, Honig 2%, Kräuter, Gewürze, Verdickungsmittel: Xanthan, Konservierungsstoff: Kaliumsorbat, Süßungsmittel: Sucralose",
+      "crunch": false
+    },
+    {
+      "id": "rotes_pesto",
+      "name": "Rotes Pesto",
+      "shopName": "Rotes Pesto (80g)",
+      "kind": "extra",
+      "group": "dips",
+      "unit": "g",
+      "per100": {
+        "kcal": 330,
+        "fat": 28.7,
+        "sat": 3.9,
+        "carbs": 12.8,
+        "sugars": 8.2,
+        "fibre": 1.97,
+        "protein": 4.6,
+        "salt": 2.4
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Milch",
+        "Nüsse"
+      ],
+      "ingredients": "Rotes Pesto",
+      "crunch": false
+    },
+    {
+      "id": "sojasauce",
+      "name": "Sojasauce",
+      "shopName": "Sojasauce (20ml)",
+      "kind": "extra",
+      "group": "dips",
+      "unit": "ml",
+      "per100": {
+        "kcal": 57.35,
+        "fat": 0.62,
+        "sat": 0.08,
+        "carbs": 4.47,
+        "sugars": 0.43,
+        "fibre": 0.87,
+        "protein": 8.81,
+        "salt": 14.85
+      },
+      "shopPer100": {
+        "kcal": 21,
+        "fat": 0.2,
+        "sat": 0.1,
+        "carbs": 2.3,
+        "sugars": 0.6,
+        "fibre": 0,
+        "protein": 2.4,
+        "salt": 14.35
+      },
+      "allergens": [
+        "Weizen",
+        "Glutenhaltig",
+        "Soja",
+        "Sulfite"
+      ],
+      "ingredients": null,
+      "crunch": false
+    },
+    {
+      "id": "grana_padano",
+      "name": "Grana Padano",
+      "shopName": "Grana Padano (20g)",
+      "kind": "extra",
+      "group": "toppings",
+      "unit": "g",
+      "per100": {
+        "kcal": 398,
+        "fat": 29,
+        "sat": 18,
+        "carbs": 0,
+        "sugars": 0,
+        "fibre": 0,
+        "protein": 33,
+        "salt": 1.5
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Milch"
+      ],
+      "ingredients": "Grana Padano",
+      "crunch": false
+    },
+    {
+      "id": "granatapfelkerne",
+      "name": "Granatapfelkerne",
+      "shopName": "Granatapfelkerne (15g)",
+      "kind": "extra",
+      "group": "toppings",
+      "unit": "g",
+      "per100": {
+        "kcal": 74,
+        "fat": 0.6,
+        "sat": 0,
+        "carbs": 17,
+        "sugars": 16.7,
+        "fibre": 2.2,
+        "protein": 0.7,
+        "salt": 0
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Granatapfelkerne",
+      "crunch": false
+    },
+    {
+      "id": "pulled_salmon",
+      "name": "Pulled Salmon",
+      "shopName": "Pulled Salmon (80g)",
+      "kind": "extra",
+      "group": "proteine",
+      "unit": "g",
+      "per100": {
+        "kcal": 215,
+        "fat": 14.4,
+        "sat": 3.5,
+        "carbs": 0,
+        "sugars": 0,
+        "fibre": 0,
+        "protein": 20.3,
+        "salt": 2.2
+      },
+      "shopPer100": {
+        "kcal": 215,
+        "fat": 14.4,
+        "sat": 3.5,
+        "carbs": 0,
+        "sugars": 0,
+        "fibre": 6,
+        "protein": 20.3,
+        "salt": 2.2
+      },
+      "allergens": [
+        "Fisch"
+      ],
+      "ingredients": "LACHS, Speisesalz, Rauch",
+      "crunch": false
+    },
+    {
+      "id": "mais",
+      "name": "Mais",
+      "shopName": "Mais (50g)",
+      "kind": "extra",
+      "group": "vitamine",
+      "unit": "g",
+      "per100": {
+        "kcal": 69,
+        "fat": 1.2,
+        "sat": 0.3,
+        "carbs": 11,
+        "sugars": 7,
+        "fibre": 3.1,
+        "protein": 2.5,
+        "salt": 0.5
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Mais",
+      "crunch": false
+    },
+    {
+      "id": "guacamole",
+      "name": "Guacamole",
+      "shopName": "Guacamole (100g)",
+      "kind": "extra",
+      "group": "dips",
+      "unit": "g",
+      "per100": {
+        "kcal": 194,
+        "fat": 17,
+        "sat": 2.7,
+        "carbs": 8.4,
+        "sugars": 2.3,
+        "fibre": 6,
+        "protein": 1.7,
+        "salt": 0.42
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Avocado (84 %), Tomaten (7 %), Zwiebeln, Zucker, Speisesalz, Antioxidationsmittel (Ascorbinsäure), Koriander, Knoblauch, Verdickungsmittel (Natriumalginat), Stabilisator (Xanthan), Jalapeño-Chili",
+      "crunch": false
+    },
+    {
+      "id": "walnusskerne",
+      "name": "Walnusskerne",
+      "shopName": "Walnusskerne (20g)",
+      "kind": "extra",
+      "group": "toppings",
+      "unit": "g",
+      "per100": {
+        "kcal": 704,
+        "fat": 67,
+        "sat": 6.3,
+        "carbs": 7,
+        "sugars": 2,
+        "fibre": 6.7,
+        "protein": 16,
+        "salt": 0
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Nüsse"
+      ],
+      "ingredients": "Walnusskerne",
+      "crunch": true
+    },
+    {
+      "id": "avocado",
+      "name": "Avocado",
+      "shopName": "Avocado (35g)",
+      "kind": "extra",
+      "group": "vitamine",
+      "unit": "g",
+      "per100": {
+        "kcal": 217,
+        "fat": 12.5,
+        "sat": 10,
+        "carbs": 3.6,
+        "sugars": 1.4,
+        "fibre": 4.1,
+        "protein": 1.5,
+        "salt": 0
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Avocado",
+      "crunch": false
+    },
+    {
+      "id": "joghurt_salatdressing",
+      "name": "Joghurt-Salatdressing",
+      "shopName": "Joghurt-Salatdressing (80g)",
+      "kind": "extra",
+      "group": "dips",
+      "unit": "g",
+      "per100": {
+        "kcal": 143,
+        "fat": 13.6,
+        "sat": 1.6,
+        "carbs": 4.6,
+        "sugars": 2.5,
+        "fibre": 0,
+        "protein": 1.1,
+        "salt": 1.3
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Milch"
+      ],
+      "ingredients": "Trinkwasser, Joghurt 30%, Rapsöl, Branntweinessig, modifizierte Stärke, jodiertes Speissalz, Zucker, Zitronensaft aus Zitronenkonzentrat, Kräuter, Gewürze, Verdickungsmitteel Xanthan.",
+      "crunch": false
+    },
+    {
+      "id": "kuerbiswuerfel_mariniert_50g",
+      "name": "Kürbiswürfel mariniert (50 g)",
+      "shopName": "Kürbiswürfel mariniert (50g)",
+      "kind": "extra",
+      "group": "vitamine",
+      "unit": "g",
+      "per100": {
+        "kcal": 56.4,
+        "fat": 2.6,
+        "sat": 0.4,
+        "carbs": 5.7,
+        "sugars": 1.5,
+        "fibre": 1.6,
+        "protein": 0.8,
+        "salt": 0.6
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Kürbis, Pilzpfannen-Gewürz",
+      "crunch": false
+    },
+    {
+      "id": "veganes_huehnchen_planted_chicken",
+      "name": "Veganes Hühnchen planted.chicken",
+      "shopName": "Veganes Hühnchen planted.chicken (80g)",
+      "kind": "extra",
+      "group": "proteine",
+      "unit": "g",
+      "per100": {
+        "kcal": 195,
+        "fat": 10,
+        "sat": 1,
+        "carbs": 2.2,
+        "sugars": 0.5,
+        "fibre": 4,
+        "protein": 21,
+        "salt": 1.9
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Senf"
+      ],
+      "ingredients": "Veganes Hühnchen planted.chicken",
+      "crunch": false
+    },
+    {
+      "id": "functional_fall_crunch",
+      "name": "Functional Fall Crunch",
+      "shopName": "Functional Fall Crunch (20g)",
+      "kind": "extra",
+      "group": "toppings",
+      "unit": "g",
+      "per100": {
+        "kcal": 507,
+        "fat": 24,
+        "sat": 3.3,
+        "carbs": 61,
+        "sugars": 16,
+        "fibre": 8,
+        "protein": 16,
+        "salt": 0.4
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Weizen",
+        "Glutenhaltig",
+        "Dinkel",
+        "Erdnüsse",
+        "Nüsse",
+        "Hafer"
+      ],
+      "ingredients": "Haferflocken, Apfelmark, Kürbiskerne, Pankomehl, Zuckerrübensirup, Pekannuss, Dinkelmehl, Walnuss, Margarine, Agavendicksaft, Ahornsirup, Gewürze, Jodsalz.",
+      "crunch": true
+    },
+    {
+      "id": "roestzwiebeln",
+      "name": "Röstzwiebeln",
+      "shopName": "Röstzwiebeln (20g)",
+      "kind": "extra",
+      "group": "toppings",
+      "unit": "g",
+      "per100": {
+        "kcal": 590,
+        "fat": 44,
+        "sat": 21,
+        "carbs": 40,
+        "sugars": 9,
+        "fibre": 4.5,
+        "protein": 6,
+        "salt": 1.2
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Glutenhaltig"
+      ],
+      "ingredients": "Röstzwiebeln",
+      "crunch": true
+    },
+    {
+      "id": "sriracha_light_inlead",
+      "name": "Sriracha Light (Inlead)",
+      "shopName": "Sriracha Light (Inlead) (80g)",
+      "kind": "extra",
+      "group": "dips",
+      "unit": "g",
+      "per100": {
+        "kcal": 95,
+        "fat": 5.8,
+        "sat": 0.9,
+        "carbs": 9.5,
+        "sugars": 4.4,
+        "fibre": 0.2,
+        "protein": 0.9,
+        "salt": 1.9
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Ei"
+      ],
+      "ingredients": "Wasser, modifizierte Kartoffelstärke, Rapsöl, gemahlener roter Pfefferzucker, Branntweinessig, Ei gelb, Gemüsepulver, Salz, Aromen, Säuerungsmittel: Citronensäure, Antioxidationsmittel: Calcium-Dinatrium-EDTA; Verdickungsmittel: Guarkernmehl, Xanthan; Konservierungsstoffe: Kaliumsorbat, Natriumbenzoat; Süßungsmittel: Saccharin, Sucralose.",
+      "crunch": false
+    },
+    {
+      "id": "schwarzer_sesam",
+      "name": "Schwarzer Sesam",
+      "shopName": "Schwarzer Sesam (3g)",
+      "kind": "extra",
+      "group": "toppings",
+      "unit": "g",
+      "per100": {
+        "kcal": 593,
+        "fat": 50,
+        "sat": 8,
+        "carbs": 10,
+        "sugars": 0.2,
+        "fibre": 11,
+        "protein": 21,
+        "salt": 0.1
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Sesam"
+      ],
+      "ingredients": "Schwarzer Sesam",
+      "crunch": true
+    },
+    {
+      "id": "erbsen",
+      "name": "Erbsen",
+      "shopName": "Erbsen (50g)",
+      "kind": "extra",
+      "group": "proteine",
+      "unit": "g",
+      "per100": {
+        "kcal": 69,
+        "fat": 0.3,
+        "sat": 0.1,
+        "carbs": 9,
+        "sugars": 3.1,
+        "fibre": 5,
+        "protein": 5.2,
+        "salt": 1
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Erbsen",
+      "crunch": false
+    },
+    {
+      "id": "baby_spinat",
+      "name": "Baby Spinat",
+      "shopName": "Baby Spinat (20g)",
+      "kind": "extra",
+      "group": "vitamine",
+      "unit": "g",
+      "per100": {
+        "kcal": 18,
+        "fat": 0.6,
+        "sat": 0.1,
+        "carbs": 0.6,
+        "sugars": 0,
+        "fibre": 2,
+        "protein": 4.4,
+        "salt": 0
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Baby Spinat",
+      "crunch": false
+    },
+    {
+      "id": "rote_bete_falafel",
+      "name": "Rote Bete Falafel",
+      "shopName": "Rote Bete Falafel (100g)",
+      "kind": "extra",
+      "group": "vitamine",
+      "unit": "g",
+      "per100": {
+        "kcal": 216,
+        "fat": 13,
+        "sat": 1.1,
+        "carbs": 15,
+        "sugars": 5,
+        "fibre": 6.7,
+        "protein": 6.5,
+        "salt": 1.1
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Rote Bete Falafel",
+      "crunch": false
+    },
+    {
+      "id": "trueffel_light_inlead",
+      "name": "Trüffel Light (Inlead)",
+      "shopName": "Trüffel Light (Inlead) (80g)",
+      "kind": "extra",
+      "group": "dips",
+      "unit": "g",
+      "per100": {
+        "kcal": 98,
+        "fat": 6,
+        "sat": 0.9,
+        "carbs": 10,
+        "sugars": 3.3,
+        "fibre": 0.2,
+        "protein": 0.7,
+        "salt": 1.89
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Senf",
+        "Ei"
+      ],
+      "ingredients": "Wasser, modifizierte Kartoffelstärke, Rapsöl, Senf (Senfkörner, Branntweinessig, Salz, natürliches Aroma), Branntweinessig, Zucker, Eigelb , Salz, Kräuter, Gewürze, Mohn, Aromen, Säuerungsmittel: Citronensäure, Antioxidationsmittel: Calcium-Dinatrium- EDTA; Verdickungsmittel: Guarkernmehl, Xanthan; Konservierungsstoffe: Kaliumsorbat, Natriumbenzoat; Süßstoffe: Saccharin, Sucralose.",
+      "crunch": false
+    },
+    {
+      "id": "rote_beete",
+      "name": "Rote Beete",
+      "shopName": "Rote Beete (70g)",
+      "kind": "extra",
+      "group": "vitamine",
+      "unit": "g",
+      "per100": {
+        "kcal": 43,
+        "fat": 0.1,
+        "sat": 0,
+        "carbs": 8.4,
+        "sugars": 6.8,
+        "fibre": 2.5,
+        "protein": 1.5,
+        "salt": 0
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Rote Beete",
+      "crunch": false
+    },
+    {
+      "id": "basmati_reis",
+      "name": "Basmati Reis",
+      "shopName": "Basmati Reis (250g)",
+      "kind": "extra",
+      "group": "base",
+      "unit": "g",
+      "per100": {
+        "kcal": 132,
+        "fat": 0.3,
+        "sat": 0,
+        "carbs": 28,
+        "sugars": 0.1,
+        "fibre": 0.6,
+        "protein": 3,
+        "salt": 1
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Basmati Reis",
+      "crunch": false
+    },
+    {
+      "id": "sexy_sesame",
+      "name": "Sexy Sesame",
+      "shopName": "Sexy Sesame (80g)",
+      "kind": "extra",
+      "group": "dips",
+      "unit": "g",
+      "per100": {
+        "kcal": 367,
+        "fat": 34.5,
+        "sat": 3.2,
+        "carbs": 11.9,
+        "sugars": 0.7,
+        "fibre": 0,
+        "protein": 2.4,
+        "salt": 3
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Weizen",
+        "Glutenhaltig",
+        "Senf",
+        "Soja",
+        "Sesam"
+      ],
+      "ingredients": "Trinkwasser, Rapsöl, SOJAsauce (Wasser, SOJAbohnen, WEIZEN, Salz), Maltodextrin, SESAMöl 7,0%, SESAM 5,0%, Branntweinessig, SENF(Wasser, SENFsaaten, Branntweinessig, Salz, Zucker, Gewürze), modifizierte Stärke, Speisesalz, Karamell, Verdickungsmittel: Xanthan, Süßungsmittel: Sucralose, Konservierungsstoff: Kaliumsorbat.",
+      "crunch": false
+    },
+    {
+      "id": "tomaten",
+      "name": "Tomaten",
+      "shopName": "Tomaten (50g)",
+      "kind": "extra",
+      "group": "vitamine",
+      "unit": "g",
+      "per100": {
+        "kcal": 19,
+        "fat": 0.1,
+        "sat": 0,
+        "carbs": 3.5,
+        "sugars": 3.2,
+        "fibre": 1,
+        "protein": 0.7,
+        "salt": 0
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Tomaten",
+      "crunch": false
+    },
+    {
+      "id": "chili_gewuerz",
+      "name": "Chili Gewürz",
+      "shopName": "Chili Gewürz (1g)",
+      "kind": "extra",
+      "group": "toppings",
+      "unit": "g",
+      "per100": {
+        "kcal": 0,
+        "fat": 0,
+        "sat": 0,
+        "carbs": 0,
+        "sugars": 0,
+        "fibre": 0,
+        "protein": 0,
+        "salt": 0
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Chili Gewürz",
+      "crunch": false
+    },
+    {
+      "id": "olivenoel_salz_halbe_zitrone",
+      "name": "Olivenöl, Salz & halbe Zitrone",
+      "shopName": "Olivenöl (20ml), Salz & halbe Zitrone",
+      "kind": "extra",
+      "group": "dips",
+      "unit": "ml",
+      "per100": {
+        "kcal": 900,
+        "fat": 100,
+        "sat": 13,
+        "carbs": 0,
+        "sugars": 0,
+        "fibre": 0,
+        "protein": 0,
+        "salt": 0
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": null,
+      "crunch": false
+    },
+    {
+      "id": "bunter_bio_quinoa",
+      "name": "Bunter Bio Quinoa",
+      "shopName": "Bunter Bio Quinoa (250g)",
+      "kind": "extra",
+      "group": "base",
+      "unit": "g",
+      "per100": {
+        "kcal": 122,
+        "fat": 2,
+        "sat": 0.2,
+        "carbs": 19.4,
+        "sugars": 0.7,
+        "fibre": 2.3,
+        "protein": 4.7,
+        "salt": 0.7
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Bunter Bio Quinoa",
+      "crunch": false
+    },
+    {
+      "id": "karotten",
+      "name": "Karotten",
+      "shopName": "Karotten (50g)",
+      "kind": "extra",
+      "group": "vitamine",
+      "unit": "g",
+      "per100": {
+        "kcal": 32,
+        "fat": 0.1,
+        "sat": 0,
+        "carbs": 5,
+        "sugars": 5,
+        "fibre": 4,
+        "protein": 1,
+        "salt": 0.15
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Karotten",
+      "crunch": false
+    },
+    {
+      "id": "mushroots_pilzbaellchen",
+      "name": "Mushroots Pilzbällchen",
+      "shopName": "Mushroots Pilzbällchen (75g)",
+      "kind": "extra",
+      "group": "proteine",
+      "unit": "g",
+      "per100": {
+        "kcal": 207,
+        "fat": 10,
+        "sat": 0.8,
+        "carbs": 5.6,
+        "sugars": 1.5,
+        "fibre": 3.3,
+        "protein": 22,
+        "salt": 1.5
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Weizen",
+        "Glutenhaltig",
+        "Ei"
+      ],
+      "ingredients": "Gegrillte Champignons (46%), WEIZENprotein, Wasser, Zwiebeln, HÜHNEREIWEIßpulver*, WEIZENmehl, Rapsöl, Sonnenblumenöl, Zichorienfaser, Flohsamenschalenpulver, Gewürze, Salz. *Eier aus Freilandhaltung. Kann Spuren von Milch, Senf, Sellerie und Sulfiten enthalten.",
+      "crunch": false
+    },
+    {
+      "id": "brokkoli",
+      "name": "Brokkoli",
+      "shopName": "Brokkoli (100g)",
+      "kind": "extra",
+      "group": "vitamine",
+      "unit": "g",
+      "per100": {
+        "kcal": 25,
+        "fat": 0.2,
+        "sat": 0,
+        "carbs": 4.4,
+        "sugars": 4.2,
+        "fibre": 3,
+        "protein": 3,
+        "salt": 0.1
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Brokkoli",
+      "crunch": false
+    },
+    {
+      "id": "champion_chili",
+      "name": "Champion Chili",
+      "shopName": "Champion Chili (80g)",
+      "kind": "extra",
+      "group": "dips",
+      "unit": "g",
+      "per100": {
+        "kcal": 273,
+        "fat": 25.6,
+        "sat": 1.9,
+        "carbs": 9.7,
+        "sugars": 2.4,
+        "fibre": 2.5,
+        "protein": 1.3,
+        "salt": 3
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Senf"
+      ],
+      "ingredients": "Trinkwasser, Rapsöl, Branntweinessig, Paprika, Maltodextrin, Tomatenmark, SENF (Wasser, SENFSAATEN, Branntweinessig, Salz, Zucker Gewürze), modifizierte Stärke, Würze, Speisesalz, Karamellsirup, Chili 0,5%, Gewürze, Gewürzextrakt, Rauch, Raucharoma, Verdickungsmittel: Xanthan, Konservierungsstoff: Kaliumsorbat, Süßungsmittel: Sucralose.",
+      "crunch": false
+    },
+    {
+      "id": "gurke",
+      "name": "Gurke",
+      "shopName": "Gurke (50g)",
+      "kind": "extra",
+      "group": "vitamine",
+      "unit": "g",
+      "per100": {
+        "kcal": 14,
+        "fat": 0.1,
+        "sat": 0,
+        "carbs": 1.8,
+        "sugars": 1.2,
+        "fibre": 0.9,
+        "protein": 0.6,
+        "salt": 0
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Gurke",
+      "crunch": false
+    },
+    {
+      "id": "gemuesemix",
+      "name": "Gemüsemix",
+      "shopName": "Gemüsemix (100g)",
+      "kind": "extra",
+      "group": "vitamine",
+      "unit": "g",
+      "per100": {
+        "kcal": 43,
+        "fat": 0.3,
+        "sat": 0.1,
+        "carbs": 6.3,
+        "sugars": 5.4,
+        "fibre": 0.5,
+        "protein": 2.1,
+        "salt": 0.02
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Gemüsemix",
+      "crunch": false
+    },
+    {
+      "id": "aioli_light_inlead",
+      "name": "Aioli Light (Inlead)",
+      "shopName": "Aioli Light (Inlead) (80g)",
+      "kind": "extra",
+      "group": "dips",
+      "unit": "g",
+      "per100": {
+        "kcal": 97,
+        "fat": 6,
+        "sat": 0.9,
+        "carbs": 9.7,
+        "sugars": 5.1,
+        "fibre": 0.2,
+        "protein": 0.1,
+        "salt": 1.9
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Senf",
+        "Ei"
+      ],
+      "ingredients": "Zutaten: Wasser, modifizierte Kartoffelstärke, Rapsöl, Zucker, Knoblauchpulver, Branntweinessig, Senf (gemahlene Senfkörner , Branntweinessig, Salz, Aroma), Ei gelb, Salz, Aromen, Säuerungsmittel: Citronensäure, Antioxidationsmittel: Calcium-Dinatrium-EDTA ; Verdickungsmittel: Guarkernmehl, Xanthan; Konservierungsstoffe: Kaliumsorbat, Natriumbenzoat; Süßungsmittel: Saccharin, Sucralose.",
+      "crunch": false
+    },
+    {
+      "id": "huehnchen",
+      "name": "Hühnchen",
+      "shopName": "Hühnchen (80g)",
+      "kind": "extra",
+      "group": "proteine",
+      "unit": "g",
+      "per100": {
+        "kcal": 125,
+        "fat": 2.7,
+        "sat": 1.2,
+        "carbs": 1.6,
+        "sugars": 0.73,
+        "fibre": 0,
+        "protein": 23.2,
+        "salt": 1.07
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Soja"
+      ],
+      "ingredients": "Hühnchen",
+      "crunch": false
+    },
+    {
+      "id": "edamame",
+      "name": "Edamame",
+      "shopName": "Edamame (50g)",
+      "kind": "extra",
+      "group": "proteine",
+      "unit": "g",
+      "per100": {
+        "kcal": 110,
+        "fat": 0,
+        "sat": 0,
+        "carbs": 8.5,
+        "sugars": 2.4,
+        "fibre": 2.4,
+        "protein": 10,
+        "salt": 2
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Soja"
+      ],
+      "ingredients": "Edamame",
+      "crunch": false
+    },
+    {
+      "id": "ajvar",
+      "name": "Ajvar",
+      "shopName": "Ajvar (100g)",
+      "kind": "extra",
+      "group": "dips",
+      "unit": "g",
+      "per100": {
+        "kcal": 105,
+        "fat": 5.3,
+        "sat": 0.6,
+        "carbs": 11,
+        "sugars": 9.2,
+        "fibre": 3,
+        "protein": 1.4,
+        "salt": 1.4
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "84% Paprika, 7% Auberginen, Sonnenblumenöl, Zucker, Speisesalz, Branntweinessig, 1% scharfe Peperoni, Gewürze.",
+      "crunch": false
+    },
+    {
+      "id": "mango",
+      "name": "Mango",
+      "shopName": "Mango (70g)",
+      "kind": "extra",
+      "group": "vitamine",
+      "unit": "g",
+      "per100": {
+        "kcal": 66,
+        "fat": 0,
+        "sat": 0,
+        "carbs": 14.1,
+        "sugars": 12.2,
+        "fibre": 1.4,
+        "protein": 1.6,
+        "salt": 0.01
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Mango",
+      "crunch": false
+    },
+    {
+      "id": "protein_tzatziki",
+      "name": "Protein Tzatziki",
+      "shopName": "Protein Tzatziki (100g)",
+      "kind": "extra",
+      "group": "dips",
+      "unit": "g",
+      "per100": {
+        "kcal": 66.8,
+        "fat": 0.21,
+        "sat": 0.1,
+        "carbs": 4.95,
+        "sugars": 4.67,
+        "fibre": 0.1,
+        "protein": 10.85,
+        "salt": 1.13
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Milch"
+      ],
+      "ingredients": "MAGERMILCH, Milchsäurekulturen (enthält MILCH), mikrobielles Lab, Zwiebel, Knoblauch, Meersalz, Rohrohrzucker, Zitronenschale, weißer Pfeffer, Petersilie, Dill",
+      "crunch": false
+    },
+    {
+      "id": "curvy_curry",
+      "name": "Curvy Curry",
+      "shopName": "Curvy Curry (80g)",
+      "kind": "extra",
+      "group": "dips",
+      "unit": "g",
+      "per100": {
+        "kcal": 377,
+        "fat": 37.5,
+        "sat": 2.7,
+        "carbs": 10.6,
+        "sugars": 2.1,
+        "fibre": 1,
+        "protein": 0.4,
+        "salt": 1.4
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Senf"
+      ],
+      "ingredients": "Trinkwasser, Rapsöl, Maltodextrin, Branntweinessig, SENF (Wasser, SENFsaaten, Branntweinessig, Salz, Zucker, Gewürze), modifizierte Stärke, Ananassaftkonzentrat, Speisesalz, Curry 1,1%, Gewürzextrakt, Verdickungsmittel: Xanthan, Konservierungsstoff: Kaliumsorbat, Süßungsmittel: Sucralose.",
+      "crunch": false
+    },
+    {
+      "id": "baby_gruenkohl",
+      "name": "Baby-Grünkohl",
+      "shopName": "Baby-Grünkohl (20g)",
+      "kind": "extra",
+      "group": "vitamine",
+      "unit": "g",
+      "per100": {
+        "kcal": 37,
+        "fat": 0.9,
+        "sat": 0,
+        "carbs": 2.5,
+        "sugars": 0,
+        "fibre": 4.2,
+        "protein": 4.3,
+        "salt": 0
+      },
+      "shopPer100": null,
+      "allergens": [],
+      "ingredients": "Baby-Grünkohl",
+      "crunch": false
+    },
+    {
+      "id": "balsamico_dressing",
+      "name": "Balsamico Dressing",
+      "shopName": "Balsamico Dressing (80g)",
+      "kind": "extra",
+      "group": "dips",
+      "unit": "g",
+      "per100": {
+        "kcal": 58,
+        "fat": 2.3,
+        "sat": 0.2,
+        "carbs": 8.8,
+        "sugars": 8.4,
+        "fibre": 0.21,
+        "protein": 0.1,
+        "salt": 2
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Sulfite"
+      ],
+      "ingredients": "Balsamico Dressing",
+      "crunch": false
+    },
+    {
+      "id": "hart_gekochtes_ei",
+      "name": "Hart gekochtes Ei",
+      "shopName": "Hart gekochtes Ei (40g)",
+      "kind": "extra",
+      "group": "proteine",
+      "unit": "g",
+      "per100": {
+        "kcal": 155,
+        "fat": 11.2,
+        "sat": 3.3,
+        "carbs": 0.6,
+        "sugars": 0.3,
+        "fibre": 0.5,
+        "protein": 13.1,
+        "salt": 0.75
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Ei"
+      ],
+      "ingredients": "Hart gekochtes Ei",
+      "crunch": false
+    },
+    {
+      "id": "feta_kaese",
+      "name": "Feta Käse",
+      "shopName": "Feta Käse (50g)",
+      "kind": "extra",
+      "group": "proteine",
+      "unit": "g",
+      "per100": {
+        "kcal": 280,
+        "fat": 23.5,
+        "sat": 14,
+        "carbs": 0.3,
+        "sugars": 0.3,
+        "fibre": 0,
+        "protein": 16.8,
+        "salt": 2.4
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Milch"
+      ],
+      "ingredients": "Feta Käse",
+      "crunch": false
+    },
+    {
+      "id": "chili_sin_carne",
+      "name": "Chili sin Carne",
+      "shopName": "Chili sin Carne (200g)",
+      "kind": "part",
+      "group": "gericht",
+      "unit": "g",
+      "per100": {
+        "kcal": 54,
+        "fat": 2.7,
+        "sat": 0.3,
+        "carbs": 6.1,
+        "sugars": 2.8,
+        "fibre": 0,
+        "protein": 2,
+        "salt": 0.63
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Sellerie",
+        "Soja"
+      ],
+      "ingredients": "Tomaten 53%, Wasser, Kidneybohnen, Zwiebeln rot, SOJAGRANULAT, Mais, Rapsöl, SELLERIE, Paprika rot, Paprika gelb, Gewürze, Paprika grün, Gemüsebrühe (Maltodextrin, Jodsalz (Speisesalz, Kaliumjodat), Zucker, natürliche Aromen, Karotten, Röstzwiebeln, Lauch, Pastinaken, Sonnenblumenöl, Gewürze, Zitronensaftpulver), Zucker, Tomatenmark, Kräuter, Limettensaft, Jodsalz (Speisesalz, Kaliumjodat), Knoblauch, Kaffee",
+      "crunch": false,
+      "fibreNotDeclared": true
+    },
+    {
+      "id": "kokos_curry",
+      "name": "Kokos Curry",
+      "shopName": "Kokos Curry (200g)",
+      "kind": "part",
+      "group": "gericht",
+      "unit": "g",
+      "per100": {
+        "kcal": 87,
+        "fat": 3.2,
+        "sat": 0.8,
+        "carbs": 12,
+        "sugars": 2.6,
+        "fibre": 0,
+        "protein": 3.7,
+        "salt": 2.8
+      },
+      "shopPer100": null,
+      "allergens": [
+        "Weizen",
+        "Glutenhaltig",
+        "Soja"
+      ],
+      "ingredients": "Kokosnussmilch 24% (Kokosnussextrakt, Wasser, Emulgator (Polysorbat 60)), Wasser, Zwiebel, Dosentomaten (Tomaten, Tomatensaft, Säuerungsmittel (Citronensäure)), Kichererbsen, Linsen rot, Currypaste rot 3% (Chili rot, Zitronengras, Knoblauch, Schalotten, Salz, Kaffirlimettenschale, Galgant, Gewürze), Rapsöl, SOJASAUCE (Wasser, SOJABOHNEN, Salz, WEIZENMEHL, Konservierungsstoff (Kaliumsorbat)), Zitronengras, Knoblauch, Jodsalz (Speisesalz, Kaliumjodat), Ingwer, Ume Su-Würzsauce (Wasser, Ume Aprikose, Shiso Blätter, Meersalz), Kokosraspeln 1%, SOJASAUCE (Wasser, SOJABOHNEN, WEIZEN, Zucker, Branntweinessig, Zitronenkonzentrat, Speisesalz, Natürliches Zitronenaroma, Hefeextrakt), Kaffir Limettenblätter, Gemüsebrühe (Maltodextrin, Jodsalz (Speisesalz, Kaliumjodat), Zucker, natürliche Aromen, Karottenpulver, Röstzwiebeln, Lauch, Pastinaken, Sonnenblumenöl, Knoblauch, Gewürz, Zitronensaftpulver), Limettensaft, Gewürze",
+      "crunch": false,
+      "fibreNotDeclared": true
+    }
+  ],
+  "_meta": {
+    "fetchedAt": "2026-12-01T10:49:36.450Z",
+    "user": "User 01.12.2026: „Baue bei compleat separat die neuen Chili sin carne und Thai lemon Curry ein (separater Tab, nicht beim normalen compleat Build your order). Schaue auf Website nach alle Daten zu denen“",
+    "sources": [
+      "Compleat-Onlineshop compleat.vmos.io, Store Frankfurt Nordend, Kategorie „Cozy Winter Specials“ (vmos-API: Bundles, item-types mit Werten je 100 g, Mengen, Preisen, Vorauswahl, Allergenen, Zutaten)",
+      "Shop-Anzeige im Browser abgelesen: data/compleatwinter-shop-anzeige.json (2026-12-01)",
+      "Werte der Zutaten von „Selbst zusammenstellen“: data/compleat-raw.json (Stand 2026-12-01)"
+    ],
+    "calc": "je Gericht: Standard-Zutaten (Werte je 100 g × Menge laut Name) + gewählte Protein-Option + Extras (je 100 g × Menge laut Name); Preis = Grundpreis + Aufpreis der Protein-Option + Extras. Zutaten wie in „Selbst zusammenstellen“ mit den Werten des Trackers (Sojasauce typische Werte, Pulled Salmon ohne Ballaststoffe)",
+    "rules": [
+      "genau ein Gericht je Bestellung, Protein-Wahl genau eine Option (auch „Keine Proteine“)",
+      "Standard-Zutaten fest (wie geliefert; beim Thai Lemon Curry kann man Rotkohl, Erbsen, Erdnüsse und Sesam im Shop abwählen — der Tracker zählt sie immer)",
+      "Extras je höchstens 1× (der Shop erlaubt bis 10×), Dips/Dressings unter den Extras höchstens einer (wie in den übrigen Compleat-Tabs)"
+    ],
+    "decisions": [
+      "Plattform: Compleat-Onlineshop (Abholen & hier essen) — bei Wolt und Uber Eats nicht gelistet (01.12.2026)",
+      "Preise: regulärer Grundpreis; die „Happy Hour“-Variante (12:00–14:00) kostet 1 € weniger und hat dieselben Werte (nur Hinweis)",
+      "Mengen laut Name, auch wo die Shop-Anzeige anders rechnet (Extras: Hart gekochtes Ei 40 statt 50 g, Granatapfelkerne 15 statt 20 g, Sojasauce 20 statt 40 ml — wie die Anzeige-Bugs in „Selbst zusammenstellen“)"
+    ],
+    "anomalies": [
+      {
+        "name": "Kokos Curry (200g)",
+        "issue": "defaultQuantity 250 ≠ Name 200 g — die Shop-Anzeige rechnet mit 200 g (Anzeige-Menge), die Beschreibung nennt 200 g → gerechnet wird mit 200 g"
+      },
+      {
+        "name": "Thai Lemon Curry · Hühnchen (80g)",
+        "issue": "die Beschreibung nennt Hühnchen mit 90 g, die Option heißt „Hühnchen (80g)“ und die Shop-Anzeige rechnet mit 80 g → 80 g"
+      },
+      {
+        "name": "Thai Lemon Curry (Standard)",
+        "issue": "Salz 8.04 g je Portion ohne Protein — Basmati Reis (200g) 2 g, Kokos Curry (200g) 5.6 g"
+      }
+    ],
+    "notDeclared": [
+      "Chili sin Carne (200g): Ballaststoffe nicht angegeben → 0",
+      "Kokos Curry (200g): Ballaststoffe nicht angegeben → 0"
+    ],
+    "dislikes": [],
+    "shellfish": [],
+    "platforms": {
+      "wolt": {
+        "checkedAt": "2026-12-01",
+        "listed": [],
+        "items": 71
+      },
+      "ubereats": {
+        "checkedAt": "2026-12-01",
+        "listed": false,
+        "how": "Store-Seite Compleat Frankfurt Nordend im Browser (114 Artikel und Optionen): weder Chili sin Carne noch Thai Lemon Curry"
+      }
+    },
+    "shopControl": {
+      "readAt": "2026-12-01",
+      "readings": 65,
+      "values": 594,
+      "soldOutNotRead": [
+        "Honey Muscle Mustard (80g)",
+        "Trüffel Light (Inlead) (80g)"
+      ]
+    },
+    "previousFetch": "2026-12-01T10:44:06.447Z"
+  }
+}

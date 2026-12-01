@@ -77,6 +77,13 @@ Kommentar in `EXPECTED`) → `node verify-compleat-shop.js` → `node tests.js`.
 (Gruppengrößen, Grundpreise, Auffälligkeiten, Anzeige-Bugs, Mengenabweichungen) und für neue Zutaten Werte und Preise prüfen. Tests nie an
 den gerade ausverkauften Artikeln festmachen, das wechselt täglich.
 
+Danach den Tab **Compleat Chili & Curry** nachziehen (User 01.12.2026; die Gerichte der „Cozy Winter Specials“ im Compleat-Shop, ihre Extras
+nehmen die Werte aus `data/compleat-raw.json`): `node compleatwinter-crawl.js` → `node compleatwinter-update.js` → `node tests.js`. Der Crawl
+meldet, ob Wolt die Gerichte inzwischen führt (dann den User fragen, ob der Tab auf Wolt umziehen soll), und bricht ab, wenn der Shop die
+Gerichte, ihre Optionen oder Werte geändert hat — dann die Shop-Anzeige der
+Gerichte neu ablesen (`node compleatwinter-capture.js`: `CW_DISH("chili")`, `CW_EXTRAS(0, 20)` …, `CW_DISH("thai")`, `CW_EXPORT()`, übernehmen mit
+`node compleatwinter-capture.js --save <Datei> <sha256>`). Verschwinden die Gerichte aus dem Shop, den User fragen, ob der Tab weg soll.
+
 Dabei melden und in `_meta` belassen:
 - Schalentier (Allergene „Krebstiere“/„Weichtiere“) → raus.
 - Koriander und Minze in den Zutaten.
@@ -90,5 +97,5 @@ Dabei melden und in `_meta` belassen:
 - **App-Texte:** in index.html Hinweistext (`note`) und Fußzeile (`footer`) der beiden Compleat-Einträge prüfen: Grundpreis, Sonderfälle. Die Daten in der Fußzeile (Abruf, Shop-Anzeige zuletzt abgelesen, Uber Eats erfasst) kommen seit 11.11.2026 aus dem Block (`asOf`, `shopCheckedAt`, `ubereats.capturedAt`) — nichts von Hand nachziehen. Der Hinweis auf eine Vorauswahl entsteht automatisch über `bowlPreselectNote`.
 - **Preview:** bei 375×700 prüfen. Im Compleat-Tab müssen die neuen Zutaten in Vorschlägen und „Must include“ auftauchen, die Konsole muss fehlerfrei sein.
 - **CLAUDE.md:** Datenquellen-Zeile, Pipeline, Befunde (neue Zutaten mit Wolt-Preis und Werten, gestrichen, ausverkauft, Preise), Bestellabläufe, Tests und Entscheidungen (mit Datum).
-- **Commit:** auf Deutsch, Nachricht per Datei (`git commit -F`), Dateien einzeln adden: compleat-crawl.js, data/compleat-raw.json, data/compleat-shop-anzeige.json, data/compleat-ubereats-menu.json, index.html, tests.js, CLAUDE.md und geänderte verify-Skripte. Danach push und live prüfen.
+- **Commit:** auf Deutsch, Nachricht per Datei (`git commit -F`), Dateien einzeln adden: compleat-crawl.js, data/compleat-raw.json, data/compleat-shop-anzeige.json, data/compleat-ubereats-menu.json, index.html, tests.js, CLAUDE.md und geänderte verify-Skripte (bei Änderungen auch data/compleatwinter-raw.json und data/compleatwinter-shop-anzeige.json). Danach push und live prüfen.
 - **Zusammenfassung an den User** (Tabellen): neue Zutaten (Wolt-Name, Preis, kcal und Eiweiß je Portion), was raus ist, was nur ausverkauft ist, Preisänderungen, Auffälligkeiten und offene Fragen.
