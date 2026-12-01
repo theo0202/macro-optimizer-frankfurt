@@ -2,7 +2,7 @@
   "_meta": {
     "restaurant": "Compleat",
     "store": "Frankfurt Nordend (Glauburgstraße 5, 60318 Frankfurt am Main)",
-    "fetchedAt": "2026-11-30T07:15:29.181Z",
+    "fetchedAt": "2026-12-01T07:04:30.380Z",
     "sources": {
       "shop": {
         "url": "https://compleat.vmos.io",
@@ -26,7 +26,7 @@
       "ubereats": {
         "page": "https://www.ubereats.com/de-en/store/compleat-frankfurt-nordend/eYMk_k0wVIWdpa9-gxeDhg/aabb7948-0359-5803-84b7-977f85d0c2a4/75af6782-2b0f-54a2-833f-27881b849267/04ac2ecb-2761-58c9-ae0f-7719ec443440",
         "file": "data/compleat-ubereats-menu.json",
-        "capturedAt": "2026-11-30T07:14:31.638Z",
+        "capturedAt": "2026-12-01T07:04:15.756Z",
         "item": "Selbst zusammenstellen",
         "itemPrice": 3,
         "cardPrice": 3,
@@ -193,7 +193,8 @@
     ],
     "shellfish": [],
     "soldOut": [
-      "Trüffel Light (Inlead) (80g)"
+      "Trüffel Light (Inlead) (80g)",
+      "Honey Muscle Mustard (80g)"
     ],
     "removedIngredients": [
       {
@@ -535,20 +536,14 @@
       }
     ],
     "lastChanges": {
-      "since": "2026-11-25T10:23:34.677Z",
+      "since": "2026-11-30T07:15:29.181Z",
       "shopAdded": [],
       "shopRemoved": [],
-      "woltAdded": [
-        "Deine Extras: Chili Gewürz, 1 g",
-        "Dein Dip: Protein Tsatsiki Dip",
-        "Dein Dip: Siracha Mayo Light (Inlead), 80 g"
-      ],
+      "woltAdded": [],
       "woltRemoved": [],
-      "ubereatsAdded": [
-        "Toppings: Chili Gewürz (1g)"
-      ],
+      "ubereatsAdded": [],
       "ubereatsRemoved": [
-        "Dips: Trüffel Light (Inlead) (80g)"
+        "Dips: Honey Muscle Mustard (80g)"
       ],
       "prices": [],
       "values": [],
@@ -861,6 +856,11 @@
       "ubereats": [
         {
           "group": "Dips",
+          "name": "Honey Muscle Mustard (80g)",
+          "since": "2026-12-01"
+        },
+        {
+          "group": "Dips",
           "name": "Trüffel Light (Inlead) (80g)",
           "since": "2026-11-30"
         }
@@ -911,7 +911,8 @@
         }
       ],
       "notOnUberEats": [
-        "Trüffel Light (Inlead) (80g)"
+        "Trüffel Light (Inlead) (80g)",
+        "Honey Muscle Mustard (80g)"
       ],
       "halfNotDouble": [
         "Rinderhackbällchen - Halbe Portion (50g) — Rinderhackbällchen - Halbe Portion = 50 g für 1,50 €, ganze Portion 90 g für 3,00 € (2 halbe = 100 g / 3,00 €; seit Uber Eats am 10.11.2026 die neue ganze Portion nennt, die halbe blieb bei 50 g wie im Shop) → der Rechner nimmt höchstens eine halbe neben der ganzen; 2 halbe statt einer ganzen schlägt er nicht vor (10.11.2026)",
@@ -2871,7 +2872,8 @@
       "vmos": {
         "uuid": "2939e81f-65f7-4080-be2d-2b0d97eabd55",
         "displayAmount": 80
-      }
+      },
+      "soldOut": true
     },
     {
       "id": "guacamole",
@@ -3868,7 +3870,8 @@
         "protein": 0.7,
         "salt": 2.4
       },
-      "displayAmount": 80
+      "displayAmount": 80,
+      "soldOut": true
     },
     {
       "name": "Guacamole (100g)",
@@ -4462,7 +4465,7 @@
     "itemPrice": 3,
     "cardPrice": 3,
     "preselected": [],
-    "capturedAt": "2026-11-30T07:14:31.638Z",
+    "capturedAt": "2026-12-01T07:04:15.756Z",
     "groups": [
       {
         "id": "dip",
@@ -4474,15 +4477,6 @@
           {
             "name": "Power Peanut (80g)",
             "ingredient": "power_peanut",
-            "role": "dip",
-            "amount": 80,
-            "unit": "g",
-            "maxQty": 5,
-            "price": 2
-          },
-          {
-            "name": "Honey Muscle Mustard (80g)",
-            "ingredient": "honey_muscle_mustard",
             "role": "dip",
             "amount": 80,
             "unit": "g",
@@ -4605,6 +4599,17 @@
             "unit": "g",
             "maxQty": 5,
             "price": 3
+          },
+          {
+            "name": "Honey Muscle Mustard (80g)",
+            "ingredient": "honey_muscle_mustard",
+            "role": "dip",
+            "amount": 80,
+            "unit": "g",
+            "maxQty": 5,
+            "price": 2,
+            "notListed": true,
+            "notListedSince": "2026-12-01"
           },
           {
             "name": "Trüffel Light (Inlead) (80g)",
