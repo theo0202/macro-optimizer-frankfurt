@@ -3,9 +3,11 @@
 // Ablauf (nur wenn der Crawl abbricht bzw. Compleat Gerichte, Optionen oder Werte ändert; nichts in den Warenkorb):
 //   1. `node compleatwinter-capture.js` gibt die Snippets aus → im eingebauten Browser auf der Shop-Seite ausführen (javascript_tool). Die Ablesungen
 //      sammeln sich in sessionStorage (überleben den Seitenwechsel innerhalb des Shops).
-//   2. Produktseite „Chili sin Carne“ öffnen (Kategorie „Cozy Winter Specials“):
-//      https://compleat.vmos.io/store/bb51e8b9-3301-4bee-bb33-e063fac5ec64/menu/category/34477104-f271-4e1f-8a01-9f6a0f0db3a4/bundle/<Bundle-uuid>/bundleCustomization?menuUUID=9a7bd18b-9542-4768-b85a-c48740da87e9
-//      (Bundle-uuids: data/compleatwinter-raw.json → dishes[].bundle) → `await CW_DISH("chili")` (Grundzustand, jede Protein-Option einzeln, Preis vom Knopf)
+//   2. Produktseite „Chili sin Carne“ öffnen — jedes Bundle des Gerichts in einer Kategorie, in der es gerade steht und zur Uhrzeit bestellbar ist
+//      (data/compleatwinter-raw.json → dishes[].bundles: uuid, cats, hours; auch die „Happy Hour“-Variante — der Crawl prüft den Anzeige-Preis gegen das
+//      abgelesene Bundle). Beispiel (02.12.2026, vormittags: Bundle 00:00–11:59 in „Ausgewogen/Balanced“):
+//      https://compleat.vmos.io/store/bb51e8b9-3301-4bee-bb33-e063fac5ec64/menu/category/a21868d8-840e-40b1-8b4d-28e3064ab23c/bundle/<Bundle-uuid>/bundleCustomization?menuUUID=9a7bd18b-9542-4768-b85a-c48740da87e9
+//      (Kategorie „Cozy Winter Specials“ = 34477104-f271-4e1f-8a01-9f6a0f0db3a4) → `await CW_DISH("chili")` (Grundzustand, jede Protein-Option einzeln, Preis vom Knopf)
 //   3. dieselbe Seite: „Extras hinzufügen!“ anklicken (Unterseite …&selectedCategoryUUID=…) → `await CW_EXTRAS(0, 20)`, `await CW_EXTRAS(20, 20)` … bis „fertig“
 //      (jedes Extra einzeln wählen, Menge 1, Anzeige ablesen, wieder abwählen; ausverkaufte Karten sind gesperrt → null)
 //   4. Produktseite „Thai Lemon Curry“ → `await CW_DISH("thai")` (dazu jede Zutat von „Entferne den Haken …“ einzeln ab- und wieder anwählen)
@@ -17,7 +19,7 @@ const path = require("path");
 const crypto = require("crypto");
 
 const OUT = path.join(__dirname, "data", "compleatwinter-shop-anzeige.json");
-const SOURCE = "Compleat-Onlineshop, Store Frankfurt Nordend, Kategorie „Cozy Winter Specials“: Produktseiten von Chili sin Carne und Thai Lemon Curry im Browser geöffnet, Reiter „Nährwerte“, Anzeige „Nutrition facts per serving“ abgelesen — Grundzustand, jede Option von „Wähle deine Proteine …“ einzeln gewählt (Preis vom Knopf „Zur Bestellung hinzufügen“), beim Thai Lemon Curry jede Zutat von „Entferne den Haken …“ einzeln abgewählt und wieder angehakt; beim Chili sin Carne jedes Extra (Unterseite „Wähle deine Extras“) einzeln gewählt (Menge 1) und wieder abgewählt (Kartentext mit Preis und kcal). Werte als angezeigt in der Reihenfolge kcal, kJ, Fett, Kohlenhydrate, gesättigt, Zucker, Eiweiß, Ballaststoffe, Salz; null = Karte ausverkauft (nicht wählbar). Nichts in den Warenkorb gelegt. Übertragen mit Prüfsumme sha256 des kompakten JSON (im Browser und lokal verglichen). Kontrollquelle für node compleatwinter-crawl.js; nicht von Hand ändern.";
+const SOURCE = "Compleat-Onlineshop, Store Frankfurt Nordend: Produktseiten von Chili sin Carne und Thai Lemon Curry („Cozy Winter Specials“; je Gericht ein Bundle, uuid unter bundle — die Bundles eines Gerichts sind bis auf den Grundpreis gleich) im Browser geöffnet, Reiter „Nährwerte“, Anzeige „Nutrition facts per serving“ abgelesen — Grundzustand, jede Option von „Wähle deine Proteine …“ einzeln gewählt (Preis vom Knopf „Zur Bestellung hinzufügen“), beim Thai Lemon Curry jede Zutat von „Entferne den Haken …“ einzeln abgewählt und wieder angehakt; beim Chili sin Carne jedes Extra (Unterseite „Wähle deine Extras“) einzeln gewählt (Menge 1) und wieder abgewählt (Kartentext mit Preis und kcal). Werte als angezeigt in der Reihenfolge kcal, kJ, Fett, Kohlenhydrate, gesättigt, Zucker, Eiweiß, Ballaststoffe, Salz; null = Karte ausverkauft (nicht wählbar). Nichts in den Warenkorb gelegt. Übertragen mit Prüfsumme sha256 des kompakten JSON (im Browser und lokal verglichen). Kontrollquelle für node compleatwinter-crawl.js; nicht von Hand ändern.";
 
 // ── Browser-Snippets (als Text ausgegeben) ──
 const SNIPPET = String.raw`
@@ -48,7 +50,8 @@ window.CW_DISH = async function (key) {
   const rs = sec("Entferne den Haken");
   for (const li of (rs ? [...rs.querySelectorAll("li")] : [])) { const name = li.innerText.split("\n")[0].trim(), input = li.querySelector("input"); if (!input) continue; const before = read(); input.click(); const v = await waitChange(before); removals.push([name, input.checked, vec(v)]); const b2 = read(); input.click(); await waitChange(b2); }
   const bundle = (location.href.match(/bundle\/([0-9a-f-]{36})/) || [])[1];
-  const d = { bundle, at, base: vec(base), price: bp, removeSection: !!rs, proteins };
+  const category = (location.href.match(/category\/([0-9a-f-]{36})/) || [])[1];
+  const d = { bundle, category, at, base: vec(base), price: bp, removeSection: !!rs, proteins };
   if (rs) { d.removals = removals; d.afterSame = same(read(), base); }
   const o = window.__cwGet(); o[key] = d; window.__cwSet(o);
   return { key, proteins: proteins.length, removals: removals.length, base: base.kcal };
@@ -57,7 +60,7 @@ window.CW_EXTRAS = async function (from, count) {
   const sleep = ms => new Promise(r => setTimeout(r, ms)), read = window.__cwRead, vec = window.__cwVec;
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const o = window.__cwGet();
-  if (!o.chiliExtras) o.chiliExtras = { at: new Date().toISOString(), base: vec(read()), items: [] };
+  if (!o.chiliExtras) o.chiliExtras = { at: new Date().toISOString(), bundle: (location.href.match(/bundle\/([0-9a-f-]{36})/) || [])[1], base: vec(read()), items: [] };
   const base = read();
   if (!same(vec(base), o.chiliExtras.base)) throw new Error("Anzeige ≠ Grundzustand — Seite neu laden");
   const cards = [...document.querySelectorAll("li[data-test^='card-']")].filter(li => /^card-\d+-[0-9a-f-]{36}$/.test(li.getAttribute("data-test") || ""));
@@ -85,7 +88,9 @@ window.CW_EXTRAS = async function (from, count) {
 };
 window.CW_EXPORT = async function () {
   const o = window.__cwGet();
-  const out = { readAt: new Date().toISOString(), store: "Frankfurt Nordend", category: "Cozy Winter Specials", chili: o.chili, thai: o.thai, chiliExtras: o.chiliExtras };
+  const NAMES = { "34477104-f271-4e1f-8a01-9f6a0f0db3a4": "Cozy Winter Specials", "a21868d8-840e-40b1-8b4d-28e3064ab23c": "Ausgewogen/Balanced" };
+  const cats = [...new Set([o.chili, o.thai].filter(Boolean).map(d => NAMES[d.category] || d.category).filter(Boolean))];
+  const out = { readAt: new Date().toISOString(), store: "Frankfurt Nordend", category: cats.join(" / ") || "Cozy Winter Specials", chili: o.chili, thai: o.thai, chiliExtras: o.chiliExtras };
   const json = JSON.stringify(out);
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(json));
   return { sha256: [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join(""), length: json.length, json };

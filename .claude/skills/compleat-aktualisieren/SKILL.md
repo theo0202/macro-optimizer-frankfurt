@@ -79,10 +79,14 @@ den gerade ausverkauften Artikeln festmachen, das wechselt täglich.
 
 Danach den Tab **Compleat Chili & Curry** nachziehen (User 01.12.2026; die Gerichte der „Cozy Winter Specials“ im Compleat-Shop, ihre Extras
 nehmen die Werte aus `data/compleat-raw.json`): `node compleatwinter-crawl.js` → `node compleatwinter-update.js` → `node tests.js`. Der Crawl
-meldet, ob Wolt die Gerichte inzwischen führt (dann den User fragen, ob der Tab auf Wolt umziehen soll), und bricht ab, wenn der Shop die
+druckt einen Änderungsbericht gegenüber dem letzten Lauf (Zutaten und Mengen, abwählbare Zutaten, Protein-Optionen, Preise, Happy Hour, Bundles
+und Kategorien, Extras; seit 02.12.2026 — läuft er mehrmals, vor dem letzten Lauf `git checkout HEAD -- data/compleatwinter-raw.json`), meldet, ob
+Wolt die Gerichte inzwischen führt (dann den User fragen, ob der Tab auf Wolt umziehen soll), und bricht ab, wenn der Shop die
 Gerichte, ihre Optionen oder Werte geändert hat — dann die Shop-Anzeige der
-Gerichte neu ablesen (`node compleatwinter-capture.js`: `CW_DISH("chili")`, `CW_EXTRAS(0, 20)` …, `CW_DISH("thai")`, `CW_EXPORT()`, übernehmen mit
-`node compleatwinter-capture.js --save <Datei> <sha256>`). Verschwinden die Gerichte aus dem Shop, den User fragen, ob der Tab weg soll.
+Gerichte neu ablesen (`node compleatwinter-capture.js`: je Gericht ein beliebiges Bundle aus einer beliebigen Kategorie öffnen, `CW_DISH("chili")`,
+`CW_EXTRAS(0, 20)` …, `CW_DISH("thai")`, `CW_EXPORT()`, übernehmen mit `node compleatwinter-capture.js --save <Datei> <sha256>`). Uber Eats führt die
+Gerichte seit 02.12.2026 (13,90 €): bei der Uber-Eats-Erfassung auf der Store-Seite nachsehen und `UE_CHECK` in compleatwinter-crawl.js nachziehen
+(Preise, Optionen; der Tab rechnet mit den Shop-Preisen). Verschwinden die Gerichte aus dem Shop, den User fragen, ob der Tab weg soll.
 
 Dabei melden und in `_meta` belassen:
 - Schalentier (Allergene „Krebstiere“/„Weichtiere“) → raus.
