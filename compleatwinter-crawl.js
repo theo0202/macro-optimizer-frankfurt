@@ -8,6 +8,8 @@
 // 02.12.2026) mit dem Menü und den Preisen von Uber Eats aus der Browser-Erfassung data/compleatwinter-ubereats.json (compleatwinter-ubereats-capture.js).
 // User 02.12.2026: der Optimizer darf die im Shop abwählbaren Zutaten weglassen (Thai Lemon Curry: Rotkohl, Erbsen, Erdnüsse, Sesam); bei Uber Eats auch
 // Reis und Mais des Chili sin Carne (dort abwählbar), nicht das Chili selbst.
+// Seit 02.12.2026 (nachmittags) führt auch Wolt beide Gerichte (User 02.12.2026: „Die neuen zwei Gerichte sind jetzt auch bei Wolt, baue bitte ein“) →
+// dritter Tab „Compleat Chili & Curry (Wolt)“ mit Menü, Mengen und Preisen aus der Wolt-API (readWolt; bei jedem Lauf neu, wie compleat-crawl.js).
 //
 // Quelle: vmos-API des Shops (dieselben Header wie compleat-crawl.js): je Gericht das Bundle mit seinen Gruppen — „Wähle deine Proteine …“ (genau eine
 // Option, „Keine Proteine“ vorausgewählt, Aufpreis je Option), „Wähle deine Extras“ (alle Zutaten von „Selbst zusammenstellen“ mit Preis), die
@@ -64,6 +66,28 @@ const UE_KEEP = { "Chili sin Carne": ["Chili sin Carne (200g)"] };
 const UE_AMOUNT = {
   "Hart gekochtes Ei (40g)": { amount: 50, kcal: 78, why: "Uber Eats nennt „Hart gekochtes Ei (40g)“ wie der Shop, gibt aber „adds 78 Cal.“ an (= 50 g × 155 kcal je 100 g; 40 g wären 62 kcal) — wie im Tab Compleat (Uber Eats) rechnet der Tab mit 50 g" },
 };
+// Wolt (Compleat Nordend; seit 02.12.2026): je Gericht ein Artikel in „WINTER-MENÜ ❄✨“ (derselbe noch einmal unter „VEGAN 🌿“, gleiche Optionen) — anders
+// als Shop und Uber Eats OHNE Extras: „Deine Basis“ (eine feste Option: Reis + Chili bzw. Curry), „Deine Proteine“ (genau eine, „Ohne Proteinbeilage“
+// vorausgewählt, +2,50 € / +5,00 €, Wolts Mengen) und beim Thai „Dein Sonderwunsch“ (ohne Rotkohl / Erbsen / geröstete Erdnüsse / Sesam; im Fenster am
+// 02.12.2026 nichts vorausgewählt — die API nennt trotzdem ein default_value, wie bei den optionalen Gruppen von Build your Bowl). Es gelten Wolts Mengen
+// (User 15.09./03.11.2026: „Brauche ja Nährwerte für die Wolt-Gramm-Angaben“), die Werte je 100 g kommen vom Shop wie in allen Compleat-Tabs.
+const WOLT_SLUG = "compleat-nordend";
+const WOLT_VENUE_ID = "6537b03e8fb9ce1db9714e2d"; // für die Produktinfo-Seiten (prodinfo.wolt.com, im Bestellfenster hinter „Produktinfo“)
+const WOLT_PAGE = "https://wolt.com/de/deu/frankfurt/restaurant/" + WOLT_SLUG;
+const WOLT_SINCE = "2026-12-02";
+const WOLT_HISTORY = [
+  { checkedAt: "2026-12-01", listed: false, how: "Wolt-API Compleat Nordend (70 Artikel): weder Chili sin Carne noch Thai Lemon Curry" },
+  { checkedAt: "2026-12-02", listed: false, how: "Wolt-API vormittags (Abruf 10:22 UTC, 70 Artikel); später am Tag 84 Artikel mit beiden Gerichten (Kategorie „WINTER-MENÜ ❄✨“)" },
+];
+// Wolt-Name → Shop-Name (Wolt schreibt „Chili Sin Carne“)
+const WOLT_DISHES = { "Chili Sin Carne": "Chili sin Carne", "Thai Lemon Curry": "Thai Lemon Curry" };
+const WOLT_HOME = /^WINTER-MENÜ/;                 // Kategorie des Referenz-Artikels (der Order Guide nennt sie)
+const WOLT_GROUP_KIND = [[/^Deine Basis$/, "base"], [/^Deine Proteine$/, "protein"], [/^Dein Sonderwunsch$/, "remove"]];
+const WOLT_NONE = ["Ohne Proteinbeilage"];
+// Protein-Option bei Wolt (Name ohne Menge; Wolt schreibt „Hühnchen. 80 g“, „Planted Chicken 160 g“) → Shop-Name der Protein-Option ohne Menge
+const WOLT_PROTEIN = { "Hühnchen": "Hühnchen", "Planted Chicken": "Veganes Hühnchen planted.chicken", "Rinderhackbällchen": "Rinderhackbällchen", "Vegane Hackbällchen": "Vegane Hackbällchen" };
+// „Dein Sonderwunsch“ → Standard-Zutat (Name ohne Menge); Wolt nennt keine Mengen → die des Shops (das Gewicht des Artikels bestätigt sie, siehe readWolt)
+const WOLT_REMOVE = { "ohne Rotkohl": "Rotkohl geraspelt", "ohne Erbsen": "Erbsen", "ohne geröstete Erdnüsse": "Erdnüsse", "ohne Sesam": "Schwarzer Sesam" };
 // Bekannte Abweichungen Name ↔ defaultQuantity (die Anzeige rechnet mit der Menge laut Name; die Beschreibung nennt sie auch) — andere brechen ab.
 // Bis 01.12.2026 „Kokos Curry (200g)“: 250 — seit 01.12.2026 12:04 heißt die Zutat „Kokos Curry (250g)“ (Anzeige 250 g, Beschreibung „Kokos Curry 250g“)
 const KNOWN_DEFQ = {};
@@ -284,6 +308,177 @@ function ueChangeReport(a, b) {
   return out;
 }
 
+// ── Wolt: Produktinfo eines Gerichts (prodinfo.wolt.com, serverseitig gerendert) → Nährwertangaben „100 g enthalten“, Allergene, Zusatzstoffe ──
+function parseWoltDishInfo(html) {
+  const text = String(html).replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ");
+  const m = text.match(/Nährwertangaben (\d+) g enthalten: Energie ([\d.,]+) kJ \/ ([\d.,]+) kcal Fett ([\d.,]+) g davon gesättigte Fettsäuren ([\d.,]+) g Kohlenhydrate ([\d.,]+) g davon Zucker ([\d.,]+) g Ballaststoffe ([\d.,]+) g Eiweiß ([\d.,]+) g Salz ([\d.,]+) g/);
+  const nutrition = m ? { per: Number(m[1]), kj: U.parseNum(m[2]), kcal: U.parseNum(m[3]), fat: U.parseNum(m[4]), sat: U.parseNum(m[5]), carbs: U.parseNum(m[6]), sugars: U.parseNum(m[7]), fibre: U.parseNum(m[8]), protein: U.parseNum(m[9]), salt: U.parseNum(m[10]) } : null;
+  const list = re => { const x = text.match(re); return x ? x[1].split("•").map(s => s.trim()).filter(Boolean) : []; };
+  const allergens = list(/ Allergene ((?:• [^•]+)+?) Nährwertangaben/).map(s => s.replace(/^Enthält\s+/, "").replace(/\s+und daraus gewonnene Erzeugnisse$/, ""));
+  const additives = list(/ Zusatzstoffe ((?:• [^•]+)+?) Allergene /);
+  return { nutrition, allergens, additives, shellfish: /krebstier|weichtier/i.test(text) };
+}
+const wNorm = s => normName(s).toLowerCase().replace(/[-\s]+/g, " ");
+// „Hühnchen. 80 g“ / „Planted Chicken 160 g“ / „Rinderhackbällchen, 90 g“ → { base, amount, unit }
+const wPortion = s => { const m = normName(s).match(/^(.*?)[,.]?\s+(\d+(?:[.,]\d+)?)\s*(g|ml)$/i); return m ? { base: m[1].trim(), amount: parseFloat(m[2].replace(",", ".")), unit: m[3].toLowerCase() } : null; };
+// Wolt-Artikel-Seite („…/chili-sin-carne-itemid-<id>“, öffnet das Bestellfenster)
+const woltItemPage = (name, id) => WOLT_PAGE + "/" + normName(name).toLowerCase().replace(/[^a-z0-9äöüß]+/g, "-").replace(/^-|-$/g, "") + "-itemid-" + id;
+
+// ── Wolt: die beiden Artikel → Gerichte mit Wolts Gruppen, Protein-Optionen (Wolt-Mengen und -Aufpreise), weglassbaren Zutaten („Dein Sonderwunsch“) ──
+// Prüft (Abbruch): Artikel in „WINTER-MENÜ“ vorhanden, gleiche Artikel in anderen Kategorien identisch, Gruppen bekannt, „Deine Basis“ = genau eine feste
+// Option, deren Zutaten (Name + Menge) Standard-Zutaten des Shops sind, Protein-Gruppe genau 1 mit „Ohne Proteinbeilage“ vorausgewählt und jede Option mit
+// Zutat (WOLT_PROTEIN, Einheit), „Dein Sonderwunsch“ optional, ohne Aufpreis und je Option eine Standard-Zutat (WOLT_REMOVE), Gewicht des Artikels
+// („475 g“) = Summe der Standard-Zutaten im Shop (so ist auch belegt, was Wolt nicht nennt: Mais beim Chili, die Mengen der Thai-Toppings), kein Schalentier
+// laut Produktinfo. Meldet (_meta): Mengen und Aufpreise ≠ Shop, Wolts eigene Nährwertangaben je 100 g ≠ Shop-Rechnung.
+// Was Wolt nicht mehr führt (Gericht oder Protein-Option), bleibt vom letzten Stand mit notListed (User 03.11.2026)
+async function readWolt(dishes, ingredients, prev, problems, day) {
+  const wa = await getJSON(WOLT_API, WOLT_HEADERS);
+  const optById = Object.fromEntries((wa.options || []).map(o => [o.id, o]));
+  const catOf = id => (wa.categories || []).filter(c => (c.item_ids || []).includes(id)).map(c => normName(c.name));
+  const shopV = id => { const x = ingredients.get(id); return x.shopPer100 || x.per100; };
+  const out = { fetchedAt: day, page: WOLT_PAGE, venueId: WOLT_VENUE_ID, items: (wa.items || []).length, category: null, dishes: [], amountDiffs: [], priceDiffs: [], notListed: [], productInfo: [], defaultsIgnored: [] };
+  for (const it of wa.items || []) if (/chili sin carne|thai lemon curry/i.test(it.name) && !WOLT_DISHES[normName(it.name)]) problems.push("Wolt: Artikel „" + normName(it.name) + "“ nicht in WOLT_DISHES");
+  for (const d of dishes) {
+    const wName = Object.keys(WOLT_DISHES).find(k => WOLT_DISHES[k] === d.name);
+    if (!wName) { problems.push("Wolt: kein Eintrag in WOLT_DISHES für „" + d.name + "“"); continue; }
+    const items = (wa.items || []).filter(i => normName(i.name) === wName);
+    const prevD = prev && prev.wolt && (prev.wolt.dishes || []).find(x => x.id === d.id);
+    if (!items.length) {
+      if (!prevD) { problems.push("Wolt: „" + wName + "“ nicht gefunden"); continue; }
+      const since = prevD.notListed ? prevD.notListedSince : day;
+      out.dishes.push(Object.assign({}, prevD, { notListed: true, notListedSince: since }));
+      out.notListed.push({ name: wName, since });
+      continue;
+    }
+    const sig = it => JSON.stringify([it.price, it.unit_info, (it.options || []).map(r => { const g = optById[r.option_id] || {}; return [normName(r.name), r.multi_choice_config, g.default_value, (g.values || []).map(v => [normName(v.name), v.price, v.multi_choice_config])]; })]);
+    const ref = items.find(i => catOf(i.id).some(c => WOLT_HOME.test(c)));
+    if (!ref) { problems.push("Wolt: „" + wName + "“ steht nicht in „WINTER-MENÜ“ (Kategorien: " + items.map(i => catOf(i.id).join(", ")).join(" | ") + ")"); continue; }
+    for (const it of items) if (it !== ref && sig(it) !== sig(ref)) problems.push("Wolt: „" + wName + "“ unter „" + catOf(it.id).join(", ") + "“ weicht vom Artikel in „WINTER-MENÜ“ ab (Preis, Gewicht oder Optionen)");
+    const cat = catOf(ref.id).find(c => WOLT_HOME.test(c));
+    if (out.category && out.category !== cat) problems.push("Wolt: Gerichte in verschiedenen Kategorien");
+    out.category = cat;
+    const wd = { id: d.id, name: wName, shopName: d.name, itemId: ref.id, page: woltItemPage(wName, ref.id), category: cat,
+      alsoIn: items.filter(i => i !== ref).map(i => ({ category: catOf(i.id).join(", "), itemId: i.id })), price: U.round(ref.price / 100, 2),
+      description: normName(ref.description), unitInfo: ref.unit_info || null, groups: {}, groupRange: {}, steps: [], baseOption: null, parts: [], proteins: [] };
+    if (!(wd.price > 0)) problems.push("Wolt: „" + wName + "“ ohne Preis");
+    const named = new Set(), removable = new Map();
+    for (const r of ref.options || []) {
+      const gname = normName(r.name), kind = (WOLT_GROUP_KIND.find(([re]) => re.test(gname)) || [])[1];
+      if (!kind) { problems.push("Wolt: „" + wName + "“: unbekannte Gruppe „" + gname + "“ → WOLT_GROUP_KIND ergänzen"); continue; }
+      if (wd.groups[kind]) { problems.push("Wolt: „" + wName + "“: Gruppe der Art " + kind + " doppelt"); continue; }
+      const g = optById[r.option_id] || {}, range = (r.multi_choice_config && r.multi_choice_config.total_range) || {}, vals = g.values || [];
+      wd.groups[kind] = gname; wd.groupRange[kind] = [range.min, range.max]; wd.steps.push(kind);
+      if (kind === "base") {
+        if (vals.length !== 1 || range.min !== 1 || range.max !== 1 || vals[0].price || g.default_value !== vals[0].id) problems.push("Wolt: „" + wName + "“: „" + gname + "“ ist nicht genau eine feste Option ohne Aufpreis");
+        if (!vals.length) continue;
+        wd.baseOption = normName(vals[0].name);
+        for (const piece of wd.baseOption.split(/\s+und\s+/)) {
+          const m = piece.match(/^(.*?)\s*\((\d+(?:[.,]\d+)?)\s*(g|ml)\)$/), p = m && d.parts.find(q => wNorm(splitPortion(q.name).base) === wNorm(m[1]));
+          if (!p) { problems.push("Wolt: „" + wName + "“: „" + piece + "“ in „" + gname + "“ ist keine Standard-Zutat im Shop"); continue; }
+          if (parseFloat(m[2].replace(",", ".")) !== p.amount || m[3].toLowerCase() !== p.unit) problems.push("Wolt: „" + wName + "“: „" + piece + "“ — Menge anders als im Shop („" + p.name + "“)");
+          named.add(p.ing);
+        }
+      } else if (kind === "protein") {
+        if (range.min !== 1 || range.max !== 1) problems.push("Wolt: „" + wName + "“: Protein-Gruppe nicht genau 1 (" + range.min + "–" + range.max + ")");
+        for (const v of vals) {
+          const vn = normName(v.name), pre = v.id === g.default_value, price = U.round((v.price || 0) / 100, 2);
+          if (WOLT_NONE.includes(vn)) { wd.proteins.push(Object.assign({ name: vn, ing: null, amount: 0, price }, pre ? { preselected: true } : {})); continue; }
+          const wp = wPortion(vn), shopBase = wp && WOLT_PROTEIN[wp.base];
+          const sp = shopBase && d.proteins.find(p => p.ing && splitPortion(p.name).base === shopBase);
+          if (!sp) { problems.push("Wolt: „" + wName + "“: Protein-Option „" + vn + "“ ohne Zutat (WOLT_PROTEIN ergänzen)"); continue; }
+          if (wp.unit !== (sp.unit || "g")) problems.push("Wolt: „" + vn + "“: Einheit " + wp.unit + " statt " + sp.unit);
+          if (pre) problems.push("Wolt: „" + wName + "“: „" + vn + "“ ist vorausgewählt");
+          wd.proteins.push({ name: vn, short: wp.base, ing: sp.ing, amount: wp.amount, unit: wp.unit, price });
+        }
+        const pre = wd.proteins.filter(p => p.preselected);
+        if (pre.length !== 1 || pre[0].ing) problems.push("Wolt: „" + wName + "“: Vorauswahl der Proteine ist nicht „Ohne Proteinbeilage“");
+      } else if (kind === "remove") {
+        if (range.min !== 0) problems.push("Wolt: „" + wName + "“: „" + gname + "“ ist Pflicht (" + range.min + "–" + range.max + ")");
+        // default_value in einer optionalen Gruppe: Wolt wählt nichts vor (Fenster am 02.12.2026: kein Haken; wie die optionalen Gruppen von Build your Bowl)
+        const dv = vals.find(v => v.id === g.default_value);
+        if (dv) out.defaultsIgnored.push(wName + ": " + gname + " → „" + normName(dv.name) + "“ (optional, im Fenster nicht vorausgewählt)");
+        for (const v of vals) {
+          const vn = normName(v.name), base = WOLT_REMOVE[vn], p = base && d.parts.find(q => splitPortion(q.name).base === base);
+          if (!p) { problems.push("Wolt: „" + wName + "“: „" + vn + "“ ohne Standard-Zutat (WOLT_REMOVE ergänzen)"); continue; }
+          if (v.price) problems.push("Wolt: „" + vn + "“ mit Aufpreis " + v.price);
+          removable.set(p.ing, vn);
+        }
+      }
+    }
+    for (const k of ["base", "protein"]) if (!wd.groups[k]) problems.push("Wolt: „" + wName + "“: keine Gruppe der Art " + k);
+    // Standard-Zutaten in Shop-Reihenfolge: fest (in „Deine Basis“ genannt oder ohne Nennung, z.B. Mais beim Chili) bzw. weglassbar über „Dein Sonderwunsch“
+    for (const p of d.parts) wd.parts.push(Object.assign({ ing: p.ing, name: p.name, amount: p.amount, unit: p.unit, group: removable.has(p.ing) ? "remove" : "base" },
+      removable.has(p.ing) ? { removable: true, removeName: removable.get(p.ing) } : {}, !named.has(p.ing) && !removable.has(p.ing) ? { unnamed: true } : {}));
+    // Gewicht laut Wolt („475 g“) = Summe der Standard-Zutaten im Shop → gleiche Zusammensetzung, auch was Wolt nicht nennt
+    const ug = String(ref.unit_info || "").match(/^(\d+(?:[.,]\d+)?)\s*g$/), sum = d.parts.reduce((s, p) => s + p.amount, 0);
+    wd.unitG = ug ? parseFloat(ug[1].replace(",", ".")) : null;
+    if (wd.unitG !== sum) problems.push("Wolt: „" + wName + "“: Gewicht „" + ref.unit_info + "“ ≠ Summe der Standard-Zutaten im Shop (" + sum + " g)");
+    // Protein-Optionen vom letzten Stand, die Wolt nicht mehr führt → bleiben markiert
+    for (const p of (prevD && prevD.proteins) || []) if (!wd.proteins.some(q => q.name === p.name || (p.ing && q.ing === p.ing && q.amount === p.amount))) {
+      const since = p.notListed ? p.notListedSince : day;
+      wd.proteins.push(Object.assign({}, p, { notListed: true, notListedSince: since }));
+      out.notListed.push({ name: wName + ": " + p.name, since });
+    }
+    // Mengen und Aufpreise gegenüber dem Shop (gleiche Zutat, gleiche Stufe: einfach = kleinere, doppelt = größere Menge; nicht gelistete zählen mit)
+    for (const ingId of [...new Set(wd.proteins.filter(p => p.ing).map(p => p.ing))]) {
+      const w = wd.proteins.filter(p => p.ing === ingId).sort((a, b) => a.amount - b.amount), s = d.proteins.filter(p => p.ing === ingId).sort((a, b) => a.amount - b.amount);
+      if (w.length !== s.length) { problems.push("Wolt: „" + wName + "“: " + w.length + " Protein-Optionen für " + ingId + ", im Shop " + s.length); continue; }
+      w.forEach((p, i) => {
+        if (p.amount !== s[i].amount) out.amountDiffs.push({ dish: wName, wolt: p.name, amount: p.amount, shop: s[i].name, shopAmount: s[i].amount, unit: p.unit });
+        if (Math.abs(p.price - s[i].price) > 1e-9) out.priceDiffs.push({ dish: wName, wolt: p.name, price: p.price, shop: s[i].name, shopPrice: s[i].price });
+      });
+    }
+    if (ref.disabled_info) {
+      wd.notListed = true; wd.notListedSince = prevD && prevD.notListed ? prevD.notListedSince : day;
+      out.notListed.push({ name: wName + " (deaktiviert: " + JSON.stringify(ref.disabled_info).slice(0, 80) + ")", since: wd.notListedSince });
+    }
+    // Wolts Produktinfo: Nährwertangaben je 100 g des Gerichts (ohne Protein) gegen die Shop-Rechnung (offizielle Shop-Werte je 100 g × Menge / Gewicht)
+    const infoUrl = "https://prodinfo.wolt.com/de/" + WOLT_VENUE_ID + "/" + ref.id + "?lang=de";
+    try {
+      const r = await fetch(infoUrl, { headers: { "User-Agent": "Mozilla/5.0", "Accept-Language": "de-DE", Accept: "text/html" } });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const info = parseWoltDishInfo(await r.text());
+      if (info.shellfish) problems.push("Wolt-Produktinfo „" + wName + "“ nennt Krebs- oder Weichtiere");
+      wd.woltAllergens = info.allergens; wd.woltAdditives = info.additives;
+      if (!info.nutrition || info.nutrition.per !== 100) problems.push("Wolt-Produktinfo „" + wName + "“: keine Nährwertangaben je 100 g gelesen (" + infoUrl + ")");
+      else {
+        const tot = Object.fromEntries(U.KEYS.map(k => [k, d.parts.reduce((s, p) => s + shopV(p.ing)[k] * p.amount / 100, 0)]));
+        const shop100 = Object.fromEntries(U.KEYS.map(k => [k, U.round(tot[k] / sum * 100, 2)]));
+        const wolt100 = Object.fromEntries(U.KEYS.map(k => [k, info.nutrition[k]]));
+        const diffs = U.KEYS.filter(k => Math.abs(wolt100[k] - shop100[k]) > (k === "kcal" ? 2 : 0.15));
+        const bas = d.parts.find(p => p.ing === "basmati_reis");
+        // Kohlenhydrate je 100 g Basmati Reis, mit denen Wolts Angabe aufginge (Rest wie im Shop)
+        const basCarbs = bas ? U.round((wolt100.carbs * sum / 100 - (tot.carbs - shopV("basmati_reis").carbs * bas.amount / 100)) / bas.amount * 100, 1) : null;
+        out.productInfo.push({ dish: wName, url: infoUrl, unitG: sum, wolt: Object.assign({ kj: info.nutrition.kj }, wolt100), shop: shop100, diffs,
+          woltTotal: Object.fromEntries(U.KEYS.map(k => [k, U.round(wolt100[k] * sum / 100, 1)])), shopTotal: Object.fromEntries(U.KEYS.map(k => [k, U.round(tot[k], 1)])), basmatiCarbsFit: basCarbs });
+      }
+    } catch (e) { problems.push("Wolt-Produktinfo „" + wName + "“ nicht lesbar: " + e.message + " (" + infoUrl + ")"); }
+    out.dishes.push(wd);
+  }
+  return out;
+}
+// Änderungen bei Wolt gegenüber dem letzten Lauf (Preise, Protein-Optionen mit Mengen, weglassbare Zutaten, Reihenfolge, Basis, nicht gelistet, Nährwertangaben)
+function woltChangeReport(a, b) {
+  const out = [], eur = n => n == null ? "—" : n.toFixed(2).replace(".", ",") + " €";
+  for (const d of b.dishes) {
+    const p = (a.dishes || []).find(x => x.id === d.id);
+    if (!p) { out.push(d.name + ": neu bei Wolt (" + eur(d.price) + ")"); continue; }
+    if (p.price !== d.price) out.push(d.name + ": Preis " + eur(p.price) + " → " + eur(d.price));
+    const pr = x => x.proteins.map(y => y.name + " " + eur(y.price) + (y.notListed ? " (nicht gelistet)" : "")).join(", ");
+    if (pr(p) !== pr(d)) out.push(d.name + ": Protein-Optionen " + pr(p) + " → " + pr(d));
+    const pa = x => x.parts.map(y => y.name + (y.removable ? " (" + y.removeName + ")" : "")).join(", ");
+    if (pa(p) !== pa(d)) out.push(d.name + ": Zutaten " + pa(p) + " → " + pa(d));
+    if ((p.steps || []).join() !== (d.steps || []).join()) out.push(d.name + ": Gruppen " + (p.steps || []).join(" → ") + " → " + (d.steps || []).join(" → "));
+    if (p.baseOption !== d.baseOption) out.push(d.name + ": „Deine Basis“ „" + p.baseOption + "“ → „" + d.baseOption + "“");
+    if (!!p.notListed !== !!d.notListed) out.push(d.name + ": " + (d.notListed ? "nicht mehr gelistet" : "wieder gelistet"));
+  }
+  const pi = x => Object.fromEntries((x.productInfo || []).map(y => [y.dish, U.KEYS.map(k => k + " " + y.wolt[k]).join(", ")]));
+  const pa = pi(a), pb = pi(b);
+  for (const k of Object.keys(pb)) if (pa[k] && pa[k] !== pb[k]) out.push(k + ": Wolts Nährwertangaben je 100 g " + pa[k] + " → " + pb[k]);
+  return out;
+}
+
 async function main() {
   const fetchedAt = new Date().toISOString(), day = fetchedAt.slice(0, 10);
   const compleat = U.readJSON(COMPLEAT_RAW);
@@ -450,6 +645,13 @@ async function main() {
 
   // ── Änderungsbericht gegenüber dem letzten Lauf (vor der Shop-Anzeige-Kontrolle: ein Abbruch dort sagt dann schon, was sich geändert hat) ──
   const prev = fs.existsSync(OUT) ? U.readJSON(OUT) : null;
+  // Die API liefert die Extras in wechselnder Reihenfolge (02.12.2026 bemerkt: zwei Läufe am selben Tag, ganz andere Reihenfolge) → Reihenfolge des letzten
+  // Laufs beibehalten, neue Extras hinten in API-Reihenfolge; sonst wechselten Bestellanleitung, Hinweise und Gleichstände bei jedem Lauf
+  if (prev && prev.extras) {
+    const pos = new Map(prev.extras.map((x, i) => [x.name, i])), api = new Map(extrasOut.map((x, i) => [x.name, i]));
+    const rank = x => pos.has(x.name) ? pos.get(x.name) : 1e6 + api.get(x.name);
+    extrasOut.sort((a, b) => rank(a) - rank(b));
+  }
   const changes = prev ? changeReport(prev, dishes, extrasOut) : [];
   console.log("\n── Änderungen seit " + (prev ? prev._meta.fetchedAt : "—") + " ──\n" + (changes.length ? changes.map(c => "  " + c).join("\n") : "  —"));
 
@@ -517,13 +719,18 @@ async function main() {
     if (d.standard.salt > 6) anomalies.push({ name: d.name + " (Standard)", issue: "Salz " + U.round(d.standard.salt, 2) + " g je Portion ohne Protein — " + d.parts.filter(p => ingredients.get(p.ing).per100.salt * p.amount / 100 >= 1).map(p => p.name + " " + U.round(ingredients.get(p.ing).per100.salt * p.amount / 100, 2) + " g").join(", ") });
   }
 
-  // ── Wolt: gibt es die Gerichte inzwischen dort? (nur Meldung) ──
-  let wolt = { checkedAt: day, listed: [] };
-  try {
-    const w = await getJSON(WOLT_API, WOLT_HEADERS);
-    wolt.listed = (w.items || []).filter(i => DISHES.some(d => normName(i.name).toLowerCase().includes(d.toLowerCase()))).map(i => normName(i.name) + " " + (i.price / 100).toFixed(2) + " €");
-    wolt.items = (w.items || []).length;
-  } catch (e) { wolt.error = e.message.slice(0, 120); }
+  // ── Wolt: Menü, Mengen und Preise der beiden Artikel (eigener Tab seit 02.12.2026) ──
+  const woProblems = [];
+  const wo = await readWolt(dishes, ingredients, prev, woProblems, day);
+  if (woProblems.length) { console.error("\nABBRUCH — Wolt:\n  " + woProblems.join("\n  ")); process.exit(1); }
+  const woChanges = prev ? woltChangeReport(prev.wolt || { dishes: [] }, wo) : [];
+  if (woChanges.length) console.log("\n── Wolt: Änderungen seit dem letzten Lauf ──\n" + woChanges.map(c => "  " + c).join("\n"));
+  for (const pi of wo.productInfo) if (pi.diffs.length) anomalies.push({ name: pi.dish + " (Wolt-Produktinfo)", issue: "Wolt nennt je 100 g " + pi.diffs.map(k => k + " " + pi.wolt[k]).join(", ") +
+    ", die Shop-Werte ergeben " + pi.diffs.map(k => k + " " + U.round(pi.shop[k], 1)).join(", ") + " (ganze Portion " + pi.unitG + " g: " + pi.diffs.map(k => k + " " + pi.woltTotal[k] + " statt " + pi.shopTotal[k]).join(", ") + ")" +
+    (pi.basmatiCarbsFit != null && pi.diffs.includes("carbs") ? "; die Kohlenhydrate gingen mit Basmati Reis zu " + pi.basmatiCarbsFit + " statt " + shopValues(cBase.get("Basmati Reis")).carbs + " g je 100 g auf" : "") +
+    " → der Tracker rechnet wie in allen Compleat-Tabs mit den Shop-Werten (je 100 g × Menge; im Shop Karte für Karte geprüft)" });
+  const woMeta = { checkedAt: day, listed: wo.dishes.some(d => !d.notListed), since: WOLT_SINCE, how: "Wolt-API Compleat Nordend (" + wo.items + " Artikel), Kategorie „" + wo.category + "“; Bestellfenster am 02.12.2026 im Browser geöffnet (Gruppen, Optionen, Aufpreise, Vorauswahl = API)",
+    items: wo.dishes.map(d => ({ name: d.name, price: d.price })), history: WOLT_HISTORY };
 
   // ── Uber Eats: Erfassung der beiden Produktseiten (eigener Tab) ──
   const ueProblems = [];
@@ -535,9 +742,11 @@ async function main() {
     items: ue.dishes.map(d => ({ name: d.name, price: d.price })), history: UE_HISTORY };
 
   const ingList = [...ingredients.values()].map(({ isNew, ...x }) => x);
+  // Reihenfolge wie im letzten Lauf (sie folgt sonst der wechselnden Extras-Reihenfolge der API), neue hinten
+  if (prev && prev.ingredients) { const pos = new Map(prev.ingredients.map((x, i) => [x.id, i])), now = new Map(ingList.map((x, i) => [x.id, i])); const rank = x => pos.has(x.id) ? pos.get(x.id) : 1e6 + now.get(x.id); ingList.sort((a, b) => rank(a) - rank(b)); }
   const raw = {
     store: { name: "Frankfurt Nordend", address: "Glauburgstraße 5, 60318 Frankfurt am Main", uuid: STORE, menu: MENU, ordering: "Abholen & hier essen (Compleat-Onlineshop/App, keine Lieferung)", hours: "11:00–21:00 (Shop-Übersicht 01.12.2026)" },
-    dishes, extras: extrasOut, ingredients: ingList, ubereats: ue,
+    dishes, extras: extrasOut, ingredients: ingList, ubereats: ue, wolt: wo,
     _meta: {
       fetchedAt, user: "User 01.12.2026: „Baue bei compleat separat die neuen Chili sin carne und Thai lemon Curry ein (separater Tab, nicht beim normalen compleat Build your order). Schaue auf Website nach alle Daten zu denen“",
       sources: ["Compleat-Onlineshop compleat.vmos.io, Store Frankfurt Nordend, Kategorie „Cozy Winter Specials“ (vmos-API: Bundles, item-types mit Werten je 100 g, Mengen, Preisen, Vorauswahl, Allergenen, Zutaten)",
@@ -547,17 +756,19 @@ async function main() {
         "Standard-Zutaten wie geliefert; die im Shop abwählbaren (" + dishes.filter(d => d.parts.some(p => p.removable)).map(d => d.name + ": " + d.parts.filter(p => p.removable).map(p => splitPortion(p.name).base).join(", ")).join("; ") + ") darf der Optimizer weglassen (User 02.12.2026; bis dahin zählten sie immer)",
         "Extras je höchstens 1× (der Shop erlaubt bis 10×), Dips/Dressings unter den Extras höchstens einer (wie in den übrigen Compleat-Tabs)"],
       decisions: ["Plattform: Compleat-Onlineshop (Abholen & hier essen) — am 01.12.2026 bei Wolt und Uber Eats nicht gelistet; seit 02.12.2026 bei Uber Eats je 13,90 € → eigener Tab „Compleat Chili & Curry (Uber Eats)“ mit dem Menü und den Preisen von Uber Eats (User 02.12.2026); der Shop-Tab rechnet weiter mit den Shop-Preisen",
+        "Wolt (User 02.12.2026: „Die neuen zwei Gerichte sind jetzt auch bei Wolt, baue bitte ein“): eigener Tab „Compleat Chili & Curry (Wolt)“ mit Menü, Mengen und Preisen von Wolt (13,90 €, Proteine +2,50 € / +5,00 €, keine Extras); es gelten Wolts Mengen (Vegane Hackbällchen 90 / 180 g, Rinderhackbällchen 180 g, Hühnchen 160 g doppelt — User 15.09./03.11.2026), Werte je 100 g vom Shop; weglassbar, was „Dein Sonderwunsch“ anbietet (Thai: Rotkohl, Erbsen, Erdnüsse, Sesam); Wolts eigene Nährwertangaben je 100 g weichen ab (siehe anomalies) — der Tracker rechnet mit den Shop-Werten",
         "Uber Eats (User 02.12.2026, Vorschlag angenommen): was Uber Eats abwählen lässt, darf der Optimizer weglassen — beim Chili sin Carne Reis und Mais, nicht das Chili selbst (UE_KEEP); Hart gekochtes Ei mit 50 g laut kcal-Angabe (UE_AMOUNT); im Shop ausverkaufte Extras, die Uber Eats ausblendet, bleiben mit dem Shop-Preis markiert (notListed, Schalter „Exclude unavailable ingredients“)",
         "Preise: regulärer Grundpreis; die „Happy Hour“-Variante (" + (dishes[0].happyHour ? dishes[0].happyHour.hours : "—") + ") kostet " + (dishes[0].happyHour ? U.round(dishes[0].price - dishes[0].happyHour.price, 2) : "—") + " € weniger und hat dieselben Werte (nur Hinweis)",
         "User 02.12.2026 („Darf der Optimizer Rotkohl, Erbsen, Erdnüsse und Sesam weglassen?“ — „ja“): je Gericht jede Kombination der im Shop abwählbaren Zutaten als eigene Variante; „No crunch“ wählt auch Erdnüsse und Sesam des Gerichts ab",
         "Mengen laut Name, auch wo die Shop-Anzeige anders rechnet (Extras: Hart gekochtes Ei 40 statt 50 g, Granatapfelkerne 15 statt 20 g, Sojasauce 20 statt 40 ml — wie die Anzeige-Bugs in „Selbst zusammenstellen“)"],
       anomalies, notDeclared: notes, dislikes, shellfish,
-      platforms: { wolt, ubereats: ueMeta },
+      platforms: { wolt: woMeta, ubereats: ueMeta },
       shopControl: { readAt: String(shopCtl.readAt || "").slice(0, 10), readings, values, soldOutNotRead: soldOutRead },
       previousFetch: prev ? prev._meta.fetchedAt : null,
       lastChanges: changes,
       ubereatsChanges: ueChanges,
-      changes: [...((prev && prev._meta.changes) || []), ...changes.map(c => ({ date: day, change: c })), ...ueChanges.map(c => ({ date: day, change: "Uber Eats: " + c }))],
+      woltChanges: woChanges,
+      changes: [...((prev && prev._meta.changes) || []), ...changes.map(c => ({ date: day, change: c })), ...ueChanges.map(c => ({ date: day, change: "Uber Eats: " + c })), ...woChanges.map(c => ({ date: day, change: "Wolt: " + c }))],
     },
   };
   fs.writeFileSync(OUT, JSON.stringify(raw, null, 2) + "\n");
@@ -574,12 +785,17 @@ async function main() {
   console.log("Nicht angegeben: " + (notes.join(" · ") || "—"));
   console.log("Auffälligkeiten: " + (anomalies.map(a => a.name + ": " + a.issue).join(" · ") || "—"));
   console.log("Koriander/Minze in Standard-Zutaten: " + (dislikes.join(", ") || "—") + " · Schalentier: —");
-  console.log("Wolt (" + wolt.checkedAt + "): " + (wolt.error ? "Abruf fehlgeschlagen (" + wolt.error + ")" : wolt.listed.length ? "JETZT GELISTET: " + wolt.listed.join(", ") : "nicht gelistet (" + wolt.items + " Artikel)") +
+  console.log("Wolt (" + wo.fetchedAt + ", „" + wo.category + "“): " + wo.dishes.map(d => d.name + " " + d.price.toFixed(2) + " €" + (d.notListed ? " (NICHT GELISTET seit " + d.notListedSince + ")" : "")).join(", ") +
     " · Uber Eats (Erfassung " + ue.capturedAt + "): " + ue.dishes.map(d => d.name + " " + d.price.toFixed(2) + " €").join(", "));
+  for (const d of wo.dishes) console.log("  Wolt " + d.name + ": " + d.steps.map(k => d.groups[k]).join(" → ") + " · Basis „" + d.baseOption + "“ · " + d.groups.protein + ": " +
+    d.proteins.map(p => p.name + (p.price ? " +" + p.price.toFixed(2) + " €" : "") + (p.notListed ? " (nicht gelistet seit " + p.notListedSince + ")" : "")).join(" · ") +
+    " · weglassbar: " + (d.parts.filter(p => p.removable).map(p => p.removeName).join(", ") || "—") + " · " + d.unitInfo);
+  console.log("  Wolt-Mengen ≠ Shop: " + (wo.amountDiffs.map(x => x.dish + " „" + x.wolt + "“ (Shop „" + x.shop + "“)").join(" · ") || "—") + " · Aufpreise ≠ Shop: " + (wo.priceDiffs.map(x => x.wolt + " +" + x.price.toFixed(2) + " € (Shop +" + x.shopPrice.toFixed(2) + " €)").join(" · ") || "—"));
+  for (const pi of wo.productInfo) console.log("  Wolt-Produktinfo " + pi.dish + " je 100 g: " + U.KEYS.map(k => k + " " + pi.wolt[k] + (pi.diffs.includes(k) ? " (Shop " + U.round(pi.shop[k], 1) + ")" : "")).join(", ") + (pi.basmatiCarbsFit != null ? " · KH passen zu Basmati mit " + pi.basmatiCarbsFit + " g je 100 g" : ""));
   for (const d of ue.dishes) console.log("  Uber Eats " + d.name + ": " + d.steps.map(k => d.groups[k]).join(" → ") + " · abwählbar: " + (d.parts.filter(p => p.removable).map(p => p.name).join(", ") || "—") + (d.parts.some(p => p.keep) ? " (bleibt: " + d.parts.filter(p => p.keep).map(p => p.name).join(", ") + ")" : ""));
   console.log("  Uber Eats Extras: " + ue.extras.filter(x => !x.notListed).length + " gelistet, nicht gelistet: " + (ue.extras.filter(x => x.notListed).map(x => x.name + " (seit " + x.notListedSince + ")").join(", ") || "—") +
     " · Preise ≠ Shop: " + (ue.priceDiffs.map(p => p.name + " " + p.ubereats + " statt " + p.shop + " €").join(", ") || "—") + " · kcal-Angaben ≠ Rechnung: " + (ue.kcalDiffs.map(k => k.ubereats + " " + k.ubereatsKcal + " statt " + k.shopKcal).join(", ") || "—"));
 }
 
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
-module.exports = { splitPortion, shopTotal, sameShown };
+module.exports = { splitPortion, shopTotal, sameShown, parseWoltDishInfo, wPortion, readWolt };

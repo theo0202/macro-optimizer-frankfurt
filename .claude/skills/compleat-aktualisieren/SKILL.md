@@ -80,8 +80,13 @@ den gerade ausverkauften Artikeln festmachen, das wechselt täglich.
 Danach den Tab **Compleat Chili & Curry** nachziehen (User 01.12.2026; die Gerichte der „Cozy Winter Specials“ im Compleat-Shop, ihre Extras
 nehmen die Werte aus `data/compleat-raw.json`): `node compleatwinter-crawl.js` → `node compleatwinter-update.js` → `node tests.js`. Der Crawl
 druckt einen Änderungsbericht gegenüber dem letzten Lauf (Zutaten und Mengen, abwählbare Zutaten, Protein-Optionen, Preise, Happy Hour, Bundles
-und Kategorien, Extras; seit 02.12.2026 — läuft er mehrmals, vor dem letzten Lauf `git checkout HEAD -- data/compleatwinter-raw.json`), meldet, ob
-Wolt die Gerichte inzwischen führt (dann den User fragen, ob der Tab auf Wolt umziehen soll), und bricht ab, wenn der Shop die
+und Kategorien, Extras; seit 02.12.2026 — läuft er mehrmals, vor dem letzten Lauf `git checkout HEAD -- data/compleatwinter-raw.json`; die Extras
+behält er in der Reihenfolge des letzten Laufs, die API liefert sie in wechselnder Reihenfolge), liest das Wolt-Menü der beiden Gerichte (seit
+02.12.2026, eigener Tab „Compleat Chili & Curry (Wolt)“: Wolt-API und Produktinfo bei jedem Lauf; Änderungsbericht „Wolt: …“; Abbruch bei neuer Gruppe
+oder Option — dann `WOLT_GROUP_KIND`/`WOLT_PROTEIN`/`WOLT_REMOVE` ergänzen —, anderer Menge in „Deine Basis“ oder anderem Gewicht des Artikels; was Wolt
+nicht mehr führt, bleibt mit `notListed`; neue Mengen oder Aufpreise dem User nennen, ebenso, ob Wolts eigene Nährwertangaben sich geändert haben;
+bei Änderungen das Bestellfenster im Browser über die Artikel-Seite öffnen, z.B. `…/compleat-nordend/thai-lemon-curry-itemid-<id>`, ohne Adresse,
+nichts in den Warenkorb) und bricht ab, wenn der Shop die
 Gerichte, ihre Optionen oder Werte geändert hat — dann die Shop-Anzeige der
 Gerichte neu ablesen (`node compleatwinter-capture.js`: je Gericht ein beliebiges Bundle aus einer beliebigen Kategorie öffnen, `CW_DISH("chili")`,
 `CW_EXTRAS(0, 20)` …, `CW_DISH("thai")`, `CW_EXPORT()`, übernehmen mit `node compleatwinter-capture.js --save <Datei> <sha256>`). Uber Eats führt die
@@ -89,8 +94,8 @@ Gerichte seit 02.12.2026 (13,90 €; eigener Tab „Compleat Chili & Curry (Uber
 die beiden Produktseiten neu erfassen (`node compleatwinter-ubereats-capture.js`: Snippet auf jeder Produktseite, `CWU_CAPTURE("Chili sin Carne")`,
 `CWU_CAPTURE("Thai Lemon Curry")`, `CWU_EXPORT()`; übernehmen mit `node compleatwinter-ubereats-capture.js --save <Datei> <sha256>`, die Prüfsumme gilt
 für das kanonische JSON mit sortierten Schlüsseln). Der Crawl bricht ab, wenn Gruppen, Protein-Optionen, Standard-Zutaten oder Extras nicht zum Shop
-passen; im Shop Ausverkauftes, das Uber Eats ausblendet, bleibt markiert (`notListed`). Verschwinden die Gerichte aus dem Shop oder von Uber Eats,
-den User fragen, ob der Tab weg soll.
+passen; im Shop Ausverkauftes, das Uber Eats ausblendet, bleibt markiert (`notListed`). Verschwinden die Gerichte aus dem Shop, von Uber Eats oder
+dauerhaft von Wolt, den User fragen, ob der Tab weg soll.
 
 Dabei melden und in `_meta` belassen:
 - Schalentier (Allergene „Krebstiere“/„Weichtiere“) → raus.

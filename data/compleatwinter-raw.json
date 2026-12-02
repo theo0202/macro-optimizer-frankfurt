@@ -160,7 +160,7 @@
         "bundle": "4f56b0d9-bd33-4fc4-9f04-aca51b42fda8"
       },
       "category": "Cozy Winter Specials",
-      "description": "Chili sin Carne: Unser Chili sin Carne vereint ein herzhaft-würziges, veganes Chili mit lockerem Basmati-Reis und knackigem Mais zu einer ausgewogenen, sättigenden Mahlzeit. Die aromatische Würzung sorgt für einen angenehm pikanten Geschmack und macht das Gericht zu einer pflanzlichen Alternative zum klassischen Chili con Carne - nach Belieben kann es mit Rinderhackbällchen für extra Proteine ergänzt werden. Wärmend, vielseitig und voller Geschmack – ideal als Ballaststoffquelle und für alle, die diesen Winter bewusst genießen möchten. Zutaten: Base: 🍚 Basmati-Reis – 250g Proteine: Rinderhackbällchen - 90g oder vegane Hackbällchen - 80g Vitamine & Greens: Chili sin Carne - 200g 🌽 Mais - 25g",
+      "description": "Chili sin Carne: Unser Chili sin Carne vereint ein herzhaft-würziges, veganes Chili mit lockerem Basmati-Reis und knackigem Mais zu einer ausgewogenen, sättigenden Mahlzeit. Die aromatische Würzung sorgt für einen angenehm pikanten Geschmack und macht das Gericht zu einer pflanzlichen Alternative zum klassischen Chili con Carne - nach Belieben kann es mit Rinderhackbällchen für extra Proteine ergänzt werden. Wärmend, vielseitig und voller Geschmack – ideal als Ballaststoffquelle und für alle, die diesen Winter bewusst genießen möchten. Zutaten: Base: 🍚 Basmati-Reis – 250g Proteine (extra): Rinderhackbällchen - 90g oder vegane Hackbällchen - 80g Vitamine & Greens: Chili sin Carne - 200g 🌽 Mais - 25g",
       "parts": [
         {
           "ing": "basmati_reis",
@@ -425,7 +425,7 @@
         "bundle": "cda5621d-1d0b-4c84-90cf-7e4ea071db8a"
       },
       "category": "Cozy Winter Specials",
-      "description": "Thai Lemon Curry: Unser winterliches Thai-Curry vereint aromatische Kokosnoten mit lockerem Basmati-Reis, knackigen Erbsen und frischem Rotkraut. Geröstete Erdnüsse und Sesam sorgen für einen angenehmen Crunch und runden das asiatisch inspirierte Gericht geschmacklich ab. Die mild-würzige Kombination aus verschiedenen Gemüse- und Pflanzenzutaten bietet eine vegane Basis, die nach Belieben mit extra Protein ergänzt werden kann. Erbsen, Erdnüsse und Sesam liefern pflanzliches Protein, Ballaststoffe sowie überwiegend ungesättigte Fettsäuren. Cremiges Comfort Food, das perfekt zu der kalten Jahreszeit passt. Zutaten: Base: 🍚 Basmati-Reis 200 g ; Kokos Curry 250g Proteine: 🍗 Hühnchen - 80g oder planted - 80g Vitamine & Greens: 🟣 Rotkraut - 25g 🫛 Erbsen - 25g Toppings: 🥜 Erdnüsse - 20g ⚫️ Sesam - 3g",
+      "description": "Thai Lemon Curry: Unser winterliches Thai-Curry vereint aromatische Kokosnoten mit lockerem Basmati-Reis, knackigen Erbsen und frischem Rotkraut. Geröstete Erdnüsse und Sesam sorgen für einen angenehmen Crunch und runden das asiatisch inspirierte Gericht geschmacklich ab. Die mild-würzige Kombination aus verschiedenen Gemüse- und Pflanzenzutaten bietet eine vegane Basis, die nach Belieben mit extra Protein ergänzt werden kann. Erbsen, Erdnüsse und Sesam liefern pflanzliches Protein, Ballaststoffe sowie überwiegend ungesättigte Fettsäuren. Cremiges Comfort Food, das perfekt zu der kalten Jahreszeit passt. Zutaten: Base: 🍚 Basmati-Reis 200 g ; Kokos Curry 250g Proteine (extra) : 🍗 Hühnchen - 80g oder planted - 80g Vitamine & Greens: 🟣 Rotkraut - 25g 🫛 Erbsen - 25g Toppings: 🥜 Erdnüsse - 20g ⚫️ Sesam - 3g",
       "parts": [
         {
           "ing": "basmati_reis",
@@ -3235,8 +3235,445 @@
       "max": 99
     }
   },
+  "wolt": {
+    "fetchedAt": "2026-12-02",
+    "page": "https://wolt.com/de/deu/frankfurt/restaurant/compleat-nordend",
+    "venueId": "6537b03e8fb9ce1db9714e2d",
+    "items": 84,
+    "category": "WINTER-MENÜ ❄✨",
+    "dishes": [
+      {
+        "id": "gericht_chili_sin_carne",
+        "name": "Chili Sin Carne",
+        "shopName": "Chili sin Carne",
+        "itemId": "5f7f66423056bd8664280a14",
+        "page": "https://wolt.com/de/deu/frankfurt/restaurant/compleat-nordend/chili-sin-carne-itemid-5f7f66423056bd8664280a14",
+        "category": "WINTER-MENÜ ❄✨",
+        "alsoIn": [
+          {
+            "category": "VEGAN 🌿",
+            "itemId": "ef4241661bbf63364cc37518"
+          }
+        ],
+        "price": 13.9,
+        "description": "Herzhaftes Chili mit Kidneybohnen, Sojagranulat und buntem Gemüse auf Basmati-Reis, ergänzt mit Mais.Würzig, wärmend und in der Grundvariante vegan. Optional mit Rinderhackbällchen oder veganen Hackbällchen - einfach oder doppelt",
+        "unitInfo": "475 g",
+        "groups": {
+          "base": "Deine Basis",
+          "protein": "Deine Proteine"
+        },
+        "groupRange": {
+          "base": [
+            1,
+            1
+          ],
+          "protein": [
+            1,
+            1
+          ]
+        },
+        "steps": [
+          "base",
+          "protein"
+        ],
+        "baseOption": "Basmati Reis (250 g) und Chili sin Carne (200 g)",
+        "parts": [
+          {
+            "ing": "basmati_reis",
+            "name": "Basmati Reis (250g)",
+            "amount": 250,
+            "unit": "g",
+            "group": "base"
+          },
+          {
+            "ing": "chili_sin_carne",
+            "name": "Chili sin Carne (200g)",
+            "amount": 200,
+            "unit": "g",
+            "group": "base"
+          },
+          {
+            "ing": "mais",
+            "name": "Mais (25g)",
+            "amount": 25,
+            "unit": "g",
+            "group": "base",
+            "unnamed": true
+          }
+        ],
+        "proteins": [
+          {
+            "name": "Ohne Proteinbeilage",
+            "ing": null,
+            "amount": 0,
+            "price": 0,
+            "preselected": true
+          },
+          {
+            "name": "Rinderhackbällchen, 90 g",
+            "short": "Rinderhackbällchen",
+            "ing": "rinderhackbaellchen",
+            "amount": 90,
+            "unit": "g",
+            "price": 2.5
+          },
+          {
+            "name": "Rinderhackbällchen, 180 g",
+            "short": "Rinderhackbällchen",
+            "ing": "rinderhackbaellchen",
+            "amount": 180,
+            "unit": "g",
+            "price": 5
+          },
+          {
+            "name": "Vegane Hackbällchen, 90 g",
+            "short": "Vegane Hackbällchen",
+            "ing": "vegane_hackbaellchen",
+            "amount": 90,
+            "unit": "g",
+            "price": 2.5
+          },
+          {
+            "name": "Vegane Hackbällchen, 180 g",
+            "short": "Vegane Hackbällchen",
+            "ing": "vegane_hackbaellchen",
+            "amount": 180,
+            "unit": "g",
+            "price": 5
+          }
+        ],
+        "unitG": 475,
+        "woltAllergens": [
+          "Soja",
+          "Sellerie"
+        ],
+        "woltAdditives": [
+          "Keine Zusatzstoffe"
+        ]
+      },
+      {
+        "id": "gericht_thai_lemon_curry",
+        "name": "Thai Lemon Curry",
+        "shopName": "Thai Lemon Curry",
+        "itemId": "8b9047455c83a3a80ef45542",
+        "page": "https://wolt.com/de/deu/frankfurt/restaurant/compleat-nordend/thai-lemon-curry-itemid-8b9047455c83a3a80ef45542",
+        "category": "WINTER-MENÜ ❄✨",
+        "alsoIn": [
+          {
+            "category": "VEGAN 🌿",
+            "itemId": "5f01725018191d9c05e9fa1b"
+          }
+        ],
+        "price": 13.9,
+        "description": "Warmes, cremiges Kokos-Curry mit Zitronengras, Kichererbsen und roten Linsen auf Basmati-Reis. Dazu Erbsen, Rotkohl, geröstete Erdnüsse und Sesam. Asiatisch inspiriert, mild-würzig und in der Grundvariante vegan. Optional mit Hühnchen oder Planted Chicken - einfach oder doppelt",
+        "unitInfo": "523 g",
+        "groups": {
+          "base": "Deine Basis",
+          "protein": "Deine Proteine",
+          "remove": "Dein Sonderwunsch"
+        },
+        "groupRange": {
+          "base": [
+            1,
+            1
+          ],
+          "protein": [
+            1,
+            1
+          ],
+          "remove": [
+            0,
+            4
+          ]
+        },
+        "steps": [
+          "base",
+          "protein",
+          "remove"
+        ],
+        "baseOption": "Basmati Reis (200 g) und Kokos-Curry (250 g)",
+        "parts": [
+          {
+            "ing": "basmati_reis",
+            "name": "Basmati Reis (200g)",
+            "amount": 200,
+            "unit": "g",
+            "group": "base"
+          },
+          {
+            "ing": "kokos_curry",
+            "name": "Kokos Curry (250g)",
+            "amount": 250,
+            "unit": "g",
+            "group": "base"
+          },
+          {
+            "ing": "rotkohl_geraspelt",
+            "name": "Rotkohl geraspelt (25g)",
+            "amount": 25,
+            "unit": "g",
+            "group": "remove",
+            "removable": true,
+            "removeName": "ohne Rotkohl"
+          },
+          {
+            "ing": "erbsen",
+            "name": "Erbsen (25g)",
+            "amount": 25,
+            "unit": "g",
+            "group": "remove",
+            "removable": true,
+            "removeName": "ohne Erbsen"
+          },
+          {
+            "ing": "erdnuesse",
+            "name": "Erdnüsse (20g)",
+            "amount": 20,
+            "unit": "g",
+            "group": "remove",
+            "removable": true,
+            "removeName": "ohne geröstete Erdnüsse"
+          },
+          {
+            "ing": "schwarzer_sesam",
+            "name": "Schwarzer Sesam (3g)",
+            "amount": 3,
+            "unit": "g",
+            "group": "remove",
+            "removable": true,
+            "removeName": "ohne Sesam"
+          }
+        ],
+        "proteins": [
+          {
+            "name": "Ohne Proteinbeilage",
+            "ing": null,
+            "amount": 0,
+            "price": 0,
+            "preselected": true
+          },
+          {
+            "name": "Hühnchen. 80 g",
+            "short": "Hühnchen",
+            "ing": "huehnchen",
+            "amount": 80,
+            "unit": "g",
+            "price": 2.5
+          },
+          {
+            "name": "Hühnchen, 160 g",
+            "short": "Hühnchen",
+            "ing": "huehnchen",
+            "amount": 160,
+            "unit": "g",
+            "price": 5
+          },
+          {
+            "name": "Planted Chicken, 80 g",
+            "short": "Planted Chicken",
+            "ing": "veganes_huehnchen_planted_chicken",
+            "amount": 80,
+            "unit": "g",
+            "price": 2.5
+          },
+          {
+            "name": "Planted Chicken 160 g",
+            "short": "Planted Chicken",
+            "ing": "veganes_huehnchen_planted_chicken",
+            "amount": 160,
+            "unit": "g",
+            "price": 5
+          }
+        ],
+        "unitG": 523,
+        "woltAllergens": [
+          "Weizen",
+          "Soja",
+          "Erdnüsse",
+          "Sesamsamen"
+        ],
+        "woltAdditives": [
+          "Mit Konservierungsstoff(en)/konserviert"
+        ]
+      }
+    ],
+    "amountDiffs": [
+      {
+        "dish": "Chili Sin Carne",
+        "wolt": "Rinderhackbällchen, 180 g",
+        "amount": 180,
+        "shop": "Doppelt Rinderhackbällchen (200g)",
+        "shopAmount": 200,
+        "unit": "g"
+      },
+      {
+        "dish": "Chili Sin Carne",
+        "wolt": "Vegane Hackbällchen, 90 g",
+        "amount": 90,
+        "shop": "Vegane Hackbällchen (80g)",
+        "shopAmount": 80,
+        "unit": "g"
+      },
+      {
+        "dish": "Chili Sin Carne",
+        "wolt": "Vegane Hackbällchen, 180 g",
+        "amount": 180,
+        "shop": "Doppelt Vegane Hackbällchen (200g)",
+        "shopAmount": 200,
+        "unit": "g"
+      },
+      {
+        "dish": "Thai Lemon Curry",
+        "wolt": "Hühnchen, 160 g",
+        "amount": 160,
+        "shop": "Doppelt Hühnchen (200g)",
+        "shopAmount": 200,
+        "unit": "g"
+      }
+    ],
+    "priceDiffs": [
+      {
+        "dish": "Chili Sin Carne",
+        "wolt": "Rinderhackbällchen, 90 g",
+        "price": 2.5,
+        "shop": "Rinderhackbällchen (90g)",
+        "shopPrice": 2
+      },
+      {
+        "dish": "Chili Sin Carne",
+        "wolt": "Vegane Hackbällchen, 90 g",
+        "price": 2.5,
+        "shop": "Vegane Hackbällchen (80g)",
+        "shopPrice": 2
+      },
+      {
+        "dish": "Thai Lemon Curry",
+        "wolt": "Hühnchen. 80 g",
+        "price": 2.5,
+        "shop": "Hühnchen (80g)",
+        "shopPrice": 2
+      },
+      {
+        "dish": "Thai Lemon Curry",
+        "wolt": "Planted Chicken, 80 g",
+        "price": 2.5,
+        "shop": "Veganes Hühnchen planted.chicken (80g)",
+        "shopPrice": 2
+      }
+    ],
+    "notListed": [],
+    "productInfo": [
+      {
+        "dish": "Chili Sin Carne",
+        "url": "https://prodinfo.wolt.com/de/6537b03e8fb9ce1db9714e2d/5f7f66423056bd8664280a14?lang=de",
+        "unitG": 475,
+        "wolt": {
+          "kj": 467.8,
+          "kcal": 110.7,
+          "fat": 1.4,
+          "sat": 0.2,
+          "carbs": 22.1,
+          "sugars": 1.5,
+          "fibre": 1.5,
+          "protein": 2.5,
+          "salt": 0.8
+        },
+        "shop": {
+          "kcal": 95.84,
+          "fat": 1.36,
+          "sat": 0.14,
+          "carbs": 17.88,
+          "sugars": 1.6,
+          "fibre": 0.48,
+          "protein": 2.55,
+          "salt": 0.82
+        },
+        "diffs": [
+          "kcal",
+          "carbs",
+          "fibre"
+        ],
+        "woltTotal": {
+          "kcal": 525.8,
+          "fat": 6.7,
+          "sat": 1,
+          "carbs": 105,
+          "sugars": 7.1,
+          "fibre": 7.1,
+          "protein": 11.9,
+          "salt": 3.8
+        },
+        "shopTotal": {
+          "kcal": 455.3,
+          "fat": 6.5,
+          "sat": 0.7,
+          "carbs": 85,
+          "sugars": 7.6,
+          "fibre": 2.3,
+          "protein": 12.1,
+          "salt": 3.9
+        },
+        "basmatiCarbsFit": 36
+      },
+      {
+        "dish": "Thai Lemon Curry",
+        "url": "https://prodinfo.wolt.com/de/6537b03e8fb9ce1db9714e2d/8b9047455c83a3a80ef45542?lang=de",
+        "unitG": 523,
+        "wolt": {
+          "kj": 564,
+          "kcal": 134.1,
+          "fat": 3.9,
+          "sat": 0.9,
+          "carbs": 20.5,
+          "sugars": 1.8,
+          "fibre": 2.3,
+          "protein": 4.4,
+          "salt": 1.8
+        },
+        "shop": {
+          "kcal": 124.03,
+          "fat": 3.98,
+          "sat": 0.77,
+          "carbs": 17.35,
+          "sugars": 1.73,
+          "fibre": 1.07,
+          "protein": 4.45,
+          "salt": 1.81
+        },
+        "diffs": [
+          "kcal",
+          "carbs",
+          "fibre"
+        ],
+        "woltTotal": {
+          "kcal": 701.3,
+          "fat": 20.4,
+          "sat": 4.7,
+          "carbs": 107.2,
+          "sugars": 9.4,
+          "fibre": 12,
+          "protein": 23,
+          "salt": 9.4
+        },
+        "shopTotal": {
+          "kcal": 648.7,
+          "fat": 20.8,
+          "sat": 4,
+          "carbs": 90.7,
+          "sugars": 9.1,
+          "fibre": 5.6,
+          "protein": 23.3,
+          "salt": 9.4
+        },
+        "basmatiCarbsFit": 36.2
+      }
+    ],
+    "defaultsIgnored": [
+      "Thai Lemon Curry: Dein Sonderwunsch → „ohne Rotkohl“ (optional, im Fenster nicht vorausgewählt)"
+    ]
+  },
   "_meta": {
-    "fetchedAt": "2026-12-02T10:22:38.468Z",
+    "fetchedAt": "2026-12-02T16:59:13.840Z",
     "user": "User 01.12.2026: „Baue bei compleat separat die neuen Chili sin carne und Thai lemon Curry ein (separater Tab, nicht beim normalen compleat Build your order). Schaue auf Website nach alle Daten zu denen“",
     "sources": [
       "Compleat-Onlineshop compleat.vmos.io, Store Frankfurt Nordend, Kategorie „Cozy Winter Specials“ (vmos-API: Bundles, item-types mit Werten je 100 g, Mengen, Preisen, Vorauswahl, Allergenen, Zutaten)",
@@ -3251,6 +3688,7 @@
     ],
     "decisions": [
       "Plattform: Compleat-Onlineshop (Abholen & hier essen) — am 01.12.2026 bei Wolt und Uber Eats nicht gelistet; seit 02.12.2026 bei Uber Eats je 13,90 € → eigener Tab „Compleat Chili & Curry (Uber Eats)“ mit dem Menü und den Preisen von Uber Eats (User 02.12.2026); der Shop-Tab rechnet weiter mit den Shop-Preisen",
+      "Wolt (User 02.12.2026: „Die neuen zwei Gerichte sind jetzt auch bei Wolt, baue bitte ein“): eigener Tab „Compleat Chili & Curry (Wolt)“ mit Menü, Mengen und Preisen von Wolt (13,90 €, Proteine +2,50 € / +5,00 €, keine Extras); es gelten Wolts Mengen (Vegane Hackbällchen 90 / 180 g, Rinderhackbällchen 180 g, Hühnchen 160 g doppelt — User 15.09./03.11.2026), Werte je 100 g vom Shop; weglassbar, was „Dein Sonderwunsch“ anbietet (Thai: Rotkohl, Erbsen, Erdnüsse, Sesam); Wolts eigene Nährwertangaben je 100 g weichen ab (siehe anomalies) — der Tracker rechnet mit den Shop-Werten",
       "Uber Eats (User 02.12.2026, Vorschlag angenommen): was Uber Eats abwählen lässt, darf der Optimizer weglassen — beim Chili sin Carne Reis und Mais, nicht das Chili selbst (UE_KEEP); Hart gekochtes Ei mit 50 g laut kcal-Angabe (UE_AMOUNT); im Shop ausverkaufte Extras, die Uber Eats ausblendet, bleiben mit dem Shop-Preis markiert (notListed, Schalter „Exclude unavailable ingredients“)",
       "Preise: regulärer Grundpreis; die „Happy Hour“-Variante (08:00–14:00 täglich) kostet 1 € weniger und hat dieselben Werte (nur Hinweis)",
       "User 02.12.2026 („Darf der Optimizer Rotkohl, Erbsen, Erdnüsse und Sesam weglassen?“ — „ja“): je Gericht jede Kombination der im Shop abwählbaren Zutaten als eigene Variante; „No crunch“ wählt auch Erdnüsse und Sesam des Gerichts ab",
@@ -3260,6 +3698,14 @@
       {
         "name": "Thai Lemon Curry (Standard)",
         "issue": "Salz 9.44 g je Portion ohne Protein — Basmati Reis (200g) 2 g, Kokos Curry (250g) 7 g"
+      },
+      {
+        "name": "Chili Sin Carne (Wolt-Produktinfo)",
+        "issue": "Wolt nennt je 100 g kcal 110.7, carbs 22.1, fibre 1.5, die Shop-Werte ergeben kcal 95.8, carbs 17.9, fibre 0.5 (ganze Portion 475 g: kcal 525.8 statt 455.3, carbs 105 statt 85, fibre 7.1 statt 2.3); die Kohlenhydrate gingen mit Basmati Reis zu 36 statt 28 g je 100 g auf → der Tracker rechnet wie in allen Compleat-Tabs mit den Shop-Werten (je 100 g × Menge; im Shop Karte für Karte geprüft)"
+      },
+      {
+        "name": "Thai Lemon Curry (Wolt-Produktinfo)",
+        "issue": "Wolt nennt je 100 g kcal 134.1, carbs 20.5, fibre 2.3, die Shop-Werte ergeben kcal 124, carbs 17.4, fibre 1.1 (ganze Portion 523 g: kcal 701.3 statt 648.7, carbs 107.2 statt 90.7, fibre 12 statt 5.6); die Kohlenhydrate gingen mit Basmati Reis zu 36.2 statt 28 g je 100 g auf → der Tracker rechnet wie in allen Compleat-Tabs mit den Shop-Werten (je 100 g × Menge; im Shop Karte für Karte geprüft)"
       }
     ],
     "notDeclared": [
@@ -3271,8 +3717,31 @@
     "platforms": {
       "wolt": {
         "checkedAt": "2026-12-02",
-        "listed": [],
-        "items": 70
+        "listed": true,
+        "since": "2026-12-02",
+        "how": "Wolt-API Compleat Nordend (84 Artikel), Kategorie „WINTER-MENÜ ❄✨“; Bestellfenster am 02.12.2026 im Browser geöffnet (Gruppen, Optionen, Aufpreise, Vorauswahl = API)",
+        "items": [
+          {
+            "name": "Chili Sin Carne",
+            "price": 13.9
+          },
+          {
+            "name": "Thai Lemon Curry",
+            "price": 13.9
+          }
+        ],
+        "history": [
+          {
+            "checkedAt": "2026-12-01",
+            "listed": false,
+            "how": "Wolt-API Compleat Nordend (70 Artikel): weder Chili sin Carne noch Thai Lemon Curry"
+          },
+          {
+            "checkedAt": "2026-12-02",
+            "listed": false,
+            "how": "Wolt-API vormittags (Abruf 10:22 UTC, 70 Artikel); später am Tag 84 Artikel mit beiden Gerichten (Kategorie „WINTER-MENÜ ❄✨“)"
+          }
+        ]
       },
       "ubereats": {
         "checkedAt": "2026-12-02",
@@ -3307,9 +3776,13 @@
         "Trüffel Light (Inlead) (80g)"
       ]
     },
-    "previousFetch": "2026-12-02T08:23:38.909Z",
+    "previousFetch": "2026-12-02T10:22:38.468Z",
     "lastChanges": [],
     "ubereatsChanges": [],
+    "woltChanges": [
+      "Chili Sin Carne: neu bei Wolt (13,90 €)",
+      "Thai Lemon Curry: neu bei Wolt (13,90 €)"
+    ],
     "changes": [
       {
         "date": "2026-12-02",
@@ -3330,6 +3803,14 @@
       {
         "date": "2026-12-02",
         "change": "Thai Lemon Curry: Bundles Thai Lemon Curry \"Happy Hour\" cda5621d [Ausgewogen/Balanced, Cozy Winter Specials] 12:00–14:00 täglich · Thai Lemon Curry 77f00a3e [Ausgewogen/Balanced, Cozy Winter Specials] 14:01–23:59 täglich · Thai Lemon Curry 86577303 [Ausgewogen/Balanced, Cozy Winter Specials] 00:00–11:59 täglich → Thai Lemon Curry \"Happy Hour\" cda5621d [Ausgewogen/Balanced, Happy Hour Deals, Cozy Winter Specials] 08:00–14:00 täglich · Thai Lemon Curry 77f00a3e [Ausgewogen/Balanced, Cozy Winter Specials] 14:01–23:59 täglich · Thai Lemon Curry 86577303 [Ausgewogen/Balanced] 00:00–11:59 täglich"
+      },
+      {
+        "date": "2026-12-02",
+        "change": "Wolt: Chili Sin Carne: neu bei Wolt (13,90 €)"
+      },
+      {
+        "date": "2026-12-02",
+        "change": "Wolt: Thai Lemon Curry: neu bei Wolt (13,90 €)"
       }
     ]
   }

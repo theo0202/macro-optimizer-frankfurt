@@ -14,7 +14,7 @@ global.document = { getElementById: () => null };
 const lsStore = new Map();
 global.localStorage = { getItem: k => (lsStore.has(k) ? lsStore.get(k) : null), setItem: (k, v) => lsStore.set(k, String(v)), removeItem: k => lsStore.delete(k) };
 
-(0, eval)(SCRIPT + "\n;globalThis.__t = { LS_PREFIX, LS, lsGet, lsSet, COMPLEAT, DEANDAVID, KEYS, sumN, score, scoreVec, sortResults, parseMacroScreenshot, SHELLFISH_RE, SHELLFISH_NAMES, SHELLFISH_SAFE, isShellfish, comboLabel, acOrderSteps, resultKey, alaCarteCombos, bowlCombos, bowlShareL, bowlShareLB, bowlKcalShareMin, BOWL_MAX_WORK, BOWL_MAX_MS, bowlOverLB, bowlRole, bowlEuro, bowlPreselectNote, bowlSubtitle, compleatEntry, bowlSummary, bowlOrderSteps, bowlSearchEntries, bowlExcludables, bowlIncludables, addInclude, includablesFor, bowlOptimize, bowlEntry, BOWL_LABELS, bowlValidate, switchPass, COMPLEAT_BLOCKED, compleatOptimize, RESERVED_TABS, defaultRestoState, initRestoStates, allState, toggleSwitch, optimizeAC, runOptimize, orderStepsFor, searchEntriesFor, summarizeResult, RESTAURANTS, RESTO_BY_KEY, validateRegistry, optimizeAll, buildSearchIndex, SEARCH_INDEX, foldVariants, searchItems, orderTotal, matchesQuery, excludablesFor, SPECIAL_TABS, DEFAULT_TAB, bowlIndex, BOWL_INDEX_CACHE, BOWL_INDEX_MAX_POINTS, bowlScoreKeys, switchForce, switchForcePass, switchLimit, bowlExtrasChip, COMPLEAT_QUINOA, COMPLEAT_EXTRAS, SUBWAY, SUBWAY_BLOCKED, SUBWAY_SWITCHES, SUBWAY_NOTE, subwayCombos, subwayOptimize, subwaySummary, subwayOrderSteps, subwaySearchEntries, subwayMenu, subwayMenuOf, subwayValidate, bowlSameKey, bowlDedupe, MCDONALDS, CHIDOBA, CHIDOBA_SWITCHES, CHIDOBA_TYPES, CHIDOBA_NOTE, chidobaMenu, chidobaCombos, chidobaOptimize, chidobaSummary, chidobaOrderSteps, chidobaRemovals, chidobaSearchEntries, chidobaListEntries, chidobaValidate, chidobaSnackMenu, chidobaSnackGroup, chidobaItemsMax, CHIDOBA_ITEMS_CAP, chidobaCard, chidobaConfigCard, chidobaStepEntries, chidobaCatOn, subwaySetVeggies, subwayVeggieIngs, LORYS, KAFFEEBOHNE, acVariantKey, acExcluded, STADTSALAT, STADTSALAT_SWITCHES, STADTSALAT_KIND, STADTSALAT_NOTE, stadtsalatMenus, stadtsalatCombos, stadtsalatSameKey, stadtsalatSummary, stadtsalatOrderSteps, stadtsalatSearchEntries, stadtsalatListEntries, stadtsalatValidate, BEETSROOTS, FITKITCHEN, BURGERMEISTER, acAddonPlan, EDEKA, PREPMYMEAL, edekaCats, edekaCatalog, edekaScale, edekaSearch, edekaFixes, edekaSaveFix, edekaClearFix, edekaApplyFix, edekaById, edekaTotal, edekaItemsOf, edekaLoad, edekaSave, edekaMode, edekaOptimize, edekaValidate, edekaListEntries, edekaSearchEntries, edekaExtra, edekaStatus, MEALS, mealProductList, MEALS_ASOF, MEALS_BOXES, mealsConfigCard, mealSearchText, mealsOptimize, mealsValidate, mealItems, mealsOrderSteps, nutritionCopyText, CopyNutrition, SHARE_VIEWS, SHARE_VIEW, shareViewFrom, visibleTabs, VISIBLE_TABS, viewSearchIndex, VIEW_SEARCH_INDEX, viewShows, SHOW_SCREENSHOT_IMPORT, showTabRow, SHOW_TAB_ROW, APP_CODE, appNeedsCode, appUnlock, AppGate, compleatBuilderAvailable, compleatBuildMode, compleatCleanPicks, compleatStaleNote, compleatAmountNote, compleatFixNote, compleatFixFooter, compleatUnavailable, compleatUnavailableNote, compleatSoldOutNote, compleatPickList, compleatCanAdd, compleatPickStep, bowlAssemble, bowlRequireHint, compleatManualResult, compleatCompletionMenu, compleatComplete, compleatBuildLoad, compleatBuildSave, compleatConfigCard, compleatBuilder, OrderGuide, MacroBars, bowlPanel, bowlCard, bowlConfigParts, EDEKA_FIX_CODE, edekaFixToggle, edekaFixUnlock, edekaConfigCard, EDEKA_ALL, edekaCard, edekaPanel, edekaSetMode, EDEKA_AI_MODEL, EDEKA_AI_EFFORT, EDEKA_AI_SDK_URL, EDEKA_AI_KEYS, EDEKA_AI_TOP, edekaAiAvailable, edekaAiKey, edekaAiSetKey, edekaAiMaskKey, edekaAiClean, edekaAiLoad, edekaAiCatalog, edekaAiSystem, edekaAiSchema, edekaAiInfo, edekaAiUserText, edekaAiParams, edekaAiErrorText, edekaAiParse, edekaAiSanitize, edekaAiAsk, edekaAiRanges, edekaAiScore, edekaAiScoreV, edekaAiChecks, edekaAiSlotItems, edekaAiPool, edekaAiCombos, edekaAiSubmit, edekaAiCard, edekaSlotCombos, edekaSlotOptimize, EDEKA_SLOTS, TAB_TARGET_FIELDS, initTabTargets, tabTargetValue, buildTargets, advSummary, tabTargetsHint, BLOCKHOUSE, BLOCKHOUSE_SWITCHES, BLOCKHOUSE_EXTRAS, BLOCKHOUSE_KIND, BLOCKHOUSE_MENUS, BLOCKHOUSE_NOTE, blockhouseMenus, blockhouseCombos, blockhouseOptimize, blockhouseSummary, blockhouseCard, blockhouseNotes, blockhousePanel, blockhouseOrderSteps, blockhouseSearchEntries, blockhouseListEntries, blockhouseConfigCard, blockhouseValidate, blockhouseSub, BLOCKHOUSE_BUILD, BLOCKHOUSE_BUILD_QTY, BLOCKHOUSE_BUILD_MAINS, BLOCKHOUSE_BUILD_NOTE, BLOCKHOUSE_STEAK_SET, blockhouseBuildMode, blockhouseBuildMenu, blockhouseBuildMain, blockhouseBuildPick, blockhouseBuildLoad, blockhouseBuildSave, blockhouseBuildSet, blockhouseBuildResult, blockhouseBuilder, blockhouseMain, blockhouseBuildStep, blockhouseBuildFix, blockhouseBuildLocked, bowlRequireHint, COMPLEATWINTER, CW_NOTE, CW_SWITCHES, CW_EXTRAS, compleatWinterMenus, compleatWinterOptimize, compleatWinterSameKey, compleatWinterListEntries, compleatWinterValidate, compleatWinterKeep, CW_VARIANTS, variantMenuCombos, CW_UE, CWU_NOTE, CWU_SWITCHES };");
+(0, eval)(SCRIPT + "\n;globalThis.__t = { LS_PREFIX, LS, lsGet, lsSet, COMPLEAT, DEANDAVID, KEYS, sumN, score, scoreVec, sortResults, parseMacroScreenshot, SHELLFISH_RE, SHELLFISH_NAMES, SHELLFISH_SAFE, isShellfish, comboLabel, acOrderSteps, resultKey, alaCarteCombos, bowlCombos, bowlShareL, bowlShareLB, bowlKcalShareMin, BOWL_MAX_WORK, BOWL_MAX_MS, bowlOverLB, bowlRole, bowlEuro, bowlPreselectNote, bowlSubtitle, compleatEntry, bowlSummary, bowlOrderSteps, bowlSearchEntries, bowlExcludables, bowlIncludables, addInclude, includablesFor, bowlOptimize, bowlEntry, BOWL_LABELS, bowlValidate, switchPass, COMPLEAT_BLOCKED, compleatOptimize, RESERVED_TABS, defaultRestoState, initRestoStates, allState, toggleSwitch, optimizeAC, runOptimize, orderStepsFor, searchEntriesFor, summarizeResult, RESTAURANTS, RESTO_BY_KEY, validateRegistry, optimizeAll, buildSearchIndex, SEARCH_INDEX, foldVariants, searchItems, orderTotal, matchesQuery, excludablesFor, SPECIAL_TABS, DEFAULT_TAB, bowlIndex, BOWL_INDEX_CACHE, BOWL_INDEX_MAX_POINTS, bowlScoreKeys, switchForce, switchForcePass, switchLimit, bowlExtrasChip, COMPLEAT_QUINOA, COMPLEAT_EXTRAS, SUBWAY, SUBWAY_BLOCKED, SUBWAY_SWITCHES, SUBWAY_NOTE, subwayCombos, subwayOptimize, subwaySummary, subwayOrderSteps, subwaySearchEntries, subwayMenu, subwayMenuOf, subwayValidate, bowlSameKey, bowlDedupe, MCDONALDS, CHIDOBA, CHIDOBA_SWITCHES, CHIDOBA_TYPES, CHIDOBA_NOTE, chidobaMenu, chidobaCombos, chidobaOptimize, chidobaSummary, chidobaOrderSteps, chidobaRemovals, chidobaSearchEntries, chidobaListEntries, chidobaValidate, chidobaSnackMenu, chidobaSnackGroup, chidobaItemsMax, CHIDOBA_ITEMS_CAP, chidobaCard, chidobaConfigCard, chidobaStepEntries, chidobaCatOn, subwaySetVeggies, subwayVeggieIngs, LORYS, KAFFEEBOHNE, acVariantKey, acExcluded, STADTSALAT, STADTSALAT_SWITCHES, STADTSALAT_KIND, STADTSALAT_NOTE, stadtsalatMenus, stadtsalatCombos, stadtsalatSameKey, stadtsalatSummary, stadtsalatOrderSteps, stadtsalatSearchEntries, stadtsalatListEntries, stadtsalatValidate, BEETSROOTS, FITKITCHEN, BURGERMEISTER, acAddonPlan, EDEKA, PREPMYMEAL, edekaCats, edekaCatalog, edekaScale, edekaSearch, edekaFixes, edekaSaveFix, edekaClearFix, edekaApplyFix, edekaById, edekaTotal, edekaItemsOf, edekaLoad, edekaSave, edekaMode, edekaOptimize, edekaValidate, edekaListEntries, edekaSearchEntries, edekaExtra, edekaStatus, MEALS, mealProductList, MEALS_ASOF, MEALS_BOXES, mealsConfigCard, mealSearchText, mealsOptimize, mealsValidate, mealItems, mealsOrderSteps, nutritionCopyText, CopyNutrition, SHARE_VIEWS, SHARE_VIEW, shareViewFrom, visibleTabs, VISIBLE_TABS, viewSearchIndex, VIEW_SEARCH_INDEX, viewShows, SHOW_SCREENSHOT_IMPORT, showTabRow, SHOW_TAB_ROW, APP_CODE, appNeedsCode, appUnlock, AppGate, compleatBuilderAvailable, compleatBuildMode, compleatCleanPicks, compleatStaleNote, compleatAmountNote, compleatFixNote, compleatFixFooter, compleatUnavailable, compleatUnavailableNote, compleatSoldOutNote, compleatPickList, compleatCanAdd, compleatPickStep, bowlAssemble, bowlRequireHint, compleatManualResult, compleatCompletionMenu, compleatComplete, compleatBuildLoad, compleatBuildSave, compleatConfigCard, compleatBuilder, OrderGuide, MacroBars, bowlPanel, bowlCard, bowlConfigParts, EDEKA_FIX_CODE, edekaFixToggle, edekaFixUnlock, edekaConfigCard, EDEKA_ALL, edekaCard, edekaPanel, edekaSetMode, EDEKA_AI_MODEL, EDEKA_AI_EFFORT, EDEKA_AI_SDK_URL, EDEKA_AI_KEYS, EDEKA_AI_TOP, edekaAiAvailable, edekaAiKey, edekaAiSetKey, edekaAiMaskKey, edekaAiClean, edekaAiLoad, edekaAiCatalog, edekaAiSystem, edekaAiSchema, edekaAiInfo, edekaAiUserText, edekaAiParams, edekaAiErrorText, edekaAiParse, edekaAiSanitize, edekaAiAsk, edekaAiRanges, edekaAiScore, edekaAiScoreV, edekaAiChecks, edekaAiSlotItems, edekaAiPool, edekaAiCombos, edekaAiSubmit, edekaAiCard, edekaSlotCombos, edekaSlotOptimize, EDEKA_SLOTS, TAB_TARGET_FIELDS, initTabTargets, tabTargetValue, buildTargets, advSummary, tabTargetsHint, BLOCKHOUSE, BLOCKHOUSE_SWITCHES, BLOCKHOUSE_EXTRAS, BLOCKHOUSE_KIND, BLOCKHOUSE_MENUS, BLOCKHOUSE_NOTE, blockhouseMenus, blockhouseCombos, blockhouseOptimize, blockhouseSummary, blockhouseCard, blockhouseNotes, blockhousePanel, blockhouseOrderSteps, blockhouseSearchEntries, blockhouseListEntries, blockhouseConfigCard, blockhouseValidate, blockhouseSub, BLOCKHOUSE_BUILD, BLOCKHOUSE_BUILD_QTY, BLOCKHOUSE_BUILD_MAINS, BLOCKHOUSE_BUILD_NOTE, BLOCKHOUSE_STEAK_SET, blockhouseBuildMode, blockhouseBuildMenu, blockhouseBuildMain, blockhouseBuildPick, blockhouseBuildLoad, blockhouseBuildSave, blockhouseBuildSet, blockhouseBuildResult, blockhouseBuilder, blockhouseMain, blockhouseBuildStep, blockhouseBuildFix, blockhouseBuildLocked, bowlRequireHint, COMPLEATWINTER, CW_NOTE, CW_SWITCHES, CW_EXTRAS, compleatWinterMenus, compleatWinterOptimize, compleatWinterSameKey, compleatWinterListEntries, compleatWinterValidate, compleatWinterKeep, CW_VARIANTS, variantMenuCombos, CW_UE, CWU_NOTE, CWU_SWITCHES, cwMake, CW_WOLT, CWW_NOTE, CWW_SWITCHES };");
 const T = globalThis.__t;
 const U = require("./update-lib.js");
 
@@ -2147,13 +2147,16 @@ sect("Compleat Chili & Curry (Compleat-Shop, Cozy Winter Specials; User 01.12.20
   })(), true);
   check("Auffälligkeiten dokumentiert: Ballaststoffe für Chili sin Carne (200g) und Kokos Curry (250g) nicht angegeben → 0; Thai Lemon Curry ≈ 9,4 g Salz ohne Protein (Kokos Curry 7 g); seit 01.12.2026 12:04 heißt das Kokos Curry „(250g)“ wie seine defaultQuantity und die Beschreibung nennt Hühnchen 80 g — beide Abweichungen vom 01.12.2026 sind weg (KNOWN_DEFQ leer)",
     CWB.ingredients.filter(x => x.fibreNotDeclared).map(x => x.id).sort().join() === "chili_sin_carne,kokos_curry" && ["chili_sin_carne", "kokos_curry"].every(id => CWB.ingredients.find(x => x.id === id).per100.fibre === 0) &&
-    rawW._meta.anomalies.length === 1 && /Thai Lemon Curry \(Standard\)/.test(rawW._meta.anomalies[0].name) && /Salz 9\.44 g/.test(rawW._meta.anomalies[0].issue) && /Kokos Curry \(250g\) 7 g/.test(rawW._meta.anomalies[0].issue) &&
+    (an => an.length === 1 && /Thai Lemon Curry \(Standard\)/.test(an[0].name) && /Salz 9\.44 g/.test(an[0].issue) && /Kokos Curry \(250g\) 7 g/.test(an[0].issue))(rawW._meta.anomalies.filter(a => !/\(Wolt-Produktinfo\)$/.test(a.name))) &&
     rawW._meta.notDeclared.length === 2 && rawW._meta.notDeclared.some(n => /^Kokos Curry \(250g\)/.test(n)) && rawW._meta.shellfish.length === 0 && rawW._meta.dislikes.length === 0 &&
     /const KNOWN_DEFQ = \{\};/.test(fs.readFileSync(__dirname + "/compleatwinter-crawl.js", "utf8")) && /Hühnchen - 80g/.test(rawW.dishes[1].description) && /Kokos Curry 250g/.test(rawW.dishes[1].description), true);
-  check("Andere Plattformen: Wolt-API ohne die Gerichte; Uber Eats führt sie seit 02.12.2026 je 13,90 € (im Browser nachgesehen; am 01.12.2026 noch nicht) — der Tab rechnet weiter mit den Shop-Preisen und nennt es im Hinweis",
-    rawW._meta.platforms.wolt.listed.length === 0 && rawW._meta.platforms.wolt.items > 50 && rawW._meta.platforms.ubereats.listed === true && rawW._meta.platforms.ubereats.since === "2026-12-02" &&
+  check("Andere Plattformen: Uber Eats und Wolt führen die Gerichte seit 02.12.2026 je 13,90 € (Uber Eats im Browser nachgesehen, Wolt-API; am 01.12.2026 und am 02.12.2026 vormittags bei Wolt noch nicht) — der Shop-Tab rechnet weiter mit den Shop-Preisen und nennt beide Tabs im Hinweis",
+    rawW._meta.platforms.wolt.listed === true && rawW._meta.platforms.wolt.since === "2026-12-02" && rawW._meta.platforms.wolt.history.length === 2 && rawW._meta.platforms.wolt.history.every(h => h.listed === false) &&
+    JSON.stringify(rawW._meta.platforms.wolt.items) === '[{"name":"Chili Sin Carne","price":13.9},{"name":"Thai Lemon Curry","price":13.9}]' &&
+    rawW._meta.platforms.ubereats.listed === true && rawW._meta.platforms.ubereats.since === "2026-12-02" &&
     JSON.stringify(rawW._meta.platforms.ubereats.items) === '[{"name":"Chili sin Carne","price":13.9},{"name":"Thai Lemon Curry","price":13.9}]' && rawW._meta.platforms.ubereats.history[0].listed === false &&
-    CWB.platforms.ubereats.since === "2026-12-02" && CWB.platforms.wolt === null, true);
+    CWB.platforms.ubereats.since === "2026-12-02" && CWB.platforms.wolt.since === "2026-12-02" && CWB.platforms.wolt.items.length === 2 &&
+    /Wolt has both since 02\.12\.2026 for €13\.90 each \(tab “Compleat Chili & Curry \(Wolt\)”\); Uber Eats has both since 02\.12\.2026 for €13\.90 each \(tab “Compleat Chili & Curry \(Uber Eats\)”\) — the prices here are the shop's\./.test(T.CW_NOTE), true);
   check("Extras: alle 51 aus „Wähle deine Extras“ mit Shop-Preis (Hühnchen 3 €, Edamame 1,50 €, Ei 1 €, Guacamole 3,50 €) und Werten wie in den übrigen Compleat-Tabs (Tracker je 100 g × Menge laut Name: Ei 40 g = 62 kcal, Sojasauce typische Werte 11,47 kcal, Pulled Salmon ohne Ballaststoffe); die 6 Haupt-Proteine des Wolt-Tabs in der Gruppe xprot (Rolle base), 16 Dips Rolle dip, 29 übrige Extras Rolle extra (≤ 30 für den Extras-Index)", (() => {
     const o = ing => EXTRA_ALL.find(x => x.ing === ing);
     const main = new Set(T.COMPLEAT.wolt.groups.flatMap(g => g.options.filter(x => T.bowlRole(x) === "protein").map(x => x.ing)));
@@ -2342,9 +2345,9 @@ sect("Compleat Chili & Curry (Compleat-Shop, Cozy Winter Specials; User 01.12.20
   const goU = (t, md, pp, st, ex, inc) => CUR.optimize(t, md || "macros", pp || {}, st || stU2(), ex || new Set(), CUR, inc || new Set());
   const isChili = r => dishOf(r).dish === "gericht_chili_sin_carne";
   const CW_UE_V = id => T.CW_UE.VARIANTS.find(v => v.id === id);
-  check("Uber Eats: Tab „Compleat Chili & Curry (Uber Eats)“ direkt nach dem Shop-Tab — Build-Your-Own, Plattform Uber Eats, offizielle Daten, dieselbe Ausschluss-/Pflicht-Liste (compleatwinter), Extras-Chip 2 von 0–6, Schalter „No dip“ (AN), „No crunch“ (AUS), „Exclude unavailable ingredients“ (AN); keine eigenen Startwerte für Fibre/Min. price (User: „nicht für die Chili und Curry“); nicht in den Freundes-Links", (() => {
+  check("Uber Eats: Tab „Compleat Chili & Curry (Uber Eats)“ nach dem Shop- und dem Wolt-Tab — Build-Your-Own, Plattform Uber Eats, offizielle Daten, dieselbe Ausschluss-/Pflicht-Liste (compleatwinter), Extras-Chip 2 von 0–6, Schalter „No dip“ (AN), „No crunch“ (AUS), „Exclude unavailable ingredients“ (AN); keine eigenen Startwerte für Fibre/Min. price (User: „nicht für die Chili und Curry“); nicht in den Freundes-Links", (() => {
     const i = T.RESTAURANTS.indexOf(CUR), keys = v => T.visibleTabs(T.SHARE_VIEWS[v]).restos.map(r => r.key);
-    return !!CUR && T.RESTAURANTS[i - 1].key === "compleatwinter" && CUR.kind === "byo" && CUR.platform === "Uber Eats" && CUR.accurate === true && CUR.exclusionKey === "compleatwinter" && CUR.menu === UEB.menu &&
+    return !!CUR && T.RESTAURANTS[i - 1].key === "compleatwinterwolt" && T.RESTAURANTS[i - 2].key === "compleatwinter" && CUR.kind === "byo" && CUR.platform === "Uber Eats" && CUR.accurate === true && CUR.exclusionKey === "compleatwinter" && CUR.menu === UEB.menu &&
       CUR.extras.def === 2 && CUR.extras.max === 6 && JSON.stringify(T.defaultRestoState(CUR).sw) === '{"noDip":true,"noCrunch":false,"noUnavailable":true}' && T.defaultRestoState(CUR).extra.maxExtras === 2 &&
       !CUR.targetDefaults && T.tabTargetsHint(CUR) === "" && CUR.validate().length === 0 && T.validateRegistry(T.RESTAURANTS).length === 0 &&
       ["friends", "compleat", "compleat-only"].every(v => !keys(v).includes("compleatwinteruber")) && keys("friends").includes("compleatwinter");
@@ -2522,6 +2525,201 @@ sect("Compleat Chili & Curry (Compleat-Shop, Cozy Winter Specials; User 01.12.20
   check("Uber Eats Laufzeit (Node): Standard, Chip 6, Kalorien-Modus, wenig Kohlenhydrate und Chip 6 mit Dips im Zeitbudget (kein approx — der einmalige Aufbau der Extras-Indizes zählt seit 02.12.2026 nicht mehr zum Budget der Mehr-Menü-Suche, indexMs)",
     [goU(tgt(65, 85, 20)), goU(tgt(65, 85, 20), null, null, stU2({ extra: { maxExtras: 6 } })), goU(kcalT(450), "calories", { hp: true, lf: true }), goU(tgt(50, 40, 15)), goU(tgt(110, 150, 40), null, null, stU2({ extra: { maxExtras: 6 }, sw: { noDip: false } }))].every(r => r.length > 0 && !r.approx) &&
     typeof T.bowlCombos(UEB.menu, tgt(65, 85, 20), "macros", {}, { cap: 1, maxExtras: 2, keep: () => true }).indexMs === "number", true);
+
+  // ── Wolt-Tab (User 02.12.2026: „Die neuen zwei Gerichte sind jetzt auch bei Wolt, baue bitte ein“): Wolt-Menü ohne Extras, Wolts Protein-Mengen, 13,90 € ──
+  const CWT = T.RESTO_BY_KEY.compleatwinterwolt, WB = CWB.wolt, woRaw = rawW.wolt, WVAR = WB.menu.groups[0].options;
+  const wByName = n => WVAR.find(v => v.name === n);
+  const stT = patch => { const s0 = T.defaultRestoState(CWT); return Object.assign(s0, patch || {}, { extra: Object.assign({}, s0.extra, (patch && patch.extra) || {}), sw: Object.assign({}, s0.sw, (patch && patch.sw) || {}) }); };
+  const goT = (t, md, pp, st, ex, inc) => CWT.optimize(t, md || "macros", pp || {}, st || stT(), ex || new Set(), CWT, inc || new Set());
+  const txtT = n => { if (n == null || typeof n !== "object") return n == null || n === false ? "" : String(n); if (Array.isArray(n)) return n.map(txtT).join(" "); return txtT(n.children); };
+  check("Wolt: Tab „Compleat Chili & Curry (Wolt)“ zwischen Shop- und Uber-Eats-Tab — Build-Your-Own, Plattform Wolt, offizielle Daten, dieselbe Ausschluss-/Pflicht-Liste (compleatwinter), ohne Extras-Chip; Schalter „No crunch“ (AUS) und „Exclude unavailable ingredients“ (AN), kein „No dip“ (Wolt hat keine Extras und Dips); keine eigenen Startwerte für Fibre/Min. price; in der Freunde-Version dabei (wie Compleat (Wolt)), nicht in den Compleat-Links", (() => {
+    const i = T.RESTAURANTS.indexOf(CWT), keys = v => T.visibleTabs(T.SHARE_VIEWS[v]).restos.map(r => r.key);
+    return !!CWT && T.RESTAURANTS[i - 1].key === "compleatwinter" && T.RESTAURANTS[i + 1].key === "compleatwinteruber" && CWT.kind === "byo" && CWT.platform === "Wolt" && CWT.accurate === true &&
+      CWT.name === "Compleat Chili & Curry (Wolt)" && CWT.exclusionKey === "compleatwinter" && CWT.menu === WB.menu && !CWT.extras && !CWT.targetDefaults && T.tabTargetsHint(CWT) === "" &&
+      JSON.stringify(T.defaultRestoState(CWT).sw) === '{"noCrunch":false,"noUnavailable":true}' && CWT.validate().length === 0 && T.validateRegistry(T.RESTAURANTS).length === 0 &&
+      keys("friends").includes("compleatwinterwolt") && !keys("compleat").includes("compleatwinterwolt") && !keys("compleat-only").includes("compleatwinterwolt");
+  })(), true);
+  check("Wolt: Block = compleatwinter-update.js(raw).wolt; Rohdaten aus der Wolt-API (02.12.2026): beide Gerichte je 13,90 € in „WINTER-MENÜ ❄✨“ (derselbe Artikel noch einmal unter „VEGAN 🌿“), Wolt-Namen „Chili Sin Carne“ / „Thai Lemon Curry“; Gruppen Chili „Deine Basis“ → „Deine Proteine“, Thai dazu „Dein Sonderwunsch“ (0–4); keine Extras", (() => {
+    const b = updW.build(rawW).wolt, [c, t] = woRaw.dishes;
+    return JSON.stringify(b) === JSON.stringify(WB) && woRaw.category === "WINTER-MENÜ ❄✨" && WB.category === "WINTER-MENÜ ❄✨" && WB.fetchedAt === "2026-12-02" &&
+      woRaw.dishes.map(d => d.name + ":" + d.price).join() === "Chili Sin Carne:13.9,Thai Lemon Curry:13.9" && woRaw.dishes.every(d => d.alsoIn.length === 1 && d.alsoIn[0].category === "VEGAN 🌿") &&
+      c.steps.join() === "base,protein" && t.steps.join() === "base,protein,remove" && JSON.stringify(t.groups) === '{"base":"Deine Basis","protein":"Deine Proteine","remove":"Dein Sonderwunsch"}' &&
+      JSON.stringify(t.groupRange.remove) === "[0,4]" && JSON.stringify(c.groupRange.protein) === "[1,1]" && WB.menu.groups.length === 1 && WB.dishes.every(d => d.extrasGroup === null && d.price === 13.9) &&
+      /chili-sin-carne-itemid-5f7f66423056bd8664280a14$/.test(WB.dishes[0].page) && woRaw.items > 50;
+  })(), true);
+  check("Wolt: „Deine Basis“ = eine feste Option (Chili „Basmati Reis (250 g) und Chili sin Carne (200 g)“, Thai „Basmati Reis (200 g) und Kokos-Curry (250 g)“) mit den Mengen des Shops; Gewicht laut Wolt 475 g bzw. 523 g = Summe der Standard-Zutaten im Shop — so ist auch belegt, was Wolt nicht nennt: Mais (25 g) beim Chili und die Mengen der Thai-Toppings", (() => {
+    const [c, t] = WB.dishes, sum = d => d.parts.reduce((s, p) => s + p.amount, 0);
+    return c.baseOption === "Basmati Reis (250 g) und Chili sin Carne (200 g)" && t.baseOption === "Basmati Reis (200 g) und Kokos-Curry (250 g)" && c.unitG === 475 && t.unitG === 523 && sum(c) === 475 && sum(t) === 523 &&
+      c.parts.map(p => p.name + (p.unnamed ? "?" : "")).join("|") === "Basmati Reis (250g)|Chili sin Carne (200g)|Mais (25g)?" && woRaw.dishes[0].unitInfo === "475 g" && woRaw.dishes[1].unitInfo === "523 g" &&
+      /Mais/.test(woRaw.dishes[0].description) && WB.dishes.every(d => d.baseGroup === "Deine Basis");
+  })(), true);
+  check("Wolt: Protein-Optionen mit Wolts Mengen und Aufpreisen (+2,50 € / +5,00 €, „Ohne Proteinbeilage“ vorausgewählt) — Chili: Rinderhackbällchen 90/180 g, Vegane Hackbällchen 90/180 g; Thai: Hühnchen 80/160 g („Hühnchen. 80 g“ mit Wolts Punkt), Planted Chicken 80/160 g; Mengen ≠ Shop bei 4 Optionen (Shop 200, 80, 200, 200 g), Aufpreis +2,50 statt +2 € bei den einfachen", (() => {
+    const pr = d => d.proteins.map(p => p.name + ":" + (p.ing || "-") + ":" + p.amount + ":" + p.price + (p.preselected ? "*" : "")).join("|");
+    return pr(woRaw.dishes[0]) === "Ohne Proteinbeilage:-:0:0*|Rinderhackbällchen, 90 g:rinderhackbaellchen:90:2.5|Rinderhackbällchen, 180 g:rinderhackbaellchen:180:5|Vegane Hackbällchen, 90 g:vegane_hackbaellchen:90:2.5|Vegane Hackbällchen, 180 g:vegane_hackbaellchen:180:5" &&
+      pr(woRaw.dishes[1]) === "Ohne Proteinbeilage:-:0:0*|Hühnchen. 80 g:huehnchen:80:2.5|Hühnchen, 160 g:huehnchen:160:5|Planted Chicken, 80 g:veganes_huehnchen_planted_chicken:80:2.5|Planted Chicken 160 g:veganes_huehnchen_planted_chicken:160:5" &&
+      WB.amountDiffs.map(x => x.name + ":" + x.amount + "/" + x.shopAmount).join("|") === "Rinderhackbällchen, 180 g:180/200|Vegane Hackbällchen, 90 g:90/80|Vegane Hackbällchen, 180 g:180/200|Hühnchen, 160 g:160/200" &&
+      woRaw.priceDiffs.length === 4 && woRaw.priceDiffs.every(x => x.price === 2.5 && x.shopPrice === 2) && JSON.stringify(crawlW.wPortion("Hühnchen. 80 g")) === '{"base":"Hühnchen","amount":80,"unit":"g"}' &&
+      crawlW.wPortion("Planted Chicken 160 g").base === "Planted Chicken" && crawlW.wPortion("Planted Chicken 160 g").amount === 160;
+  })(), true);
+  check("Wolt: weglassbar, was „Dein Sonderwunsch“ anbietet — Thai: ohne Rotkohl / ohne Erbsen / ohne geröstete Erdnüsse / ohne Sesam (= Rotkohl geraspelt 25 g, Erbsen 25 g, Erdnüsse 20 g, Schwarzer Sesam 3 g; im Fenster nichts vorausgewählt, obwohl die API „ohne Rotkohl“ als default_value nennt); Chili: nichts → Chili 5, Thai 5 × 16 = 80 Varianten, Reis und Chili bzw. Curry immer drin", (() => {
+    const t = WB.dishes[1];
+    return t.parts.filter(p => p.removable).map(p => p.removeName + "=" + p.name).join("|") === "ohne Rotkohl=Rotkohl geraspelt (25g)|ohne Erbsen=Erbsen (25g)|ohne geröstete Erdnüsse=Erdnüsse (20g)|ohne Sesam=Schwarzer Sesam (3g)" &&
+      !WB.dishes[0].parts.some(p => p.removable) && WVAR.length === 85 && WVAR.filter(v => v.dish === "gericht_chili_sin_carne").length === 5 && WVAR.filter(v => v.dish === "gericht_thai_lemon_curry").length === 80 &&
+      WVAR.every(v => v.contains.basmati_reis > 0 && (v.contains.chili_sin_carne === 200 || v.contains.kokos_curry === 250)) && woRaw.defaultsIgnored.length === 1 && /ohne Rotkohl.*nicht vorausgewählt/.test(woRaw.defaultsIgnored[0]);
+  })(), true);
+  check("Wolt: Werte = Shop-Werte je 100 g × Wolts Menge (Chili · Vegane Hackbällchen, 90 g = 455,3 + 138,6 = 593,9 kcal; Thai · Hühnchen, 160 g = 649 + 200 = 849 kcal); bei gleicher Menge wie im Shop dieselben Werte wie der Shop-Tab; Preis 13,90 € + Wolt-Aufpreis", (() => {
+    const shop = n => VAR.find(v => v.name === n), per = id => CWB.ingredients.find(x => x.id === id).per100;
+    const v1 = wByName("Chili Sin Carne · Vegane Hackbällchen, 90 g"), v0 = wByName("Chili Sin Carne · Ohne Proteinbeilage"), v2 = wByName("Thai Lemon Curry · Hühnchen, 160 g");
+    return T.KEYS.every(k => Math.abs(v1[k] - v0[k] - per("vegane_hackbaellchen")[k] * 0.9) < 0.006) && Math.abs(v1.kcal - 593.85) < 0.006 && Math.round(v2.kcal) === 849 &&
+      [["Chili Sin Carne · Rinderhackbällchen, 90 g", "Chili sin Carne · Rinderhackbällchen (90g)"], ["Thai Lemon Curry · Hühnchen. 80 g", "Thai Lemon Curry · Hühnchen (80g)"], ["Thai Lemon Curry · Planted Chicken 160 g", "Thai Lemon Curry · Doppelt Veganes Hühnchen planted.chicken (160g)"], ["Chili Sin Carne · Ohne Proteinbeilage", "Chili sin Carne · Keine Proteine"]]
+        .every(([w, s]) => T.KEYS.every(k => wByName(w)[k] === shop(s)[k])) && WVAR.every(v => Math.abs(v.price - 13.9 - v.proteinPrice) < 1e-9 && [0, 2.5, 5].includes(v.proteinPrice)) && WVAR.every(v => !v.notListed);
+  })(), true);
+  check("Wolt: Wolts eigene Nährwertangaben je 100 g (Produktinfo) weichen ab — Chili Sin Carne 110,7 kcal / 22,1 g KH / 1,5 g Ballaststoffe, Shop-Rechnung 95,8 / 17,9 / 0,5; Thai Lemon Curry 134,1 / 20,5 / 2,3 statt 124,0 / 17,4 / 1,1; Fett, Eiweiß, Zucker, Salz passen; die Kohlenhydrate passen zu Basmati mit ~36 statt 28 g je 100 g → dokumentiert (_meta.anomalies), gerechnet wird mit den Shop-Werten", (() => {
+    const [c, t] = woRaw.productInfo;
+    return c.dish === "Chili Sin Carne" && c.wolt.kcal === 110.7 && c.wolt.carbs === 22.1 && c.wolt.fibre === 1.5 && Math.abs(c.shop.kcal - 95.84) < 0.01 && c.diffs.join() === "kcal,carbs,fibre" && c.basmatiCarbsFit === 36 &&
+      t.wolt.kcal === 134.1 && t.wolt.carbs === 20.5 && t.diffs.join() === "kcal,carbs,fibre" && Math.abs(t.basmatiCarbsFit - 36.2) < 1e-9 && rawW._meta.anomalies.filter(a => /\(Wolt-Produktinfo\)$/.test(a.name)).length === 2 &&
+      rawW._meta.anomalies.some(a => /Basmati Reis zu 36 statt 28 g/.test(a.issue)) && WB.productInfo.length === 2 && WB.productInfo[1].shop.kcal === 124 &&
+      JSON.stringify(woRaw.dishes[1].woltAllergens) === '["Weizen","Soja","Erdnüsse","Sesamsamen"]' && JSON.stringify(woRaw.dishes[0].woltAllergens) === '["Soja","Sellerie"]' &&
+      crawlW.parseWoltDishInfo("<p>Zusatzstoffe</p><p>• Keine Zusatzstoffe</p><p>Allergene</p><p>• Enthält Soja und daraus gewonnene Erzeugnisse</p><h3>Nährwertangaben</h3><p>100 g enthalten:</p><p>Energie</p><p>467,8</p><p>kJ</p><p>/</p><p>110,7</p><p>kcal</p><p>Fett</p><p>1,4</p><p>g</p><p>davon gesättigte Fettsäuren</p><p>0,2</p><p>g</p><p>Kohlenhydrate</p><p>22,1</p><p>g</p><p>davon Zucker</p><p>1,5</p><p>g</p><p>Ballaststoffe</p><p>1,5</p><p>g</p><p>Eiweiß</p><p>2,5</p><p>g</p><p>Salz</p><p>0,8</p><p>g</p>").nutrition.carbs === 22.1;
+  })(), true);
+  // Optimizer
+  const rT = goT(tgt(65, 85, 20));
+  check("Wolt Optimizer: Standardziele → Thai Lemon Curry · Hühnchen, 160 g ohne Rotkohl, Erbsen und Sesam = 807 kcal / P 58 / C 89,7 / F 23,5, 18,90 € (im Shop mit Extras 18,90 €, bei Uber Eats 21,90 €); jede Bestellung ist genau ein Gericht ohne Extras, Preis = Preis der Variante", rT.length === 20 && !rT.approx &&
+    rT[0].parts.length === 1 && dishOf(rT[0]).name === "Thai Lemon Curry · Hühnchen, 160 g · without Rotkohl geraspelt (25g), Erbsen (25g), Schwarzer Sesam (3g)" && Math.round(rT[0].nutrition.kcal) === 807 && rT[0].nutrition.protein === 58 &&
+    rT[0].price === 18.9 && rT.every(r => r.parts.length === 1 && !r.dip && r.price === dishOf(r).price), true);
+  check("Wolt Optimizer: Kalorien-Modus 450 kcal (HP + LF) → Chili Sin Carne ohne Protein (455 kcal, 13,90 €); fettarm (P50/C80/F12) → Thai mit Hühnchen, 160 g ohne alle vier Toppings; „No crunch“ → keine Variante mit Erdnüssen oder Sesam", (() => {
+    const k = goT(kcalT(450), "calories", { hp: true, lf: true }), f = goT(tgt(50, 80, 12)), n = goT(tgt(65, 85, 20), null, null, stT({ sw: { noCrunch: true } }));
+    return dishOf(k[0]).name === "Chili Sin Carne · Ohne Proteinbeilage" && k[0].price === 13.9 && (dishOf(f[0]).removed || []).length === 4 && dishOf(f[0]).proteinName === "Hühnchen, 160 g" &&
+      n.length > 0 && n.every(r => !dishOf(r).contains.erdnuesse && !dishOf(r).contains.schwarzer_sesam);
+  })(), true);
+  check("Wolt Optimizer: Must include — ein Protein → nur Gerichte mit diesem Protein (Vegane Hackbällchen: Chili mit 180 g bzw. 90 g), eine Zutat des Gerichts (Erdnüsse → nur Thai mit Erdnüssen), zwei verschiedene Proteine → „passt nicht zusammen“ (conflict; Wolt hat keine Extras), ein Extra aus Shop/Uber Eats (Avocado) → missing („Not on the Wolt menu“); Exclude Hühnchen + Erdnüsse → Planted Chicken ohne Erdnüsse", (() => {
+    const a = goT(tgt(65, 85, 20), null, null, null, null, new Set(["vegane_hackbaellchen"])), b = goT(tgt(65, 85, 20), null, null, null, null, new Set(["erdnuesse"]));
+    const c = goT(tgt(65, 85, 20), null, null, null, null, new Set(["huehnchen", "rinderhackbaellchen"])), d = goT(tgt(65, 85, 20), null, null, null, null, new Set(["avocado"]));
+    const e = goT(tgt(65, 85, 20), null, null, null, new Set(["huehnchen", "erdnuesse"])), g = goT(tgt(65, 85, 20), null, null, null, null, new Set(["gericht_chili_sin_carne"]));
+    return a.map(r => dishOf(r).proteinName).join() === "Vegane Hackbällchen, 180 g,Vegane Hackbällchen, 90 g" && b.length === 20 && b.every(r => dishOf(r).contains.erdnuesse === 20) &&
+      c.length === 0 && c.conflict && c.conflict.length === 2 && d.length === 0 && d.missing && d.missing.join() === "avocado" && e.length > 0 && e.every(r => !dishOf(r).contains.huehnchen && !dishOf(r).contains.erdnuesse) &&
+      dishOf(e[0]).proteinName === "Planted Chicken 160 g" && g.length === 5 && g.every(r => dishOf(r).dish === "gericht_chili_sin_carne");
+  })(), true);
+  check("Wolt Optimizer: Preislimit €16.40 → nur Gerichte ohne Protein oder mit einfacher Portion (+2,50 €)", (() => {
+    const r = goT(tgt(65, 85, 20, { maxPrice: 16.4 }));
+    return r.length === 20 && r.every(x => x.price <= 16.4 && dishOf(x).proteinPrice <= 2.5) && dishOf(r[0]).proteinName === "Hühnchen. 80 g";
+  })(), true);
+  // gerade nicht gelistet (Wolt führt ein Gericht oder eine Protein-Option nicht mehr; User 03.11.2026): Varianten mit notListed — mit nachgestellten Daten
+  check("Wolt: nicht gelistete Protein-Option (nachgestellt: „Hühnchen, 160 g“ mit notListed) — „Exclude unavailable ingredients“ AN → nie vorgeschlagen; AUS → wieder die beste; „Must include“ Hühnchen geht vorbei und das Panel warnt „not available right now — check the Wolt order window“", (() => {
+    const W2 = JSON.parse(JSON.stringify(WB));
+    for (const v of W2.menu.groups[0].options) if (v.proteinName === "Hühnchen, 160 g") v.notListed = "2026-12-03";
+    const X = T.cwMake({ platform: "Wolt", where: "on Wolt", category: W2.category, dishes: W2.dishes, menu: W2.menu });
+    const go2 = (st, inc) => X.optimize(tgt(65, 85, 20), "macros", {}, st, new Set(), CWT, inc || new Set());
+    const a = go2(stT()), b = go2(stT({ sw: { noUnavailable: false } })), c = go2(stT(), new Set(["huehnchen"]));
+    global.__h = (type, props, ...children) => ({ type, props: props || {}, children });
+    const panel = X.panel(c[0], { R: CWT, inc: new Set(["huehnchen"]) });
+    global.__h = null;
+    return a.length > 0 && a.every(r => dishOf(r).proteinName !== "Hühnchen, 160 g") && dishOf(b[0]).proteinName === "Hühnchen, 160 g" && dishOf(c[0]).proteinName === "Hühnchen, 160 g" &&
+      txtT(panel).includes("not available right now — check the Wolt order window.") && X.validate().length === 0;
+  })(), true);
+  const exhaustiveT = (t, mode, p, o) => {
+    const KIND = Object.fromEntries(CWB.ingredients.map(x => [x.id, x.kind])), ex = o.ex || new Set(), inc = new Set([...(o.inc || [])].filter(id => !ex.has(id)));
+    const dishPick = [...inc].find(id => KIND[id] === "dish"), ingPicks = [...inc].filter(id => KIND[id] !== "dish"), budget = o.maxPrice == null ? Infinity : Math.round(o.maxPrice * 100);
+    const sc = [];
+    for (const v of WVAR) {
+      if (ex.has(v.ing) || Object.keys(v.contains).some(id => ex.has(id)) || (dishPick && v.ing !== dishPick) || ingPicks.some(id => !v.contains[id])) continue;
+      if (o.noCrunch && (v.crunchParts || []).some(id => !inc.has(id))) continue;
+      if (Math.round(v.price * 100) > budget) continue;
+      sc.push(T.scoreVec(T.KEYS.map(k => v[k] || 0), t, mode, p));
+    }
+    return sc.sort((a, b) => a - b).slice(0, 30);
+  };
+  const rawT2 = (t, mode, p, o) => {
+    const ex = o.ex || new Set(), inc = new Set([...(o.inc || [])].filter(id => !ex.has(id)));
+    const keep = T.compleatWinterKeep(T.switchPass(CWT, stT({ sw: { noCrunch: !!o.noCrunch } })), ex, inc);
+    return T.variantMenuCombos(T.CW_WOLT.menus(ex, inc, 2), t, mode, p, { cap: 1, maxExtras: 2, maxPrice: o.maxPrice, keep, raw: true, maxMs: Infinity }, T.compleatWinterSameKey).map(r => r.rawScore);
+  };
+  const casesT = [
+    [tgt(65, 85, 20), "macros", {}, {}], [tgt(50, 80, 12), "macros", {}, {}], [tgt(50, 40, 15), "macros", {}, {}], [tgt(30, 100, 10), "macros", {}, { noCrunch: true }],
+    [kcalT(450), "calories", { hp: true, lf: true }, {}], [kcalT(900), "calories", { hp: true }, {}], [tgt(60, 95, 25), "macros", {}, { maxPrice: 16.4 }],
+    [tgt(55, 90, 20), "macros", {}, { inc: ["vegane_hackbaellchen"] }], [tgt(55, 90, 20), "macros", {}, { inc: ["erdnuesse", "gericht_thai_lemon_curry"] }], [tgt(65, 85, 20), "macros", {}, { ex: new Set(["huehnchen", "erbsen"]) }],
+  ];
+  check("Wolt: Top 30 = vollständige Durchrechnung aller Varianten (" + casesT.length + " Fälle: Makro- und Kalorien-Modus, „No crunch“, Preislimit, Pflicht-Protein, Pflicht-Zutat + Pflicht-Gericht, Ausschlüsse)",
+    casesT.filter(([t, md, pp, oo]) => sameTop(rawT2(t, md, pp, oo), exhaustiveT(t, md, pp, oo))).length, casesT.length);
+  check("Wolt Order Guide in der Reihenfolge des Bestellfensters: „Thai Lemon Curry (WINTER-MENÜ ❄✨) — €13.90“ → „Deine Basis: Basmati Reis (200 g) und Kokos-Curry (250 g) (preselected, the only option)“ → „Deine Proteine: Hühnchen, 160 g (+€5.00)“ → „Dein Sonderwunsch: tick ohne Rotkohl, ohne Erbsen, ohne Sesam …“; Chili ohne „Dein Sonderwunsch“; Thai mit allen Toppings „tick nothing“", (() => {
+    const one = n => T.orderStepsFor(CWT, { parts: [{ opt: wByName(n), qty: 1 }], dip: null });
+    const t1 = T.orderStepsFor(CWT, rT[0]), c1 = one("Chili Sin Carne · Ohne Proteinbeilage"), t2 = one("Thai Lemon Curry · Planted Chicken, 80 g");
+    return t1.map(x => x.l).join("|") === "Item|Deine Basis|Deine Proteine|Dein Sonderwunsch" && t1[0].v === "Thai Lemon Curry (WINTER-MENÜ ❄✨) — €13.90" &&
+      t1[1].v === "Basmati Reis (200 g) und Kokos-Curry (250 g) (preselected, the only option)" && t1[2].v === "Hühnchen, 160 g (+€5.00)" && t1[3].v === "tick ohne Rotkohl, ohne Erbsen, ohne Sesam — the values are without them" &&
+      c1.map(x => x.l).join("|") === "Item|Deine Basis|Deine Proteine" && c1[0].v === "Chili Sin Carne (WINTER-MENÜ ❄✨) — €13.90" && c1[2].v === "Ohne Proteinbeilage" &&
+      t2[3].v === "tick nothing — Rotkohl geraspelt (25g), Erbsen (25g), Erdnüsse (20g), Schwarzer Sesam (3g) stay in and are counted" && t2[2].v === "Planted Chicken, 80 g (+€2.50)";
+  })(), true);
+  check("Wolt: Karte („protein +€5.00 · 3 toppings left off“; Chili ohne Toppings-Angabe), Panel („left out (tick “ohne Rotkohl”, “ohne Erbsen”, “ohne Sesam” on Wolt)“), Untertitel „Wolt · …“, Config-Karte ohne Extras-Chip; Hinweis: 13,90 € ohne Extras und Happy Hour, Wolts Mengen, was „Dein Sonderwunsch“ weglassen lässt, Wolts abweichende Nährwertangaben; Fußzeile mit dem Abruf", (() => {
+    global.__h = (type, props, ...children) => ({ type, props: props || {}, children });
+    const card = CWT.renderCard(rT[0], { selected: false, onSelect: () => {} }), cardC = CWT.renderCard({ key: "x", parts: [{ opt: wByName("Chili Sin Carne · Rinderhackbällchen, 90 g"), qty: 1 }], nutrition: rT[0].nutrition, price: 16.4 }, { selected: false, onSelect: () => {} });
+    const panel = CWT.renderPanel(rT[0], { R: CWT, inc: new Set() }), conf = CWT.renderConfig({ st: stT(), update: () => {} });
+    global.__h = null;
+    const n = T.CWW_NOTE;
+    return card.props.sub === "protein +€5.00 · 3 toppings left off" && cardC.props.sub === "protein +€2.50" &&
+      txtT(panel).includes("left out (tick “ohne Rotkohl”, “ohne Erbsen”, “ohne Sesam” on Wolt): Rotkohl geraspelt (25g), Erbsen (25g), Schwarzer Sesam (3g)") && !/not available right now/.test(txtT(panel)) &&
+      CWT.panelSubtitle(rT[0]) === "Wolt · Thai Lemon Curry · €18.90" && !/Max\. extras/.test(txtT(conf)) && /Cozy Winter Specials on Wolt/.test(txtT(conf)) &&
+      /^Cozy Winter Specials on Wolt \(Compleat Nordend, “WINTER-MENÜ ❄✨”, also under “VEGAN 🌿”\): Chili Sin Carne and Thai Lemon Curry, €13\.90 each — no extras and no Happy Hour on Wolt/.test(n) &&
+      /\(none, single \+€2\.50 or double \+€5\.00\)/.test(n) && /Wolt's amounts count: Rinderhackbällchen, 180 g \(shop 200 g\), Vegane Hackbällchen, 90 g \(shop 80 g\), Vegane Hackbällchen, 180 g \(shop 200 g\), Hühnchen, 160 g \(shop 200 g\)\./.test(n) &&
+      /what Wolt lets you leave off may be left out \(Thai Lemon Curry: Rotkohl geraspelt, Erbsen, Erdnüsse, Schwarzer Sesam — the order guide says what to tick under “Dein Sonderwunsch”\)/.test(n) &&
+      /Wolt's own figures per 100 g are higher for Chili Sin Carne \(110\.7 instead of 95\.8 kcal, 22\.1 instead of 17\.9 g carbs, 1\.5 instead of 0\.5 g fibre\)/.test(n) && !/Not on Wolt/.test(n) &&
+      /× Wolt's amounts · menu, amounts & prices: Wolt, 02\.12\.2026$/.test(CWT.footer) && /tick “ohne geröstete Erdnüsse” and “ohne Sesam” on Wolt/.test(CWT.switches.find(x => x.id === "noCrunch").hint);
+  })(), true);
+  check("Wolt: Listen = 2 Gerichte (Rolle dish) + 4 Proteine („Deine Proteine“) + 8 Zutaten der Gerichte („In the dish“) — gemeinsame Liste compleatwinter; Such-Index mit den 10 Varianten wie geliefert unter „Compleat Chili & Curry (Wolt)“; „All restaurants“ mit einem Treffer je Chili-&-Curry-Tab", (() => {
+    const inc = T.includablesFor(CWT), all = T.optimizeAll(tgt(65, 85, 20), "macros", {}, 5, false, T.RESTAURANTS);
+    return inc.length === 14 && T.excludablesFor(CWT).length === 14 && inc.filter(x => x.role === "dish").length === 2 && inc.filter(x => x.group === "Deine Proteine").map(x => x.id).sort().join() === "huehnchen,rinderhackbaellchen,vegane_hackbaellchen,veganes_huehnchen_planted_chicken" &&
+      inc.filter(x => x.group === "In the dish").length === 8 && CWT.searchEntries().length === 10 && T.SEARCH_INDEX.filter(x => x.resto === "Compleat Chili & Curry (Wolt)").length === 10 &&
+      T.searchItems("Chili Sin Carne Vegane Hackbällchen 90").some(x => x.name === "Chili Sin Carne · Vegane Hackbällchen, 90 g") && ["compleatwinter", "compleatwinterwolt", "compleatwinteruber"].every(k => all.filter(r => r._resto === k).length === 1);
+  })(), true);
+  check("Wolt Laufzeit (Node): Standard, Kalorien-Modus, fettarm, extrem — je unter 100 ms, kein approx", [goT(tgt(65, 85, 20)), goT(kcalT(450), "calories", { hp: true, lf: true }), goT(tgt(50, 80, 12)), goT(tgt(140, 170, 50))].every(r => r.length > 0 && !r.approx), true);
+  // Crawl: Wolt-Antwort aus den Rohdaten nachgebaut (ohne Netz) → readWolt ergibt dieselben Rohdaten; fehlt eine Protein-Option, bleibt sie markiert; Abweichungen brechen ab
+  const woltFixture = mut => {
+    let n = 0;
+    const nid = () => "fx" + (n++), items = [], options = [], cats = [{ name: woRaw.category, item_ids: [] }, { name: "VEGAN 🌿", item_ids: [] }];
+    for (const d of woRaw.dishes) {
+      const refs = [];
+      const mk = (name, vals, min, max, multi) => {
+        const g = { id: nid(), name, type: multi ? "multi_choice" : "choice", values: vals.map(v => Object.assign({ id: nid(), multi_choice_config: { total_range: { min: 0, max: multi ? 0 : 1 } } }, v)) };
+        g.default_value = g.values[0].id;
+        options.push(g); refs.push({ id: nid(), option_id: g.id, name, multi_choice_config: { total_range: { min, max } } });
+      };
+      mk(d.groups.base, [{ name: d.baseOption, price: 0 }], 1, 1);
+      mk(d.groups.protein, d.proteins.filter(p => !p.notListed).map(p => ({ name: p.name, price: Math.round(p.price * 100) })), 1, 1);
+      if (d.groups.remove) mk(d.groups.remove, d.parts.filter(p => p.removable).map(p => ({ name: p.removeName, price: 0 })), 0, 4, true);
+      for (const [ci, id] of [[0, d.itemId], [1, d.alsoIn[0].itemId]]) { items.push({ id, name: d.name, price: Math.round(d.price * 100), unit_info: d.unitInfo, description: d.description, options: refs, disabled_info: null }); cats[ci].item_ids.push(id); }
+    }
+    const a = { items, options, categories: cats };
+    if (mut) mut(a);
+    return a;
+  };
+  const infoHtml = d => {
+    const w = woRaw.productInfo.find(x => x.dish === d.name).wolt, c = v => String(v).replace(".", ",");
+    return "<h2>" + d.name + "</h2><h3>Zusatzstoffe</h3>" + d.woltAdditives.map(x => "<p>• " + x + "</p>").join("") + "<h3>Allergene</h3>" + d.woltAllergens.map(x => "<p>• Enthält " + x + " und daraus gewonnene Erzeugnisse</p>").join("") +
+      "<h3>Nährwertangaben</h3><p>100 g enthalten:</p><p>Energie</p><p>" + c(w.kj) + "</p><p>kJ</p><p>/</p><p>" + c(w.kcal) + "</p><p>kcal</p><p>Fett</p><p>" + c(w.fat) + "</p><p>g</p><p>davon gesättigte Fettsäuren</p><p>" + c(w.sat) +
+      "</p><p>g</p><p>Kohlenhydrate</p><p>" + c(w.carbs) + "</p><p>g</p><p>davon Zucker</p><p>" + c(w.sugars) + "</p><p>g</p><p>Ballaststoffe</p><p>" + c(w.fibre) + "</p><p>g</p><p>Eiweiß</p><p>" + c(w.protein) + "</p><p>g</p><p>Salz</p><p>" + c(w.salt) + "</p><p>g</p>";
+  };
+  const runWolt = async (fx, prev) => {
+    const save = global.fetch, problems = [];
+    global.fetch = async url => {
+      if (/consumer-assortment/.test(url)) return { ok: true, status: 200, text: async () => JSON.stringify(fx) };
+      const m = String(url).match(/prodinfo\.wolt\.com\/de\/[^/]+\/([^?]+)/), d = m && woRaw.dishes.find(x => x.itemId === m[1]);
+      if (d) return { ok: true, status: 200, text: async () => infoHtml(d) };
+      throw new Error("unerwartete Adresse " + url);
+    };
+    try { return { out: await crawlW.readWolt(rawW.dishes, new Map(rawW.ingredients.map(x => [x.id, x])), prev, problems, "2026-12-02"), problems }; } finally { global.fetch = save; }
+  };
+  checkAsync("Wolt-Crawl (readWolt, ohne Netz mit nachgebauter Wolt-Antwort): dieselben Rohdaten wie im Datensatz; fehlt „Hühnchen, 160 g“ bei Wolt, bleibt die Option mit notListed (seit dem Abruf) und kommt in _meta.notListed; ein fehlendes Gericht ohne früheren Stand, eine unbekannte Gruppe, ein anderes Gewicht und eine andere Menge in „Deine Basis“ brechen ab", async () => {
+    const pick = o => JSON.stringify([o.dishes, o.amountDiffs, o.priceDiffs, o.productInfo, o.notListed, o.defaultsIgnored, o.category, o.fetchedAt]);
+    const a = await runWolt(woltFixture());
+    const b = await runWolt(woltFixture(x => { const g = x.options.find(o => o.values.some(v => v.name === "Hühnchen, 160 g")); g.values = g.values.filter(v => v.name !== "Hühnchen, 160 g"); }), { wolt: woRaw });
+    const hb = b.out.dishes[1].proteins.find(p => p.name === "Hühnchen, 160 g");
+    const c = await runWolt(woltFixture(x => { x.items = x.items.filter(i => i.name !== "Chili Sin Carne"); }), null);
+    const d = await runWolt(woltFixture(x => { x.items[0].options = [...x.items[0].options, { id: "neu", option_id: x.options[0].id, name: "Deine Extras", multi_choice_config: { total_range: { min: 0, max: 5 } } }]; }));
+    const e = await runWolt(woltFixture(x => { for (const i of x.items) if (i.name === "Thai Lemon Curry") i.unit_info = "500 g"; }));
+    const f = await runWolt(woltFixture(x => { x.options[0].values[0].name = "Basmati Reis (300 g) und Chili sin Carne (200 g)"; }));
+    return a.problems.length === 0 && pick(a.out) === pick(woRaw) && b.problems.length === 0 && !!hb && hb.notListed === true && hb.notListedSince === "2026-12-02" &&
+      b.out.notListed.map(x => x.name).join() === "Thai Lemon Curry: Hühnchen, 160 g" && c.problems.some(p => /„Chili Sin Carne“ nicht gefunden/.test(p)) && d.problems.some(p => /unbekannte Gruppe „Deine Extras“/.test(p)) &&
+      e.problems.some(p => /Gewicht „500 g“ ≠ Summe der Standard-Zutaten im Shop \(523 g\)/.test(p)) && f.problems.some(p => /Menge anders als im Shop/.test(p));
+  });
 }
 
 sect("Dean & David (Wolt, Mix Your Own Salad bar + Bowl bar)");
