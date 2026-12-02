@@ -180,6 +180,7 @@ const COMPLEAT = {
   ubereats: {
     item: "Selbst zusammenstellen", page: "https://www.ubereats.com/de-en/store/compleat-frankfurt-nordend/eYMk_k0wVIWdpa9-gxeDhg/aabb7948-0359-5803-84b7-977f85d0c2a4/75af6782-2b0f-54a2-833f-27881b849267/04ac2ecb-2761-58c9-ae0f-7719ec443440", basePrice: 3, capturedAt: "2026-12-02",
     require: {base:false,protein:false}, // Pflicht-Rollen laut Plattform (Gruppen-Minimum; keine → jede Gruppe optional)
+    windowOrder: ["dip","base","protein","vitamine","toppings"], // Reihenfolge im Bestellfenster der Plattform (Order Guide)
     groups: [
       { id:"base",name:"Base",min:0,max:100,none:null,options:[
         {id:"base_basmati_reis_250g",name:"Basmati Reis (250g)",short:"Basmati Reis",group:"base",role:"base",ing:"basmati_reis",amount:250,unit:"g",maxQty:10,price:2.5,kcal:330,fat:0.75,sat:0,carbs:70,sugars:0.25,fibre:1.5,protein:7.5,salt:2.5},
@@ -473,6 +474,176 @@ const COMPLEATWINTER = {
         {id:"x_rotes_pesto",name:"Rotes Pesto (80g)",short:"Rotes Pesto",group:"extras",role:"dip",ing:"rotes_pesto",amount:80,unit:"g",maxQty:1,price:3.5,kcal:264,fat:22.96,sat:3.12,carbs:10.24,sugars:6.56,fibre:1.58,protein:3.68,salt:1.92},
       ] },
     ],
+  },
+  // Uber Eats (eigener Tab, Erfassung 2026-12-02, Abschnitt „Cozy Winter Specials“): Preise und Gruppen von Uber Eats, abwählbar laut Uber Eats (Chili: Reis und Mais, nicht das Chili)
+  ubereats: {
+    capturedAt: "2026-12-02", section: "Cozy Winter Specials",
+    dishes: [
+      {id:"gericht_chili_sin_carne",name:"Chili sin Carne",price:13.9,page:"https://www.ubereats.com/de-en/store/compleat-frankfurt-nordend/eYMk_k0wVIWdpa9-gxeDhg/aabb7948-0359-5803-84b7-977f85d0c2a4/43b521d0-a77f-5dd2-9577-a8ff8f98ea72/d6f742f0-4aa2-5923-844e-2d80e2cbf094",proteinGroup:"Wähle deine Proteine - Unsere Empfehlung: Rinderhackbällchen",extrasGroup:"Wähle deine Extras",removeGroup:"Entferne den Haken bei Zutaten, die du nicht möchtest",baseGroup:null,steps:["protein","extras","remove"],parts:[{ing:"basmati_reis",name:"Basmati Reis (250g)",amount:250,unit:"g",group:"remove",removable:true,kcal:330,fat:0.75,sat:0,carbs:70,sugars:0.25,fibre:1.5,protein:7.5,salt:2.5},{ing:"chili_sin_carne",name:"Chili sin Carne (200g)",amount:200,unit:"g",group:"remove",keep:true,kcal:108,fat:5.4,sat:0.6,carbs:12.2,sugars:5.6,fibre:0,protein:4,salt:1.26},{ing:"mais",name:"Mais (25g)",amount:25,unit:"g",group:"remove",removable:true,kcal:17.25,fat:0.3,sat:0.08,carbs:2.75,sugars:1.75,fibre:0.78,protein:0.63,salt:0.13}],standard:{kcal:455.25,fat:6.45,sat:0.68,carbs:84.95,sugars:7.6,fibre:2.28,protein:12.13,salt:3.89},allergens:["Sellerie","Soja"]},
+      {id:"gericht_thai_lemon_curry",name:"Thai Lemon Curry",price:13.9,page:"https://www.ubereats.com/de-en/store/compleat-frankfurt-nordend/eYMk_k0wVIWdpa9-gxeDhg/aabb7948-0359-5803-84b7-977f85d0c2a4/43b521d0-a77f-5dd2-9577-a8ff8f98ea72/3a955352-0b09-53fc-b57f-8821b69c511b",proteinGroup:"Wähle deine Proteine - Unsere Empfehlung: Hühnchen",extrasGroup:"Wähle deine Extras",removeGroup:"Entferne den Haken bei Zutaten, die du nicht möchtest",baseGroup:"Base",steps:["base","protein","extras","remove"],parts:[{ing:"basmati_reis",name:"Basmati Reis (200g)",amount:200,unit:"g",group:"base",kcal:264,fat:0.6,sat:0,carbs:56,sugars:0.2,fibre:1.2,protein:6,salt:2},{ing:"kokos_curry",name:"Kokos Curry (250g)",amount:250,unit:"g",group:"base",kcal:217.5,fat:8,sat:2,carbs:30,sugars:6.5,fibre:0,protein:9.25,salt:7},{ing:"rotkohl_geraspelt",name:"Rotkohl geraspelt (25g)",amount:25,unit:"g",group:"remove",removable:true,kcal:6.75,fat:0.03,sat:0.03,carbs:1,sugars:0.75,fibre:0.63,protein:0.5,salt:0.01},{ing:"erbsen",name:"Erbsen (25g)",amount:25,unit:"g",group:"remove",removable:true,kcal:17.25,fat:0.08,sat:0.03,carbs:2.25,sugars:0.78,fibre:1.25,protein:1.3,salt:0.25},{ing:"erdnuesse",name:"Erdnüsse (20g)",amount:20,unit:"g",group:"remove",removable:true,kcal:125.4,fat:10.6,sat:1.74,carbs:1.18,sugars:0.84,fibre:2.2,protein:5.6,salt:0.18},{ing:"schwarzer_sesam",name:"Schwarzer Sesam (3g)",amount:3,unit:"g",group:"remove",removable:true,kcal:17.79,fat:1.5,sat:0.24,carbs:0.3,sugars:0.01,fibre:0.33,protein:0.63,salt:0}],standard:{kcal:648.69,fat:20.8,sat:4.03,carbs:90.73,sugars:9.07,fibre:5.61,protein:23.28,salt:9.44},allergens:["Weizen","Glutenhaltig","Soja","Erdnüsse","Sesam"]},
+    ],
+    menu: {
+      item: "Chili sin Carne · Thai Lemon Curry", basePrice: 0, require: {base:false,protein:true}, capturedAt: "2026-12-02",
+      groups: [
+        { id:"gericht",name:"Gericht",min:1,max:1,none:null,options:[
+          {id:"chili_sin_carne_keine_proteine",name:"Chili sin Carne · Keine Proteine",short:"Chili sin Carne",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,contains:{basmati_reis:250,chili_sin_carne:200,mais:25},kcal:455.25,fat:6.45,sat:0.68,carbs:84.95,sugars:7.6,fibre:2.28,protein:12.13,salt:3.89},
+          {id:"chili_sin_carne_keine_proteine_ohne_basmati_reis",name:"Chili sin Carne · Keine Proteine · without Basmati Reis (250g)",short:"Chili sin Carne (no Basmati Reis)",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,removed:["basmati_reis"],contains:{chili_sin_carne:200,mais:25},kcal:125.25,fat:5.7,sat:0.68,carbs:14.95,sugars:7.35,fibre:0.78,protein:4.63,salt:1.39},
+          {id:"chili_sin_carne_keine_proteine_ohne_mais",name:"Chili sin Carne · Keine Proteine · without Mais (25g)",short:"Chili sin Carne (no Mais)",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,removed:["mais"],contains:{basmati_reis:250,chili_sin_carne:200},kcal:438,fat:6.15,sat:0.6,carbs:82.2,sugars:5.85,fibre:1.5,protein:11.5,salt:3.76},
+          {id:"chili_sin_carne_keine_proteine_ohne_basmati_reis_mais",name:"Chili sin Carne · Keine Proteine · without Basmati Reis (250g), Mais (25g)",short:"Chili sin Carne (no Basmati Reis, Mais)",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,removed:["basmati_reis","mais"],contains:{chili_sin_carne:200},kcal:108,fat:5.4,sat:0.6,carbs:12.2,sugars:5.6,fibre:0,protein:4,salt:1.26},
+          {id:"chili_sin_carne_rinderhackbaellchen_90g",name:"Chili sin Carne · Rinderhackbällchen (90g)",short:"Chili sin Carne · Rinderhackbällchen 90 g",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:15.9,proteinName:"Rinderhackbällchen (90g)",proteinPrice:2,proteinIng:"rinderhackbaellchen",proteinGrams:90,contains:{basmati_reis:250,chili_sin_carne:200,mais:25,rinderhackbaellchen:90},kcal:655.05,fat:19.05,sat:5.36,carbs:93.95,sugars:8.5,fibre:4.08,protein:24.73,salt:5.51},
+          {id:"chili_sin_carne_rinderhackbaellchen_90g_ohne_basmati_reis",name:"Chili sin Carne · Rinderhackbällchen (90g) · without Basmati Reis (250g)",short:"Chili sin Carne · Rinderhackbällchen 90 g (no Basmati Reis)",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:15.9,proteinName:"Rinderhackbällchen (90g)",proteinPrice:2,proteinIng:"rinderhackbaellchen",proteinGrams:90,removed:["basmati_reis"],contains:{chili_sin_carne:200,mais:25,rinderhackbaellchen:90},kcal:325.05,fat:18.3,sat:5.36,carbs:23.95,sugars:8.25,fibre:2.58,protein:17.23,salt:3.01},
+          {id:"chili_sin_carne_rinderhackbaellchen_90g_ohne_mais",name:"Chili sin Carne · Rinderhackbällchen (90g) · without Mais (25g)",short:"Chili sin Carne · Rinderhackbällchen 90 g (no Mais)",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:15.9,proteinName:"Rinderhackbällchen (90g)",proteinPrice:2,proteinIng:"rinderhackbaellchen",proteinGrams:90,removed:["mais"],contains:{basmati_reis:250,chili_sin_carne:200,rinderhackbaellchen:90},kcal:637.8,fat:18.75,sat:5.28,carbs:91.2,sugars:6.75,fibre:3.3,protein:24.1,salt:5.38},
+          {id:"chili_sin_carne_rinderhackbaellchen_90g_ohne_basmati_reis_mais",name:"Chili sin Carne · Rinderhackbällchen (90g) · without Basmati Reis (250g), Mais (25g)",short:"Chili sin Carne · Rinderhackbällchen 90 g (no Basmati Reis, Mais)",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:15.9,proteinName:"Rinderhackbällchen (90g)",proteinPrice:2,proteinIng:"rinderhackbaellchen",proteinGrams:90,removed:["basmati_reis","mais"],contains:{chili_sin_carne:200,rinderhackbaellchen:90},kcal:307.8,fat:18,sat:5.28,carbs:21.2,sugars:6.5,fibre:1.8,protein:16.6,salt:2.88},
+          {id:"chili_sin_carne_vegane_hackbaellchen_80g",name:"Chili sin Carne · Vegane Hackbällchen (80g)",short:"Chili sin Carne · Vegane Hackbällchen 80 g",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:15.9,proteinName:"Vegane Hackbällchen (80g)",proteinPrice:2,proteinIng:"vegane_hackbaellchen",proteinGrams:80,contains:{basmati_reis:250,chili_sin_carne:200,mais:25,vegane_hackbaellchen:80},kcal:578.45,fat:10.05,sat:1.08,carbs:90.55,sugars:8.4,fibre:8.28,protein:26.29,salt:5.01},
+          {id:"chili_sin_carne_vegane_hackbaellchen_80g_ohne_basmati_reis",name:"Chili sin Carne · Vegane Hackbällchen (80g) · without Basmati Reis (250g)",short:"Chili sin Carne · Vegane Hackbällchen 80 g (no Basmati Reis)",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:15.9,proteinName:"Vegane Hackbällchen (80g)",proteinPrice:2,proteinIng:"vegane_hackbaellchen",proteinGrams:80,removed:["basmati_reis"],contains:{chili_sin_carne:200,mais:25,vegane_hackbaellchen:80},kcal:248.45,fat:9.3,sat:1.08,carbs:20.55,sugars:8.15,fibre:6.78,protein:18.79,salt:2.51},
+          {id:"chili_sin_carne_vegane_hackbaellchen_80g_ohne_mais",name:"Chili sin Carne · Vegane Hackbällchen (80g) · without Mais (25g)",short:"Chili sin Carne · Vegane Hackbällchen 80 g (no Mais)",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:15.9,proteinName:"Vegane Hackbällchen (80g)",proteinPrice:2,proteinIng:"vegane_hackbaellchen",proteinGrams:80,removed:["mais"],contains:{basmati_reis:250,chili_sin_carne:200,vegane_hackbaellchen:80},kcal:561.2,fat:9.75,sat:1,carbs:87.8,sugars:6.65,fibre:7.5,protein:25.66,salt:4.88},
+          {id:"chili_sin_carne_vegane_hackbaellchen_80g_ohne_basmati_reis_mais",name:"Chili sin Carne · Vegane Hackbällchen (80g) · without Basmati Reis (250g), Mais (25g)",short:"Chili sin Carne · Vegane Hackbällchen 80 g (no Basmati Reis, Mais)",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:15.9,proteinName:"Vegane Hackbällchen (80g)",proteinPrice:2,proteinIng:"vegane_hackbaellchen",proteinGrams:80,removed:["basmati_reis","mais"],contains:{chili_sin_carne:200,vegane_hackbaellchen:80},kcal:231.2,fat:9,sat:1,carbs:17.8,sugars:6.4,fibre:6,protein:18.16,salt:2.38},
+          {id:"chili_sin_carne_doppelt_rinderhackbaellchen_200g",name:"Chili sin Carne · Doppelt Rinderhackbällchen (200g)",short:"Chili sin Carne · Doppelt Rinderhackbällchen 200 g",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:18.9,proteinName:"Doppelt Rinderhackbällchen (200g)",proteinPrice:5,proteinIng:"rinderhackbaellchen",proteinGrams:200,contains:{basmati_reis:250,chili_sin_carne:200,mais:25,rinderhackbaellchen:200},kcal:899.25,fat:34.45,sat:11.08,carbs:104.95,sugars:9.6,fibre:6.28,protein:40.13,salt:7.49},
+          {id:"chili_sin_carne_doppelt_rinderhackbaellchen_200g_ohne_basmati_reis",name:"Chili sin Carne · Doppelt Rinderhackbällchen (200g) · without Basmati Reis (250g)",short:"Chili sin Carne · Doppelt Rinderhackbällchen 200 g (no Basmati Reis)",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:18.9,proteinName:"Doppelt Rinderhackbällchen (200g)",proteinPrice:5,proteinIng:"rinderhackbaellchen",proteinGrams:200,removed:["basmati_reis"],contains:{chili_sin_carne:200,mais:25,rinderhackbaellchen:200},kcal:569.25,fat:33.7,sat:11.08,carbs:34.95,sugars:9.35,fibre:4.78,protein:32.63,salt:4.99},
+          {id:"chili_sin_carne_doppelt_rinderhackbaellchen_200g_ohne_mais",name:"Chili sin Carne · Doppelt Rinderhackbällchen (200g) · without Mais (25g)",short:"Chili sin Carne · Doppelt Rinderhackbällchen 200 g (no Mais)",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:18.9,proteinName:"Doppelt Rinderhackbällchen (200g)",proteinPrice:5,proteinIng:"rinderhackbaellchen",proteinGrams:200,removed:["mais"],contains:{basmati_reis:250,chili_sin_carne:200,rinderhackbaellchen:200},kcal:882,fat:34.15,sat:11,carbs:102.2,sugars:7.85,fibre:5.5,protein:39.5,salt:7.36},
+          {id:"chili_sin_carne_doppelt_rinderhackbaellchen_200g_ohne_basmati_reis_mais",name:"Chili sin Carne · Doppelt Rinderhackbällchen (200g) · without Basmati Reis (250g), Mais (25g)",short:"Chili sin Carne · Doppelt Rinderhackbällchen 200 g (no Basmati Reis, Mais)",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:18.9,proteinName:"Doppelt Rinderhackbällchen (200g)",proteinPrice:5,proteinIng:"rinderhackbaellchen",proteinGrams:200,removed:["basmati_reis","mais"],contains:{chili_sin_carne:200,rinderhackbaellchen:200},kcal:552,fat:33.4,sat:11,carbs:32.2,sugars:7.6,fibre:4,protein:32,salt:4.86},
+          {id:"chili_sin_carne_doppelt_vegane_hackbaellchen_200g",name:"Chili sin Carne · Doppelt Vegane Hackbällchen (200g)",short:"Chili sin Carne · Doppelt Vegane Hackbällchen 200 g",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:18.9,proteinName:"Doppelt Vegane Hackbällchen (200g)",proteinPrice:5,proteinIng:"vegane_hackbaellchen",proteinGrams:200,contains:{basmati_reis:250,chili_sin_carne:200,mais:25,vegane_hackbaellchen:200},kcal:763.25,fat:15.45,sat:1.67,carbs:98.95,sugars:9.6,fibre:17.27,protein:47.53,salt:6.69},
+          {id:"chili_sin_carne_doppelt_vegane_hackbaellchen_200g_ohne_basmati_reis",name:"Chili sin Carne · Doppelt Vegane Hackbällchen (200g) · without Basmati Reis (250g)",short:"Chili sin Carne · Doppelt Vegane Hackbällchen 200 g (no Basmati Reis)",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:18.9,proteinName:"Doppelt Vegane Hackbällchen (200g)",proteinPrice:5,proteinIng:"vegane_hackbaellchen",proteinGrams:200,removed:["basmati_reis"],contains:{chili_sin_carne:200,mais:25,vegane_hackbaellchen:200},kcal:433.25,fat:14.7,sat:1.67,carbs:28.95,sugars:9.35,fibre:15.78,protein:40.03,salt:4.18},
+          {id:"chili_sin_carne_doppelt_vegane_hackbaellchen_200g_ohne_mais",name:"Chili sin Carne · Doppelt Vegane Hackbällchen (200g) · without Mais (25g)",short:"Chili sin Carne · Doppelt Vegane Hackbällchen 200 g (no Mais)",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:18.9,proteinName:"Doppelt Vegane Hackbällchen (200g)",proteinPrice:5,proteinIng:"vegane_hackbaellchen",proteinGrams:200,removed:["mais"],contains:{basmati_reis:250,chili_sin_carne:200,vegane_hackbaellchen:200},kcal:746,fat:15.15,sat:1.6,carbs:96.2,sugars:7.85,fibre:16.5,protein:46.9,salt:6.56},
+          {id:"chili_sin_carne_doppelt_vegane_hackbaellchen_200g_ohne_basmati_reis_mais",name:"Chili sin Carne · Doppelt Vegane Hackbällchen (200g) · without Basmati Reis (250g), Mais (25g)",short:"Chili sin Carne · Doppelt Vegane Hackbällchen 200 g (no Basmati Reis, Mais)",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:18.9,proteinName:"Doppelt Vegane Hackbällchen (200g)",proteinPrice:5,proteinIng:"vegane_hackbaellchen",proteinGrams:200,removed:["basmati_reis","mais"],contains:{chili_sin_carne:200,vegane_hackbaellchen:200},kcal:416,fat:14.4,sat:1.6,carbs:26.2,sugars:7.6,fibre:15,protein:39.4,salt:4.06},
+          {id:"thai_lemon_curry_keine_proteine",name:"Thai Lemon Curry · Keine Proteine",short:"Thai Lemon Curry",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,erdnuesse:20,schwarzer_sesam:3},kcal:648.69,fat:20.8,sat:4.03,carbs:90.73,sugars:9.07,fibre:5.61,protein:23.28,salt:9.44},
+          {id:"thai_lemon_curry_keine_proteine_ohne_rotkohl_geraspelt",name:"Thai Lemon Curry · Keine Proteine · without Rotkohl geraspelt (25g)",short:"Thai Lemon Curry (no Rotkohl geraspelt)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,removed:["rotkohl_geraspelt"],crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,erdnuesse:20,schwarzer_sesam:3},kcal:641.94,fat:20.78,sat:4.01,carbs:89.73,sugars:8.32,fibre:4.98,protein:22.78,salt:9.43},
+          {id:"thai_lemon_curry_keine_proteine_ohne_erbsen",name:"Thai Lemon Curry · Keine Proteine · without Erbsen (25g)",short:"Thai Lemon Curry (no Erbsen)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,removed:["erbsen"],crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erdnuesse:20,schwarzer_sesam:3},kcal:631.44,fat:20.73,sat:4.01,carbs:88.48,sugars:8.3,fibre:4.36,protein:21.98,salt:9.19},
+          {id:"thai_lemon_curry_keine_proteine_ohne_rotkohl_geraspelt_erbsen",name:"Thai Lemon Curry · Keine Proteine · without Rotkohl geraspelt (25g), Erbsen (25g)",short:"Thai Lemon Curry (no Rotkohl geraspelt, Erbsen)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,removed:["rotkohl_geraspelt","erbsen"],crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erdnuesse:20,schwarzer_sesam:3},kcal:624.69,fat:20.7,sat:3.98,carbs:87.48,sugars:7.55,fibre:3.73,protein:21.48,salt:9.18},
+          {id:"thai_lemon_curry_keine_proteine_ohne_erdnuesse",name:"Thai Lemon Curry · Keine Proteine · without Erdnüsse (20g)",short:"Thai Lemon Curry (no Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,removed:["erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,schwarzer_sesam:3},kcal:523.29,fat:10.2,sat:2.29,carbs:89.55,sugars:8.23,fibre:3.41,protein:17.68,salt:9.26},
+          {id:"thai_lemon_curry_keine_proteine_ohne_rotkohl_geraspelt_erdnuesse",name:"Thai Lemon Curry · Keine Proteine · without Rotkohl geraspelt (25g), Erdnüsse (20g)",short:"Thai Lemon Curry (no Rotkohl geraspelt, Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,removed:["rotkohl_geraspelt","erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,schwarzer_sesam:3},kcal:516.54,fat:10.17,sat:2.26,carbs:88.55,sugars:7.48,fibre:2.78,protein:17.18,salt:9.25},
+          {id:"thai_lemon_curry_keine_proteine_ohne_erbsen_erdnuesse",name:"Thai Lemon Curry · Keine Proteine · without Erbsen (25g), Erdnüsse (20g)",short:"Thai Lemon Curry (no Erbsen, Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,removed:["erbsen","erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,schwarzer_sesam:3},kcal:506.04,fat:10.13,sat:2.26,carbs:87.3,sugars:7.46,fibre:2.15,protein:16.38,salt:9.01},
+          {id:"thai_lemon_curry_keine_proteine_ohne_rotkohl_geraspelt_erbsen_erdnuesse",name:"Thai Lemon Curry · Keine Proteine · without Rotkohl geraspelt (25g), Erbsen (25g), Erdnüsse (20g)",short:"Thai Lemon Curry (no Rotkohl geraspelt, Erbsen, Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,removed:["rotkohl_geraspelt","erbsen","erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,schwarzer_sesam:3},kcal:499.29,fat:10.1,sat:2.24,carbs:86.3,sugars:6.71,fibre:1.53,protein:15.88,salt:9},
+          {id:"thai_lemon_curry_keine_proteine_ohne_schwarzer_sesam",name:"Thai Lemon Curry · Keine Proteine · without Schwarzer Sesam (3g)",short:"Thai Lemon Curry (no Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,removed:["schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,erdnuesse:20},kcal:630.9,fat:19.3,sat:3.79,carbs:90.43,sugars:9.07,fibre:5.28,protein:22.65,salt:9.44},
+          {id:"thai_lemon_curry_keine_proteine_ohne_rotkohl_geraspelt_schwarzer_sesam",name:"Thai Lemon Curry · Keine Proteine · without Rotkohl geraspelt (25g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry (no Rotkohl geraspelt, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,removed:["rotkohl_geraspelt","schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,erdnuesse:20},kcal:624.15,fat:19.27,sat:3.76,carbs:89.43,sugars:8.32,fibre:4.65,protein:22.15,salt:9.43},
+          {id:"thai_lemon_curry_keine_proteine_ohne_erbsen_schwarzer_sesam",name:"Thai Lemon Curry · Keine Proteine · without Erbsen (25g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry (no Erbsen, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,removed:["erbsen","schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erdnuesse:20},kcal:613.65,fat:19.23,sat:3.76,carbs:88.18,sugars:8.29,fibre:4.03,protein:21.35,salt:9.19},
+          {id:"thai_lemon_curry_keine_proteine_ohne_rotkohl_geraspelt_erbsen_schwarzer_sesam",name:"Thai Lemon Curry · Keine Proteine · without Rotkohl geraspelt (25g), Erbsen (25g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry (no Rotkohl geraspelt, Erbsen, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,removed:["rotkohl_geraspelt","erbsen","schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,erdnuesse:20},kcal:606.9,fat:19.2,sat:3.74,carbs:87.18,sugars:7.54,fibre:3.4,protein:20.85,salt:9.18},
+          {id:"thai_lemon_curry_keine_proteine_ohne_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Keine Proteine · without Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry (no Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,removed:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25},kcal:505.5,fat:8.7,sat:2.05,carbs:89.25,sugars:8.23,fibre:3.08,protein:17.05,salt:9.26},
+          {id:"thai_lemon_curry_keine_proteine_ohne_rotkohl_geraspelt_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Keine Proteine · without Rotkohl geraspelt (25g), Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry (no Rotkohl geraspelt, Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,removed:["rotkohl_geraspelt","erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25},kcal:498.75,fat:8.67,sat:2.03,carbs:88.25,sugars:7.48,fibre:2.45,protein:16.55,salt:9.25},
+          {id:"thai_lemon_curry_keine_proteine_ohne_erbsen_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Keine Proteine · without Erbsen (25g), Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry (no Erbsen, Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,removed:["erbsen","erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25},kcal:488.25,fat:8.63,sat:2.03,carbs:87,sugars:7.45,fibre:1.83,protein:15.75,salt:9.01},
+          {id:"thai_lemon_curry_keine_proteine_ohne_rotkohl_geraspelt_erbsen_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Keine Proteine · without Rotkohl geraspelt (25g), Erbsen (25g), Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry (no Rotkohl geraspelt, Erbsen, Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,removed:["rotkohl_geraspelt","erbsen","erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250},kcal:481.5,fat:8.6,sat:2,carbs:86,sugars:6.7,fibre:1.2,protein:15.25,salt:9},
+          {id:"thai_lemon_curry_huehnchen_80g",name:"Thai Lemon Curry · Hühnchen (80g)",short:"Thai Lemon Curry · Hühnchen 80 g",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Hühnchen (80g)",proteinPrice:2,proteinIng:"huehnchen",proteinGrams:80,crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,erdnuesse:20,schwarzer_sesam:3,huehnchen:80},kcal:748.69,fat:22.96,sat:4.99,carbs:92.01,sugars:9.65,fibre:5.61,protein:41.84,salt:10.3},
+          {id:"thai_lemon_curry_huehnchen_80g_ohne_rotkohl_geraspelt",name:"Thai Lemon Curry · Hühnchen (80g) · without Rotkohl geraspelt (25g)",short:"Thai Lemon Curry · Hühnchen 80 g (no Rotkohl geraspelt)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Hühnchen (80g)",proteinPrice:2,proteinIng:"huehnchen",proteinGrams:80,removed:["rotkohl_geraspelt"],crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,erdnuesse:20,schwarzer_sesam:3,huehnchen:80},kcal:741.94,fat:22.94,sat:4.97,carbs:91.01,sugars:8.91,fibre:4.98,protein:41.34,salt:10.29},
+          {id:"thai_lemon_curry_huehnchen_80g_ohne_erbsen",name:"Thai Lemon Curry · Hühnchen (80g) · without Erbsen (25g)",short:"Thai Lemon Curry · Hühnchen 80 g (no Erbsen)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Hühnchen (80g)",proteinPrice:2,proteinIng:"huehnchen",proteinGrams:80,removed:["erbsen"],crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erdnuesse:20,schwarzer_sesam:3,huehnchen:80},kcal:731.44,fat:22.89,sat:4.97,carbs:89.76,sugars:8.88,fibre:4.36,protein:40.54,salt:10.05},
+          {id:"thai_lemon_curry_huehnchen_80g_ohne_rotkohl_geraspelt_erbsen",name:"Thai Lemon Curry · Hühnchen (80g) · without Rotkohl geraspelt (25g), Erbsen (25g)",short:"Thai Lemon Curry · Hühnchen 80 g (no Rotkohl geraspelt, Erbsen)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Hühnchen (80g)",proteinPrice:2,proteinIng:"huehnchen",proteinGrams:80,removed:["rotkohl_geraspelt","erbsen"],crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erdnuesse:20,schwarzer_sesam:3,huehnchen:80},kcal:724.69,fat:22.86,sat:4.94,carbs:88.76,sugars:8.13,fibre:3.73,protein:40.04,salt:10.04},
+          {id:"thai_lemon_curry_huehnchen_80g_ohne_erdnuesse",name:"Thai Lemon Curry · Hühnchen (80g) · without Erdnüsse (20g)",short:"Thai Lemon Curry · Hühnchen 80 g (no Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Hühnchen (80g)",proteinPrice:2,proteinIng:"huehnchen",proteinGrams:80,removed:["erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,schwarzer_sesam:3,huehnchen:80},kcal:623.29,fat:12.36,sat:3.25,carbs:90.83,sugars:8.82,fibre:3.41,protein:36.24,salt:10.12},
+          {id:"thai_lemon_curry_huehnchen_80g_ohne_rotkohl_geraspelt_erdnuesse",name:"Thai Lemon Curry · Hühnchen (80g) · without Rotkohl geraspelt (25g), Erdnüsse (20g)",short:"Thai Lemon Curry · Hühnchen 80 g (no Rotkohl geraspelt, Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Hühnchen (80g)",proteinPrice:2,proteinIng:"huehnchen",proteinGrams:80,removed:["rotkohl_geraspelt","erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,schwarzer_sesam:3,huehnchen:80},kcal:616.54,fat:12.34,sat:3.22,carbs:89.83,sugars:8.07,fibre:2.78,protein:35.74,salt:10.11},
+          {id:"thai_lemon_curry_huehnchen_80g_ohne_erbsen_erdnuesse",name:"Thai Lemon Curry · Hühnchen (80g) · without Erbsen (25g), Erdnüsse (20g)",short:"Thai Lemon Curry · Hühnchen 80 g (no Erbsen, Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Hühnchen (80g)",proteinPrice:2,proteinIng:"huehnchen",proteinGrams:80,removed:["erbsen","erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,schwarzer_sesam:3,huehnchen:80},kcal:606.04,fat:12.29,sat:3.22,carbs:88.58,sugars:8.04,fibre:2.15,protein:34.94,salt:9.87},
+          {id:"thai_lemon_curry_huehnchen_80g_ohne_rotkohl_geraspelt_erbsen_erdnuesse",name:"Thai Lemon Curry · Hühnchen (80g) · without Rotkohl geraspelt (25g), Erbsen (25g), Erdnüsse (20g)",short:"Thai Lemon Curry · Hühnchen 80 g (no Rotkohl geraspelt, Erbsen, Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Hühnchen (80g)",proteinPrice:2,proteinIng:"huehnchen",proteinGrams:80,removed:["rotkohl_geraspelt","erbsen","erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,schwarzer_sesam:3,huehnchen:80},kcal:599.29,fat:12.26,sat:3.2,carbs:87.58,sugars:7.29,fibre:1.53,protein:34.44,salt:9.86},
+          {id:"thai_lemon_curry_huehnchen_80g_ohne_schwarzer_sesam",name:"Thai Lemon Curry · Hühnchen (80g) · without Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Hühnchen 80 g (no Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Hühnchen (80g)",proteinPrice:2,proteinIng:"huehnchen",proteinGrams:80,removed:["schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,erdnuesse:20,huehnchen:80},kcal:730.9,fat:21.46,sat:4.75,carbs:91.71,sugars:9.65,fibre:5.28,protein:41.21,salt:10.29},
+          {id:"thai_lemon_curry_huehnchen_80g_ohne_rotkohl_geraspelt_schwarzer_sesam",name:"Thai Lemon Curry · Hühnchen (80g) · without Rotkohl geraspelt (25g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Hühnchen 80 g (no Rotkohl geraspelt, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Hühnchen (80g)",proteinPrice:2,proteinIng:"huehnchen",proteinGrams:80,removed:["rotkohl_geraspelt","schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,erdnuesse:20,huehnchen:80},kcal:724.15,fat:21.44,sat:4.72,carbs:90.71,sugars:8.9,fibre:4.65,protein:40.71,salt:10.29},
+          {id:"thai_lemon_curry_huehnchen_80g_ohne_erbsen_schwarzer_sesam",name:"Thai Lemon Curry · Hühnchen (80g) · without Erbsen (25g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Hühnchen 80 g (no Erbsen, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Hühnchen (80g)",proteinPrice:2,proteinIng:"huehnchen",proteinGrams:80,removed:["erbsen","schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erdnuesse:20,huehnchen:80},kcal:713.65,fat:21.39,sat:4.72,carbs:89.46,sugars:8.87,fibre:4.03,protein:39.91,salt:10.04},
+          {id:"thai_lemon_curry_huehnchen_80g_ohne_rotkohl_geraspelt_erbsen_schwarzer_sesam",name:"Thai Lemon Curry · Hühnchen (80g) · without Rotkohl geraspelt (25g), Erbsen (25g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Hühnchen 80 g (no Rotkohl geraspelt, Erbsen, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Hühnchen (80g)",proteinPrice:2,proteinIng:"huehnchen",proteinGrams:80,removed:["rotkohl_geraspelt","erbsen","schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,erdnuesse:20,huehnchen:80},kcal:706.9,fat:21.36,sat:4.7,carbs:88.46,sugars:8.12,fibre:3.4,protein:39.41,salt:10.04},
+          {id:"thai_lemon_curry_huehnchen_80g_ohne_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Hühnchen (80g) · without Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Hühnchen 80 g (no Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Hühnchen (80g)",proteinPrice:2,proteinIng:"huehnchen",proteinGrams:80,removed:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,huehnchen:80},kcal:605.5,fat:10.86,sat:3.01,carbs:90.53,sugars:8.81,fibre:3.08,protein:35.61,salt:10.11},
+          {id:"thai_lemon_curry_huehnchen_80g_ohne_rotkohl_geraspelt_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Hühnchen (80g) · without Rotkohl geraspelt (25g), Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Hühnchen 80 g (no Rotkohl geraspelt, Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Hühnchen (80g)",proteinPrice:2,proteinIng:"huehnchen",proteinGrams:80,removed:["rotkohl_geraspelt","erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,huehnchen:80},kcal:598.75,fat:10.84,sat:2.99,carbs:89.53,sugars:8.06,fibre:2.45,protein:35.11,salt:10.11},
+          {id:"thai_lemon_curry_huehnchen_80g_ohne_erbsen_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Hühnchen (80g) · without Erbsen (25g), Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Hühnchen 80 g (no Erbsen, Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Hühnchen (80g)",proteinPrice:2,proteinIng:"huehnchen",proteinGrams:80,removed:["erbsen","erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,huehnchen:80},kcal:588.25,fat:10.79,sat:2.99,carbs:88.28,sugars:8.03,fibre:1.83,protein:34.31,salt:9.86},
+          {id:"thai_lemon_curry_huehnchen_80g_ohne_rotkohl_geraspelt_erbsen_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Hühnchen (80g) · without Rotkohl geraspelt (25g), Erbsen (25g), Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Hühnchen 80 g (no Rotkohl geraspelt, Erbsen, Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Hühnchen (80g)",proteinPrice:2,proteinIng:"huehnchen",proteinGrams:80,removed:["rotkohl_geraspelt","erbsen","erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,huehnchen:80},kcal:581.5,fat:10.76,sat:2.96,carbs:87.28,sugars:7.28,fibre:1.2,protein:33.81,salt:9.86},
+          {id:"thai_lemon_curry_veganes_huehnchen_planted_chicken_80g",name:"Thai Lemon Curry · Veganes Hühnchen planted.chicken (80g)",short:"Thai Lemon Curry · Veganes Hühnchen 80 g",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Veganes Hühnchen planted.chicken (80g)",proteinPrice:2,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:80,crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,erdnuesse:20,schwarzer_sesam:3,veganes_huehnchen_planted_chicken:80},kcal:804.69,fat:28.8,sat:4.83,carbs:92.49,sugars:9.47,fibre:8.81,protein:40.08,salt:10.96},
+          {id:"thai_lemon_curry_veganes_huehnchen_planted_chicken_80g_ohne_rotkohl_geraspelt",name:"Thai Lemon Curry · Veganes Hühnchen planted.chicken (80g) · without Rotkohl geraspelt (25g)",short:"Thai Lemon Curry · Veganes Hühnchen 80 g (no Rotkohl geraspelt)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Veganes Hühnchen planted.chicken (80g)",proteinPrice:2,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:80,removed:["rotkohl_geraspelt"],crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,erdnuesse:20,schwarzer_sesam:3,veganes_huehnchen_planted_chicken:80},kcal:797.94,fat:28.78,sat:4.81,carbs:91.49,sugars:8.72,fibre:8.18,protein:39.58,salt:10.95},
+          {id:"thai_lemon_curry_veganes_huehnchen_planted_chicken_80g_ohne_erbsen",name:"Thai Lemon Curry · Veganes Hühnchen planted.chicken (80g) · without Erbsen (25g)",short:"Thai Lemon Curry · Veganes Hühnchen 80 g (no Erbsen)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Veganes Hühnchen planted.chicken (80g)",proteinPrice:2,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:80,removed:["erbsen"],crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erdnuesse:20,schwarzer_sesam:3,veganes_huehnchen_planted_chicken:80},kcal:787.44,fat:28.73,sat:4.81,carbs:90.24,sugars:8.7,fibre:7.56,protein:38.78,salt:10.71},
+          {id:"thai_lemon_curry_veganes_huehnchen_planted_chicken_80g_ohne_rotkohl_geraspelt_erbsen",name:"Thai Lemon Curry · Veganes Hühnchen planted.chicken (80g) · without Rotkohl geraspelt (25g), Erbsen (25g)",short:"Thai Lemon Curry · Veganes Hühnchen 80 g (no Rotkohl geraspelt, Erbsen)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Veganes Hühnchen planted.chicken (80g)",proteinPrice:2,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:80,removed:["rotkohl_geraspelt","erbsen"],crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erdnuesse:20,schwarzer_sesam:3,veganes_huehnchen_planted_chicken:80},kcal:780.69,fat:28.7,sat:4.78,carbs:89.24,sugars:7.95,fibre:6.93,protein:38.28,salt:10.7},
+          {id:"thai_lemon_curry_veganes_huehnchen_planted_chicken_80g_ohne_erdnuesse",name:"Thai Lemon Curry · Veganes Hühnchen planted.chicken (80g) · without Erdnüsse (20g)",short:"Thai Lemon Curry · Veganes Hühnchen 80 g (no Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Veganes Hühnchen planted.chicken (80g)",proteinPrice:2,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:80,removed:["erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,schwarzer_sesam:3,veganes_huehnchen_planted_chicken:80},kcal:679.29,fat:18.2,sat:3.09,carbs:91.31,sugars:8.63,fibre:6.61,protein:34.48,salt:10.78},
+          {id:"thai_lemon_curry_veganes_huehnchen_planted_chicken_80g_ohne_rotkohl_geraspelt_erdnuesse",name:"Thai Lemon Curry · Veganes Hühnchen planted.chicken (80g) · without Rotkohl geraspelt (25g), Erdnüsse (20g)",short:"Thai Lemon Curry · Veganes Hühnchen 80 g (no Rotkohl geraspelt, Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Veganes Hühnchen planted.chicken (80g)",proteinPrice:2,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:80,removed:["rotkohl_geraspelt","erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,schwarzer_sesam:3,veganes_huehnchen_planted_chicken:80},kcal:672.54,fat:18.17,sat:3.06,carbs:90.31,sugars:7.88,fibre:5.98,protein:33.98,salt:10.77},
+          {id:"thai_lemon_curry_veganes_huehnchen_planted_chicken_80g_ohne_erbsen_erdnuesse",name:"Thai Lemon Curry · Veganes Hühnchen planted.chicken (80g) · without Erbsen (25g), Erdnüsse (20g)",short:"Thai Lemon Curry · Veganes Hühnchen 80 g (no Erbsen, Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Veganes Hühnchen planted.chicken (80g)",proteinPrice:2,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:80,removed:["erbsen","erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,schwarzer_sesam:3,veganes_huehnchen_planted_chicken:80},kcal:662.04,fat:18.13,sat:3.06,carbs:89.06,sugars:7.86,fibre:5.36,protein:33.18,salt:10.53},
+          {id:"thai_lemon_curry_veganes_huehnchen_planted_chicken_80g_ohne_rotkohl_geraspelt_erbsen_erdnuesse",name:"Thai Lemon Curry · Veganes Hühnchen planted.chicken (80g) · without Rotkohl geraspelt (25g), Erbsen (25g), Erdnüsse (20g)",short:"Thai Lemon Curry · Veganes Hühnchen 80 g (no Rotkohl geraspelt, Erbsen, Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Veganes Hühnchen planted.chicken (80g)",proteinPrice:2,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:80,removed:["rotkohl_geraspelt","erbsen","erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,schwarzer_sesam:3,veganes_huehnchen_planted_chicken:80},kcal:655.29,fat:18.1,sat:3.04,carbs:88.06,sugars:7.11,fibre:4.73,protein:32.68,salt:10.52},
+          {id:"thai_lemon_curry_veganes_huehnchen_planted_chicken_80g_ohne_schwarzer_sesam",name:"Thai Lemon Curry · Veganes Hühnchen planted.chicken (80g) · without Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Veganes Hühnchen 80 g (no Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Veganes Hühnchen planted.chicken (80g)",proteinPrice:2,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:80,removed:["schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,erdnuesse:20,veganes_huehnchen_planted_chicken:80},kcal:786.9,fat:27.3,sat:4.59,carbs:92.19,sugars:9.47,fibre:8.48,protein:39.45,salt:10.96},
+          {id:"thai_lemon_curry_veganes_huehnchen_planted_chicken_80g_ohne_rotkohl_geraspelt_schwarzer_sesam",name:"Thai Lemon Curry · Veganes Hühnchen planted.chicken (80g) · without Rotkohl geraspelt (25g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Veganes Hühnchen 80 g (no Rotkohl geraspelt, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Veganes Hühnchen planted.chicken (80g)",proteinPrice:2,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:80,removed:["rotkohl_geraspelt","schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,erdnuesse:20,veganes_huehnchen_planted_chicken:80},kcal:780.15,fat:27.28,sat:4.56,carbs:91.19,sugars:8.72,fibre:7.85,protein:38.95,salt:10.95},
+          {id:"thai_lemon_curry_veganes_huehnchen_planted_chicken_80g_ohne_erbsen_schwarzer_sesam",name:"Thai Lemon Curry · Veganes Hühnchen planted.chicken (80g) · without Erbsen (25g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Veganes Hühnchen 80 g (no Erbsen, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Veganes Hühnchen planted.chicken (80g)",proteinPrice:2,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:80,removed:["erbsen","schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erdnuesse:20,veganes_huehnchen_planted_chicken:80},kcal:769.65,fat:27.23,sat:4.56,carbs:89.94,sugars:8.69,fibre:7.23,protein:38.15,salt:10.71},
+          {id:"thai_lemon_curry_veganes_huehnchen_planted_chicken_80g_ohne_rotkohl_geraspelt_erbsen_schwarzer_sesam",name:"Thai Lemon Curry · Veganes Hühnchen planted.chicken (80g) · without Rotkohl geraspelt (25g), Erbsen (25g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Veganes Hühnchen 80 g (no Rotkohl geraspelt, Erbsen, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Veganes Hühnchen planted.chicken (80g)",proteinPrice:2,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:80,removed:["rotkohl_geraspelt","erbsen","schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,erdnuesse:20,veganes_huehnchen_planted_chicken:80},kcal:762.9,fat:27.2,sat:4.54,carbs:88.94,sugars:7.94,fibre:6.6,protein:37.65,salt:10.7},
+          {id:"thai_lemon_curry_veganes_huehnchen_planted_chicken_80g_ohne_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Veganes Hühnchen planted.chicken (80g) · without Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Veganes Hühnchen 80 g (no Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Veganes Hühnchen planted.chicken (80g)",proteinPrice:2,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:80,removed:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,veganes_huehnchen_planted_chicken:80},kcal:661.5,fat:16.7,sat:2.85,carbs:91.01,sugars:8.63,fibre:6.28,protein:33.85,salt:10.78},
+          {id:"thai_lemon_curry_veganes_huehnchen_planted_chicken_80g_ohne_rotkohl_geraspelt_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Veganes Hühnchen planted.chicken (80g) · without Rotkohl geraspelt (25g), Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Veganes Hühnchen 80 g (no Rotkohl geraspelt, Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Veganes Hühnchen planted.chicken (80g)",proteinPrice:2,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:80,removed:["rotkohl_geraspelt","erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,veganes_huehnchen_planted_chicken:80},kcal:654.75,fat:16.67,sat:2.83,carbs:90.01,sugars:7.88,fibre:5.65,protein:33.35,salt:10.77},
+          {id:"thai_lemon_curry_veganes_huehnchen_planted_chicken_80g_ohne_erbsen_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Veganes Hühnchen planted.chicken (80g) · without Erbsen (25g), Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Veganes Hühnchen 80 g (no Erbsen, Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Veganes Hühnchen planted.chicken (80g)",proteinPrice:2,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:80,removed:["erbsen","erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,veganes_huehnchen_planted_chicken:80},kcal:644.25,fat:16.63,sat:2.83,carbs:88.76,sugars:7.85,fibre:5.03,protein:32.55,salt:10.53},
+          {id:"thai_lemon_curry_veganes_huehnchen_planted_chicken_80g_ohne_rotkohl_geraspelt_erbsen_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Veganes Hühnchen planted.chicken (80g) · without Rotkohl geraspelt (25g), Erbsen (25g), Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Veganes Hühnchen 80 g (no Rotkohl geraspelt, Erbsen, Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:15.9,proteinName:"Veganes Hühnchen planted.chicken (80g)",proteinPrice:2,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:80,removed:["rotkohl_geraspelt","erbsen","erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,veganes_huehnchen_planted_chicken:80},kcal:637.5,fat:16.6,sat:2.8,carbs:87.76,sugars:7.1,fibre:4.4,protein:32.05,salt:10.52},
+          {id:"thai_lemon_curry_doppelt_veganes_huehnchen_planted_chicken_160g",name:"Thai Lemon Curry · Doppelt Veganes Hühnchen planted.chicken (160g)",short:"Thai Lemon Curry · Doppelt Veganes Hühnchen 160 g",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Veganes Hühnchen planted.chicken (160g)",proteinPrice:5,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:160,crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,erdnuesse:20,schwarzer_sesam:3,veganes_huehnchen_planted_chicken:160},kcal:960.69,fat:36.8,sat:5.63,carbs:94.25,sugars:9.87,fibre:12.01,protein:56.88,salt:12.48},
+          {id:"thai_lemon_curry_doppelt_veganes_huehnchen_planted_chicken_160g_ohne_rotkohl_geraspelt",name:"Thai Lemon Curry · Doppelt Veganes Hühnchen planted.chicken (160g) · without Rotkohl geraspelt (25g)",short:"Thai Lemon Curry · Doppelt Veganes Hühnchen 160 g (no Rotkohl geraspelt)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Veganes Hühnchen planted.chicken (160g)",proteinPrice:5,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:160,removed:["rotkohl_geraspelt"],crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,erdnuesse:20,schwarzer_sesam:3,veganes_huehnchen_planted_chicken:160},kcal:953.94,fat:36.78,sat:5.61,carbs:93.25,sugars:9.12,fibre:11.38,protein:56.38,salt:12.47},
+          {id:"thai_lemon_curry_doppelt_veganes_huehnchen_planted_chicken_160g_ohne_erbsen",name:"Thai Lemon Curry · Doppelt Veganes Hühnchen planted.chicken (160g) · without Erbsen (25g)",short:"Thai Lemon Curry · Doppelt Veganes Hühnchen 160 g (no Erbsen)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Veganes Hühnchen planted.chicken (160g)",proteinPrice:5,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:160,removed:["erbsen"],crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erdnuesse:20,schwarzer_sesam:3,veganes_huehnchen_planted_chicken:160},kcal:943.44,fat:36.73,sat:5.61,carbs:92,sugars:9.1,fibre:10.76,protein:55.58,salt:12.23},
+          {id:"thai_lemon_curry_doppelt_veganes_huehnchen_planted_chicken_160g_ohne_rotkohl_geraspelt_erbsen",name:"Thai Lemon Curry · Doppelt Veganes Hühnchen planted.chicken (160g) · without Rotkohl geraspelt (25g), Erbsen (25g)",short:"Thai Lemon Curry · Doppelt Veganes Hühnchen 160 g (no Rotkohl geraspelt, Erbsen)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Veganes Hühnchen planted.chicken (160g)",proteinPrice:5,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:160,removed:["rotkohl_geraspelt","erbsen"],crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erdnuesse:20,schwarzer_sesam:3,veganes_huehnchen_planted_chicken:160},kcal:936.69,fat:36.7,sat:5.58,carbs:91,sugars:8.35,fibre:10.13,protein:55.08,salt:12.22},
+          {id:"thai_lemon_curry_doppelt_veganes_huehnchen_planted_chicken_160g_ohne_erdnuesse",name:"Thai Lemon Curry · Doppelt Veganes Hühnchen planted.chicken (160g) · without Erdnüsse (20g)",short:"Thai Lemon Curry · Doppelt Veganes Hühnchen 160 g (no Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Veganes Hühnchen planted.chicken (160g)",proteinPrice:5,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:160,removed:["erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,schwarzer_sesam:3,veganes_huehnchen_planted_chicken:160},kcal:835.29,fat:26.2,sat:3.89,carbs:93.07,sugars:9.03,fibre:9.81,protein:51.28,salt:12.3},
+          {id:"thai_lemon_curry_doppelt_veganes_huehnchen_planted_chicken_160g_ohne_rotkohl_geraspelt_erdnuesse",name:"Thai Lemon Curry · Doppelt Veganes Hühnchen planted.chicken (160g) · without Rotkohl geraspelt (25g), Erdnüsse (20g)",short:"Thai Lemon Curry · Doppelt Veganes Hühnchen 160 g (no Rotkohl geraspelt, Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Veganes Hühnchen planted.chicken (160g)",proteinPrice:5,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:160,removed:["rotkohl_geraspelt","erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,schwarzer_sesam:3,veganes_huehnchen_planted_chicken:160},kcal:828.54,fat:26.17,sat:3.87,carbs:92.07,sugars:8.28,fibre:9.18,protein:50.78,salt:12.29},
+          {id:"thai_lemon_curry_doppelt_veganes_huehnchen_planted_chicken_160g_ohne_erbsen_erdnuesse",name:"Thai Lemon Curry · Doppelt Veganes Hühnchen planted.chicken (160g) · without Erbsen (25g), Erdnüsse (20g)",short:"Thai Lemon Curry · Doppelt Veganes Hühnchen 160 g (no Erbsen, Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Veganes Hühnchen planted.chicken (160g)",proteinPrice:5,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:160,removed:["erbsen","erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,schwarzer_sesam:3,veganes_huehnchen_planted_chicken:160},kcal:818.04,fat:26.13,sat:3.87,carbs:90.82,sugars:8.26,fibre:8.56,protein:49.98,salt:12.05},
+          {id:"thai_lemon_curry_doppelt_veganes_huehnchen_planted_chicken_160g_ohne_rotkohl_geraspelt_erbsen_erdnuesse",name:"Thai Lemon Curry · Doppelt Veganes Hühnchen planted.chicken (160g) · without Rotkohl geraspelt (25g), Erbsen (25g), Erdnüsse (20g)",short:"Thai Lemon Curry · Doppelt Veganes Hühnchen 160 g (no Rotkohl geraspelt, Erbsen, Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Veganes Hühnchen planted.chicken (160g)",proteinPrice:5,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:160,removed:["rotkohl_geraspelt","erbsen","erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,schwarzer_sesam:3,veganes_huehnchen_planted_chicken:160},kcal:811.29,fat:26.1,sat:3.84,carbs:89.82,sugars:7.51,fibre:7.93,protein:49.48,salt:12.04},
+          {id:"thai_lemon_curry_doppelt_veganes_huehnchen_planted_chicken_160g_ohne_schwarzer_sesam",name:"Thai Lemon Curry · Doppelt Veganes Hühnchen planted.chicken (160g) · without Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Doppelt Veganes Hühnchen 160 g (no Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Veganes Hühnchen planted.chicken (160g)",proteinPrice:5,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:160,removed:["schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,erdnuesse:20,veganes_huehnchen_planted_chicken:160},kcal:942.9,fat:35.3,sat:5.39,carbs:93.95,sugars:9.87,fibre:11.68,protein:56.25,salt:12.48},
+          {id:"thai_lemon_curry_doppelt_veganes_huehnchen_planted_chicken_160g_ohne_rotkohl_geraspelt_schwarzer_sesam",name:"Thai Lemon Curry · Doppelt Veganes Hühnchen planted.chicken (160g) · without Rotkohl geraspelt (25g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Doppelt Veganes Hühnchen 160 g (no Rotkohl geraspelt, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Veganes Hühnchen planted.chicken (160g)",proteinPrice:5,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:160,removed:["rotkohl_geraspelt","schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,erdnuesse:20,veganes_huehnchen_planted_chicken:160},kcal:936.15,fat:35.28,sat:5.37,carbs:92.95,sugars:9.12,fibre:11.05,protein:55.75,salt:12.47},
+          {id:"thai_lemon_curry_doppelt_veganes_huehnchen_planted_chicken_160g_ohne_erbsen_schwarzer_sesam",name:"Thai Lemon Curry · Doppelt Veganes Hühnchen planted.chicken (160g) · without Erbsen (25g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Doppelt Veganes Hühnchen 160 g (no Erbsen, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Veganes Hühnchen planted.chicken (160g)",proteinPrice:5,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:160,removed:["erbsen","schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erdnuesse:20,veganes_huehnchen_planted_chicken:160},kcal:925.65,fat:35.23,sat:5.37,carbs:91.7,sugars:9.09,fibre:10.43,protein:54.95,salt:12.23},
+          {id:"thai_lemon_curry_doppelt_veganes_huehnchen_planted_chicken_160g_ohne_rotkohl_geraspelt_erbsen_schwarzer_sesam",name:"Thai Lemon Curry · Doppelt Veganes Hühnchen planted.chicken (160g) · without Rotkohl geraspelt (25g), Erbsen (25g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Doppelt Veganes Hühnchen 160 g (no Rotkohl geraspelt, Erbsen, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Veganes Hühnchen planted.chicken (160g)",proteinPrice:5,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:160,removed:["rotkohl_geraspelt","erbsen","schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,erdnuesse:20,veganes_huehnchen_planted_chicken:160},kcal:918.9,fat:35.2,sat:5.34,carbs:90.7,sugars:8.34,fibre:9.8,protein:54.45,salt:12.22},
+          {id:"thai_lemon_curry_doppelt_veganes_huehnchen_planted_chicken_160g_ohne_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Doppelt Veganes Hühnchen planted.chicken (160g) · without Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Doppelt Veganes Hühnchen 160 g (no Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Veganes Hühnchen planted.chicken (160g)",proteinPrice:5,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:160,removed:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,veganes_huehnchen_planted_chicken:160},kcal:817.5,fat:24.7,sat:3.65,carbs:92.77,sugars:9.03,fibre:9.48,protein:50.65,salt:12.3},
+          {id:"thai_lemon_curry_doppelt_veganes_huehnchen_planted_chicken_160g_ohne_rotkohl_geraspelt_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Doppelt Veganes Hühnchen planted.chicken (160g) · without Rotkohl geraspelt (25g), Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Doppelt Veganes Hühnchen 160 g (no Rotkohl geraspelt, Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Veganes Hühnchen planted.chicken (160g)",proteinPrice:5,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:160,removed:["rotkohl_geraspelt","erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,veganes_huehnchen_planted_chicken:160},kcal:810.75,fat:24.67,sat:3.63,carbs:91.77,sugars:8.28,fibre:8.85,protein:50.15,salt:12.29},
+          {id:"thai_lemon_curry_doppelt_veganes_huehnchen_planted_chicken_160g_ohne_erbsen_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Doppelt Veganes Hühnchen planted.chicken (160g) · without Erbsen (25g), Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Doppelt Veganes Hühnchen 160 g (no Erbsen, Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Veganes Hühnchen planted.chicken (160g)",proteinPrice:5,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:160,removed:["erbsen","erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,veganes_huehnchen_planted_chicken:160},kcal:800.25,fat:24.63,sat:3.63,carbs:90.52,sugars:8.25,fibre:8.23,protein:49.35,salt:12.05},
+          {id:"thai_lemon_curry_doppelt_veganes_huehnchen_planted_chicken_160g_ohne_rotkohl_geraspelt_erbsen_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Doppelt Veganes Hühnchen planted.chicken (160g) · without Rotkohl geraspelt (25g), Erbsen (25g), Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Doppelt Veganes Hühnchen 160 g (no Rotkohl geraspelt, Erbsen, Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Veganes Hühnchen planted.chicken (160g)",proteinPrice:5,proteinIng:"veganes_huehnchen_planted_chicken",proteinGrams:160,removed:["rotkohl_geraspelt","erbsen","erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,veganes_huehnchen_planted_chicken:160},kcal:793.5,fat:24.6,sat:3.6,carbs:89.52,sugars:7.5,fibre:7.6,protein:48.85,salt:12.04},
+          {id:"thai_lemon_curry_doppelt_huehnchen_200g",name:"Thai Lemon Curry · Doppelt Hühnchen (200g)",short:"Thai Lemon Curry · Doppelt Hühnchen 200 g",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Hühnchen (200g)",proteinPrice:5,proteinIng:"huehnchen",proteinGrams:200,crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,erdnuesse:20,schwarzer_sesam:3,huehnchen:200},kcal:898.69,fat:26.2,sat:6.43,carbs:93.93,sugars:10.53,fibre:5.61,protein:69.68,salt:11.58},
+          {id:"thai_lemon_curry_doppelt_huehnchen_200g_ohne_rotkohl_geraspelt",name:"Thai Lemon Curry · Doppelt Hühnchen (200g) · without Rotkohl geraspelt (25g)",short:"Thai Lemon Curry · Doppelt Hühnchen 200 g (no Rotkohl geraspelt)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Hühnchen (200g)",proteinPrice:5,proteinIng:"huehnchen",proteinGrams:200,removed:["rotkohl_geraspelt"],crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,erdnuesse:20,schwarzer_sesam:3,huehnchen:200},kcal:891.94,fat:26.17,sat:6.4,carbs:92.93,sugars:9.78,fibre:4.98,protein:69.18,salt:11.57},
+          {id:"thai_lemon_curry_doppelt_huehnchen_200g_ohne_erbsen",name:"Thai Lemon Curry · Doppelt Hühnchen (200g) · without Erbsen (25g)",short:"Thai Lemon Curry · Doppelt Hühnchen 200 g (no Erbsen)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Hühnchen (200g)",proteinPrice:5,proteinIng:"huehnchen",proteinGrams:200,removed:["erbsen"],crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erdnuesse:20,schwarzer_sesam:3,huehnchen:200},kcal:881.44,fat:26.13,sat:6.4,carbs:91.68,sugars:9.76,fibre:4.36,protein:68.38,salt:11.33},
+          {id:"thai_lemon_curry_doppelt_huehnchen_200g_ohne_rotkohl_geraspelt_erbsen",name:"Thai Lemon Curry · Doppelt Hühnchen (200g) · without Rotkohl geraspelt (25g), Erbsen (25g)",short:"Thai Lemon Curry · Doppelt Hühnchen 200 g (no Rotkohl geraspelt, Erbsen)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Hühnchen (200g)",proteinPrice:5,proteinIng:"huehnchen",proteinGrams:200,removed:["rotkohl_geraspelt","erbsen"],crunchParts:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erdnuesse:20,schwarzer_sesam:3,huehnchen:200},kcal:874.69,fat:26.1,sat:6.38,carbs:90.68,sugars:9.01,fibre:3.73,protein:67.88,salt:11.32},
+          {id:"thai_lemon_curry_doppelt_huehnchen_200g_ohne_erdnuesse",name:"Thai Lemon Curry · Doppelt Hühnchen (200g) · without Erdnüsse (20g)",short:"Thai Lemon Curry · Doppelt Hühnchen 200 g (no Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Hühnchen (200g)",proteinPrice:5,proteinIng:"huehnchen",proteinGrams:200,removed:["erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,schwarzer_sesam:3,huehnchen:200},kcal:773.29,fat:15.6,sat:4.69,carbs:92.75,sugars:9.69,fibre:3.41,protein:64.08,salt:11.4},
+          {id:"thai_lemon_curry_doppelt_huehnchen_200g_ohne_rotkohl_geraspelt_erdnuesse",name:"Thai Lemon Curry · Doppelt Hühnchen (200g) · without Rotkohl geraspelt (25g), Erdnüsse (20g)",short:"Thai Lemon Curry · Doppelt Hühnchen 200 g (no Rotkohl geraspelt, Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Hühnchen (200g)",proteinPrice:5,proteinIng:"huehnchen",proteinGrams:200,removed:["rotkohl_geraspelt","erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,schwarzer_sesam:3,huehnchen:200},kcal:766.54,fat:15.58,sat:4.66,carbs:91.75,sugars:8.94,fibre:2.78,protein:63.58,salt:11.39},
+          {id:"thai_lemon_curry_doppelt_huehnchen_200g_ohne_erbsen_erdnuesse",name:"Thai Lemon Curry · Doppelt Hühnchen (200g) · without Erbsen (25g), Erdnüsse (20g)",short:"Thai Lemon Curry · Doppelt Hühnchen 200 g (no Erbsen, Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Hühnchen (200g)",proteinPrice:5,proteinIng:"huehnchen",proteinGrams:200,removed:["erbsen","erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,schwarzer_sesam:3,huehnchen:200},kcal:756.04,fat:15.53,sat:4.66,carbs:90.5,sugars:8.92,fibre:2.15,protein:62.78,salt:11.15},
+          {id:"thai_lemon_curry_doppelt_huehnchen_200g_ohne_rotkohl_geraspelt_erbsen_erdnuesse",name:"Thai Lemon Curry · Doppelt Hühnchen (200g) · without Rotkohl geraspelt (25g), Erbsen (25g), Erdnüsse (20g)",short:"Thai Lemon Curry · Doppelt Hühnchen 200 g (no Rotkohl geraspelt, Erbsen, Erdnüsse)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Hühnchen (200g)",proteinPrice:5,proteinIng:"huehnchen",proteinGrams:200,removed:["rotkohl_geraspelt","erbsen","erdnuesse"],crunchParts:["schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,schwarzer_sesam:3,huehnchen:200},kcal:749.29,fat:15.5,sat:4.64,carbs:89.5,sugars:8.17,fibre:1.53,protein:62.28,salt:11.14},
+          {id:"thai_lemon_curry_doppelt_huehnchen_200g_ohne_schwarzer_sesam",name:"Thai Lemon Curry · Doppelt Hühnchen (200g) · without Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Doppelt Hühnchen 200 g (no Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Hühnchen (200g)",proteinPrice:5,proteinIng:"huehnchen",proteinGrams:200,removed:["schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,erdnuesse:20,huehnchen:200},kcal:880.9,fat:24.7,sat:6.19,carbs:93.63,sugars:10.52,fibre:5.28,protein:69.05,salt:11.58},
+          {id:"thai_lemon_curry_doppelt_huehnchen_200g_ohne_rotkohl_geraspelt_schwarzer_sesam",name:"Thai Lemon Curry · Doppelt Hühnchen (200g) · without Rotkohl geraspelt (25g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Doppelt Hühnchen 200 g (no Rotkohl geraspelt, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Hühnchen (200g)",proteinPrice:5,proteinIng:"huehnchen",proteinGrams:200,removed:["rotkohl_geraspelt","schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,erdnuesse:20,huehnchen:200},kcal:874.15,fat:24.67,sat:6.16,carbs:92.63,sugars:9.78,fibre:4.65,protein:68.55,salt:11.57},
+          {id:"thai_lemon_curry_doppelt_huehnchen_200g_ohne_erbsen_schwarzer_sesam",name:"Thai Lemon Curry · Doppelt Hühnchen (200g) · without Erbsen (25g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Doppelt Hühnchen 200 g (no Erbsen, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Hühnchen (200g)",proteinPrice:5,proteinIng:"huehnchen",proteinGrams:200,removed:["erbsen","schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erdnuesse:20,huehnchen:200},kcal:863.65,fat:24.63,sat:6.16,carbs:91.38,sugars:9.75,fibre:4.03,protein:67.75,salt:11.33},
+          {id:"thai_lemon_curry_doppelt_huehnchen_200g_ohne_rotkohl_geraspelt_erbsen_schwarzer_sesam",name:"Thai Lemon Curry · Doppelt Hühnchen (200g) · without Rotkohl geraspelt (25g), Erbsen (25g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Doppelt Hühnchen 200 g (no Rotkohl geraspelt, Erbsen, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Hühnchen (200g)",proteinPrice:5,proteinIng:"huehnchen",proteinGrams:200,removed:["rotkohl_geraspelt","erbsen","schwarzer_sesam"],crunchParts:["erdnuesse"],contains:{basmati_reis:200,kokos_curry:250,erdnuesse:20,huehnchen:200},kcal:856.9,fat:24.6,sat:6.14,carbs:90.38,sugars:9,fibre:3.4,protein:67.25,salt:11.32},
+          {id:"thai_lemon_curry_doppelt_huehnchen_200g_ohne_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Doppelt Hühnchen (200g) · without Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Doppelt Hühnchen 200 g (no Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Hühnchen (200g)",proteinPrice:5,proteinIng:"huehnchen",proteinGrams:200,removed:["erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,erbsen:25,huehnchen:200},kcal:755.5,fat:14.1,sat:4.45,carbs:92.45,sugars:9.68,fibre:3.08,protein:63.45,salt:11.4},
+          {id:"thai_lemon_curry_doppelt_huehnchen_200g_ohne_rotkohl_geraspelt_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Doppelt Hühnchen (200g) · without Rotkohl geraspelt (25g), Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Doppelt Hühnchen 200 g (no Rotkohl geraspelt, Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Hühnchen (200g)",proteinPrice:5,proteinIng:"huehnchen",proteinGrams:200,removed:["rotkohl_geraspelt","erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,erbsen:25,huehnchen:200},kcal:748.75,fat:14.08,sat:4.43,carbs:91.45,sugars:8.94,fibre:2.45,protein:62.95,salt:11.39},
+          {id:"thai_lemon_curry_doppelt_huehnchen_200g_ohne_erbsen_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Doppelt Hühnchen (200g) · without Erbsen (25g), Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Doppelt Hühnchen 200 g (no Erbsen, Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Hühnchen (200g)",proteinPrice:5,proteinIng:"huehnchen",proteinGrams:200,removed:["erbsen","erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,rotkohl_geraspelt:25,huehnchen:200},kcal:738.25,fat:14.03,sat:4.43,carbs:90.2,sugars:8.91,fibre:1.83,protein:62.15,salt:11.15},
+          {id:"thai_lemon_curry_doppelt_huehnchen_200g_ohne_rotkohl_geraspelt_erbsen_erdnuesse_schwarzer_sesam",name:"Thai Lemon Curry · Doppelt Hühnchen (200g) · without Rotkohl geraspelt (25g), Erbsen (25g), Erdnüsse (20g), Schwarzer Sesam (3g)",short:"Thai Lemon Curry · Doppelt Hühnchen 200 g (no Rotkohl geraspelt, Erbsen, Erdnüsse, Schwarzer Sesam)",group:"gericht",role:"protein",ing:"gericht_thai_lemon_curry",dish:"gericht_thai_lemon_curry",maxQty:1,price:18.9,proteinName:"Doppelt Hühnchen (200g)",proteinPrice:5,proteinIng:"huehnchen",proteinGrams:200,removed:["rotkohl_geraspelt","erbsen","erdnuesse","schwarzer_sesam"],contains:{basmati_reis:200,kokos_curry:250,huehnchen:200},kcal:731.5,fat:14,sat:4.4,carbs:89.2,sugars:8.16,fibre:1.2,protein:61.65,salt:11.14},
+        ] },
+        { id:"xprot",name:"Wähle deine Extras (Proteine)",min:0,max:6,none:null,options:[
+          {id:"x_mushroots_pilzbaellchen",name:"Mushroots Pilzbällchen (75g)",short:"Mushroots Pilzbällchen",group:"xprot",role:"base",ing:"mushroots_pilzbaellchen",amount:75,unit:"g",maxQty:1,price:3,kcal:155.25,fat:7.5,sat:0.6,carbs:4.2,sugars:1.13,fibre:2.48,protein:16.5,salt:1.13},
+          {id:"x_pulled_salmon",name:"Pulled Salmon (80g)",short:"Pulled Salmon",group:"xprot",role:"base",ing:"pulled_salmon",amount:80,unit:"g",maxQty:1,price:4,kcal:172,fat:11.52,sat:2.8,carbs:0,sugars:0,fibre:0,protein:16.24,salt:1.76},
+          {id:"x_huehnchen",name:"Hühnchen (80g)",short:"Hühnchen",group:"xprot",role:"base",ing:"huehnchen",amount:80,unit:"g",maxQty:1,price:3,kcal:100,fat:2.16,sat:0.96,carbs:1.28,sugars:0.58,fibre:0,protein:18.56,salt:0.86},
+          {id:"x_veganes_huehnchen_planted_chicken",name:"Veganes Hühnchen planted.chicken (80g)",short:"Veganes Hühnchen",group:"xprot",role:"base",ing:"veganes_huehnchen_planted_chicken",amount:80,unit:"g",maxQty:1,price:3,kcal:156,fat:8,sat:0.8,carbs:1.76,sugars:0.4,fibre:3.2,protein:16.8,salt:1.52},
+          {id:"x_rinderhackbaellchen",name:"Rinderhackbällchen (90g)",short:"Rinderhackbällchen",group:"xprot",role:"base",ing:"rinderhackbaellchen",amount:90,unit:"g",maxQty:1,price:3,kcal:199.8,fat:12.6,sat:4.68,carbs:9,sugars:0.9,fibre:1.8,protein:12.6,salt:1.62},
+          {id:"x_vegane_hackbaellchen",name:"Vegane Hackbällchen (80g)",short:"Vegane Hackbällchen",group:"xprot",role:"base",ing:"vegane_hackbaellchen",amount:80,unit:"g",maxQty:1,price:3,kcal:123.2,fat:3.6,sat:0.4,carbs:5.6,sugars:0.8,fibre:6,protein:14.16,salt:1.12},
+        ] },
+        { id:"extras",name:"Wähle deine Extras",min:0,max:99,none:null,options:[
+          {id:"x_basmati_reis",name:"Basmati Reis (250g)",short:"Basmati Reis",group:"extras",role:"extra",ing:"basmati_reis",amount:250,unit:"g",maxQty:1,price:2.5,kcal:330,fat:0.75,sat:0,carbs:70,sugars:0.25,fibre:1.5,protein:7.5,salt:2.5},
+          {id:"x_bunter_bio_quinoa",name:"Bunter Bio Quinoa (250g)",short:"Bunter Bio Quinoa",group:"extras",role:"extra",ing:"bunter_bio_quinoa",amount:250,unit:"g",maxQty:1,price:3.5,kcal:305,fat:5,sat:0.5,carbs:48.5,sugars:1.75,fibre:5.75,protein:11.75,salt:1.75},
+          {id:"x_hart_gekochtes_ei",name:"Hart gekochtes Ei (40g)",short:"Hart gekochtes Ei",group:"extras",role:"extra",ing:"hart_gekochtes_ei",amount:50,unit:"g",maxQty:1,price:1,nameAmount:40,kcal:77.5,fat:5.6,sat:1.65,carbs:0.3,sugars:0.15,fibre:0.25,protein:6.55,salt:0.38},
+          {id:"x_erbsen",name:"Erbsen (50g)",short:"Erbsen",group:"extras",role:"extra",ing:"erbsen",amount:50,unit:"g",maxQty:1,price:1,kcal:34.5,fat:0.15,sat:0.05,carbs:4.5,sugars:1.55,fibre:2.5,protein:2.6,salt:0.5},
+          {id:"x_baby_spinat",name:"Baby Spinat (20g)",short:"Baby Spinat",group:"extras",role:"extra",ing:"baby_spinat",amount:20,unit:"g",maxQty:1,price:1.5,kcal:3.6,fat:0.12,sat:0.02,carbs:0.12,sugars:0,fibre:0.4,protein:0.88,salt:0},
+          {id:"x_baby_gruenkohl",name:"Baby-Grünkohl (20g)",short:"Baby-Grünkohl",group:"extras",role:"extra",ing:"baby_gruenkohl",amount:20,unit:"g",maxQty:1,price:1.5,kcal:7.4,fat:0.18,sat:0,carbs:0.5,sugars:0,fibre:0.84,protein:0.86,salt:0},
+          {id:"x_tomaten",name:"Tomaten (50g)",short:"Tomaten",group:"extras",role:"extra",ing:"tomaten",amount:50,unit:"g",maxQty:1,price:1.5,kcal:9.5,fat:0.05,sat:0,carbs:1.75,sugars:1.6,fibre:0.5,protein:0.35,salt:0},
+          {id:"x_edamame",name:"Edamame (50g)",short:"Edamame",group:"extras",role:"extra",ing:"edamame",amount:50,unit:"g",maxQty:1,price:1.5,kcal:55,fat:0,sat:0,carbs:4.25,sugars:1.2,fibre:1.2,protein:5,salt:1},
+          {id:"x_brokkoli",name:"Brokkoli (100g)",short:"Brokkoli",group:"extras",role:"extra",ing:"brokkoli",amount:100,unit:"g",maxQty:1,price:2.5,kcal:25,fat:0.2,sat:0,carbs:4.4,sugars:4.2,fibre:3,protein:3,salt:0.1},
+          {id:"x_rote_beete",name:"Rote Beete (70g)",short:"Rote Beete",group:"extras",role:"extra",ing:"rote_beete",amount:70,unit:"g",maxQty:1,price:1,kcal:30.1,fat:0.07,sat:0,carbs:5.88,sugars:4.76,fibre:1.75,protein:1.05,salt:0},
+          {id:"x_avocado",name:"Avocado (35g)",short:"Avocado",group:"extras",role:"extra",ing:"avocado",amount:35,unit:"g",maxQty:1,price:1.5,kcal:75.95,fat:4.38,sat:3.5,carbs:1.26,sugars:0.49,fibre:1.44,protein:0.53,salt:0},
+          {id:"x_karotten",name:"Karotten (50g)",short:"Karotten",group:"extras",role:"extra",ing:"karotten",amount:50,unit:"g",maxQty:1,price:1,kcal:16,fat:0.05,sat:0,carbs:2.5,sugars:2.5,fibre:2,protein:0.5,salt:0.08},
+          {id:"x_mais",name:"Mais (50g)",short:"Mais",group:"extras",role:"extra",ing:"mais",amount:50,unit:"g",maxQty:1,price:1,kcal:34.5,fat:0.6,sat:0.15,carbs:5.5,sugars:3.5,fibre:1.55,protein:1.25,salt:0.25},
+          {id:"x_kuerbiswuerfel_mariniert_50g",name:"Kürbiswürfel mariniert (50g)",short:"Kürbiswürfel mariniert",group:"extras",role:"extra",ing:"kuerbiswuerfel_mariniert_50g",amount:50,unit:"g",maxQty:1,price:1.5,kcal:28.2,fat:1.3,sat:0.2,carbs:2.85,sugars:0.75,fibre:0.8,protein:0.4,salt:0.3},
+          {id:"x_gurke",name:"Gurke (50g)",short:"Gurke",group:"extras",role:"extra",ing:"gurke",amount:50,unit:"g",maxQty:1,price:1,kcal:7,fat:0.05,sat:0,carbs:0.9,sugars:0.6,fibre:0.45,protein:0.3,salt:0},
+          {id:"x_mango",name:"Mango (70g)",short:"Mango",group:"extras",role:"extra",ing:"mango",amount:70,unit:"g",maxQty:1,price:2,kcal:46.2,fat:0,sat:0,carbs:9.87,sugars:8.54,fibre:0.98,protein:1.12,salt:0.01},
+          {id:"x_ziegenkaese",name:"Ziegenkäse (60g)",short:"Ziegenkäse",group:"extras",role:"extra",ing:"ziegenkaese",amount:60,unit:"g",maxQty:1,price:2.5,kcal:174.6,fat:13.8,sat:9.66,carbs:0.6,sugars:0.6,fibre:0,protein:12,salt:0.9},
+          {id:"x_feta_kaese",name:"Feta Käse (50g)",short:"Feta Käse",group:"extras",role:"extra",ing:"feta_kaese",amount:50,unit:"g",maxQty:1,price:2.5,kcal:140,fat:11.75,sat:7,carbs:0.15,sugars:0.15,fibre:0,protein:8.4,salt:1.2},
+          {id:"x_rote_bete_falafel",name:"Rote Bete Falafel (100g)",short:"Rote Bete Falafel",group:"extras",role:"extra",ing:"rote_bete_falafel",amount:100,unit:"g",maxQty:1,price:3,kcal:216,fat:13,sat:1.1,carbs:15,sugars:5,fibre:6.7,protein:6.5,salt:1.1},
+          {id:"x_gemuesemix",name:"Gemüsemix (100g)",short:"Gemüsemix",group:"extras",role:"extra",ing:"gemuesemix",amount:100,unit:"g",maxQty:1,price:3,kcal:43,fat:0.3,sat:0.1,carbs:6.3,sugars:5.4,fibre:0.5,protein:2.1,salt:0.02},
+          {id:"x_rotkohl_geraspelt",name:"Rotkohl geraspelt (50g)",short:"Rotkohl geraspelt",group:"extras",role:"extra",ing:"rotkohl_geraspelt",amount:50,unit:"g",maxQty:1,price:1,kcal:13.5,fat:0.05,sat:0.05,carbs:2,sugars:1.5,fibre:1.25,protein:1,salt:0.02},
+          {id:"x_functional_fall_crunch",name:"Functional Fall Crunch (20g)",short:"Functional Fall Crunch",group:"extras",role:"extra",ing:"functional_fall_crunch",amount:20,unit:"g",maxQty:1,price:1,crunch:true,kcal:101.4,fat:4.8,sat:0.66,carbs:12.2,sugars:3.2,fibre:1.6,protein:3.2,salt:0.08},
+          {id:"x_schwarzer_sesam",name:"Schwarzer Sesam (3g)",short:"Schwarzer Sesam",group:"extras",role:"extra",ing:"schwarzer_sesam",amount:3,unit:"g",maxQty:1,price:1,crunch:true,kcal:17.79,fat:1.5,sat:0.24,carbs:0.3,sugars:0.01,fibre:0.33,protein:0.63,salt:0},
+          {id:"x_granatapfelkerne",name:"Granatapfelkerne (15g)",short:"Granatapfelkerne",group:"extras",role:"extra",ing:"granatapfelkerne",amount:15,unit:"g",maxQty:1,price:1,kcal:11.1,fat:0.09,sat:0,carbs:2.55,sugars:2.51,fibre:0.33,protein:0.11,salt:0},
+          {id:"x_erdnuesse",name:"Erdnüsse (20g)",short:"Erdnüsse",group:"extras",role:"extra",ing:"erdnuesse",amount:20,unit:"g",maxQty:1,price:1,crunch:true,kcal:125.4,fat:10.6,sat:1.74,carbs:1.18,sugars:0.84,fibre:2.2,protein:5.6,salt:0.18},
+          {id:"x_walnusskerne",name:"Walnusskerne (20g)",short:"Walnusskerne",group:"extras",role:"extra",ing:"walnusskerne",amount:20,unit:"g",maxQty:1,price:1,crunch:true,kcal:140.8,fat:13.4,sat:1.26,carbs:1.4,sugars:0.4,fibre:1.34,protein:3.2,salt:0},
+          {id:"x_roestzwiebeln",name:"Röstzwiebeln (20g)",short:"Röstzwiebeln",group:"extras",role:"extra",ing:"roestzwiebeln",amount:20,unit:"g",maxQty:1,price:1,crunch:true,kcal:118,fat:8.8,sat:4.2,carbs:8,sugars:1.8,fibre:0.9,protein:1.2,salt:0.24},
+          {id:"x_chili_gewuerz",name:"Chili Gewürz (1g)",short:"Chili Gewürz",group:"extras",role:"extra",ing:"chili_gewuerz",amount:1,unit:"g",maxQty:1,price:0,kcal:0,fat:0,sat:0,carbs:0,sugars:0,fibre:0,protein:0,salt:0},
+          {id:"x_grana_padano",name:"Grana Padano (20g)",short:"Grana Padano",group:"extras",role:"extra",ing:"grana_padano",amount:20,unit:"g",maxQty:1,price:1,kcal:79.6,fat:5.8,sat:3.6,carbs:0,sugars:0,fibre:0,protein:6.6,salt:0.3},
+          {id:"x_power_peanut",name:"Power Peanut (80g)",short:"Power Peanut",group:"extras",role:"dip",ing:"power_peanut",amount:80,unit:"g",maxQty:1,price:2.5,kcal:249.6,fat:21.6,sat:2.16,carbs:11.04,sugars:1.92,fibre:0,protein:2.96,salt:2.16},
+          {id:"x_sexy_sesame",name:"Sexy Sesame (80g)",short:"Sexy Sesame",group:"extras",role:"dip",ing:"sexy_sesame",amount:80,unit:"g",maxQty:1,price:2.5,kcal:293.6,fat:27.6,sat:2.56,carbs:9.52,sugars:0.56,fibre:0,protein:1.92,salt:2.4},
+          {id:"x_champion_chili",name:"Champion Chili (80g)",short:"Champion Chili",group:"extras",role:"dip",ing:"champion_chili",amount:80,unit:"g",maxQty:1,price:2.5,kcal:218.4,fat:20.48,sat:1.52,carbs:7.76,sugars:1.92,fibre:2,protein:1.04,salt:2.4},
+          {id:"x_curvy_curry",name:"Curvy Curry (80g)",short:"Curvy Curry",group:"extras",role:"dip",ing:"curvy_curry",amount:80,unit:"g",maxQty:1,price:2.5,kcal:301.6,fat:30,sat:2.16,carbs:8.48,sugars:1.68,fibre:0.8,protein:0.32,salt:1.12},
+          {id:"x_guacamole",name:"Guacamole (100g)",short:"Guacamole",group:"extras",role:"dip",ing:"guacamole",amount:100,unit:"g",maxQty:1,price:3.5,kcal:194,fat:17,sat:2.7,carbs:8.4,sugars:2.3,fibre:6,protein:1.7,salt:0.42},
+          {id:"x_protein_tzatziki",name:"Protein Tzatziki (100g)",short:"Protein Tzatziki",group:"extras",role:"dip",ing:"protein_tzatziki",amount:100,unit:"g",maxQty:1,price:3.5,kcal:66.8,fat:0.21,sat:0.1,carbs:4.95,sugars:4.67,fibre:0.1,protein:10.85,salt:1.13},
+          {id:"x_joghurt_salatdressing",name:"Joghurt-Salatdressing (80g)",short:"Joghurt-Salatdressing",group:"extras",role:"dip",ing:"joghurt_salatdressing",amount:80,unit:"g",maxQty:1,price:2.5,kcal:114.4,fat:10.88,sat:1.28,carbs:3.68,sugars:2,fibre:0,protein:0.88,salt:1.04},
+          {id:"x_sojasauce",name:"Sojasauce (20ml)",short:"Sojasauce",group:"extras",role:"dip",ing:"sojasauce",amount:20,unit:"ml",maxQty:1,price:1,kcal:11.47,fat:0.12,sat:0.02,carbs:0.89,sugars:0.09,fibre:0.17,protein:1.76,salt:2.97},
+          {id:"x_olivenoel_salz_halbe_zitrone",name:"Olivenöl (20ml), Salz & halbe Zitrone",short:"Olivenöl, Salz & halbe Zitrone",group:"extras",role:"dip",ing:"olivenoel_salz_halbe_zitrone",amount:20,unit:"ml",maxQty:1,price:2,kcal:180,fat:20,sat:2.6,carbs:0,sugars:0,fibre:0,protein:0,salt:0},
+          {id:"x_balsamico_dressing",name:"Balsamico Dressing (80g)",short:"Balsamico Dressing",group:"extras",role:"dip",ing:"balsamico_dressing",amount:80,unit:"g",maxQty:1,price:2.5,kcal:46.4,fat:1.84,sat:0.16,carbs:7.04,sugars:6.72,fibre:0.17,protein:0.08,salt:1.6},
+          {id:"x_ajvar",name:"Ajvar (100g)",short:"Ajvar",group:"extras",role:"dip",ing:"ajvar",amount:100,unit:"g",maxQty:1,price:3.5,kcal:105,fat:5.3,sat:0.6,carbs:11,sugars:9.2,fibre:3,protein:1.4,salt:1.4},
+          {id:"x_rotes_pesto",name:"Rotes Pesto (80g)",short:"Rotes Pesto",group:"extras",role:"dip",ing:"rotes_pesto",amount:80,unit:"g",maxQty:1,price:3.5,kcal:264,fat:22.96,sat:3.12,carbs:10.24,sugars:6.56,fibre:1.58,protein:3.68,salt:1.92},
+          {id:"x_aioli_light_inlead",name:"Aioli Light (Inlead) (80g)",short:"Aioli Light (Inlead)",group:"extras",role:"dip",ing:"aioli_light_inlead",amount:80,unit:"g",maxQty:1,price:3,kcal:77.6,fat:4.8,sat:0.72,carbs:7.76,sugars:4.08,fibre:0.16,protein:0.08,salt:1.52},
+          {id:"x_sriracha_light_inlead",name:"Sriracha Light (Inlead) (80g)",short:"Sriracha Light (Inlead)",group:"extras",role:"dip",ing:"sriracha_light_inlead",amount:80,unit:"g",maxQty:1,price:3,kcal:76,fat:4.64,sat:0.72,carbs:7.6,sugars:3.52,fibre:0.16,protein:0.72,salt:1.52},
+          {id:"x_trueffel_light_inlead",name:"Trüffel Light (Inlead) (80g)",short:"Trüffel Light (Inlead)",group:"extras",role:"dip",ing:"trueffel_light_inlead",amount:80,unit:"g",maxQty:1,price:3,notListed:"2026-12-02",kcal:78.4,fat:4.8,sat:0.72,carbs:8,sugars:2.64,fibre:0.16,protein:0.56,salt:1.51},
+          {id:"x_honey_muscle_mustard",name:"Honey Muscle Mustard (80g)",short:"Honey Muscle Mustard",group:"extras",role:"dip",ing:"honey_muscle_mustard",amount:80,unit:"g",maxQty:1,price:2.5,notListed:"2026-12-02",kcal:200,fat:18.4,sat:1.28,carbs:8.48,sugars:1.84,fibre:28,protein:0.56,salt:1.92},
+        ] },
+      ],
+    },
   },
 };
 // __COMPLEATWINTER_DATA_END__
@@ -3060,7 +3231,9 @@ function bowlBoxLB(c, LO, HI, off, t, mode, p) {
 // Teilungswerte als Float32 nur während des Aufbaus, Blätter ≤ 16 Punkte). caps = Obergrenze je Extras-Klasse (Zahl = nur Klasse 0; Klasse je Extra in e.ci,
 // Default 0): Klasse 0 = Extras-Chip, weitere Klassen = Gruppen mit eigener Plattform-Grenze (z.B. Subway: Saucen bis 2)
 const BOWL_INDEX_CACHE = new Map();
-const BOWL_INDEX_MAX_POINTS = 3e6; // Cache: höchstens so viele Punkte in allen Indizes zusammen (≈ 18 Byte je Punkt); der neueste bleibt immer
+// Cache: höchstens so viele Punkte in allen Indizes zusammen (≈ 15–19 Byte je Punkt); der neueste bleibt immer. 4,5 Mio. seit 02.12.2026 (vorher 3 Mio.):
+// beide Compleat-Tabs starten mit 8 Extras (Wolt 1,27 Mio. + Uber Eats 2,53 Mio. Teilmengen) — mit 3 Mio. baute „All restaurants“ jedes Mal beide neu (2,1 s statt 0,2 s)
+const BOWL_INDEX_MAX_POINTS = 4.5e6;
 function bowlIndex(extras, caps) {
   const E = extras.length, LEAF = 16;
   if (E > 30) throw new Error("bowlIndex: höchstens 30 Extras");
@@ -3354,7 +3527,12 @@ function bowlCombos(menu, t, mode, p, opts) {
   const KT = K + (canBeEmpty ? 1 : 0);
   const maxE = Math.max(0, Math.min(extraMax, o.maxExtras == null ? 6 : o.maxExtras) - nForced(""));
   for (const e of extras) e.ci = e.cls ? 1 + ownG.findIndex(g => g.id === e.cls) : 0;
+  // Index-Aufbau (einmalig je Extras-Satz, danach aus dem Cache) zählt nicht zum Zeitbudget der Suche: indexMs am Ergebnis, die Mehr-Menü-Suchen
+  // (Subway, Chidoba, Varianten-Menüs, Block House) ziehen ihn von ihrer gemeinsamen Uhr ab (02.12.2026: mit Chip 6 baut Compleat Chili & Curry beim
+  // ersten Aufruf bis zu 7 Indizes, ~0,4 s — sonst endete die erste Suche knapp vor dem Ziel mit „Search stopped early“)
+  const tIdx = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
   const idx = bowlIndex(extras, [maxE, ...ownG.map(g => g.max - nForced(g.id))]);
+  const indexMs = (typeof performance !== "undefined" && performance.now ? performance.now() : Date.now()) - tIdx;
   const gmax = [roleMax.base, roleMax.protein, 1, 1];
   if ((need.base && !(gmax[0] >= 1)) || (need.protein && !(gmax[1] >= 1))) return [];
   // größter Energieanteil eines Makros über alle Bausteine (Anteil einer Summe ≤ größter Einzelanteil)
@@ -3612,6 +3790,7 @@ function bowlCombos(menu, t, mode, p, opts) {
   if (o.raw) {
     const raw = top.map(it => { const b = build(it); return { key: b.key, rawScore: it.s, price: b.price }; });
     if (aborted) raw.approx = true;
+    raw.indexMs = indexMs;
     return raw;
   }
   const out = top.map(it => {
@@ -3624,6 +3803,7 @@ function bowlCombos(menu, t, mode, p, opts) {
   out.sort((a, b) => a.score - b.score || a.rawScore - b.rawScore);
   const res = out.slice(0, 20);
   if (aborted) res.approx = true; // Rangliste nicht vollständig geprüft (Arbeitsbudget erschöpft)
+  res.indexMs = indexMs;
   return res;
 }
 
@@ -3668,7 +3848,7 @@ function bowlPreselectNote(menu, platform) {
   return " " + (platform || "The platform") + " shows " + bowlEuro(card) + " on the menu card because " + pre.map(x => x.name + " " + bowlEuro(x.price)).join(" + ") +
     " is preselected; prices here are the base price plus what the order guide lists" + (none.length ? ", so switch that group to “" + none.join("” / “") + "” when the guide says so." : ".");
 }
-// Bestellschritte je Plattform-Gruppe in Menü-Reihenfolge: Mengen bei Base/Protein (wenn die Gruppe oder Option mehr als 1 erlaubt), bei
+// Bestellschritte je Plattform-Gruppe in der Reihenfolge des Bestellfensters (windowOrder, sonst Menü-Reihenfolge): Mengen bei Base/Protein (wenn die Gruppe oder Option mehr als 1 erlaubt), bei
 // Stepper-Extras (maxQty > 1) und bei Dips/Brot mit Stepper in einer Mehrfach-Gruppe (Uber Eats), Häkchen-Extras ohne Menge, mehr als 1× immer mit; leere Einzelauswahl-Gruppen (Dip/Dressing, Brot) und leere Pflicht-Gruppen (min ≥ 1)
 // mit ihrer „ohne …“-Option. orderName = Name in der eigenen Gruppe (Varianten), order = zusätzliche Einträge in anderen Gruppen, zuerst
 // (z.B. „Extra Dressing/Sauce“ in „Extra Brot/Dressing dazu?“, Subway „Extra Fleisch / Protein“ in „Extras“)
@@ -3676,7 +3856,10 @@ function bowlOrderSteps(menu, sel) {
   const steps = [{ l: "Item", v: menu.item }];
   const chosen = sel.parts.map(pt => ({ opt: pt.opt, qty: pt.qty }));
   for (const x of [sel.side, sel.dip]) if (x) chosen.push({ opt: x, qty: 1 });
-  for (const g of menu.groups) {
+  // Reihenfolge des Bestellfensters der Plattform (menu.windowOrder, seit 02.12.2026: Uber Eats zeigt die Dips zuerst), sonst die des Menüs
+  const wo = menu.windowOrder || [];
+  const groups = [...wo.map(id => menu.groups.find(g => g.id === id)).filter(Boolean), ...menu.groups.filter(g => !wo.includes(g.id))];
+  for (const g of groups) {
     const choice = g.options.some(x => ["dip", "side"].includes(bowlRole(x)));
     const vals = [];
     for (const c of chosen) for (const e of c.opt.order || []) if (e.group === g.id) vals.push(e.name);
@@ -3895,10 +4078,10 @@ function bowlEntry(o) {
 // eigenes Menü mit eigenen Mengen und Preisen. Dazu „Build my order“ (nur volle App, siehe unten): Baukasten als renderExtra, Schalter
 // „Complete to my macros“ in der Config-Karte; aus → keine Ergebnisliste (hideResults) und keine Schalter/Listen (controls), an → Ergänzen
 // der eigenen Auswahl statt freier Vorschläge („Must include“ ruht, auch keine ★ im Panel)
-// Extras-Chip: Default 6, höchstens 8 (User 01.11.2026; vorher 5 von 0–6) — so weiter bei Uber Eats; der Wolt-Tab startet seit 29.11.2026
-// mit 8 (User 29.11.2026: „bitte 8 als maximum extras per bowl als default anstatt der derzeitigen 6“, im Anschluss an Fibre Min 18 g für Compleat (Wolt))
-const COMPLEAT_EXTRAS = { def: 6, max: 8 };
-const COMPLEAT_EXTRAS_WOLT = { def: 8, max: 8 };
+// Extras-Chip: höchstens 8 (User 01.11.2026; vorher 0–6), Start bei 8 — im Wolt-Tab seit 29.11.2026 (User 29.11.2026: „bitte 8 als maximum extras per
+// bowl als default anstatt der derzeitigen 6“, im Anschluss an Fibre Min 18 g für Compleat (Wolt)), im Uber-Eats-Tab seit 02.12.2026 (User 02.12.2026:
+// Fibre Min 18 g, 8 Extras und „Min. price“ auch für Compleat (Uber Eats), „aber nicht für die Chili und Curry“); vorher 6
+const COMPLEAT_EXTRAS = { def: 8, max: 8 };
 function compleatEntry(o) {
   const e = bowlEntry(Object.assign({ data: COMPLEAT, exclusionKey: "compleat", switches: COMPLEAT_SWITCHES, blocked: COMPLEAT_BLOCKED, extras: COMPLEAT_EXTRAS }, o));
   return Object.assign(e, {
@@ -4266,14 +4449,16 @@ function subwayCombos(menu, t, mode, p, o) {
   }
   const clock = typeof performance !== "undefined" && performance.now ? () => performance.now() : () => Date.now(), t0 = clock();
   const msMax = o.maxMs == null ? BOWL_MAX_MS : o.maxMs;
+  let idxMs = 0; // Zeit für den Aufbau der Extras-Indizes (zählt nicht zum Budget, siehe bowlCombos)
   let out = [], approx = false, conflict = null, missing = null, allMissing = parts.size > 0;
   for (const pt of parts.values()) {
-    const left = msMax - (clock() - t0);
+    const left = msMax - (clock() - t0 - idxMs);
     if (!(left > 0) && out.length) { approx = true; break; }
     const m = Object.keys(pt.gm).length ? Object.assign({}, menu, { groups: menu.groups.map(g => pt.gm[g.id] != null ? Object.assign({}, g, { max: pt.gm[g.id] }) : g) }) : menu;
     const res = bowlCombos(m, t, mode, p, Object.assign({}, o, { maxMs: Math.max(0, left),
       keep: x => (bowlRole(x) !== "protein" || pt.subs.has(x.ing)) && !(pt.dup && bowlRole(x) === "extra" && x.ing === pt.dup) && keep(x) }));
     if (res.approx) approx = true;
+    idxMs += res.indexMs || 0;
     if (res.conflict) conflict = res.conflict;
     if (res.missing) missing = missing ? missing.filter(id => res.missing.includes(id)) : res.missing.slice();
     else allMissing = false;
@@ -4468,12 +4653,14 @@ function chidobaCombos(menus, t, mode, p, o) {
   o = o || {};
   const clock = typeof performance !== "undefined" && performance.now ? () => performance.now() : () => Date.now(), t0 = clock();
   const msMax = o.maxMs == null ? BOWL_MAX_MS : o.maxMs;
+  let idxMs = 0; // Zeit für den Aufbau der Extras-Indizes (zählt nicht zum Budget, siehe bowlCombos)
   let out = [], approx = false, conflict = null, missing = null, allMissing = menus.length > 0;
   for (const m of menus) {
-    const left = msMax - (clock() - t0);
+    const left = msMax - (clock() - t0 - idxMs);
     if (!(left > 0) && out.length) { approx = true; break; }
     const res = bowlCombos(m, t, mode, p, Object.assign({}, o, { maxMs: Math.max(0, left), include: o.includeFor ? o.includeFor(m) : o.include }));
     if (res.approx) approx = true;
+    idxMs += res.indexMs || 0;
     if (res.conflict) conflict = res.conflict;
     if (res.missing) missing = missing ? missing.filter(id => res.missing.includes(id)) : res.missing.slice();
     else allMissing = false;
@@ -4708,12 +4895,14 @@ function variantMenuCombos(menus, t, mode, p, o, sameKey) {
   o = o || {};
   const clock = typeof performance !== "undefined" && performance.now ? () => performance.now() : () => Date.now(), t0 = clock();
   const msMax = o.maxMs == null ? BOWL_MAX_MS : o.maxMs;
+  let idxMs = 0; // Zeit für den Aufbau der Extras-Indizes (zählt nicht zum Budget, siehe bowlCombos)
   let out = [], approx = false, conflict = null, missing = null, allMissing = menus.length > 0;
   for (const m of menus) {
-    const left = msMax - (clock() - t0);
+    const left = msMax - (clock() - t0 - idxMs);
     if (!(left > 0) && out.length) { approx = true; break; }
     const res = bowlCombos(m, t, mode, p, Object.assign({}, o, { maxMs: Math.max(0, left), include: m.include }, m.maxExtras != null ? { maxExtras: m.maxExtras } : {}));
     if (res.approx) approx = true;
+    idxMs += res.indexMs || 0;
     if (res.conflict) conflict = res.conflict;
     if (res.missing) missing = missing ? missing.filter(id => res.missing.includes(id)) : res.missing.slice();
     else allMissing = false;
@@ -4823,8 +5012,9 @@ function stadtsalatValidate() {
 
 // ═══ Compleat Chili & Curry (Compleat-Onlineshop, Abholen & hier essen; User 01.12.2026: „Baue bei compleat separat die neuen Chili sin carne und
 // Thai lemon Curry ein (separater Tab, nicht beim normalen compleat Build your order). Schaue auf Website nach alle Daten zu denen“) ═══
-// Die beiden Gerichte der Kategorie „Cozy Winter Specials“ gab es am 01.12.2026 nur im Compleat-Shop → eigener Tab mit den Preisen des Shops (seit
-// 02.12.2026 führt Uber Eats sie für 13,90 € — der Hinweis nennt es, gerechnet wird weiter mit den Shop-Preisen). Je Bestellung genau ein Gericht mit genau einer Option aus „Wähle deine Proteine …“ (auch „Keine Proteine“; je Gericht ×
+// Die beiden Gerichte der Kategorie „Cozy Winter Specials“ gab es am 01.12.2026 nur im Compleat-Shop → eigener Tab mit den Preisen des Shops. Seit
+// 02.12.2026 führt Uber Eats sie für 13,90 € → zweiter Tab „Compleat Chili & Curry (Uber Eats)“ mit Menü, Preisen und Bestellanleitung von Uber Eats (User
+// 02.12.2026; cwMake baut beide Tabs aus ihren Daten — Regeln, Suche und Darstellung gleich). Je Bestellung genau ein Gericht mit genau einer Option aus „Wähle deine Proteine …“ (auch „Keine Proteine“; je Gericht ×
 // Option eine Variante: Werte der Standard-Zutaten + Protein, Preis = Grundpreis + Aufpreis) und Extras aus „Wähle deine Extras“ (je 1×, Extras-Chip
 // Default 2 von 0–6; Dips/Dressings höchstens einer, „No dip“ Default AN). Die Haupt-Proteine unter den Extras (Hühnchen, Hackbällchen, Pulled Salmon …)
 // stehen in der Engine in einer eigenen Gruppe „xprot“ (Rolle base; der Extras-Index fasst höchstens 30 Extras) und zählen trotzdem zum Extras-Chip:
@@ -4836,117 +5026,30 @@ function stadtsalatValidate() {
 const CW = COMPLEATWINTER;
 const CW_EXTRAS = { def: 2, max: 6 };
 const CW_KIND = Object.fromEntries(CW.ingredients.map(x => [x.id, x.kind]));
-const CW_DISH = Object.fromEntries(CW.dishes.map(d => [d.id, d]));
-const CW_GERICHT = CW.menu.groups.find(g => g.id === "gericht");
-const CW_XPROT = CW.menu.groups.find(g => g.id === "xprot");
-const CW_EXTRAS_GROUP = CW.menu.groups.find(g => g.id === "extras");
-const CW_EXTRA_OPTS = [...CW_XPROT.options, ...CW_EXTRAS_GROUP.options]; // alle Extras des Shops (Haupt-Proteine zuerst)
 const cwIsExtra = pt => pt.opt.group === "xprot" || pt.opt.group === "extras";
 const CW_SWITCHES = [
   { id:"noDip", label:"No dip", def:true, filter:x=>bowlRole(x)!=="dip" },                          // wie die übrigen Compleat-Tabs: Default AN
   { id:"noCrunch", label:"No crunch", def:false, filter:x=>!x.crunch,                                 // wie die übrigen Compleat-Tabs: Default AUS
     hint:"Hides Erdnüsse, Walnusskerne, Röstzwiebeln, Schwarzer Sesam and the Functional Fall Crunch as extras and leaves the peanuts and sesame off the Thai Lemon Curry (untick them in the shop)." },
 ];
-// Weglassbare Standard-Zutaten je Gericht (im Shop abwählbar) für Hinweis, Panel und Order Guide
+// Uber-Eats-Tab (User 02.12.2026): dazu „Exclude unavailable ingredients“ wie in den übrigen Compleat-Tabs — Uber Eats blendet im Shop Ausverkauftes aus,
+// es bleibt mit Nährwerten und Preis im Tab (notListed, User 03.11.2026) und läuft hinter dem Schalter (Default AN); „Must include“ geht vorbei
+const CWU_SWITCHES = [
+  CW_SWITCHES[0],
+  Object.assign({}, CW_SWITCHES[1], { hint: "Hides Erdnüsse, Walnusskerne, Röstzwiebeln, Schwarzer Sesam and the Functional Fall Crunch as extras and leaves the peanuts and sesame off the Thai Lemon Curry (untick them on Uber Eats)." }),
+  { id:"noUnavailable", label:"Exclude unavailable ingredients", def:true, filter:x=>!compleatUnavailable(x),
+    hint:"Leaves out the extras Uber Eats doesn't list right now (named above). Switch it off to use them anyway; “Must include” always works." },
+];
+// Weglassbare Standard-Zutaten je Gericht (abwählbar) für Hinweis, Panel und Order Guide; cwRemoveOpts = die Optionen der Gruppe „Entferne den Haken …“
+// (im Shop sind das genau die abwählbaren; bei Uber Eats auch, was der Tab nicht weglässt: keep — beim Chili sin Carne das Chili selbst)
 const cwPartShort = n => String(n).replace(/\s*\(\d+(?:[.,]\d+)?\s*(?:g|ml)\)/i, "");
 const cwRemovable = d => d.parts.filter(p => p.removable);
+const cwRemoveOpts = d => d.parts.filter(p => p.group ? p.group === "remove" : p.removable);
 const cwHappyHour = () => CW.happyHour ? CW.happyHour.from + "–" + CW.happyHour.to + (CW.happyHour.daily ? " daily" : "") : "";
-// Beim letzten Abruf im Shop ausverkaufte Extras: nur ein Hinweis (die App weiß nicht täglich live, was ausverkauft ist — wie in den übrigen Compleat-Tabs)
-function compleatWinterSoldOutNote() {
-  const names = CW_EXTRA_OPTS.filter(o => o.soldOut).map(o => o.short);
-  return names.length ? " Sold out in the shop on " + deDate(CW.asOf) + ": " + names.join(", ") + " — this may be out of date, so they stay in the suggestions; exclude them below if they're still out." : "";
-}
-// Andere Plattformen (nur Hinweis; der Tab rechnet mit den Shop-Preisen): Uber Eats führt die Gerichte seit 02.12.2026 (je 13,90 €, Extras zu Shop-Preisen)
-function compleatWinterElsewhereNote() {
-  const ue = CW.platforms && CW.platforms.ubereats, wo = CW.platforms && CW.platforms.wolt;
-  if (!ue && !wo) return " Not on Wolt or Uber Eats.";
-  const bits = [];
-  if (ue) bits.push("Uber Eats has " + (ue.items.length === CW.dishes.length ? "both" : ue.items.map(x => x.name).join(" and ")) + " since " + deDate(ue.since) + " for " + [...new Set(ue.items.map(x => bowlEuro(x.price)))].join(" / ") + " each (same options, extras at shop prices)");
-  if (wo) bits.push("Wolt lists " + wo.items.join(", "));
-  return " " + bits.join("; ") + " — the prices here are the shop's.";
-}
-const CW_SALTY = CW.dishes.filter(d => d.standard.salt > 6);
-const CW_NOTE = "Cozy Winter Specials in the Compleat shop " + CW.store + " — pickup or eat in: " + CW.dishes.map(d => d.name).join(" and ") +
-  ", " + bowlEuro(CW.dishes[0].price) + " each" + (CW.happyHour ? " (" + cwHappyHour() + " as “Happy Hour” for " + bowlEuro(CW.dishes[0].hhPrice) + ", same values)" : "") + "." +
-  compleatWinterElsewhereNote() +
-  " One dish per order with one protein option (none, single +" + bowlEuro(CW_GERICHT.options.find(o => o.proteinIng && !/^Doppelt/.test(o.proteinName)).proteinPrice) +
-  " or double +" + bowlEuro(CW_GERICHT.options.find(o => /^Doppelt/.test(o.proteinName)).proteinPrice) + ") and extras once each (one dip at most). Rice and chili or curry come as listed; " +
-  "what the shop lets you untick may be left out (" + CW.dishes.filter(d => cwRemovable(d).length).map(d => d.name + ": " + cwRemovable(d).map(p => cwPartShort(p.name)).join(", ")).join("; ") + " — the order guide says what to untick). " +
-  "Official shop values per 100 g × portion, checked in the shop; fibre isn't declared for the chili and the coconut curry (counted as 0 — the beans, chickpeas and lentils in them have some)" +
-  (CW_SALTY.length ? ", and the " + CW_SALTY.map(d => d.name + " has about " + Math.round(d.standard.salt) + " g salt").join(", the ") : "") + ". " +
-  "Must include: an ingredient the dish still contains counts; Exclude: hides dishes that contain it — what you can untick is just left off." + compleatWinterSoldOutNote();
 const compleatWinterDishOpt = res => { const pt = res && res.parts.find(x => x.opt.group === "gericht"); return pt ? pt.opt : null; };
-// Menüs einer Suche: Varianten ohne ausgeschlossenes Gericht und ohne ausgeschlossene enthaltene Zutat (Pflicht-Gericht → nur dessen Varianten), aufgeteilt
-// nach den Pflicht-Zutaten, die die Variante nicht schon enthält (include); je Aufteilung ein Menü je Anzahl k Extra-Proteine (Gruppe xprot mit höchstens k,
-// ab k ≥ 1 mindestens eins) mit Extras-Chip minus k — so zählen die Extra-Proteine zum Chip. Pflicht-Extras gehen vor (wie in der Bowl-Engine): freie Plätze
-// = Chip minus Pflicht-Extras (Dips zählen nicht), die freien Extra-Proteine nehmen davon.
-// Gleichwertige, aber teurere Anordnungen erzeugt die Suche gar nicht erst (User 02.12.2026, seit dem Weglassen der Toppings häufig): compleatWinterSameKey
-// fasst Doppel-Anordnungen zwar zusammen, aber nur, wenn beide in den Ranglisten je Menü stehen — sonst bliebe die teurere stehen. Je Variante stehen die
-// Extras, die das Gericht selbst günstiger (oder gleich teuer, aber ohne Extra-Platz) als Option hat, in noWith (die Bowl-Engine kombiniert sie nie mit ihr):
-//   (a) eine weggelassene Zutat + dieselbe Zutat in derselben Menge als Extra = das Gericht mit der Zutat (gratis, ohne Extra-Platz; Thai: Erdnüsse, Sesam)
-//   (b) „Keine Proteine“ + ein Extra-Protein in derselben Menge wie eine einfache Protein-Option des Gerichts = das Gericht mit dieser Option (2 € statt 3 €)
-//   (c) eine Protein-Option + dasselbe Protein als Extra = die Option mit so viel mehr Gramm (Thai: Veganes Hühnchen 80 g + Extra = „Doppelt … (160g)“,
-//       gleicher Preis, ohne Extra-Platz)
-//   (d) Protein-Option A + Extra-Protein B = Protein-Option B + Extra-Protein A (gleiche Gramm): nur die günstigere Anordnung, bei gleichem Preis die mit der
-//       früher gelisteten Option (Thai: Hühnchen (80g) + Extra Veganes Hühnchen, nicht umgekehrt; Chili: Rinderhackbällchen (90g) + Extra Vegane Hackbällchen)
-// Damit hat jede Bestellung genau eine Anordnung. Verlangt eine Pflicht-Zutat so ein Extra, fällt die Variante weg (die gleichwertige braucht es nicht).
-// Verworfen (02.12.2026): die Varianten danach in eigene Menüs aufteilen — exakt, aber 3–10× langsamer (eigene Extras-Indizes je Aufteilung, Cache zu klein)
-const CW_ROLE = Object.fromEntries(CW_EXTRA_OPTS.map(o => [o.ing, o.role]));
-const CW_EXTRA_BY_ING = Object.fromEntries(CW_EXTRA_OPTS.map(o => [o.ing, o]));
-function compleatWinterRedundant(v) {
-  const out = new Set(), dish = CW_DISH[v.dish], removed = v.removed || [];
-  const variant = (prot, grams, rem) => CW_GERICHT.options.find(w => w.dish === v.dish && (w.proteinIng || null) === prot && (w.proteinGrams || 0) === grams && (w.removed || []).join() === rem.join());
-  for (const id of removed) { // (a)
-    const x = CW_EXTRA_BY_ING[id], part = dish.parts.find(q => q.ing === id);
-    const w = x && part && x.amount === part.amount ? variant(v.proteinIng || null, v.proteinGrams || 0, removed.filter(r => r !== id)) : null;
-    if (w && w.price <= v.price + x.price + 1e-9) out.add(id);
-  }
-  for (const x of CW_XPROT.options) {
-    if (!v.proteinIng || v.proteinIng === x.ing) { // (b), (c)
-      const w = variant(x.ing, (v.proteinGrams || 0) + x.amount, removed);
-      if (w && w.price <= v.price + x.price + 1e-9) out.add(x.ing);
-      continue;
-    }
-    const y = CW_EXTRA_BY_ING[v.proteinIng], w = variant(x.ing, x.amount, removed); // (d)
-    if (!y || !w || y.amount !== v.proteinGrams) continue;
-    const mine = v.price + x.price, other = w.price + y.price;
-    if (other < mine - 1e-9 || (other <= mine + 1e-9 && CW_GERICHT.options.indexOf(w) < CW_GERICHT.options.indexOf(v))) out.add(x.ing);
-  }
-  return out;
-}
-// die Varianten für die Suche: Kopien mit noWith (der Datenblock bleibt unverändert)
-const CW_VARIANTS = CW_GERICHT.options.map(v => { const red = compleatWinterRedundant(v); return red.size ? Object.assign({}, v, { noWith: [...red] }) : v; });
-function compleatWinterMenus(ex, picks, chip) {
-  const allowed = id => !(ex && ex.has(id)), P = [...(picks || [])];
-  const dishPick = P.find(id => CW_KIND[id] === "dish"), ingPicks = P.filter(id => CW_KIND[id] === "extra");
-  const split = new Map();
-  for (const v of CW_VARIANTS) {
-    if (!allowed(v.ing) || Object.keys(v.contains).some(id => !allowed(id)) || (dishPick && v.ing !== dishPick)) continue;
-    const forced = ingPicks.filter(id => !v.contains[id]);
-    if (v.noWith && forced.some(id => v.noWith.includes(id))) continue;
-    const k = forced.join(",");
-    if (!split.has(k)) split.set(k, { forced, options: [] });
-    split.get(k).options.push(v);
-  }
-  const nX = CW_XPROT.options.filter(o => allowed(o.ing)).length, out = [];
-  for (const { forced, options } of split.values()) {
-    const fx = forced.filter(id => CW_ROLE[id] === "base").length, fo = forced.filter(id => CW_ROLE[id] === "extra").length;
-    const kMax = Math.min(nX, fx + Math.max(0, chip - fx - fo));
-    for (let k = fx; k <= kMax; k++) {
-      const groups = [];
-      for (const g of CW.menu.groups) {
-        if (g.id === "gericht") groups.push(Object.assign({}, g, { options }));
-        else if (g.id === "xprot") { if (k > 0) groups.push(Object.assign({}, g, { max: k })); }
-        else groups.push(g);
-      }
-      out.push(Object.assign({}, CW.menu, { type: "dish", groups, require: { base: k > 0, protein: true }, include: forced, maxExtras: Math.max(0, chip - k), xprot: k }));
-    }
-  }
-  return out;
-}
 // Gleiche Bestellung in anderer Anordnung: dasselbe Gericht mit denselben Gramm je Zutat und demselben Dip, z.B. Thai Lemon Curry mit „Keine Proteine“
 // + Extra Hühnchen (80g) = Thai Lemon Curry mit „Hühnchen (80g)“ → nur die günstigste bleibt (Protein-Option 2 € statt Extra 3 €). Seit 02.12.2026 erzeugt
-// die Suche solche Anordnungen nicht mehr (noWith, siehe oben); zusammengefasst wird noch dieselbe Bowl aus zwei Menüs (k und k + 1 Extra-Proteine)
+// die Suche solche Anordnungen nicht mehr (noWith, siehe cwMake); zusammengefasst wird noch dieselbe Bowl aus zwei Menüs (k und k + 1 Extra-Proteine)
 function compleatWinterSameKey(r) {
   const d = compleatWinterDishOpt(r), g = Object.assign({}, d.contains);
   for (const pt of r.parts) if (cwIsExtra(pt)) g[pt.opt.ing] = (g[pt.opt.ing] || 0) + pt.opt.amount * pt.qty;
@@ -4963,20 +5066,6 @@ function compleatWinterKeep(pass, ex, picks) {
     return picks.has(x.ing) || pass(x);
   };
 }
-// Optimieren: Extras-Chip (st.extra), Schalter, Ausschluss-Liste, Pflicht-Liste (geht an den Schaltern vorbei), Preislimit
-function compleatWinterOptimize(t, mode, p, st, ex, r, inc) {
-  const x0 = (st && st.extra) || {};
-  const allowed = id => !(ex && ex.has(id));
-  const picks = new Set([...(inc || [])].filter(allowed));
-  const unknown = [...picks].filter(id => CW_KIND[id] !== "dish" && CW_KIND[id] !== "extra");
-  if (unknown.length) return Object.assign([], { missing: unknown });
-  const dishPicks = [...picks].filter(id => CW_KIND[id] === "dish");
-  if (dishPicks.length > 1) return Object.assign([], { conflict: dishPicks });
-  const pass = switchPass(r, st), chip = x0.maxExtras == null ? CW_EXTRAS.def : x0.maxExtras;
-  return variantMenuCombos(compleatWinterMenus(ex, picks, chip), t, mode, p, {
-    cap: 1, maxExtras: chip, maxPrice: t && t.maxPrice, keep: compleatWinterKeep(pass, ex, picks),
-  }, compleatWinterSameKey);
-}
 // Kurzname: Gericht · Protein + Extras + Dip
 function compleatWinterSummary(res) {
   const d = compleatWinterDishOpt(res);
@@ -4987,73 +5076,215 @@ function compleatWinterCard(res, ctx) {
   const bits = [d && d.proteinIng ? "protein +" + bowlEuro(d.proteinPrice) : "no protein", n + (n === 1 ? " extra" : " extras"), res.dip ? "dip" : "no dip"];
   return h(ResultCard, { key: res.key, title: compleatWinterSummary(res), sub: bits.join(" · "), n: res.nutrition, price: res.price, selected: ctx.selected, onClick: ctx.onSelect });
 }
-// Detail-Panel: Aufschlüsselung (bowlPanel), darunter die Standard-Zutaten des Gerichts und Pflicht-Zutaten, die es schon enthält
-function compleatWinterPanel(sel, ctx) {
-  const d = compleatWinterDishOpt(sel), dish = d && CW_DISH[d.ing], inc = (ctx && ctx.inc) || new Set();
-  const inDish = d ? Object.keys(d.contains).filter(id => inc.has(id) && !sel.parts.some(pt => cwIsExtra(pt) && pt.opt.ing === id)) : [];
-  const name = id => (CW.ingredients.find(x => x.id === id) || { name: id }).name;
-  // ohne übrige Extras und ohne Dip keine leere Zeile „Wähle deine Extras —“ (die Gruppe enthält die Dips und gälte sonst als Einzelauswahl)
-  const menu = sel.dip || sel.parts.some(pt => pt.opt.group === "extras") ? CW.menu : Object.assign({}, CW.menu, { groups: CW.menu.groups.filter(g => g.id !== "extras") });
-  const off = new Set((d && d.removed) || []);
-  return h("div", null,
-    bowlPanel(menu, sel, ctx),
-    dish && h("div", { style: { fontSize: 11, color: "#999", fontFamily: S.mono, margin: "-8px 0 16px", lineHeight: 1.4 } },
-      "In the dish: " + dish.parts.filter(p => !off.has(p.ing)).map(p => p.name).join(" · ") + (d.proteinIng ? " + " + d.proteinName : "") +
-      (off.size ? " · left out (untick in the shop): " + dish.parts.filter(p => off.has(p.ing)).map(p => p.name).join(", ") : "") +
-      (inDish.length ? " · ★ already in the dish: " + inDish.map(name).join(", ") : "")));
-}
-// Order Guide im Compleat-Shop: Gericht (Kategorie, Preis, Happy Hour) → „Wähle deine Proteine …“ → „Wähle deine Extras“ (Menge 1, der Shop hat Stepper)
-// → beim Thai Lemon Curry die weggelassenen Zutaten abhaken (oder alle Häkchen lassen)
-function compleatWinterOrderSteps(sel) {
-  const d = compleatWinterDishOpt(sel), dish = CW_DISH[d.ing];
-  const steps = [{ l: "Item", v: dish.name + " (" + CW.category + ") — " + bowlEuro(dish.price) + (dish.hhName ? "; " + cwHappyHour() + " as “" + dish.hhName + "” " + bowlEuro(dish.hhPrice) : "") }];
-  steps.push({ l: dish.proteinGroup, v: d.proteinName + (d.proteinPrice ? " (+" + bowlEuro(d.proteinPrice) + ")" : "") });
-  const ex = sel.parts.filter(cwIsExtra).map(pt => pt.qty + "× " + pt.opt.name);
-  if (sel.dip) ex.push("1× " + sel.dip.name);
-  steps.push({ l: dish.extrasGroup, v: ex.length ? ex.join(" · ") : "none" });
-  if (dish.removeGroup) {
-    const off = new Set(d.removed || []), rem = cwRemovable(dish), keep = rem.filter(p => !off.has(p.ing)), drop = rem.filter(p => off.has(p.ing));
-    steps.push({ l: dish.removeGroup, v: !drop.length ? "leave all ticked (" + rem.map(p => p.name).join(", ") + ") — they're counted"
-      : "untick " + drop.map(p => p.name).join(", ") + (keep.length ? " · keep " + keep.map(p => p.name).join(", ") + " ticked" : "") + " — the values are without the unticked ones" });
-  }
-  return steps;
-}
-// Such-Index: die Varianten wie geliefert (Gericht · Protein-Option, ohne die mit weggelassenen Zutaten); die Extras stehen schon unter Compleat (Wolt/Uber Eats)
-function compleatWinterSearchEntries() { return CW_GERICHT.options.filter(o => !o.removed); }
-// Ausschluss- und Pflicht-Liste: Gerichte (Rolle dish = eine Pflicht ersetzt die andere) und jede Zutat aus „Wähle deine Extras“ (Dips Rolle dip)
-function compleatWinterListEntries() {
-  return [
-    ...CW.dishes.map(d => ({ id: d.id, name: d.name, group: "Dish", role: "dish" })),
-    ...CW_EXTRA_OPTS.map(o => ({ id: o.ing, name: o.short, group: o.role === "dip" ? "Dips" : CW_EXTRAS_GROUP.name, role: o.role })),
-  ];
-}
-// Datenprüfung: Menü gültig (bowlValidate), je Gericht alle Protein-Optionen × Kombinationen der abwählbaren Zutaten als Variante, Varianten = Standard
-// ohne die weggelassenen + Protein, Standard-Zutaten mit Werten, Extra-Proteine = Haupt-Proteine des Wolt-Tabs
-function compleatWinterValidate() {
-  const P = bowlValidate(CW, ["menu"], CW_EXTRAS.max);
-  for (const d of CW.dishes) {
-    const mine = CW_GERICHT.options.filter(v => v.ing === d.id), rem = cwRemovable(d);
-    if (!mine.length) P.push(d.id + ": keine Variante");
-    if (!mine.some(v => !v.proteinIng && !v.removed)) P.push(d.id + ": Variante ohne Protein fehlt");
-    if (!d.parts.length) P.push(d.id + ": keine Standard-Zutaten");
-    if (mine.length !== new Set(mine.map(v => v.proteinName)).size * (1 << rem.length)) P.push(d.id + ": nicht jede Kombination aus Protein-Option und weglassbaren Zutaten");
-    for (const p of d.parts) if (!CW_KIND[p.ing]) P.push(d.id + ": unbekannte Standard-Zutat " + p.ing);
-    for (const v of mine) {
-      const off = new Set(v.removed || []);
-      if ([...off].some(id => !rem.some(p => p.ing === id))) P.push(v.id + ": weggelassene Zutat ist im Shop nicht abwählbar");
-      for (const p of d.parts) if (!off.has(p.ing) && !(v.contains[p.ing] >= p.amount)) P.push(v.id + ": " + p.ing + " fehlt in contains");
-      for (const id of off) if (v.contains[id] && id !== v.proteinIng) P.push(v.id + ": weggelassene Zutat " + id + " steht in contains");
-      if (v.proteinIng && CW_KIND[v.proteinIng] !== "extra") P.push(v.id + ": Protein " + v.proteinIng + " ist keine Extra-Zutat");
-      const crunch = rem.filter(p => !off.has(p.ing) && (CW.ingredients.find(x => x.id === p.ing) || {}).crunch).map(p => p.ing);
-      if (JSON.stringify(crunch) !== JSON.stringify(v.crunchParts || [])) P.push(v.id + ": crunchParts ≠ enthaltene abwählbare Crunch-Zutaten");
-      for (const k of KEYS) { const want = d.parts.filter(p => !off.has(p.ing)).reduce((s, p) => s + p[k], 0); if (!v.proteinIng && Math.abs(v[k] - want) > 0.05) P.push(v.id + ": " + k + " ≠ Summe der Standard-Zutaten"); }
+// Ein Tab je Plattform (Shop seit 01.12.2026, Uber Eats seit 02.12.2026): P = { platform, where („in the shop“ / „on Uber Eats“), category, dishes, menu }.
+// Daten, Preise, Gruppen-Namen, abwählbare Zutaten und die Reihenfolge im Bestellfenster (dish.steps, Default Proteine → Extras → „Entferne den Haken …“)
+// kommen aus dem Block; Regeln, Suche und Darstellung sind für beide gleich.
+// Menüs einer Suche (menus): Varianten ohne ausgeschlossenes Gericht und ohne ausgeschlossene enthaltene Zutat (Pflicht-Gericht → nur dessen Varianten), aufgeteilt
+// nach den Pflicht-Zutaten, die die Variante nicht schon enthält (include); je Aufteilung ein Menü je Anzahl k Extra-Proteine (Gruppe xprot mit höchstens k,
+// ab k ≥ 1 mindestens eins) mit Extras-Chip minus k — so zählen die Extra-Proteine zum Chip. Pflicht-Extras gehen vor (wie in der Bowl-Engine): freie Plätze
+// = Chip minus Pflicht-Extras (Dips zählen nicht), die freien Extra-Proteine nehmen davon.
+// Gleichwertige, aber teurere Anordnungen erzeugt die Suche gar nicht erst (User 02.12.2026, seit dem Weglassen der Toppings häufig): compleatWinterSameKey
+// fasst Doppel-Anordnungen zwar zusammen, aber nur, wenn beide in den Ranglisten je Menü stehen — sonst bliebe die teurere stehen. Je Variante stehen die
+// Extras, die das Gericht selbst günstiger (oder gleich teuer, aber ohne Extra-Platz) als Option hat, in noWith (die Bowl-Engine kombiniert sie nie mit ihr):
+//   (a) eine weggelassene Zutat + dieselbe Zutat in derselben Menge als Extra = das Gericht mit der Zutat (gratis, ohne Extra-Platz; Thai: Erdnüsse, Sesam;
+//       Uber Eats: auch Basmati Reis (250g) des Chili sin Carne)
+//   (b) „Keine Proteine“ + ein Extra-Protein in derselben Menge wie eine einfache Protein-Option des Gerichts = das Gericht mit dieser Option (2 € statt 3 €)
+//   (c) eine Protein-Option + dasselbe Protein als Extra = die Option mit so viel mehr Gramm (Thai: Veganes Hühnchen 80 g + Extra = „Doppelt … (160g)“,
+//       gleicher Preis, ohne Extra-Platz)
+//   (d) Protein-Option A + Extra-Protein B = Protein-Option B + Extra-Protein A (gleiche Gramm): nur die günstigere Anordnung, bei gleichem Preis die mit der
+//       früher gelisteten Option (Thai: Hühnchen (80g) + Extra Veganes Hühnchen, nicht umgekehrt; Chili: Rinderhackbällchen (90g) + Extra Vegane Hackbällchen)
+// Damit hat jede Bestellung genau eine Anordnung. Verlangt eine Pflicht-Zutat so ein Extra, fällt die Variante weg (die gleichwertige braucht es nicht).
+// Verworfen (02.12.2026): die Varianten danach in eigene Menüs aufteilen — exakt, aber 3–10× langsamer (eigene Extras-Indizes je Aufteilung, Cache zu klein)
+function cwMake(P) {
+  const DISH = Object.fromEntries(P.dishes.map(d => [d.id, d]));
+  const GERICHT = P.menu.groups.find(g => g.id === "gericht"), XPROT = P.menu.groups.find(g => g.id === "xprot"), EXTRAS_GROUP = P.menu.groups.find(g => g.id === "extras");
+  const EXTRA_OPTS = [...XPROT.options, ...EXTRAS_GROUP.options]; // alle Extras (Haupt-Proteine zuerst)
+  const ROLE = Object.fromEntries(EXTRA_OPTS.map(o => [o.ing, o.role]));
+  const EXTRA_BY_ING = Object.fromEntries(EXTRA_OPTS.map(o => [o.ing, o]));
+  function redundant(v) {
+    const out = new Set(), dish = DISH[v.dish], removed = v.removed || [];
+    const variant = (prot, grams, rem) => GERICHT.options.find(w => w.dish === v.dish && (w.proteinIng || null) === prot && (w.proteinGrams || 0) === grams && (w.removed || []).join() === rem.join());
+    for (const id of removed) { // (a)
+      const x = EXTRA_BY_ING[id], part = dish.parts.find(q => q.ing === id);
+      const w = x && part && x.amount === part.amount ? variant(v.proteinIng || null, v.proteinGrams || 0, removed.filter(r => r !== id)) : null;
+      if (w && w.price <= v.price + x.price + 1e-9) out.add(id);
     }
+    for (const x of XPROT.options) {
+      if (!v.proteinIng || v.proteinIng === x.ing) { // (b), (c)
+        const w = variant(x.ing, (v.proteinGrams || 0) + x.amount, removed);
+        if (w && w.price <= v.price + x.price + 1e-9) out.add(x.ing);
+        continue;
+      }
+      const y = EXTRA_BY_ING[v.proteinIng], w = variant(x.ing, x.amount, removed); // (d)
+      if (!y || !w || y.amount !== v.proteinGrams) continue;
+      const mine = v.price + x.price, other = w.price + y.price;
+      if (other < mine - 1e-9 || (other <= mine + 1e-9 && GERICHT.options.indexOf(w) < GERICHT.options.indexOf(v))) out.add(x.ing);
+    }
+    return out;
   }
-  const main = new Set(COMPLEAT.wolt.groups.flatMap(g => g.options.filter(o => bowlRole(o) === "protein").map(o => o.ing)));
-  if (CW_XPROT.options.some(o => !main.has(o.ing)) || CW_EXTRAS_GROUP.options.some(o => main.has(o.ing))) P.push("Extra-Proteine (xprot) ≠ Haupt-Proteine des Wolt-Tabs");
-  if (CW_EXTRAS_GROUP.options.filter(o => bowlRole(o) === "extra").length > 30) P.push("mehr als 30 Extras im Extras-Index");
-  return P;
+  // die Varianten für die Suche: Kopien mit noWith (der Datenblock bleibt unverändert)
+  const VARIANTS = GERICHT.options.map(v => { const red = redundant(v); return red.size ? Object.assign({}, v, { noWith: [...red] }) : v; });
+  function menus(ex, picks, chip) {
+    const allowed = id => !(ex && ex.has(id)), PK = [...(picks || [])];
+    const dishPick = PK.find(id => CW_KIND[id] === "dish"), ingPicks = PK.filter(id => CW_KIND[id] === "extra");
+    const split = new Map();
+    for (const v of VARIANTS) {
+      if (!allowed(v.ing) || Object.keys(v.contains).some(id => !allowed(id)) || (dishPick && v.ing !== dishPick)) continue;
+      const forced = ingPicks.filter(id => !v.contains[id]);
+      if (v.noWith && forced.some(id => v.noWith.includes(id))) continue;
+      const k = forced.join(",");
+      if (!split.has(k)) split.set(k, { forced, options: [] });
+      split.get(k).options.push(v);
+    }
+    const nX = XPROT.options.filter(o => allowed(o.ing)).length, out = [];
+    for (const { forced, options } of split.values()) {
+      const fx = forced.filter(id => ROLE[id] === "base").length, fo = forced.filter(id => ROLE[id] === "extra").length;
+      const kMax = Math.min(nX, fx + Math.max(0, chip - fx - fo));
+      for (let k = fx; k <= kMax; k++) {
+        const groups = [];
+        for (const g of P.menu.groups) {
+          if (g.id === "gericht") groups.push(Object.assign({}, g, { options }));
+          else if (g.id === "xprot") { if (k > 0) groups.push(Object.assign({}, g, { max: k })); }
+          else groups.push(g);
+        }
+        out.push(Object.assign({}, P.menu, { type: "dish", groups, require: { base: k > 0, protein: true }, include: forced, maxExtras: Math.max(0, chip - k), xprot: k }));
+      }
+    }
+    return out;
+  }
+  // Optimieren: Extras-Chip (st.extra), Schalter, Ausschluss-Liste, Pflicht-Liste (geht an den Schaltern vorbei), Preislimit
+  function optimize(t, mode, p, st, ex, r, inc) {
+    const x0 = (st && st.extra) || {};
+    const allowed = id => !(ex && ex.has(id));
+    const picks = new Set([...(inc || [])].filter(allowed));
+    const unknown = [...picks].filter(id => CW_KIND[id] !== "dish" && CW_KIND[id] !== "extra");
+    if (unknown.length) return Object.assign([], { missing: unknown });
+    const dishPicks = [...picks].filter(id => CW_KIND[id] === "dish");
+    if (dishPicks.length > 1) return Object.assign([], { conflict: dishPicks });
+    const pass = switchPass(r, st), chip = x0.maxExtras == null ? CW_EXTRAS.def : x0.maxExtras;
+    return variantMenuCombos(menus(ex, picks, chip), t, mode, p, {
+      cap: 1, maxExtras: chip, maxPrice: t && t.maxPrice, keep: compleatWinterKeep(pass, ex, picks),
+    }, compleatWinterSameKey);
+  }
+  // Detail-Panel: Aufschlüsselung (bowlPanel), darunter die Standard-Zutaten des Gerichts und Pflicht-Zutaten, die es schon enthält; Warnung bei Extras,
+  // die die Plattform gerade nicht führt (Uber Eats: im Shop ausverkauft; nur mit „Must include“ oder Schalter aus)
+  function panel(sel, ctx) {
+    const d = compleatWinterDishOpt(sel), dish = d && DISH[d.ing], inc = (ctx && ctx.inc) || new Set();
+    const inDish = d ? Object.keys(d.contains).filter(id => inc.has(id) && !sel.parts.some(pt => cwIsExtra(pt) && pt.opt.ing === id)) : [];
+    const name = id => (CW.ingredients.find(x => x.id === id) || { name: id }).name;
+    // ohne übrige Extras und ohne Dip keine leere Zeile „Wähle deine Extras —“ (die Gruppe enthält die Dips und gälte sonst als Einzelauswahl)
+    const menu = sel.dip || sel.parts.some(pt => pt.opt.group === "extras") ? P.menu : Object.assign({}, P.menu, { groups: P.menu.groups.filter(g => g.id !== "extras") });
+    const off = new Set((d && d.removed) || []);
+    const na = [...new Set([...(sel.items || []), ...(sel.dip ? [sel.dip] : [])].filter(compleatUnavailable).map(o => o.short || o.name))];
+    return h("div", null,
+      na.length ? h("div", { style: { fontSize: 12, color: "#fbbf24", background: "rgba(251,191,36,0.08)", border: "1px solid rgba(251,191,36,0.3)", borderRadius: 8, padding: "7px 9px", marginBottom: 10, lineHeight: 1.4 } }, "⚠ " + na.join(", ") + ": not available right now — check the " + P.platform + " order window.") : null,
+      bowlPanel(menu, sel, ctx),
+      dish && h("div", { style: { fontSize: 11, color: "#999", fontFamily: S.mono, margin: "-8px 0 16px", lineHeight: 1.4 } },
+        "In the dish: " + dish.parts.filter(p => !off.has(p.ing)).map(p => p.name).join(" · ") + (d.proteinIng ? " + " + d.proteinName : "") +
+        (off.size ? " · left out (untick " + P.where + "): " + dish.parts.filter(p => off.has(p.ing)).map(p => p.name).join(", ") : "") +
+        (inDish.length ? " · ★ already in the dish: " + inDish.map(name).join(", ") : "")));
+  }
+  // Order Guide in der Reihenfolge des Bestellfensters (dish.steps; Shop: Proteine → Extras → „Entferne den Haken …“ beim Thai; Uber Eats: Thai Base →
+  // Proteine → Extras → „Entferne den Haken …“, Chili ohne Base): Gericht (Kategorie, Preis, Happy Hour) → feste Base (angehakt lassen) → „Wähle deine
+  // Proteine …“ → „Wähle deine Extras“ (Menge 1, die Plattform hat Stepper) → die weggelassenen Zutaten abhaken (oder alle Häkchen lassen)
+  function orderSteps(sel) {
+    const d = compleatWinterDishOpt(sel), dish = DISH[d.ing];
+    const steps = [{ l: "Item", v: dish.name + " (" + P.category + ") — " + bowlEuro(dish.price) + (dish.hhName ? "; " + cwHappyHour() + " as “" + dish.hhName + "” " + bowlEuro(dish.hhPrice) : "") }];
+    for (const k of dish.steps || ["protein", "extras", "remove"]) {
+      if (k === "base" && dish.baseGroup) {
+        const b = dish.parts.filter(p => p.group === "base");
+        steps.push({ l: dish.baseGroup, v: b.map(p => p.name).join(" · ") + " — keep " + (b.length === 2 ? "both" : "all") + " ticked (required)" });
+      } else if (k === "protein") steps.push({ l: dish.proteinGroup, v: d.proteinName + (d.proteinPrice ? " (+" + bowlEuro(d.proteinPrice) + ")" : "") });
+      else if (k === "extras") {
+        const ex = sel.parts.filter(cwIsExtra).map(pt => pt.qty + "× " + pt.opt.name);
+        if (sel.dip) ex.push("1× " + sel.dip.name);
+        steps.push({ l: dish.extrasGroup, v: ex.length ? ex.join(" · ") : "none" });
+      } else if (k === "remove" && dish.removeGroup) {
+        const off = new Set(d.removed || []), rem = cwRemoveOpts(dish), keep = rem.filter(p => !off.has(p.ing)), drop = rem.filter(p => off.has(p.ing));
+        steps.push({ l: dish.removeGroup, v: !drop.length ? "leave all ticked (" + rem.map(p => p.name).join(", ") + ") — they're counted"
+          : "untick " + drop.map(p => p.name).join(", ") + (keep.length ? " · keep " + keep.map(p => p.name).join(", ") + " ticked" : "") + " — the values are without the unticked ones" });
+      }
+    }
+    return steps;
+  }
+  // Such-Index: die Varianten wie geliefert (Gericht · Protein-Option, ohne die mit weggelassenen Zutaten); die Extras stehen schon unter Compleat (Wolt/Uber Eats)
+  const searchEntries = () => GERICHT.options.filter(o => !o.removed);
+  // Ausschluss- und Pflicht-Liste: Gerichte (Rolle dish = eine Pflicht ersetzt die andere) und jede Zutat aus „Wähle deine Extras“ (Dips Rolle dip)
+  const listEntries = () => [
+    ...P.dishes.map(d => ({ id: d.id, name: d.name, group: "Dish", role: "dish" })),
+    ...EXTRA_OPTS.map(o => ({ id: o.ing, name: o.short, group: o.role === "dip" ? "Dips" : EXTRAS_GROUP.name, role: o.role })),
+  ];
+  // Datenprüfung: Menü gültig (bowlValidate), je Gericht alle Protein-Optionen × Kombinationen der abwählbaren Zutaten als Variante, Varianten = Standard
+  // ohne die weggelassenen + Protein, Standard-Zutaten mit Werten, Extra-Proteine = Haupt-Proteine des Wolt-Tabs, Schritte des Bestellfensters bekannt
+  function validate() {
+    const V = bowlValidate({ ingredients: CW.ingredients, menu: P.menu }, ["menu"], CW_EXTRAS.max);
+    for (const d of P.dishes) {
+      const mine = GERICHT.options.filter(v => v.ing === d.id), rem = cwRemovable(d);
+      if (!mine.length) V.push(d.id + ": keine Variante");
+      if (!mine.some(v => !v.proteinIng && !v.removed)) V.push(d.id + ": Variante ohne Protein fehlt");
+      if (!d.parts.length) V.push(d.id + ": keine Standard-Zutaten");
+      if (mine.length !== new Set(mine.map(v => v.proteinName)).size * (1 << rem.length)) V.push(d.id + ": nicht jede Kombination aus Protein-Option und weglassbaren Zutaten");
+      for (const p of d.parts) if (!CW_KIND[p.ing]) V.push(d.id + ": unbekannte Standard-Zutat " + p.ing);
+      if (d.steps && (d.steps.some(k => !["base", "protein", "extras", "remove"].includes(k)) || !d.steps.includes("protein") || !d.steps.includes("extras"))) V.push(d.id + ": Schritte des Bestellfensters ungültig");
+      if (d.steps && (!!d.removeGroup !== d.steps.includes("remove") || !!d.baseGroup !== d.steps.includes("base"))) V.push(d.id + ": Gruppen-Namen passen nicht zu den Schritten");
+      for (const v of mine) {
+        const off = new Set(v.removed || []);
+        if ([...off].some(id => !rem.some(p => p.ing === id))) V.push(v.id + ": weggelassene Zutat ist nicht abwählbar");
+        for (const p of d.parts) if (!off.has(p.ing) && !(v.contains[p.ing] >= p.amount)) V.push(v.id + ": " + p.ing + " fehlt in contains");
+        for (const id of off) if (v.contains[id] && id !== v.proteinIng) V.push(v.id + ": weggelassene Zutat " + id + " steht in contains");
+        if (v.proteinIng && CW_KIND[v.proteinIng] !== "extra") V.push(v.id + ": Protein " + v.proteinIng + " ist keine Extra-Zutat");
+        const crunch = rem.filter(p => !off.has(p.ing) && (CW.ingredients.find(x => x.id === p.ing) || {}).crunch).map(p => p.ing);
+        if (JSON.stringify(crunch) !== JSON.stringify(v.crunchParts || [])) V.push(v.id + ": crunchParts ≠ enthaltene abwählbare Crunch-Zutaten");
+        for (const k of KEYS) { const want = d.parts.filter(p => !off.has(p.ing)).reduce((s, p) => s + p[k], 0); if (!v.proteinIng && Math.abs(v[k] - want) > 0.05) V.push(v.id + ": " + k + " ≠ Summe der Standard-Zutaten"); }
+      }
+    }
+    const main = new Set(COMPLEAT.wolt.groups.flatMap(g => g.options.filter(o => bowlRole(o) === "protein").map(o => o.ing)));
+    if (XPROT.options.some(o => !main.has(o.ing)) || EXTRAS_GROUP.options.some(o => main.has(o.ing))) V.push("Extra-Proteine (xprot) ≠ Haupt-Proteine des Wolt-Tabs");
+    if (EXTRAS_GROUP.options.filter(o => bowlRole(o) === "extra").length > 30) V.push("mehr als 30 Extras im Extras-Index");
+    return V;
+  }
+  return { P, DISH, GERICHT, XPROT, EXTRAS_GROUP, EXTRA_OPTS, VARIANTS, redundant, menus, optimize, panel, orderSteps, searchEntries, listEntries, validate };
 }
+const CW_SHOP = cwMake({ platform: "Compleat shop", where: "in the shop", category: CW.category, dishes: CW.dishes, menu: CW.menu });
+const CW_UE = cwMake({ platform: "Uber Eats", where: "on Uber Eats", category: CW.ubereats.section, dishes: CW.ubereats.dishes, menu: CW.ubereats.menu });
+// Namen des Shop-Tabs (Registry, Tests)
+const CW_DISH = CW_SHOP.DISH, CW_GERICHT = CW_SHOP.GERICHT, CW_XPROT = CW_SHOP.XPROT, CW_EXTRAS_GROUP = CW_SHOP.EXTRAS_GROUP, CW_EXTRA_OPTS = CW_SHOP.EXTRA_OPTS, CW_VARIANTS = CW_SHOP.VARIANTS;
+const compleatWinterMenus = CW_SHOP.menus, compleatWinterOptimize = CW_SHOP.optimize, compleatWinterPanel = CW_SHOP.panel, compleatWinterOrderSteps = CW_SHOP.orderSteps;
+const compleatWinterSearchEntries = CW_SHOP.searchEntries, compleatWinterListEntries = CW_SHOP.listEntries, compleatWinterValidate = CW_SHOP.validate;
+// Beim letzten Abruf im Shop ausverkaufte Extras: nur ein Hinweis (die App weiß nicht täglich live, was ausverkauft ist — wie in den übrigen Compleat-Tabs)
+function compleatWinterSoldOutNote() {
+  const names = CW_EXTRA_OPTS.filter(o => o.soldOut).map(o => o.short);
+  return names.length ? " Sold out in the shop on " + deDate(CW.asOf) + ": " + names.join(", ") + " — this may be out of date, so they stay in the suggestions; exclude them below if they're still out." : "";
+}
+// Andere Plattformen (der Shop-Tab rechnet mit den Shop-Preisen): Uber Eats führt die Gerichte seit 02.12.2026 → eigener Tab (User 02.12.2026)
+function compleatWinterElsewhereNote() {
+  const ue = CW.platforms && CW.platforms.ubereats, wo = CW.platforms && CW.platforms.wolt;
+  if (!ue && !wo) return " Not on Wolt or Uber Eats.";
+  const bits = [];
+  if (ue) bits.push("Uber Eats has " + (ue.items.length === CW.dishes.length ? "both" : ue.items.map(x => x.name).join(" and ")) + " since " + deDate(ue.since) + " for " + [...new Set(ue.items.map(x => bowlEuro(x.price)))].join(" / ") + " each (tab “Compleat Chili & Curry (Uber Eats)”)");
+  if (wo) bits.push("Wolt lists " + wo.items.join(", "));
+  return " " + bits.join("; ") + " — the prices here are the shop's.";
+}
+const CW_SALTY = CW.dishes.filter(d => d.standard.salt > 6);
+const cwFibreSalt = "Official shop values per 100 g × portion, checked in the shop; fibre isn't declared for the chili and the coconut curry (counted as 0 — the beans, chickpeas and lentils in them have some)" +
+  (CW_SALTY.length ? ", and the " + CW_SALTY.map(d => d.name + " has about " + Math.round(d.standard.salt) + " g salt").join(", the ") : "") + ". ";
+const cwProteinPrices = G => "(none, single +" + bowlEuro(G.options.find(o => o.proteinIng && !/^Doppelt/.test(o.proteinName)).proteinPrice) + " or double +" + bowlEuro(G.options.find(o => /^Doppelt/.test(o.proteinName)).proteinPrice) + ")";
+const cwUntickList = dishes => dishes.filter(d => cwRemovable(d).length).map(d => d.name + ": " + cwRemovable(d).map(p => cwPartShort(p.name)).join(", ")).join("; ");
+const CW_NOTE = "Cozy Winter Specials in the Compleat shop " + CW.store + " — pickup or eat in: " + CW.dishes.map(d => d.name).join(" and ") +
+  ", " + bowlEuro(CW.dishes[0].price) + " each" + (CW.happyHour ? " (" + cwHappyHour() + " as “Happy Hour” for " + bowlEuro(CW.dishes[0].hhPrice) + ", same values)" : "") + "." +
+  compleatWinterElsewhereNote() +
+  " One dish per order with one protein option " + cwProteinPrices(CW_GERICHT) + " and extras once each (one dip at most). Rice and chili or curry come as listed; " +
+  "what the shop lets you untick may be left out (" + cwUntickList(CW.dishes) + " — the order guide says what to untick). " + cwFibreSalt +
+  "Must include: an ingredient the dish still contains counts; Exclude: hides dishes that contain it — what you can untick is just left off." + compleatWinterSoldOutNote();
+// Uber-Eats-Tab (User 02.12.2026): Preise und Gruppen von Uber Eats; abwählbar, was Uber Eats abwählen lässt — beim Chili sin Carne Reis und Mais, nicht das
+// Chili (keep); Ei mit 50 g laut kcal-Angabe (compleatAmountNote); bei Uber Eats nicht gelistete Extras (compleatUnavailableNote, Schalter)
+const CWU = CW.ubereats;
+const CWU_NOTE = "Cozy Winter Specials on Uber Eats (Compleat Frankfurt Nordend): " + CWU.dishes.map(d => d.name).join(" and ") + ", " +
+  [...new Set(CWU.dishes.map(d => bowlEuro(d.price)))].join(" / ") + " each — no Happy Hour (in the Compleat shop " + bowlEuro(CW.dishes[0].price) + ", tab “Compleat Chili & Curry (Shop)”)." +
+  " One dish per order with one protein option " + cwProteinPrices(CW_UE.GERICHT) + " and extras once each (one dip at most). The chili and the coconut curry always stay; " +
+  "what Uber Eats lets you untick may be left out (" + cwUntickList(CWU.dishes) + " — the order guide says what to untick). " + cwFibreSalt +
+  "Must include: an ingredient the dish still contains counts; Exclude: hides dishes that contain it — what you can untick is just left off." +
+  compleatAmountNote(CWU.menu, "Uber Eats") + compleatUnavailableNote(CWU.menu, "Uber Eats");
 
 // ═══ Block House (Restaurant; User 29.11.2026: „baue jetzt block house in den tracker ein. sei sehr aufmerksam dabei! anbei speisekarte und nährwerte“) ═══
 // Speisekarte Stand 08/26 (Preise der Karte, im einzelnen Restaurant ggf. anders) + offizielle Nährwerttabelle je Portion (Kennung 6202/80).
@@ -5099,13 +5330,15 @@ function blockhouseCombos(menus, t, mode, p, o) {
   o = o || {};
   const clock = typeof performance !== "undefined" && performance.now ? () => performance.now() : () => Date.now(), t0 = clock();
   const msMax = o.maxMs == null ? BOWL_MAX_MS : o.maxMs;
+  let idxMs = 0; // Zeit für den Aufbau der Extras-Indizes (zählt nicht zum Budget, siehe bowlCombos)
   let out = [], approx = false, conflict = null, missing = null, any = false;
   for (const m of menus) {
-    const left = msMax - (clock() - t0);
+    const left = msMax - (clock() - t0 - idxMs);
     if (!(left > 0) && out.length) { approx = true; break; }
     const inc = m.always ? [...new Set([...(o.include || []), ...m.always])] : o.include; // fester Inhalt des Menüs (Steak-Menü: Baked Potato, Brot)
     const res = bowlCombos(m, t, mode, p, Object.assign({}, o, { maxMs: Math.max(0, left), include: inc }));
     if (res.approx) approx = true;
+    idxMs += res.indexMs || 0;
     if (res.conflict) { conflict = conflict || res.conflict; continue; }
     if (res.missing) { missing = missing ? missing.filter(id => res.missing.includes(id)) : res.missing.slice(); continue; }
     any = true;
@@ -6715,14 +6948,15 @@ const RESTAURANTS = [
     gradient:["#d7192d","#6b0f1a"],
     // User 28.11.2026: „mache bei compleat wolt standardmässig ballaststoffe minimum auf 18g“ (eigener Wert des Tabs); User 29.11.2026: „Min. price“ wie Max. price (leer)
     targetDefaults:{ fibMin:18, minPrice:null },
-    extras:COMPLEAT_EXTRAS_WOLT, // User 29.11.2026: Extras-Chip startet bei 8 (Uber Eats bei 6)
     footer:"Data: Compleat online shop (official, per 100 g × Wolt portion; every ingredient selected one by one in the shop, last on "+deDate(COMPLEAT.shopCheckedAt)+")"+compleatRefFooter("wolt")+compleatFixFooter("wolt")+" · menu & prices: Wolt · "+deDate(COMPLEAT.asOf),
     note:m=>"Build your Bowl on Wolt (base price "+bowlEuro(m.basePrice)+"): no group is required — the optimizer also suggests bowls without a base or without a protein when that fits your target; one dip or none."+bowlPreselectNote(m,"Wolt")+compleatStaleNote(m,"Wolt")+compleatAmountNote(m,"Wolt")+compleatRefNote(m)+compleatFixNote(m)+compleatUnavailableNote(m,"Wolt")+compleatSoldOutNote(m) }),
   compleatEntry({ key:"compleatuber", menuKey:"ubereats", name:"Compleat (Uber Eats)", platform:"Uber Eats", label:"COMPLEAT · NORDEND · UBER EATS",
     gradient:["#b3121d","#141414"],
+    // User 02.12.2026: Fibre Min 18 g und „Min. price“ wie im Wolt-Tab (eigene Werte dieses Tabs, nicht für Chili & Curry)
+    targetDefaults:{ fibMin:18, minPrice:null },
     footer:"Data: Compleat online shop (official, per 100 g × Uber Eats portion; every ingredient selected one by one in the shop, last on "+deDate(COMPLEAT.shopCheckedAt)+")"+compleatRefFooter("ubereats")+compleatFixFooter("ubereats")+" · menu & prices: Uber Eats, captured "+deDate(COMPLEAT.ubereats.capturedAt),
     note:m=>"Selbst zusammenstellen on Uber Eats (base price "+bowlEuro(m.basePrice)+"): no group is required — the optimizer also suggests bowls without a base or without a main protein when that fits your target; one dip or none. Egg, edamame, peas, feta and goat cheese count as extras; extras at most once each."+bowlPreselectNote(m,"Uber Eats")+compleatStaleNote(m,"Uber Eats")+compleatAmountNote(m,"Uber Eats")+compleatRefNote(m)+compleatFixNote(m)+compleatUnavailableNote(m,"Uber Eats")+compleatSoldOutNote(m) }),
-  // Compleat Chili & Curry — „Cozy Winter Specials“ im Compleat-Onlineshop, Frankfurt Nordend (User 01.12.2026; nur im Shop, nicht bei Wolt/Uber Eats).
+  // Compleat Chili & Curry — „Cozy Winter Specials“ im Compleat-Onlineshop, Frankfurt Nordend (User 01.12.2026; am 01.12.2026 nur im Shop, seit 02.12.2026 auch bei Uber Eats → eigener Tab unten).
   // Daten: node compleatwinter-crawl.js (vmos-API + Kontrolle gegen die abgelesene Shop-Anzeige data/compleatwinter-shop-anzeige.json → data/compleatwinter-raw.json)
   // → node compleatwinter-update.js. Eigene Ausschluss-/Pflicht-Liste; nicht im Baukasten „Build my order“ der übrigen Compleat-Tabs
   { key:"compleatwinter", name:"Compleat Chili & Curry (Shop)", kind:"byo", data:COMPLEATWINTER, menu:COMPLEATWINTER.menu,
@@ -6742,6 +6976,27 @@ const RESTAURANTS = [
     panelSubtitle:sel => "Compleat shop · " + CW_DISH[compleatWinterDishOpt(sel).ing].name + " · " + bowlEuro(sel.price),
     inputHint:() => "Compleat shop: 1 dish (Chili sin Carne or Thai Lemon Curry) + extras",
     validate:compleatWinterValidate },
+  // Compleat Chili & Curry bei Uber Eats (User 02.12.2026: eigener Tab mit 13,90 € und der Bestellanleitung von Uber Eats; Schalter wie im Shop-Tab + „Exclude
+  // unavailable ingredients“, Extras-Chip 2 von 0–6, keine eigenen Startwerte für Fibre/Min. price — „nicht für die Chili und Curry“). Daten: Browser-Erfassung
+  // (compleatwinter-ubereats-capture.js → data/compleatwinter-ubereats.json) → node compleatwinter-crawl.js → node compleatwinter-update.js. Dieselbe
+  // Ausschluss-/Pflicht-Liste wie der Shop-Tab (compleatwinter); nicht in der Freunde-Version (wie Compleat (Uber Eats))
+  { key:"compleatwinteruber", name:"Compleat Chili & Curry (Uber Eats)", kind:"byo", data:COMPLEATWINTER, menu:COMPLEATWINTER.ubereats.menu, exclusionKey:"compleatwinter",
+    gradient:["#c2410c","#141414"], label:"COMPLEAT · COZY WINTER · UBER EATS", platform:"Uber Eats", accurate:true, maxN:5,
+    footer:"Data: Compleat online shop (official, per 100 g × portion; every protein option and extra selected in the shop on "+deDate(COMPLEATWINTER.shopCheckedAt)+") · menu & prices: Uber Eats, captured "+deDate(COMPLEATWINTER.ubereats.capturedAt),
+    switches:CWU_SWITCHES, extras:CW_EXTRAS,
+    initState:() => ({ maxExtras:CW_EXTRAS.def }),
+    optimize:CW_UE.optimize,
+    renderConfig:ctx => bowlConfigCard(ctx, CWU_NOTE, COMPLEATWINTER.ubereats.menu, null, CW_EXTRAS.max),
+    renderCard:compleatWinterCard,
+    renderPanel:CW_UE.panel,
+    orderSteps:CW_UE.orderSteps,
+    searchEntries:CW_UE.searchEntries,
+    excludables:() => CW_UE.listEntries().map(({ role, ...x }) => x),
+    includables:CW_UE.listEntries,
+    summary:compleatWinterSummary,
+    panelSubtitle:sel => "Uber Eats · " + CW_UE.DISH[compleatWinterDishOpt(sel).ing].name + " · " + bowlEuro(sel.price),
+    inputHint:() => "Uber Eats: 1 dish (Chili sin Carne or Thai Lemon Curry) + extras",
+    validate:CW_UE.validate },
   // Dean & David Frankfurt (Wolt; Menü identisch in Welle, Mainzer Landstraße und Tower 185 — MyZeil ohne Marinierte Zwiebeln, Bockenheim nur Bowl).
   // Daten: py -3 deandavid-pdf.py (PDFs → data/) → node deandavid-crawl.js (→ data/deandavid-raw.json) → node deandavid-update.js
   deanDavidEntry({ key:"deandavidsalad", menuKey:"salad", name:"Dean & David Salad (Wolt)", platform:"Wolt", label:"DEAN&DAVID · MIX YOUR OWN SALAD · WOLT",
@@ -7135,7 +7390,7 @@ const SPECIAL_TABS = [
 const SHARE_VIEWS = {
   compleat: { keys: ["compleat", "edeka"], hide: ["copy", "screenshot"] },
   "compleat-only": { keys: ["compleat"], hide: ["copy", "screenshot"] },
-  friends: { without: ["compleatuber"], special: ["search", "all"], hide: ["copy", "screenshot"], names: { meals: "Edeka Graf Pre-selected meals" } },
+  friends: { without: ["compleatuber", "compleatwinteruber"], special: ["search", "all"], hide: ["copy", "screenshot"], names: { meals: "Edeka Graf Pre-selected meals" } },
 };
 function shareViewFrom(search) {
   const v = new URLSearchParams(search || "").get("view");

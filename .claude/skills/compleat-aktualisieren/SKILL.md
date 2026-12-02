@@ -85,8 +85,12 @@ Wolt die Gerichte inzwischen führt (dann den User fragen, ob der Tab auf Wolt u
 Gerichte, ihre Optionen oder Werte geändert hat — dann die Shop-Anzeige der
 Gerichte neu ablesen (`node compleatwinter-capture.js`: je Gericht ein beliebiges Bundle aus einer beliebigen Kategorie öffnen, `CW_DISH("chili")`,
 `CW_EXTRAS(0, 20)` …, `CW_DISH("thai")`, `CW_EXPORT()`, übernehmen mit `node compleatwinter-capture.js --save <Datei> <sha256>`). Uber Eats führt die
-Gerichte seit 02.12.2026 (13,90 €): bei der Uber-Eats-Erfassung auf der Store-Seite nachsehen und `UE_CHECK` in compleatwinter-crawl.js nachziehen
-(Preise, Optionen; der Tab rechnet mit den Shop-Preisen). Verschwinden die Gerichte aus dem Shop, den User fragen, ob der Tab weg soll.
+Gerichte seit 02.12.2026 (13,90 €; eigener Tab „Compleat Chili & Curry (Uber Eats)“): mit der Uber-Eats-Erfassung von „Selbst zusammenstellen“ auch
+die beiden Produktseiten neu erfassen (`node compleatwinter-ubereats-capture.js`: Snippet auf jeder Produktseite, `CWU_CAPTURE("Chili sin Carne")`,
+`CWU_CAPTURE("Thai Lemon Curry")`, `CWU_EXPORT()`; übernehmen mit `node compleatwinter-ubereats-capture.js --save <Datei> <sha256>`, die Prüfsumme gilt
+für das kanonische JSON mit sortierten Schlüsseln). Der Crawl bricht ab, wenn Gruppen, Protein-Optionen, Standard-Zutaten oder Extras nicht zum Shop
+passen; im Shop Ausverkauftes, das Uber Eats ausblendet, bleibt markiert (`notListed`). Verschwinden die Gerichte aus dem Shop oder von Uber Eats,
+den User fragen, ob der Tab weg soll.
 
 Dabei melden und in `_meta` belassen:
 - Schalentier (Allergene „Krebstiere“/„Weichtiere“) → raus.
@@ -101,5 +105,5 @@ Dabei melden und in `_meta` belassen:
 - **App-Texte:** in index.html Hinweistext (`note`) und Fußzeile (`footer`) der beiden Compleat-Einträge prüfen: Grundpreis, Sonderfälle. Die Daten in der Fußzeile (Abruf, Shop-Anzeige zuletzt abgelesen, Uber Eats erfasst) kommen seit 11.11.2026 aus dem Block (`asOf`, `shopCheckedAt`, `ubereats.capturedAt`) — nichts von Hand nachziehen. Der Hinweis auf eine Vorauswahl entsteht automatisch über `bowlPreselectNote`.
 - **Preview:** bei 375×700 prüfen. Im Compleat-Tab müssen die neuen Zutaten in Vorschlägen und „Must include“ auftauchen, die Konsole muss fehlerfrei sein.
 - **CLAUDE.md:** Datenquellen-Zeile, Pipeline, Befunde (neue Zutaten mit Wolt-Preis und Werten, gestrichen, ausverkauft, Preise), Bestellabläufe, Tests und Entscheidungen (mit Datum).
-- **Commit:** auf Deutsch, Nachricht per Datei (`git commit -F`), Dateien einzeln adden: compleat-crawl.js, data/compleat-raw.json, data/compleat-shop-anzeige.json, data/compleat-ubereats-menu.json, index.html, tests.js, CLAUDE.md und geänderte verify-Skripte (bei Änderungen auch data/compleatwinter-raw.json und data/compleatwinter-shop-anzeige.json). Danach push und live prüfen.
+- **Commit:** auf Deutsch, Nachricht per Datei (`git commit -F`), Dateien einzeln adden: compleat-crawl.js, data/compleat-raw.json, data/compleat-shop-anzeige.json, data/compleat-ubereats-menu.json, index.html, tests.js, CLAUDE.md und geänderte verify-Skripte (bei Änderungen auch data/compleatwinter-raw.json, data/compleatwinter-shop-anzeige.json und data/compleatwinter-ubereats.json). Danach push und live prüfen.
 - **Zusammenfassung an den User** (Tabellen): neue Zutaten (Wolt-Name, Preis, kcal und Eiweiß je Portion), was raus ist, was nur ausverkauft ist, Preisänderungen, Auffälligkeiten und offene Fragen.

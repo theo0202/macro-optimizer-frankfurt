@@ -1,0 +1,1078 @@
+{
+ "_source": "Uber Eats, Compleat Frankfurt Nordend: Produktseiten „Chili sin Carne“ und „Thai Lemon Curry“ (Kategorie „Cozy Winter Specials“) im Browser geöffnet (ohne Adresse, nichts im Warenkorb), Menüdaten aus dem Script-Tag __REACT_QUERY_STATE__: Artikel (Titel, uuid, Preis in Cent, Beschreibung), je Optionsgruppe Titel, minPermitted, maxPermitted und je Option Titel, Preis in Cent, maxPermitted, defaultQuantity (1 = angehakt), isSoldOut und die kcal-Angabe von Uber Eats („adds N Cal.“). Übertragen mit Prüfsumme sha256 des kanonischen JSON (Schlüssel sortiert; 45db3a3ff1ad654a54ddc94688d2a4995cc15a4b17f17fedf60c9a1f9cd13537, im Browser und lokal verglichen). Quelle für node compleatwinter-crawl.js; nicht von Hand ändern.",
+ "dishes": [
+  {
+   "capturedAt": "2026-12-02T10:17:11.001Z",
+   "pageUrl": "https://www.ubereats.com/de-en/store/compleat-frankfurt-nordend/eYMk_k0wVIWdpa9-gxeDhg/aabb7948-0359-5803-84b7-977f85d0c2a4/43b521d0-a77f-5dd2-9577-a8ff8f98ea72/d6f742f0-4aa2-5923-844e-2d80e2cbf094",
+   "item": {
+    "title": "Chili sin Carne",
+    "uuid": "d6f742f0-4aa2-5923-844e-2d80e2cbf094",
+    "price": 1390,
+    "isSoldOut": false,
+    "description": "Chili sin Carne: Unser Chili sin Carne vereint ein herzhaft-würziges, veganes Chili mit lockerem Basmati-Reis und knackigem Mais zu einer ausgewogenen, sättigenden Mahlzeit. Die aromatische Würzung sorgt für einen angenehm pikanten Geschmack und macht das Gericht zu einer pflanzlichen Alternative zum klassischen Chili con Carne - nach Belieben kann es mit Rinderhackbällchen für extra Proteine ergänzt werden. Wärmend, vielseitig und voller Geschmack – ideal als Ballaststoffquelle und für alle, die diesen Winter bewusst genießen möchten.\n\nZutaten:\nBase:  🍚 Basmati-Reis – 250g\nProteine: Rinderhackbällchen - 90g oder vegane Hackbällchen - 80g\nVitamine & Greens: Chili sin Carne - 200g 🌽 Mais - 25g"
+   },
+   "groups": [
+    {
+     "title": "Wähle deine Proteine - Unsere Empfehlung: Rinderhackbällchen",
+     "minPermitted": 1,
+     "maxPermitted": 1,
+     "options": [
+      {
+       "title": "Keine Proteine",
+       "price": 0,
+       "maxPermitted": 0,
+       "defaultQuantity": 1,
+       "isSoldOut": false,
+       "subtitle": "adds 0 Cal."
+      },
+      {
+       "title": "Rinderhackbällchen (90g)",
+       "price": 200,
+       "maxPermitted": 0,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 200 Cal."
+      },
+      {
+       "title": "Vegane Hackbällchen (80g)",
+       "price": 200,
+       "maxPermitted": 0,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 123 Cal."
+      },
+      {
+       "title": "Doppelt Rinderhackbällchen (200g)",
+       "price": 500,
+       "maxPermitted": 0,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 444 Cal."
+      },
+      {
+       "title": "Doppelt Vegane Hackbällchen (200g)",
+       "price": 500,
+       "maxPermitted": 0,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 308 Cal."
+      }
+     ]
+    },
+    {
+     "title": "Wähle deine Extras",
+     "minPermitted": 0,
+     "maxPermitted": 99,
+     "options": [
+      {
+       "title": "Basmati Reis (250g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 330 Cal."
+      },
+      {
+       "title": "Bunter Bio Quinoa (250g)",
+       "price": 350,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 305 Cal."
+      },
+      {
+       "title": "Hart gekochtes Ei (40g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 78 Cal."
+      },
+      {
+       "title": "Erbsen (50g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 35 Cal."
+      },
+      {
+       "title": "Baby Spinat (20g)",
+       "price": 150,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 4 Cal."
+      },
+      {
+       "title": "Baby-Grünkohl (20g)",
+       "price": 150,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 7 Cal."
+      },
+      {
+       "title": "Tomaten (50g)",
+       "price": 150,
+       "maxPermitted": 9,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 10 Cal."
+      },
+      {
+       "title": "Edamame (50g)",
+       "price": 150,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 55 Cal."
+      },
+      {
+       "title": "Brokkoli (100g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 25 Cal."
+      },
+      {
+       "title": "Rote Beete (70g)",
+       "price": 100,
+       "maxPermitted": 110,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 30 Cal."
+      },
+      {
+       "title": "Avocado (35g)",
+       "price": 150,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 76 Cal."
+      },
+      {
+       "title": "Karotten (50g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 16 Cal."
+      },
+      {
+       "title": "Mais (50g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 35 Cal."
+      },
+      {
+       "title": "Kürbiswürfel mariniert (50g)",
+       "price": 150,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 28 Cal."
+      },
+      {
+       "title": "Gurke (50g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 7 Cal."
+      },
+      {
+       "title": "Mango (70g)",
+       "price": 200,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 46 Cal."
+      },
+      {
+       "title": "Ziegenkäse (60g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 175 Cal."
+      },
+      {
+       "title": "Feta Käse (50g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 140 Cal."
+      },
+      {
+       "title": "Mushroots Pilzbällchen (75g)",
+       "price": 300,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 155 Cal."
+      },
+      {
+       "title": "Pulled Salmon (80g)",
+       "price": 400,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 172 Cal."
+      },
+      {
+       "title": "Hühnchen (80g)",
+       "price": 300,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 100 Cal."
+      },
+      {
+       "title": "Veganes Hühnchen planted.chicken (80g)",
+       "price": 300,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 156 Cal."
+      },
+      {
+       "title": "Rinderhackbällchen (90g)",
+       "price": 300,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 200 Cal."
+      },
+      {
+       "title": "Vegane Hackbällchen (80g)",
+       "price": 300,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 123 Cal."
+      },
+      {
+       "title": "Rote Bete Falafel (100g)",
+       "price": 300,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 216 Cal."
+      },
+      {
+       "title": "Gemüsemix (100g)",
+       "price": 300,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 43 Cal."
+      },
+      {
+       "title": "Rotkohl geraspelt (50g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 14 Cal."
+      },
+      {
+       "title": "Functional Fall Crunch (20g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 101 Cal."
+      },
+      {
+       "title": "Schwarzer Sesam (3g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 18 Cal."
+      },
+      {
+       "title": "Granatapfelkerne (15g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 15 Cal."
+      },
+      {
+       "title": "Erdnüsse (20g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 125 Cal."
+      },
+      {
+       "title": "Walnusskerne (20g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 141 Cal."
+      },
+      {
+       "title": "Röstzwiebeln (20g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 118 Cal."
+      },
+      {
+       "title": "Chili Gewürz (1g)",
+       "price": 0,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 0 Cal."
+      },
+      {
+       "title": "Grana Padano (20g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 80 Cal."
+      },
+      {
+       "title": "Power Peanut (80g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 250 Cal."
+      },
+      {
+       "title": "Sexy Sesame (80g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 294 Cal."
+      },
+      {
+       "title": "Champion Chili (80g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 218 Cal."
+      },
+      {
+       "title": "Curvy Curry (80g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 302 Cal."
+      },
+      {
+       "title": "Guacamole (100g)",
+       "price": 350,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 194 Cal."
+      },
+      {
+       "title": "Protein Tzatziki (100g)",
+       "price": 350,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 67 Cal."
+      },
+      {
+       "title": "Joghurt-Salatdressing (80g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 114 Cal."
+      },
+      {
+       "title": "Sojasauce (20ml)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 4 Cal."
+      },
+      {
+       "title": "Olivenöl (20ml), Salz & halbe Zitrone",
+       "price": 200,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 180 Cal."
+      },
+      {
+       "title": "Balsamico Dressing (80g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 46 Cal."
+      },
+      {
+       "title": "Ajvar (100g)",
+       "price": 350,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 105 Cal."
+      },
+      {
+       "title": "Rotes Pesto (80g)",
+       "price": 350,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 264 Cal."
+      },
+      {
+       "title": "Aioli Light (Inlead) (80g)",
+       "price": 300,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 78 Cal."
+      },
+      {
+       "title": "Sriracha Light (Inlead) (80g)",
+       "price": 300,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 76 Cal."
+      }
+     ]
+    },
+    {
+     "title": "Entferne den Haken bei Zutaten, die du nicht möchtest",
+     "minPermitted": 0,
+     "maxPermitted": 3,
+     "options": [
+      {
+       "title": "Basmati Reis (250g)",
+       "price": 0,
+       "maxPermitted": 0,
+       "defaultQuantity": 1,
+       "isSoldOut": false,
+       "subtitle": "adds 330 Cal."
+      },
+      {
+       "title": "Chili sin Carne (200g)",
+       "price": 0,
+       "maxPermitted": 0,
+       "defaultQuantity": 1,
+       "isSoldOut": false,
+       "subtitle": "adds 108 Cal."
+      },
+      {
+       "title": "Mais (25g)",
+       "price": 0,
+       "maxPermitted": 0,
+       "defaultQuantity": 1,
+       "isSoldOut": false,
+       "subtitle": "adds 17 Cal."
+      }
+     ]
+    },
+    {
+     "title": "Bock auf unsere Seasonals?",
+     "minPermitted": 0,
+     "maxPermitted": 0,
+     "options": [
+      {
+       "title": "Apfeltasche - High Protein",
+       "price": 690,
+       "maxPermitted": 0,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": null
+      },
+      {
+       "title": "SPRAGA Kombucha - Granatapfel",
+       "price": 349,
+       "maxPermitted": 0,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": null
+      },
+      {
+       "title": "SPRAGA Kombucha - Apfel Birne",
+       "price": 349,
+       "maxPermitted": 0,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "capturedAt": "2026-12-02T10:17:31.606Z",
+   "pageUrl": "https://www.ubereats.com/de-en/store/compleat-frankfurt-nordend/eYMk_k0wVIWdpa9-gxeDhg/aabb7948-0359-5803-84b7-977f85d0c2a4/43b521d0-a77f-5dd2-9577-a8ff8f98ea72/3a955352-0b09-53fc-b57f-8821b69c511b",
+   "item": {
+    "title": "Thai Lemon Curry",
+    "uuid": "3a955352-0b09-53fc-b57f-8821b69c511b",
+    "price": 1390,
+    "isSoldOut": false,
+    "description": "Thai Lemon Curry: Unser winterliches Thai-Curry vereint aromatische Kokosnoten mit lockerem Basmati-Reis, knackigen Erbsen und frischem Rotkraut. Geröstete Erdnüsse und Sesam sorgen für einen angenehmen Crunch und runden das asiatisch inspirierte Gericht geschmacklich ab. Die mild-würzige Kombination aus verschiedenen Gemüse- und Pflanzenzutaten bietet eine vegane Basis, die nach Belieben mit extra Protein ergänzt werden kann. Erbsen, Erdnüsse und Sesam liefern pflanzliches Protein, Ballaststoffe sowie überwiegend ungesättigte Fettsäuren. Cremiges Comfort Food, das perfekt zu der kalten Jahreszeit passt.\n\nZutaten:\nBase:  🍚 Basmati-Reis - 200 g  Kokos Curry - 250g\nProteine: 🍗 Hühnchen - 80g oder planted - 80g\nVitamine & Greens: 🟣 Rotkraut - 25g 🫛 Erbsen - 25g\nToppings: 🥜 Erdnüsse - 20g ⚫️ Sesam - 3g"
+   },
+   "groups": [
+    {
+     "title": "Base",
+     "minPermitted": 2,
+     "maxPermitted": 2,
+     "options": [
+      {
+       "title": "Basmati Reis (200g)",
+       "price": 0,
+       "maxPermitted": 0,
+       "defaultQuantity": 1,
+       "isSoldOut": false,
+       "subtitle": "adds 264 Cal."
+      },
+      {
+       "title": "Kokos Curry (250g)",
+       "price": 0,
+       "maxPermitted": 0,
+       "defaultQuantity": 1,
+       "isSoldOut": false,
+       "subtitle": "adds 218 Cal."
+      }
+     ]
+    },
+    {
+     "title": "Wähle deine Proteine - Unsere Empfehlung: Hühnchen",
+     "minPermitted": 1,
+     "maxPermitted": 1,
+     "options": [
+      {
+       "title": "Keine Proteine",
+       "price": 0,
+       "maxPermitted": 0,
+       "defaultQuantity": 1,
+       "isSoldOut": false,
+       "subtitle": "adds 0 Cal."
+      },
+      {
+       "title": "Hühnchen (80g)",
+       "price": 200,
+       "maxPermitted": 0,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 100 Cal."
+      },
+      {
+       "title": "Veganes Hühnchen planted.chicken (80g)",
+       "price": 200,
+       "maxPermitted": 0,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 156 Cal."
+      },
+      {
+       "title": "Doppelt Veganes Hühnchen planted.chicken (160g)",
+       "price": 500,
+       "maxPermitted": 0,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 312 Cal."
+      },
+      {
+       "title": "Doppelt Hühnchen (200g)",
+       "price": 500,
+       "maxPermitted": 0,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 250 Cal."
+      }
+     ]
+    },
+    {
+     "title": "Wähle deine Extras",
+     "minPermitted": 0,
+     "maxPermitted": 99,
+     "options": [
+      {
+       "title": "Basmati Reis (250g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 330 Cal."
+      },
+      {
+       "title": "Bunter Bio Quinoa (250g)",
+       "price": 350,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 305 Cal."
+      },
+      {
+       "title": "Hart gekochtes Ei (40g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 78 Cal."
+      },
+      {
+       "title": "Erbsen (50g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 35 Cal."
+      },
+      {
+       "title": "Baby Spinat (20g)",
+       "price": 150,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 4 Cal."
+      },
+      {
+       "title": "Baby-Grünkohl (20g)",
+       "price": 150,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 7 Cal."
+      },
+      {
+       "title": "Tomaten (50g)",
+       "price": 150,
+       "maxPermitted": 9,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 10 Cal."
+      },
+      {
+       "title": "Edamame (50g)",
+       "price": 150,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 55 Cal."
+      },
+      {
+       "title": "Brokkoli (100g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 25 Cal."
+      },
+      {
+       "title": "Rote Beete (70g)",
+       "price": 100,
+       "maxPermitted": 110,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 30 Cal."
+      },
+      {
+       "title": "Avocado (35g)",
+       "price": 150,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 76 Cal."
+      },
+      {
+       "title": "Karotten (50g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 16 Cal."
+      },
+      {
+       "title": "Mais (50g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 35 Cal."
+      },
+      {
+       "title": "Kürbiswürfel mariniert (50g)",
+       "price": 150,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 28 Cal."
+      },
+      {
+       "title": "Gurke (50g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 7 Cal."
+      },
+      {
+       "title": "Mango (70g)",
+       "price": 200,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 46 Cal."
+      },
+      {
+       "title": "Ziegenkäse (60g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 175 Cal."
+      },
+      {
+       "title": "Feta Käse (50g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 140 Cal."
+      },
+      {
+       "title": "Mushroots Pilzbällchen (75g)",
+       "price": 300,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 155 Cal."
+      },
+      {
+       "title": "Pulled Salmon (80g)",
+       "price": 400,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 172 Cal."
+      },
+      {
+       "title": "Hühnchen (80g)",
+       "price": 300,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 100 Cal."
+      },
+      {
+       "title": "Veganes Hühnchen planted.chicken (80g)",
+       "price": 300,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 156 Cal."
+      },
+      {
+       "title": "Rinderhackbällchen (90g)",
+       "price": 300,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 200 Cal."
+      },
+      {
+       "title": "Vegane Hackbällchen (80g)",
+       "price": 300,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 123 Cal."
+      },
+      {
+       "title": "Rote Bete Falafel (100g)",
+       "price": 300,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 216 Cal."
+      },
+      {
+       "title": "Gemüsemix (100g)",
+       "price": 300,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 43 Cal."
+      },
+      {
+       "title": "Rotkohl geraspelt (50g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 14 Cal."
+      },
+      {
+       "title": "Functional Fall Crunch (20g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 101 Cal."
+      },
+      {
+       "title": "Schwarzer Sesam (3g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 18 Cal."
+      },
+      {
+       "title": "Granatapfelkerne (15g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 15 Cal."
+      },
+      {
+       "title": "Erdnüsse (20g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 125 Cal."
+      },
+      {
+       "title": "Walnusskerne (20g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 141 Cal."
+      },
+      {
+       "title": "Röstzwiebeln (20g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 118 Cal."
+      },
+      {
+       "title": "Chili Gewürz (1g)",
+       "price": 0,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 0 Cal."
+      },
+      {
+       "title": "Grana Padano (20g)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 80 Cal."
+      },
+      {
+       "title": "Power Peanut (80g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 250 Cal."
+      },
+      {
+       "title": "Sexy Sesame (80g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 294 Cal."
+      },
+      {
+       "title": "Champion Chili (80g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 218 Cal."
+      },
+      {
+       "title": "Curvy Curry (80g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 302 Cal."
+      },
+      {
+       "title": "Guacamole (100g)",
+       "price": 350,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 194 Cal."
+      },
+      {
+       "title": "Protein Tzatziki (100g)",
+       "price": 350,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 67 Cal."
+      },
+      {
+       "title": "Joghurt-Salatdressing (80g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 114 Cal."
+      },
+      {
+       "title": "Sojasauce (20ml)",
+       "price": 100,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 4 Cal."
+      },
+      {
+       "title": "Olivenöl (20ml), Salz & halbe Zitrone",
+       "price": 200,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 180 Cal."
+      },
+      {
+       "title": "Balsamico Dressing (80g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 46 Cal."
+      },
+      {
+       "title": "Ajvar (100g)",
+       "price": 350,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 105 Cal."
+      },
+      {
+       "title": "Rotes Pesto (80g)",
+       "price": 350,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 264 Cal."
+      },
+      {
+       "title": "Aioli Light (Inlead) (80g)",
+       "price": 300,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 78 Cal."
+      },
+      {
+       "title": "Sriracha Light (Inlead) (80g)",
+       "price": 300,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 76 Cal."
+      }
+     ]
+    },
+    {
+     "title": "Entferne den Haken bei Zutaten, die du nicht möchtest",
+     "minPermitted": 0,
+     "maxPermitted": 4,
+     "options": [
+      {
+       "title": "Rotkohl geraspelt (25g)",
+       "price": 0,
+       "maxPermitted": 0,
+       "defaultQuantity": 1,
+       "isSoldOut": false,
+       "subtitle": "adds 7 Cal."
+      },
+      {
+       "title": "Erbsen (25g)",
+       "price": 0,
+       "maxPermitted": 0,
+       "defaultQuantity": 1,
+       "isSoldOut": false,
+       "subtitle": "adds 17 Cal."
+      },
+      {
+       "title": "Erdnüsse (20g)",
+       "price": 0,
+       "maxPermitted": 0,
+       "defaultQuantity": 1,
+       "isSoldOut": false,
+       "subtitle": "adds 125 Cal."
+      },
+      {
+       "title": "Schwarzer Sesam (3g)",
+       "price": 0,
+       "maxPermitted": 0,
+       "defaultQuantity": 1,
+       "isSoldOut": false,
+       "subtitle": "adds 18 Cal."
+      }
+     ]
+    },
+    {
+     "title": "Bock auf unsere Seasonals?",
+     "minPermitted": 0,
+     "maxPermitted": 0,
+     "options": [
+      {
+       "title": "Apfeltasche - High Protein",
+       "price": 690,
+       "maxPermitted": 0,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": null
+      },
+      {
+       "title": "SPRAGA Kombucha - Granatapfel",
+       "price": 349,
+       "maxPermitted": 0,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": null
+      },
+      {
+       "title": "SPRAGA Kombucha - Apfel Birne",
+       "price": 349,
+       "maxPermitted": 0,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

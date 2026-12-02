@@ -4,9 +4,10 @@
 // User 01.12.2026: „Baue bei compleat separat die neuen Chili sin carne und Thai lemon Curry ein (separater Tab, nicht beim normalen compleat Build
 // your order). Schaue auf Website nach alle Daten zu denen“. Die Gerichte gab es am 01.12.2026 nur im Compleat-Onlineshop compleat.vmos.io
 // (Store Frankfurt Nordend, „Abholen & hier essen“) — weder bei Wolt (Compleat Nordend, API) noch bei Uber Eats (im Browser nachgesehen) → eigener
-// Tab mit den Preisen des Shops. Seit 02.12.2026 führt Uber Eats beide Gerichte (je 13,90 €, Extras zu Shop-Preisen; UE_CHECK) — der Tab rechnet weiter
-// mit den Shop-Preisen und nennt es im Hinweis. User 02.12.2026: der Optimizer darf die im Shop abwählbaren Zutaten weglassen (Thai Lemon Curry:
-// Rotkohl, Erbsen, Erdnüsse, Sesam).
+// Tab mit den Preisen des Shops. Seit 02.12.2026 führt Uber Eats beide Gerichte (je 13,90 €) → zweiter Tab „Compleat Chili & Curry (Uber Eats)“ (User
+// 02.12.2026) mit dem Menü und den Preisen von Uber Eats aus der Browser-Erfassung data/compleatwinter-ubereats.json (compleatwinter-ubereats-capture.js).
+// User 02.12.2026: der Optimizer darf die im Shop abwählbaren Zutaten weglassen (Thai Lemon Curry: Rotkohl, Erbsen, Erdnüsse, Sesam); bei Uber Eats auch
+// Reis und Mais des Chili sin Carne (dort abwählbar), nicht das Chili selbst.
 //
 // Quelle: vmos-API des Shops (dieselben Header wie compleat-crawl.js): je Gericht das Bundle mit seinen Gruppen — „Wähle deine Proteine …“ (genau eine
 // Option, „Keine Proteine“ vorausgewählt, Aufpreis je Option), „Wähle deine Extras“ (alle Zutaten von „Selbst zusammenstellen“ mit Preis), die
@@ -45,17 +46,23 @@ const DISHES = ["Chili sin Carne", "Thai Lemon Curry"];
 // diese Tabelle (am 01.12.2026 auf der Menü-Übersicht abgelesen) ist der Rückfall
 const CATEGORY_NAMES = { "34477104-f271-4e1f-8a01-9f6a0f0db3a4": "Cozy Winter Specials", "a21868d8-840e-40b1-8b4d-28e3064ab23c": "Ausgewogen/Balanced" };
 const HOME_CATEGORY = "34477104-f271-4e1f-8a01-9f6a0f0db3a4";
-// Uber Eats blockt Skript-Abrufe → im Browser nachgesehen (Store-Seite Compleat Frankfurt Nordend, __REACT_QUERY_STATE__): nicht im Menü
-// 01.12.2026: nicht gelistet · seit 02.12.2026 in „Cozy Winter Specials“ (auch unter „Ausgewogen/Balanced“) je 13,90 € — Protein-Optionen und Extras wie im
-// Shop (Extras-Preise gleich, im Shop ausverkaufte blendet Uber Eats aus), beim Chili sin Carne lassen sich dort auch Basmati Reis, Chili und Mais abwählen
-const UE_CHECK = {
-  checkedAt: "2026-12-02", listed: true, since: "2026-12-02",
-  how: "Store-Seite und Produktseiten im Browser (__REACT_QUERY_STATE__): Kategorie „Cozy Winter Specials“ mit Chili sin Carne und Thai Lemon Curry",
-  items: [{ name: "Chili sin Carne", price: 13.9 }, { name: "Thai Lemon Curry", price: 13.9 }],
-  notes: ["Protein-Optionen, Aufpreise (+2 € / +5 €) und Mengen wie im Shop; Extras (49) mit den Shop-Preisen, die im Shop ausverkauften (Honey Muscle Mustard, Trüffel Light) ausgeblendet",
-    "Thai Lemon Curry: Base „Basmati Reis (200g)“ (adds 264 Cal.) + „Kokos Curry (250g)“ (adds 218 Cal.), „Entferne den Haken …“ mit Rotkohl, Erbsen, Erdnüsse, Sesam wie im Shop",
-    "Chili sin Carne: „Entferne den Haken …“ mit Basmati Reis (250g), Chili sin Carne (200g), Mais (25g) (im Shop nicht sichtbar)", "keine Happy Hour"],
-  history: [{ checkedAt: "2026-12-01", listed: false, how: "Store-Seite Compleat Frankfurt Nordend im Browser (114 Artikel und Optionen): weder Chili sin Carne noch Thai Lemon Curry" }],
+// Uber Eats blockt Skript-Abrufe → im Browser erfasst (compleatwinter-ubereats-capture.js → data/compleatwinter-ubereats.json, sha256-geprüft): je Gericht der
+// Artikel mit allen Optionsgruppen. 01.12.2026 nicht gelistet (Store-Seite nachgesehen), seit 02.12.2026 in „Cozy Winter Specials“ je 13,90 €
+const UE_FILE = path.join(__dirname, "data", "compleatwinter-ubereats.json");
+const UE_SINCE = "2026-12-02";
+const UE_HISTORY = [{ checkedAt: "2026-12-01", listed: false, how: "Store-Seite Compleat Frankfurt Nordend im Browser (114 Artikel und Optionen): weder Chili sin Carne noch Thai Lemon Curry" }];
+// Abschnitt der Produktseiten (uuid in der Seiten-Adresse → Name laut Store-Seite, 02.12.2026)
+const UE_SECTIONS = { "43b521d0-a77f-5dd2-9577-a8ff8f98ea72": "Cozy Winter Specials" };
+// Optionsgruppen bei Uber Eats (Titel → Art); unbekannte brechen ab. „Bock auf unsere Seasonals?“ = Zusatzverkauf (Apfeltasche, Kombucha)
+const UE_GROUP_KIND = [
+  [/^Wähle deine Proteine/, "protein"], [/^Wähle deine Extras$/, "extras"], [/^Entferne den Haken bei Zutaten/, "remove"], [/^Base$/, "base"],
+  [/^Bock auf unsere Seasonals\?$/, "skip"],
+];
+// Was Uber Eats abwählen lässt, der Tab aber nicht weglässt (User 02.12.2026, Vorschlag angenommen: beim Chili sin Carne nur Reis und Mais, nicht das Chili)
+const UE_KEEP = { "Chili sin Carne": ["Chili sin Carne (200g)"] };
+// Menge der kcal-Angabe statt der Menge im Namen (wie UE_AMOUNT in compleat-crawl.js; bricht ab, wenn sich die kcal-Angabe ändert)
+const UE_AMOUNT = {
+  "Hart gekochtes Ei (40g)": { amount: 50, kcal: 78, why: "Uber Eats nennt „Hart gekochtes Ei (40g)“ wie der Shop, gibt aber „adds 78 Cal.“ an (= 50 g × 155 kcal je 100 g; 40 g wären 62 kcal) — wie im Tab Compleat (Uber Eats) rechnet der Tab mit 50 g" },
 };
 // Bekannte Abweichungen Name ↔ defaultQuantity (die Anzeige rechnet mit der Menge laut Name; die Beschreibung nennt sie auch) — andere brechen ab.
 // Bis 01.12.2026 „Kokos Curry (200g)“: 250 — seit 01.12.2026 12:04 heißt die Zutat „Kokos Curry (250g)“ (Anzeige 250 g, Beschreibung „Kokos Curry 250g“)
@@ -156,6 +163,123 @@ function changeReport(prev, dishes, extras) {
     if (!ea[k]) out.push("neues Extra „" + eb[k].name + "“ (" + eur(eb[k].price) + ")");
     else if (!eb[k]) out.push("Extra „" + ea[k].name + "“ gestrichen");
     else if (ea[k].name !== eb[k].name || ea[k].price !== eb[k].price) out.push("Extra „" + ea[k].name + "“ " + eur(ea[k].price) + " → „" + eb[k].name + "“ " + eur(eb[k].price));
+  }
+  return out;
+}
+
+// ── Uber Eats: Erfassung → Gerichte, Protein-Optionen, Standard-Zutaten (fest bzw. abwählbar), Extras mit Uber-Eats-Preisen ──
+// Prüft (Abbruch): Abschnitt, Gruppen bekannt, Protein-Optionen = Shop (Namen, Aufpreise, Vorauswahl „Keine Proteine“, genau 1), jede Standard-Zutat des Shops
+// bei Uber Eats angehakt (Base fest, „Entferne den Haken …“ abwählbar), Extras bei beiden Gerichten gleich und jedes mit Shop-Zutat, UE_AMOUNT-kcal unverändert.
+// Meldet (_meta): kcal-Angaben ≠ Shop-Rechnung (Rundung toleriert), Extra-Preise ≠ Shop, im Shop vorhandene, bei Uber Eats nicht gelistete Extras (bleiben,
+// User 03.11.2026; Preis vom letzten Stand, beim ersten Mal der Shop-Preis)
+function readUberEats(cap, dishes, extrasOut, ingredients, prev, problems, day) {
+  const kcalOf = st => { const m = String(st || "").match(/adds\s+(\d+(?:[.,]\d+)?)\s*Cal/i); return m ? Number(m[1].replace(",", ".")) : null; };
+  const shopV = id => { const x = ingredients.get(id); return x.shopPer100 || x.per100; };
+  const out = { capturedAt: null, section: null, dishes: [], extras: [], kcalDiffs: [], amountFixed: [], priceDiffs: [], notListed: [], skippedGroups: [] };
+  const extrasLists = [];
+  for (const d of dishes) {
+    const c = (cap.dishes || []).find(x => x.item && x.item.title === d.name);
+    if (!c) { problems.push("„" + d.name + "“ fehlt in der Erfassung"); continue; }
+    if (!out.capturedAt || c.capturedAt < out.capturedAt) out.capturedAt = c.capturedAt;
+    const sec = Object.keys(UE_SECTIONS).find(u => c.pageUrl.includes("/" + u + "/"));
+    if (!sec) problems.push(d.name + ": Abschnitt der Seite unbekannt (" + c.pageUrl + ") → UE_SECTIONS");
+    else if (out.section && out.section !== UE_SECTIONS[sec]) problems.push(d.name + ": anderer Abschnitt als das erste Gericht");
+    else out.section = UE_SECTIONS[sec];
+    if (!(c.item.price > 0)) problems.push(d.name + ": kein Preis");
+    if (c.item.isSoldOut) problems.push(d.name + ": bei Uber Eats ausverkauft (isSoldOut) — prüfen");
+    const ud = { id: d.id, name: d.name, uuid: c.item.uuid, price: U.round(c.item.price / 100, 2), pageUrl: c.pageUrl, capturedAt: c.capturedAt, description: c.item.description,
+      groups: {}, groupRange: {}, steps: [], parts: [], proteins: [] };
+    for (const g of c.groups || []) {
+      const kind = (UE_GROUP_KIND.find(([re]) => re.test(g.title)) || [])[1];
+      if (!kind) { problems.push(d.name + ": unbekannte Gruppe „" + g.title + "“ → UE_GROUP_KIND ergänzen"); continue; }
+      if (kind === "skip") { out.skippedGroups.push(d.name + ": " + g.title + " (" + g.options.map(o => o.title).join(", ") + ")"); continue; }
+      if (ud.groups[kind]) { problems.push(d.name + ": Gruppe der Art " + kind + " doppelt"); continue; }
+      ud.groups[kind] = g.title; ud.groupRange[kind] = [g.minPermitted, g.maxPermitted]; ud.steps.push(kind);
+      if (kind === "base" || kind === "remove") {
+        if (kind === "base" && (g.minPermitted !== g.options.length || g.maxPermitted !== g.options.length)) problems.push(d.name + ": „" + g.title + "“ ist nicht fest (" + g.minPermitted + "–" + g.maxPermitted + " von " + g.options.length + ")");
+        for (const o of g.options) {
+          const p = d.parts.find(q => q.name === o.title);
+          if (!p) { problems.push(d.name + ": „" + o.title + "“ in „" + g.title + "“ ist keine Standard-Zutat im Shop"); continue; }
+          if (o.defaultQuantity !== 1) problems.push(d.name + ": „" + o.title + "“ nicht angehakt");
+          if (o.price) problems.push(d.name + ": „" + o.title + "“ mit Aufpreis " + o.price);
+          const k = kcalOf(o.subtitle), own = shopV(p.ing).kcal * p.amount / 100;
+          if (k == null) problems.push(d.name + ": „" + o.title + "“ ohne kcal-Angabe");
+          else if (Math.abs(k - own) >= 1) out.kcalDiffs.push({ ubereats: d.name + ": " + o.title, ubereatsKcal: k, shopKcal: U.round(own, 1) });
+          const keep = kind === "remove" && (UE_KEEP[d.name] || []).includes(o.title);
+          ud.parts.push(Object.assign({ ing: p.ing, name: p.name, amount: p.amount, unit: p.unit, group: kind }, kind === "remove" && !keep ? { removable: true } : {}, keep ? { keep: true } : {}));
+        }
+      } else if (kind === "protein") {
+        if (g.minPermitted !== 1 || g.maxPermitted !== 1) problems.push(d.name + ": Protein-Gruppe nicht genau 1 (" + g.minPermitted + "–" + g.maxPermitted + ")");
+        if (g.options.map(o => o.title).join("|") !== d.proteins.map(p => p.name).join("|")) problems.push(d.name + ": Protein-Optionen anders als im Shop: " + g.options.map(o => o.title).join(", "));
+        for (const o of g.options) {
+          const p = d.proteins.find(x => x.name === o.title);
+          if (!p) continue;
+          if (Math.abs(o.price / 100 - p.price) > 1e-9) problems.push(d.name + ": Aufpreis „" + o.title + "“ " + o.price / 100 + " € statt " + p.price + " € (Shop)");
+          if (!!o.defaultQuantity !== !!p.preselected) problems.push(d.name + ": Vorauswahl „" + o.title + "“ anders als im Shop");
+          const k = kcalOf(o.subtitle), own = p.ing ? shopV(p.ing).kcal * p.amount / 100 : 0;
+          if (k == null) problems.push(d.name + ": „" + o.title + "“ ohne kcal-Angabe");
+          else if (Math.abs(k - own) >= 1) out.kcalDiffs.push({ ubereats: d.name + ": " + o.title, ubereatsKcal: k, shopKcal: U.round(own, 1) });
+          ud.proteins.push(Object.assign({ name: p.name, ing: p.ing, amount: p.amount, price: U.round(o.price / 100, 2) }, o.defaultQuantity ? { preselected: true } : {}));
+        }
+      } else if (kind === "extras") extrasLists.push({ dish: d.name, g });
+    }
+    for (const k of ["protein", "extras"]) if (!ud.groups[k]) problems.push(d.name + ": keine Gruppe der Art " + k);
+    // jede Standard-Zutat des Shops ist bei Uber Eats angehakt (fest oder abwählbar); Reihenfolge wie im Shop
+    for (const p of d.parts) if (!ud.parts.some(q => q.ing === p.ing && q.amount === p.amount)) problems.push(d.name + ": Standard-Zutat „" + p.name + "“ fehlt bei Uber Eats");
+    if (ud.parts.length !== d.parts.length) problems.push(d.name + ": Uber Eats hat " + ud.parts.length + " statt " + d.parts.length + " Standard-Zutaten");
+    ud.parts.sort((a, b) => d.parts.findIndex(q => q.ing === a.ing) - d.parts.findIndex(q => q.ing === b.ing));
+    for (const n of UE_KEEP[d.name] || []) if (!ud.parts.some(p => p.name === n && p.keep)) problems.push(d.name + ": UE_KEEP „" + n + "“ ist bei Uber Eats nicht abwählbar → Tabelle bereinigen");
+    out.dishes.push(ud);
+  }
+  if (!extrasLists.length) { problems.push("keine Extras-Gruppe"); return out; }
+  const ref = extrasLists[0].g;
+  for (const L of extrasLists.slice(1)) if (JSON.stringify(L.g) !== JSON.stringify(ref)) problems.push(L.dish + ": Extras anders als bei " + extrasLists[0].dish);
+  out.extrasGroup = { name: ref.title, min: ref.minPermitted, max: ref.maxPermitted };
+  for (const o of ref.options) {
+    const x = extrasOut.find(e => e.name === o.title);
+    if (!x) { problems.push("Extra „" + o.title + "“ ohne Extra im Shop"); continue; }
+    const fix = UE_AMOUNT[o.title], k = kcalOf(o.subtitle);
+    if (fix && k !== fix.kcal) problems.push("„" + o.title + "“ nennt jetzt " + k + " statt " + fix.kcal + " kcal → UE_AMOUNT neu prüfen");
+    const amount = fix ? fix.amount : x.amount;
+    if (fix) out.amountFixed.push({ ubereats: o.title, nameAmount: x.amount, amount, unit: x.unit, ubereatsKcal: k, why: fix.why });
+    const own = shopV(x.ing).kcal * amount / 100;
+    if (k == null) problems.push("Extra „" + o.title + "“ ohne kcal-Angabe");
+    else if (Math.abs(k - own) >= 1) out.kcalDiffs.push({ ubereats: o.title, ubereatsKcal: k, shopKcal: U.round(own, 1) });
+    if (Math.abs(o.price / 100 - x.price) > 1e-9) out.priceDiffs.push({ name: o.title, ubereats: U.round(o.price / 100, 2), shop: x.price });
+    out.extras.push(Object.assign({ name: o.title, ing: x.ing, amount, unit: x.unit, price: U.round(o.price / 100, 2), maxQty: o.maxPermitted, group: x.group, proteinMain: x.proteinMain }, fix ? { nameAmount: x.amount } : {}));
+  }
+  // im Shop, aber nicht bei Uber Eats (Uber Eats blendet im Shop Ausverkauftes aus): bleibt mit dem letzten Preis, markiert (User 03.11.2026)
+  const prevU = prev && prev.ubereats;
+  for (const x of extrasOut) if (!ref.options.some(o => o.title === x.name)) {
+    const before = prevU && (prevU.extras || []).find(e => e.name === x.name);
+    const since = before && before.notListed ? before.notListedSince : day;
+    out.extras.push({ name: x.name, ing: x.ing, amount: before ? before.amount : x.amount, unit: x.unit, price: before ? before.price : x.price, maxQty: 1, group: x.group, proteinMain: x.proteinMain,
+      notListed: true, notListedSince: since, priceFrom: before && before.priceFrom !== "shop" ? "ubereats" : "shop" });
+    out.notListed.push({ name: x.name, since, soldOutInShop: !!x.soldOut });
+  }
+  return out;
+}
+// Änderungen bei Uber Eats gegenüber dem letzten Lauf (Preise, Protein-Optionen, abwählbare Zutaten, Extras, nicht gelistet)
+function ueChangeReport(a, b) {
+  const out = [], eur = n => n == null ? "—" : n.toFixed(2).replace(".", ",") + " €";
+  for (const d of b.dishes) {
+    const p = (a.dishes || []).find(x => x.name === d.name);
+    if (!p) { out.push(d.name + ": neu"); continue; }
+    if (p.price !== d.price) out.push(d.name + ": Preis " + eur(p.price) + " → " + eur(d.price));
+    const pr = x => x.proteins.map(y => y.name + " " + eur(y.price)).join(", ");
+    if (pr(p) !== pr(d)) out.push(d.name + ": Protein-Optionen " + pr(p) + " → " + pr(d));
+    const pa = x => x.parts.map(y => y.name + (y.removable ? " (abwählbar)" : y.keep ? " (abwählbar, bleibt)" : "")).join(", ");
+    if (pa(p) !== pa(d)) out.push(d.name + ": Standard-Zutaten " + pa(p) + " → " + pa(d));
+    if ((p.steps || []).join() !== d.steps.join()) out.push(d.name + ": Reihenfolge im Fenster " + (p.steps || []).join(" → ") + " → " + d.steps.join(" → "));
+  }
+  const ea = Object.fromEntries((a.extras || []).map(x => [x.name, x])), eb = Object.fromEntries(b.extras.map(x => [x.name, x]));
+  for (const n of new Set([...Object.keys(ea), ...Object.keys(eb)])) {
+    if (!ea[n]) out.push("neues Extra „" + n + "“ (" + eur(eb[n].price) + ")");
+    else if (!eb[n]) out.push("Extra „" + n + "“ weg (aus dem Shop gestrichen)");
+    else {
+      if (ea[n].price !== eb[n].price) out.push("Extra „" + n + "“ " + eur(ea[n].price) + " → " + eur(eb[n].price));
+      if (!!ea[n].notListed !== !!eb[n].notListed) out.push("Extra „" + n + "“ " + (eb[n].notListed ? "nicht mehr gelistet" : "wieder gelistet"));
+    }
   }
   return out;
 }
@@ -401,10 +525,19 @@ async function main() {
     wolt.items = (w.items || []).length;
   } catch (e) { wolt.error = e.message.slice(0, 120); }
 
+  // ── Uber Eats: Erfassung der beiden Produktseiten (eigener Tab) ──
+  const ueProblems = [];
+  const ue = readUberEats(U.readJSON(UE_FILE), dishes, extrasOut, ingredients, prev, ueProblems, day);
+  if (ueProblems.length) { console.error("\nABBRUCH — Uber Eats:\n  " + ueProblems.join("\n  ")); process.exit(1); }
+  const ueChanges = prev && prev.ubereats ? ueChangeReport(prev.ubereats, ue) : [];
+  if (ueChanges.length) console.log("\n── Uber Eats: Änderungen seit der letzten Erfassung ──\n" + ueChanges.map(c => "  " + c).join("\n"));
+  const ueMeta = { checkedAt: ue.capturedAt.slice(0, 10), listed: true, since: UE_SINCE, how: "Browser-Erfassung der Produktseiten: data/compleatwinter-ubereats.json (" + ue.capturedAt + ")",
+    items: ue.dishes.map(d => ({ name: d.name, price: d.price })), history: UE_HISTORY };
+
   const ingList = [...ingredients.values()].map(({ isNew, ...x }) => x);
   const raw = {
     store: { name: "Frankfurt Nordend", address: "Glauburgstraße 5, 60318 Frankfurt am Main", uuid: STORE, menu: MENU, ordering: "Abholen & hier essen (Compleat-Onlineshop/App, keine Lieferung)", hours: "11:00–21:00 (Shop-Übersicht 01.12.2026)" },
-    dishes, extras: extrasOut, ingredients: ingList,
+    dishes, extras: extrasOut, ingredients: ingList, ubereats: ue,
     _meta: {
       fetchedAt, user: "User 01.12.2026: „Baue bei compleat separat die neuen Chili sin carne und Thai lemon Curry ein (separater Tab, nicht beim normalen compleat Build your order). Schaue auf Website nach alle Daten zu denen“",
       sources: ["Compleat-Onlineshop compleat.vmos.io, Store Frankfurt Nordend, Kategorie „Cozy Winter Specials“ (vmos-API: Bundles, item-types mit Werten je 100 g, Mengen, Preisen, Vorauswahl, Allergenen, Zutaten)",
@@ -413,16 +546,18 @@ async function main() {
       rules: ["genau ein Gericht je Bestellung, Protein-Wahl genau eine Option (auch „Keine Proteine“)",
         "Standard-Zutaten wie geliefert; die im Shop abwählbaren (" + dishes.filter(d => d.parts.some(p => p.removable)).map(d => d.name + ": " + d.parts.filter(p => p.removable).map(p => splitPortion(p.name).base).join(", ")).join("; ") + ") darf der Optimizer weglassen (User 02.12.2026; bis dahin zählten sie immer)",
         "Extras je höchstens 1× (der Shop erlaubt bis 10×), Dips/Dressings unter den Extras höchstens einer (wie in den übrigen Compleat-Tabs)"],
-      decisions: ["Plattform: Compleat-Onlineshop (Abholen & hier essen) — am 01.12.2026 bei Wolt und Uber Eats nicht gelistet; seit 02.12.2026 bei Uber Eats je 13,90 € (der Tab rechnet weiter mit den Shop-Preisen, Rückfrage an den User)",
+      decisions: ["Plattform: Compleat-Onlineshop (Abholen & hier essen) — am 01.12.2026 bei Wolt und Uber Eats nicht gelistet; seit 02.12.2026 bei Uber Eats je 13,90 € → eigener Tab „Compleat Chili & Curry (Uber Eats)“ mit dem Menü und den Preisen von Uber Eats (User 02.12.2026); der Shop-Tab rechnet weiter mit den Shop-Preisen",
+        "Uber Eats (User 02.12.2026, Vorschlag angenommen): was Uber Eats abwählen lässt, darf der Optimizer weglassen — beim Chili sin Carne Reis und Mais, nicht das Chili selbst (UE_KEEP); Hart gekochtes Ei mit 50 g laut kcal-Angabe (UE_AMOUNT); im Shop ausverkaufte Extras, die Uber Eats ausblendet, bleiben mit dem Shop-Preis markiert (notListed, Schalter „Exclude unavailable ingredients“)",
         "Preise: regulärer Grundpreis; die „Happy Hour“-Variante (" + (dishes[0].happyHour ? dishes[0].happyHour.hours : "—") + ") kostet " + (dishes[0].happyHour ? U.round(dishes[0].price - dishes[0].happyHour.price, 2) : "—") + " € weniger und hat dieselben Werte (nur Hinweis)",
         "User 02.12.2026 („Darf der Optimizer Rotkohl, Erbsen, Erdnüsse und Sesam weglassen?“ — „ja“): je Gericht jede Kombination der im Shop abwählbaren Zutaten als eigene Variante; „No crunch“ wählt auch Erdnüsse und Sesam des Gerichts ab",
         "Mengen laut Name, auch wo die Shop-Anzeige anders rechnet (Extras: Hart gekochtes Ei 40 statt 50 g, Granatapfelkerne 15 statt 20 g, Sojasauce 20 statt 40 ml — wie die Anzeige-Bugs in „Selbst zusammenstellen“)"],
       anomalies, notDeclared: notes, dislikes, shellfish,
-      platforms: { wolt, ubereats: UE_CHECK },
+      platforms: { wolt, ubereats: ueMeta },
       shopControl: { readAt: String(shopCtl.readAt || "").slice(0, 10), readings, values, soldOutNotRead: soldOutRead },
       previousFetch: prev ? prev._meta.fetchedAt : null,
       lastChanges: changes,
-      changes: [...((prev && prev._meta.changes) || []), ...changes.map(c => ({ date: day, change: c }))],
+      ubereatsChanges: ueChanges,
+      changes: [...((prev && prev._meta.changes) || []), ...changes.map(c => ({ date: day, change: c })), ...ueChanges.map(c => ({ date: day, change: "Uber Eats: " + c }))],
     },
   };
   fs.writeFileSync(OUT, JSON.stringify(raw, null, 2) + "\n");
@@ -440,7 +575,10 @@ async function main() {
   console.log("Auffälligkeiten: " + (anomalies.map(a => a.name + ": " + a.issue).join(" · ") || "—"));
   console.log("Koriander/Minze in Standard-Zutaten: " + (dislikes.join(", ") || "—") + " · Schalentier: —");
   console.log("Wolt (" + wolt.checkedAt + "): " + (wolt.error ? "Abruf fehlgeschlagen (" + wolt.error + ")" : wolt.listed.length ? "JETZT GELISTET: " + wolt.listed.join(", ") : "nicht gelistet (" + wolt.items + " Artikel)") +
-    " · Uber Eats (" + UE_CHECK.checkedAt + ", im Browser): " + (UE_CHECK.listed ? "gelistet — " + UE_CHECK.items.map(x => x.name + " " + x.price.toFixed(2) + " €").join(", ") : "nicht gelistet"));
+    " · Uber Eats (Erfassung " + ue.capturedAt + "): " + ue.dishes.map(d => d.name + " " + d.price.toFixed(2) + " €").join(", "));
+  for (const d of ue.dishes) console.log("  Uber Eats " + d.name + ": " + d.steps.map(k => d.groups[k]).join(" → ") + " · abwählbar: " + (d.parts.filter(p => p.removable).map(p => p.name).join(", ") || "—") + (d.parts.some(p => p.keep) ? " (bleibt: " + d.parts.filter(p => p.keep).map(p => p.name).join(", ") + ")" : ""));
+  console.log("  Uber Eats Extras: " + ue.extras.filter(x => !x.notListed).length + " gelistet, nicht gelistet: " + (ue.extras.filter(x => x.notListed).map(x => x.name + " (seit " + x.notListedSince + ")").join(", ") || "—") +
+    " · Preise ≠ Shop: " + (ue.priceDiffs.map(p => p.name + " " + p.ubereats + " statt " + p.shop + " €").join(", ") || "—") + " · kcal-Angaben ≠ Rechnung: " + (ue.kcalDiffs.map(k => k.ubereats + " " + k.ubereatsKcal + " statt " + k.shopKcal).join(", ") || "—"));
 }
 
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });

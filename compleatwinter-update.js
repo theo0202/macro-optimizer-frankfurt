@@ -5,6 +5,10 @@
 //   Doppel-Anordnungen; removed = weggelassene Zutaten, crunchParts = enthaltene abwählbare Crunch-Zutaten; User 02.12.2026)
 //   Gruppe „extras“ = „Wähle deine Extras“ (Rolle extra, Dips/Dressings Rolle dip = höchstens einer), Werte = Tracker-Werte der Zutat je 100 g × Menge laut
 //   Name (wie in den übrigen Compleat-Tabs: Sojasauce typische Werte, Pulled Salmon ohne Ballaststoffe)
+// ubereats (User 02.12.2026: eigener Tab „Compleat Chili & Curry (Uber Eats)“): dieselben Gerichte mit dem Menü von Uber Eats (raw.ubereats aus der
+//   Browser-Erfassung) — Preise von Uber Eats (13,90 € + Aufpreis, Extras), abwählbar, was Uber Eats abwählen lässt (Chili: Reis und Mais, nicht das Chili),
+//   Ei mit 50 g laut kcal-Angabe (nameAmount 40), im Shop ausverkaufte und bei Uber Eats ausgeblendete Extras mit notListed (Datum); Reihenfolge der
+//   Gruppen im Bestellfenster je Gericht (steps)
 "use strict";
 const path = require("path");
 const U = require("./update-lib.js");
@@ -21,17 +25,17 @@ function build(raw) {
   const add = (a, b) => Object.fromEntries(U.KEYS.map(k => [k, (a[k] || 0) + b[k]]));
   const r2 = v => Object.fromEntries(U.KEYS.map(k => [k, U.round(v[k], 2)]));
   const extraIds = new Set(raw.extras.map(x => x.ing));
-  const variants = [], dishes = [];
-  for (const d of raw.dishes) {
-    let std = {};
-    for (const p of d.parts) std = add(std, val(p.ing, p.amount));
-    // User 02.12.2026: der Optimizer darf weglassen, was der Shop abwählen lässt („Entferne den Haken …“, Thai Lemon Curry: Rotkohl, Erbsen, Erdnüsse, Sesam)
-    // → je Protein-Option jede Kombination als eigene Variante (removed = weggelassene Zutat-ids; Werte, contains und Name ohne sie, Preis gleich).
-    // crunchParts = abwählbare Crunch-Zutaten, die die Variante noch enthält („No crunch“ blendet die Variante dann aus, außer sie sind Pflicht)
-    const rem = d.parts.filter(p => p.removable);
-    for (const p of d.proteins) {
+  const dishes = [];
+  // User 02.12.2026: der Optimizer darf weglassen, was die Plattform abwählen lässt („Entferne den Haken …“, Thai Lemon Curry: Rotkohl, Erbsen, Erdnüsse,
+  // Sesam; bei Uber Eats auch Reis und Mais des Chili sin Carne) → je Protein-Option jede Kombination als eigene Variante (removed = weggelassene Zutat-ids;
+  // Werte, contains und Name ohne sie, Preis gleich). crunchParts = abwählbare Crunch-Zutaten, die die Variante noch enthält („No crunch“ blendet die
+  // Variante dann aus, außer sie sind Pflicht)
+  const makeVariants = (d, parts, proteins, basePrice, std) => {
+    const variants = [];
+    const rem = parts.filter(p => p.removable);
+    for (const p of proteins) {
       for (let mask = 0; mask < (1 << rem.length); mask++) {
-        const removed = rem.filter((_, i) => mask & (1 << i)), kept = d.parts.filter(q => !removed.includes(q));
+        const removed = rem.filter((_, i) => mask & (1 << i)), kept = parts.filter(q => !removed.includes(q));
         let v = {};
         for (const q of kept) v = add(v, val(q.ing, q.amount));
         if (!removed.length) v = std;                                   // ohne Abwahl genau wie bisher summiert
@@ -43,7 +47,7 @@ function build(raw) {
           id: U.slugId(d.name + " " + (p.ing ? p.name : "keine proteine")) + (removed.length ? "_ohne_" + removed.map(r => r.ing).join("_") : ""),
           name: d.name + " · " + p.name + (removed.length ? " · without " + removed.map(r => r.name).join(", ") : ""),
           short: d.name + (p.ing ? " · " + shortName(p.name) + " " + p.amount + " g" : "") + (removed.length ? " (no " + removed.map(r => shortName(r.name)).join(", ") + ")" : ""),
-          group: "gericht", role: "protein", ing: d.id, dish: d.id, maxQty: 1, price: U.round(d.price + p.price, 2), proteinName: p.name, proteinPrice: p.price,
+          group: "gericht", role: "protein", ing: d.id, dish: d.id, maxQty: 1, price: U.round(basePrice + p.price, 2), proteinName: p.name, proteinPrice: p.price,
         };
         if (p.ing) { o.proteinIng = p.ing; o.proteinGrams = p.amount; }
         if (removed.length) o.removed = removed.map(r => r.ing);
@@ -54,6 +58,13 @@ function build(raw) {
         variants.push(o);
       }
     }
+    return variants;
+  };
+  const variants = [];
+  for (const d of raw.dishes) {
+    let std = {};
+    for (const p of d.parts) std = add(std, val(p.ing, p.amount));
+    variants.push(...makeVariants(d, d.parts, d.proteins, d.price, std));
     dishes.push({
       id: d.id, name: d.name, price: d.price, hhName: d.happyHour ? d.happyHour.name : null, hhPrice: d.happyHour ? d.happyHour.price : null,
       proteinGroup: d.proteinGroup.name, removeGroup: d.removeGroup && d.removeGroup.visible ? d.removeGroup.name : null, extrasGroup: d.extrasGroup.name,
@@ -95,8 +106,47 @@ function build(raw) {
     ubereats: ue.listed ? { since: ue.since || ue.checkedAt, checkedAt: ue.checkedAt, items: ue.items } : null,
     wolt: (wo.listed || []).length ? { checkedAt: wo.checkedAt, items: wo.listed } : null,
   };
+  // Uber Eats (eigener Tab): Gerichte mit Uber-Eats-Preisen und -Gruppen, Varianten nach dem, was Uber Eats abwählen lässt, Extras mit Uber-Eats-Preisen
+  let ubereats = null;
+  if (raw.ubereats) {
+    const ue = raw.ubereats, ueVariants = [], ueDishes = [];
+    for (const ud of ue.dishes) {
+      const d = raw.dishes.find(x => x.id === ud.id);
+      if (!d) throw new Error("Uber Eats: Gericht " + ud.id + " fehlt im Shop-Datensatz");
+      let std = {};
+      for (const p of ud.parts) std = add(std, val(p.ing, p.amount));
+      ueVariants.push(...makeVariants(d, ud.parts, ud.proteins, ud.price, std));
+      ueDishes.push({
+        id: d.id, name: d.name, price: ud.price, page: ud.pageUrl, proteinGroup: ud.groups.protein, extrasGroup: ud.groups.extras, removeGroup: ud.groups.remove || null,
+        baseGroup: ud.groups.base || null, steps: ud.steps,
+        parts: ud.parts.map(p => Object.assign({ ing: p.ing, name: p.name, amount: p.amount, unit: p.unit, group: p.group }, p.removable ? { removable: true } : {}, p.keep ? { keep: true } : {}, r2(val(p.ing, p.amount)))),
+        standard: r2(std), allergens: d.allergens,
+      });
+    }
+    const ueOpt = x => {
+      const i = ing[x.ing], role = x.proteinMain ? "base" : i.group === "dips" ? "dip" : "extra";
+      const o = { id: "x_" + x.ing, name: x.name, short: shortName(x.name), group: x.proteinMain ? "xprot" : "extras", role, ing: x.ing, amount: x.amount, unit: x.unit, maxQty: 1, price: x.price };
+      if (i.crunch) o.crunch = true;
+      if (x.nameAmount != null) o.nameAmount = x.nameAmount;
+      if (x.notListed) o.notListed = x.notListedSince;
+      return Object.assign(o, r2(val(x.ing, x.amount)));
+    };
+    const ueX = ue.extras.filter(x => x.proteinMain).map(ueOpt), ueE = ue.extras.filter(x => !x.proteinMain).map(ueOpt);
+    if (ueX.length !== xprot.length) throw new Error("Uber Eats: Haupt-Proteine unter den Extras ≠ Shop");
+    ubereats = {
+      capturedAt: ue.capturedAt.slice(0, 10), section: ue.section, dishes: ueDishes,
+      menu: {
+        item: ue.dishes.map(d => d.name).join(" · "), basePrice: 0, require: { base: false, protein: true }, capturedAt: ue.capturedAt.slice(0, 10),
+        groups: [
+          { id: "gericht", name: "Gericht", min: 1, max: 1, none: null, options: ueVariants },
+          { id: "xprot", name: ue.extrasGroup.name + " (Proteine)", min: 0, max: ueX.length, none: null, options: ueX },
+          { id: "extras", name: ue.extrasGroup.name, min: 0, max: ue.extrasGroup.max, none: null, options: ueE },
+        ],
+      },
+    };
+  }
   return {
-    asOf: raw._meta.fetchedAt.slice(0, 10), shopCheckedAt: raw._meta.shopControl.readAt, platforms,
+    asOf: raw._meta.fetchedAt.slice(0, 10), shopCheckedAt: raw._meta.shopControl.readAt, platforms, ubereats,
     store: raw.store.name + " (" + raw.store.address.split(",")[0] + ")", category: raw.dishes[0].category,
     happyHour: hm ? { from: hm[1], to: hm[2], daily: !!hm[3] } : null,
     dishes, ingredients,
@@ -129,12 +179,30 @@ function blockLines(raw) {
     "    item: " + JSON.stringify(b.menu.item) + ", basePrice: 0, require: " + lit(b.menu.require) + ",",
     "    groups: [",
   ];
-  for (const g of b.menu.groups) {
-    lines.push("      { id:" + JSON.stringify(g.id) + ",name:" + JSON.stringify(g.name) + ",min:" + g.min + ",max:" + g.max + ",none:null,options:[");
-    for (const o of g.options) lines.push("        " + lit(o) + ",");
-    lines.push("      ] },");
+  const groupLines = (groups, ind) => {
+    for (const g of groups) {
+      lines.push(ind + "{ id:" + JSON.stringify(g.id) + ",name:" + JSON.stringify(g.name) + ",min:" + g.min + ",max:" + g.max + ",none:null,options:[");
+      for (const o of g.options) lines.push(ind + "  " + lit(o) + ",");
+      lines.push(ind + "] },");
+    }
+  };
+  groupLines(b.menu.groups, "      ");
+  lines.push("    ],", "  },");
+  if (b.ubereats) {
+    const u = b.ubereats;
+    lines.push("  // Uber Eats (eigener Tab, Erfassung " + u.capturedAt + ", Abschnitt „" + u.section + "“): Preise und Gruppen von Uber Eats, abwählbar laut Uber Eats (Chili: Reis und Mais, nicht das Chili)",
+      "  ubereats: {",
+      "    capturedAt: " + JSON.stringify(u.capturedAt) + ", section: " + JSON.stringify(u.section) + ",",
+      "    dishes: [",
+      ...u.dishes.map(d => "      " + lit(d) + ","),
+      "    ],",
+      "    menu: {",
+      "      item: " + JSON.stringify(u.menu.item) + ", basePrice: 0, require: " + lit(u.menu.require) + ", capturedAt: " + JSON.stringify(u.menu.capturedAt) + ",",
+      "      groups: [");
+    groupLines(u.menu.groups, "        ");
+    lines.push("      ],", "    },", "  },");
   }
-  lines.push("    ],", "  },", "};");
+  lines.push("};");
   return { lines: U.wrapBlock(KEY, "node compleatwinter-update.js aus data/compleatwinter-raw.json", lines), b };
 }
 
@@ -148,4 +216,10 @@ if (require.main === module) {
   console.log(b.dishes.length + " Gerichte, " + V.length + " Varianten (davon " + V.filter(o => o.removed).length + " mit weggelassenen Zutaten), " + (b.menu.groups[1].options.length + b.menu.groups[2].options.length) + " Extras (davon " + b.menu.groups[1].options.length + " Haupt-Proteine) → index.html (" + KEY + "-Block)");
   for (const o of V.filter(o => !o.removed)) console.log("  " + o.name + " · " + o.price.toFixed(2) + " € · " + Math.round(o.kcal) + " kcal / " + U.round(o.protein, 1) + " g E / " + U.round(o.carbs, 1) + " g KH / " + U.round(o.fat, 1) + " g F");
   for (const d of b.dishes) for (const p of d.parts.filter(q => q.removable)) console.log("  " + d.name + " ohne " + p.name + ": −" + U.round(p.kcal, 1) + " kcal / −" + U.round(p.protein, 1) + " g E / −" + U.round(p.carbs, 1) + " g KH / −" + U.round(p.fat, 1) + " g F");
+  if (b.ubereats) {
+    const UV = b.ubereats.menu.groups[0].options, UX = [...b.ubereats.menu.groups[1].options, ...b.ubereats.menu.groups[2].options];
+    console.log("Uber Eats (" + b.ubereats.capturedAt + "): " + UV.length + " Varianten (davon " + UV.filter(o => o.removed).length + " mit weggelassenen Zutaten), " + UX.length + " Extras (nicht gelistet: " + (UX.filter(o => o.notListed).map(o => o.short).join(", ") || "—") + ")");
+    for (const o of UV.filter(o => !o.removed)) console.log("  " + o.name + " · " + o.price.toFixed(2) + " € · " + Math.round(o.kcal) + " kcal / " + U.round(o.protein, 1) + " g E");
+    for (const d of b.ubereats.dishes) for (const p of d.parts.filter(q => q.removable)) console.log("  " + d.name + " ohne " + p.name + ": −" + U.round(p.kcal, 1) + " kcal");
+  }
 }

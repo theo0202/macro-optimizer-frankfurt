@@ -14,7 +14,7 @@ global.document = { getElementById: () => null };
 const lsStore = new Map();
 global.localStorage = { getItem: k => (lsStore.has(k) ? lsStore.get(k) : null), setItem: (k, v) => lsStore.set(k, String(v)), removeItem: k => lsStore.delete(k) };
 
-(0, eval)(SCRIPT + "\n;globalThis.__t = { LS_PREFIX, LS, lsGet, lsSet, COMPLEAT, DEANDAVID, KEYS, sumN, score, scoreVec, sortResults, parseMacroScreenshot, SHELLFISH_RE, SHELLFISH_NAMES, SHELLFISH_SAFE, isShellfish, comboLabel, acOrderSteps, resultKey, alaCarteCombos, bowlCombos, bowlShareL, bowlShareLB, bowlKcalShareMin, BOWL_MAX_WORK, BOWL_MAX_MS, bowlOverLB, bowlRole, bowlEuro, bowlPreselectNote, bowlSubtitle, compleatEntry, bowlSummary, bowlOrderSteps, bowlSearchEntries, bowlExcludables, bowlIncludables, addInclude, includablesFor, bowlOptimize, bowlEntry, BOWL_LABELS, bowlValidate, switchPass, COMPLEAT_BLOCKED, compleatOptimize, RESERVED_TABS, defaultRestoState, initRestoStates, allState, toggleSwitch, optimizeAC, runOptimize, orderStepsFor, searchEntriesFor, summarizeResult, RESTAURANTS, RESTO_BY_KEY, validateRegistry, optimizeAll, buildSearchIndex, SEARCH_INDEX, foldVariants, searchItems, orderTotal, matchesQuery, excludablesFor, SPECIAL_TABS, DEFAULT_TAB, bowlIndex, BOWL_INDEX_CACHE, BOWL_INDEX_MAX_POINTS, bowlScoreKeys, switchForce, switchForcePass, switchLimit, bowlExtrasChip, COMPLEAT_QUINOA, COMPLEAT_EXTRAS, COMPLEAT_EXTRAS_WOLT, SUBWAY, SUBWAY_BLOCKED, SUBWAY_SWITCHES, SUBWAY_NOTE, subwayCombos, subwayOptimize, subwaySummary, subwayOrderSteps, subwaySearchEntries, subwayMenu, subwayMenuOf, subwayValidate, bowlSameKey, bowlDedupe, MCDONALDS, CHIDOBA, CHIDOBA_SWITCHES, CHIDOBA_TYPES, CHIDOBA_NOTE, chidobaMenu, chidobaCombos, chidobaOptimize, chidobaSummary, chidobaOrderSteps, chidobaRemovals, chidobaSearchEntries, chidobaListEntries, chidobaValidate, chidobaSnackMenu, chidobaSnackGroup, chidobaItemsMax, CHIDOBA_ITEMS_CAP, chidobaCard, chidobaConfigCard, chidobaStepEntries, chidobaCatOn, subwaySetVeggies, subwayVeggieIngs, LORYS, KAFFEEBOHNE, acVariantKey, acExcluded, STADTSALAT, STADTSALAT_SWITCHES, STADTSALAT_KIND, STADTSALAT_NOTE, stadtsalatMenus, stadtsalatCombos, stadtsalatSameKey, stadtsalatSummary, stadtsalatOrderSteps, stadtsalatSearchEntries, stadtsalatListEntries, stadtsalatValidate, BEETSROOTS, FITKITCHEN, BURGERMEISTER, acAddonPlan, EDEKA, PREPMYMEAL, edekaCats, edekaCatalog, edekaScale, edekaSearch, edekaFixes, edekaSaveFix, edekaClearFix, edekaApplyFix, edekaById, edekaTotal, edekaItemsOf, edekaLoad, edekaSave, edekaMode, edekaOptimize, edekaValidate, edekaListEntries, edekaSearchEntries, edekaExtra, edekaStatus, MEALS, mealProductList, MEALS_ASOF, MEALS_BOXES, mealsConfigCard, mealSearchText, mealsOptimize, mealsValidate, mealItems, mealsOrderSteps, nutritionCopyText, CopyNutrition, SHARE_VIEWS, SHARE_VIEW, shareViewFrom, visibleTabs, VISIBLE_TABS, viewSearchIndex, VIEW_SEARCH_INDEX, viewShows, SHOW_SCREENSHOT_IMPORT, showTabRow, SHOW_TAB_ROW, APP_CODE, appNeedsCode, appUnlock, AppGate, compleatBuilderAvailable, compleatBuildMode, compleatCleanPicks, compleatStaleNote, compleatAmountNote, compleatFixNote, compleatFixFooter, compleatUnavailable, compleatUnavailableNote, compleatSoldOutNote, compleatPickList, compleatCanAdd, compleatPickStep, bowlAssemble, bowlRequireHint, compleatManualResult, compleatCompletionMenu, compleatComplete, compleatBuildLoad, compleatBuildSave, compleatConfigCard, compleatBuilder, OrderGuide, MacroBars, bowlPanel, bowlCard, bowlConfigParts, EDEKA_FIX_CODE, edekaFixToggle, edekaFixUnlock, edekaConfigCard, EDEKA_ALL, edekaCard, edekaPanel, edekaSetMode, EDEKA_AI_MODEL, EDEKA_AI_EFFORT, EDEKA_AI_SDK_URL, EDEKA_AI_KEYS, EDEKA_AI_TOP, edekaAiAvailable, edekaAiKey, edekaAiSetKey, edekaAiMaskKey, edekaAiClean, edekaAiLoad, edekaAiCatalog, edekaAiSystem, edekaAiSchema, edekaAiInfo, edekaAiUserText, edekaAiParams, edekaAiErrorText, edekaAiParse, edekaAiSanitize, edekaAiAsk, edekaAiRanges, edekaAiScore, edekaAiScoreV, edekaAiChecks, edekaAiSlotItems, edekaAiPool, edekaAiCombos, edekaAiSubmit, edekaAiCard, edekaSlotCombos, edekaSlotOptimize, EDEKA_SLOTS, TAB_TARGET_FIELDS, initTabTargets, tabTargetValue, buildTargets, advSummary, tabTargetsHint, BLOCKHOUSE, BLOCKHOUSE_SWITCHES, BLOCKHOUSE_EXTRAS, BLOCKHOUSE_KIND, BLOCKHOUSE_MENUS, BLOCKHOUSE_NOTE, blockhouseMenus, blockhouseCombos, blockhouseOptimize, blockhouseSummary, blockhouseCard, blockhouseNotes, blockhousePanel, blockhouseOrderSteps, blockhouseSearchEntries, blockhouseListEntries, blockhouseConfigCard, blockhouseValidate, blockhouseSub, BLOCKHOUSE_BUILD, BLOCKHOUSE_BUILD_QTY, BLOCKHOUSE_BUILD_MAINS, BLOCKHOUSE_BUILD_NOTE, BLOCKHOUSE_STEAK_SET, blockhouseBuildMode, blockhouseBuildMenu, blockhouseBuildMain, blockhouseBuildPick, blockhouseBuildLoad, blockhouseBuildSave, blockhouseBuildSet, blockhouseBuildResult, blockhouseBuilder, blockhouseMain, blockhouseBuildStep, blockhouseBuildFix, blockhouseBuildLocked, bowlRequireHint, COMPLEATWINTER, CW_NOTE, CW_SWITCHES, CW_EXTRAS, compleatWinterMenus, compleatWinterOptimize, compleatWinterSameKey, compleatWinterListEntries, compleatWinterValidate, compleatWinterKeep, CW_VARIANTS, variantMenuCombos };");
+(0, eval)(SCRIPT + "\n;globalThis.__t = { LS_PREFIX, LS, lsGet, lsSet, COMPLEAT, DEANDAVID, KEYS, sumN, score, scoreVec, sortResults, parseMacroScreenshot, SHELLFISH_RE, SHELLFISH_NAMES, SHELLFISH_SAFE, isShellfish, comboLabel, acOrderSteps, resultKey, alaCarteCombos, bowlCombos, bowlShareL, bowlShareLB, bowlKcalShareMin, BOWL_MAX_WORK, BOWL_MAX_MS, bowlOverLB, bowlRole, bowlEuro, bowlPreselectNote, bowlSubtitle, compleatEntry, bowlSummary, bowlOrderSteps, bowlSearchEntries, bowlExcludables, bowlIncludables, addInclude, includablesFor, bowlOptimize, bowlEntry, BOWL_LABELS, bowlValidate, switchPass, COMPLEAT_BLOCKED, compleatOptimize, RESERVED_TABS, defaultRestoState, initRestoStates, allState, toggleSwitch, optimizeAC, runOptimize, orderStepsFor, searchEntriesFor, summarizeResult, RESTAURANTS, RESTO_BY_KEY, validateRegistry, optimizeAll, buildSearchIndex, SEARCH_INDEX, foldVariants, searchItems, orderTotal, matchesQuery, excludablesFor, SPECIAL_TABS, DEFAULT_TAB, bowlIndex, BOWL_INDEX_CACHE, BOWL_INDEX_MAX_POINTS, bowlScoreKeys, switchForce, switchForcePass, switchLimit, bowlExtrasChip, COMPLEAT_QUINOA, COMPLEAT_EXTRAS, SUBWAY, SUBWAY_BLOCKED, SUBWAY_SWITCHES, SUBWAY_NOTE, subwayCombos, subwayOptimize, subwaySummary, subwayOrderSteps, subwaySearchEntries, subwayMenu, subwayMenuOf, subwayValidate, bowlSameKey, bowlDedupe, MCDONALDS, CHIDOBA, CHIDOBA_SWITCHES, CHIDOBA_TYPES, CHIDOBA_NOTE, chidobaMenu, chidobaCombos, chidobaOptimize, chidobaSummary, chidobaOrderSteps, chidobaRemovals, chidobaSearchEntries, chidobaListEntries, chidobaValidate, chidobaSnackMenu, chidobaSnackGroup, chidobaItemsMax, CHIDOBA_ITEMS_CAP, chidobaCard, chidobaConfigCard, chidobaStepEntries, chidobaCatOn, subwaySetVeggies, subwayVeggieIngs, LORYS, KAFFEEBOHNE, acVariantKey, acExcluded, STADTSALAT, STADTSALAT_SWITCHES, STADTSALAT_KIND, STADTSALAT_NOTE, stadtsalatMenus, stadtsalatCombos, stadtsalatSameKey, stadtsalatSummary, stadtsalatOrderSteps, stadtsalatSearchEntries, stadtsalatListEntries, stadtsalatValidate, BEETSROOTS, FITKITCHEN, BURGERMEISTER, acAddonPlan, EDEKA, PREPMYMEAL, edekaCats, edekaCatalog, edekaScale, edekaSearch, edekaFixes, edekaSaveFix, edekaClearFix, edekaApplyFix, edekaById, edekaTotal, edekaItemsOf, edekaLoad, edekaSave, edekaMode, edekaOptimize, edekaValidate, edekaListEntries, edekaSearchEntries, edekaExtra, edekaStatus, MEALS, mealProductList, MEALS_ASOF, MEALS_BOXES, mealsConfigCard, mealSearchText, mealsOptimize, mealsValidate, mealItems, mealsOrderSteps, nutritionCopyText, CopyNutrition, SHARE_VIEWS, SHARE_VIEW, shareViewFrom, visibleTabs, VISIBLE_TABS, viewSearchIndex, VIEW_SEARCH_INDEX, viewShows, SHOW_SCREENSHOT_IMPORT, showTabRow, SHOW_TAB_ROW, APP_CODE, appNeedsCode, appUnlock, AppGate, compleatBuilderAvailable, compleatBuildMode, compleatCleanPicks, compleatStaleNote, compleatAmountNote, compleatFixNote, compleatFixFooter, compleatUnavailable, compleatUnavailableNote, compleatSoldOutNote, compleatPickList, compleatCanAdd, compleatPickStep, bowlAssemble, bowlRequireHint, compleatManualResult, compleatCompletionMenu, compleatComplete, compleatBuildLoad, compleatBuildSave, compleatConfigCard, compleatBuilder, OrderGuide, MacroBars, bowlPanel, bowlCard, bowlConfigParts, EDEKA_FIX_CODE, edekaFixToggle, edekaFixUnlock, edekaConfigCard, EDEKA_ALL, edekaCard, edekaPanel, edekaSetMode, EDEKA_AI_MODEL, EDEKA_AI_EFFORT, EDEKA_AI_SDK_URL, EDEKA_AI_KEYS, EDEKA_AI_TOP, edekaAiAvailable, edekaAiKey, edekaAiSetKey, edekaAiMaskKey, edekaAiClean, edekaAiLoad, edekaAiCatalog, edekaAiSystem, edekaAiSchema, edekaAiInfo, edekaAiUserText, edekaAiParams, edekaAiErrorText, edekaAiParse, edekaAiSanitize, edekaAiAsk, edekaAiRanges, edekaAiScore, edekaAiScoreV, edekaAiChecks, edekaAiSlotItems, edekaAiPool, edekaAiCombos, edekaAiSubmit, edekaAiCard, edekaSlotCombos, edekaSlotOptimize, EDEKA_SLOTS, TAB_TARGET_FIELDS, initTabTargets, tabTargetValue, buildTargets, advSummary, tabTargetsHint, BLOCKHOUSE, BLOCKHOUSE_SWITCHES, BLOCKHOUSE_EXTRAS, BLOCKHOUSE_KIND, BLOCKHOUSE_MENUS, BLOCKHOUSE_NOTE, blockhouseMenus, blockhouseCombos, blockhouseOptimize, blockhouseSummary, blockhouseCard, blockhouseNotes, blockhousePanel, blockhouseOrderSteps, blockhouseSearchEntries, blockhouseListEntries, blockhouseConfigCard, blockhouseValidate, blockhouseSub, BLOCKHOUSE_BUILD, BLOCKHOUSE_BUILD_QTY, BLOCKHOUSE_BUILD_MAINS, BLOCKHOUSE_BUILD_NOTE, BLOCKHOUSE_STEAK_SET, blockhouseBuildMode, blockhouseBuildMenu, blockhouseBuildMain, blockhouseBuildPick, blockhouseBuildLoad, blockhouseBuildSave, blockhouseBuildSet, blockhouseBuildResult, blockhouseBuilder, blockhouseMain, blockhouseBuildStep, blockhouseBuildFix, blockhouseBuildLocked, bowlRequireHint, COMPLEATWINTER, CW_NOTE, CW_SWITCHES, CW_EXTRAS, compleatWinterMenus, compleatWinterOptimize, compleatWinterSameKey, compleatWinterListEntries, compleatWinterValidate, compleatWinterKeep, CW_VARIANTS, variantMenuCombos, CW_UE, CWU_NOTE, CWU_SWITCHES };");
 const T = globalThis.__t;
 const U = require("./update-lib.js");
 
@@ -1316,10 +1316,10 @@ check("Code-Abfrage der ganzen App: falscher Code speichert nichts, 1303 merkt s
     texts(tree).includes("Enter the code") && /render\(h\(Root\)\)/.test(SCRIPT) && !/render\(h\(App\)\)/.test(SCRIPT) &&
     /appNeedsCode\(SHARE_VIEW, lsGet\(LS\.unlocked, null\)\)/.test(SCRIPT) && /locked \? h\(AppGate, \{ onUnlock:/.test(SCRIPT);
 })(), true);
-check("Freunde-Version (User 11.10.2026): ?view=friends zeigt die ganze App ohne „Accurate restaurants“ und ohne Compleat (Uber Eats); Pre-selected meals heißen dort „Edeka Graf Pre-selected meals“ (in der vollen App unverändert)", (() => {
-  const fv = T.SHARE_VIEWS.friends, v = T.visibleTabs(fv);
+check("Freunde-Version (User 11.10.2026): ?view=friends zeigt die ganze App ohne „Accurate restaurants“ und ohne die Uber-Eats-Tabs von Compleat (Compleat (Uber Eats), seit 02.12.2026 auch Compleat Chili & Curry (Uber Eats)); Pre-selected meals heißen dort „Edeka Graf Pre-selected meals“ (in der vollen App unverändert)", (() => {
+  const fv = T.SHARE_VIEWS.friends, v = T.visibleTabs(fv), out = ["compleatuber", "compleatwinteruber"];
   return T.shareViewFrom("?view=friends") === fv && v.special.map(s => s.key).join() === "search,all" &&
-    v.restos.map(r => r.key).join() === T.RESTAURANTS.filter(r => r.key !== "compleatuber").map(r => r.key).join() && v.restos.length === T.RESTAURANTS.length - 1 &&
+    v.restos.map(r => r.key).join() === T.RESTAURANTS.filter(r => !out.includes(r.key)).map(r => r.key).join() && v.restos.length === T.RESTAURANTS.length - 2 && JSON.stringify(fv.without) === JSON.stringify(out) &&
     v.restos.find(r => r.key === "meals").name === "Edeka Graf Pre-selected meals" && T.RESTO_BY_KEY.meals.name === "Pre-selected meals" &&
     v.restos.filter(r => r.key !== "meals").every(r => r === T.RESTO_BY_KEY[r.key]) && T.showTabRow(v) === true &&
     T.visibleTabs(null).restos.find(r => r.key === "meals").name === "Pre-selected meals";
@@ -1349,11 +1349,11 @@ check("Compleat-Hinweistext: nennt die nicht gelisteten und die beim letzten Abr
 
 // ── Compleat: Optimizer ──
 sect("Compleat: Optimizer (Wolt + Uber Eats)");
-const stC0 = T.defaultRestoState(CR); // echte Defaults: „Quinoa base“ AN (User 01.11.2026), 8 Extras im Wolt-Tab (User 29.11.2026; Uber Eats 6)
+const stC0 = T.defaultRestoState(CR); // echte Defaults: „Quinoa base“ AN (User 01.11.2026), 8 Extras (Wolt seit 29.11.2026, Uber Eats seit 02.12.2026)
 const noQ = st => Object.assign({}, st, { sw: Object.assign({}, st.sw, { quinoa: false }) });
 const stC = noQ(stC0); // die folgenden Tests prüfen die übrigen Regeln ohne „Quinoa base“ (der Schalter hat einen eigenen Abschnitt weiter unten)
-check("Default: Quinoa base AN (User 01.11.2026), No dip AN, No crunch AUS, max. 2 Portionen — beide Compleat-Tabs; Extras-Chip 0–8: Wolt startet mit 8 (User 29.11.2026), Uber Eats mit 6 (seit 01.11.2026, vorher 5 von 0–6)", stC0.sw.quinoa === true && stC0.sw.noDip === true && stC0.sw.noCrunch === false && stC0.extra.maxExtras === 8 && stC0.extra.cap === 2 &&
-  CR.extras.def === 8 && CR.extras.max === 8 && T.COMPLEAT_EXTRAS_WOLT === CR.extras && CU.extras.def === 6 && CU.extras.max === 8 && T.COMPLEAT_EXTRAS === CU.extras && T.bowlExtrasChip(CR).max === 8 && T.bowlExtrasChip({}).def === 5 && T.bowlExtrasChip({}).max === 6, true);
+check("Default: Quinoa base AN (User 01.11.2026), No dip AN, No crunch AUS, max. 2 Portionen — beide Compleat-Tabs; Extras-Chip 0–8 mit Start 8: Wolt seit 29.11.2026, Uber Eats seit 02.12.2026 (vorher 6; bis 31.10.2026 5 von 0–6)", stC0.sw.quinoa === true && stC0.sw.noDip === true && stC0.sw.noCrunch === false && stC0.extra.maxExtras === 8 && stC0.extra.cap === 2 &&
+  CR.extras.def === 8 && CR.extras.max === 8 && T.COMPLEAT_EXTRAS === CR.extras && T.COMPLEAT_EXTRAS === CU.extras && T.bowlExtrasChip(CR).max === 8 && T.bowlExtrasChip(CU).def === 8 && T.bowlExtrasChip({}).def === 5 && T.bowlExtrasChip({}).max === 6, true);
 const run = (t, st, ex, mode, p) => T.runOptimize(CR, t, mode || "macros", p || {}, st, ex || new Set());
 const cntC = (r, role) => r.parts.filter(pt => T.bowlRole(pt.opt) === role).reduce((s, pt) => s + pt.qty, 0);
 const priceC = (menu, r) => Math.round((menu.basePrice + r.parts.reduce((s, pt) => s + pt.opt.price * pt.qty, 0) + (r.dip ? r.dip.price : 0)) * 100) / 100;
@@ -1390,7 +1390,7 @@ check("Ohne Protein und ohne Extras: Ziel = genau 1× Basmatireis → die beste 
   const stf = T.orderStepsFor(CR, rf[0]), stu = T.orderStepsFor(CU, ru[0]);
   return r[0].items.length === 1 && r[0].items[0].id === bb.id && sub === "Build your Bowl · 1 base · no protein · 0 extras · no dip" &&
     rf[0].items.length === 1 && rf[0].items[0].id === fe.id && cntC(rf[0], "base") === 0 && cntC(rf[0], "protein") === 0 && stf.length === 3 && stf[1].l === "Deine Extras" && stf[1].v === "Feta, 50 g" &&
-    ru[0].items.length === 1 && ru[0].items[0].id === uh.id && cntC(ru[0], "base") === 0 && stu.length === 3 && stu[1].l === "Proteine" && stu[1].v === "1× Hühnchen (80g)" && stu[2].v === "ohne Dip";
+    ru[0].items.length === 1 && ru[0].items[0].id === uh.id && cntC(ru[0], "base") === 0 && stu.length === 3 && stu[1].l === "Dips" && stu[1].v === "ohne Dip" && stu[2].l === "Proteine" && stu[2].v === "1× Hühnchen (80g)"; // Uber Eats: Dips zuerst wie im Fenster (seit 02.12.2026)
 })(), true);
 check("Nie die leere Bestellung: winzige Ziele (P 1 / C 1 / F 1 bzw. 5 kcal) → jede Bowl hat mindestens eine Zutat; Top 30 = vollständige Durchrechnung (die leere Bestellung zählt in beiden nicht)", (() => {
   const oW = { cap: 2, maxExtras: 2, keep: x => !T.COMPLEAT_BLOCKED.has(x.ing) && T.bowlRole(x) !== "dip" };
@@ -1499,7 +1499,7 @@ check("Ausschluss-Liste (Wolt): jede Zutat einmal, Quinoa (seit 21.10.2026) dabe
 const stU0 = T.defaultRestoState(CU), stU = noQ(stU0);
 const runU = (t, st, ex, mode, p) => T.runOptimize(CU, t, mode || "macros", p || {}, st || stU, ex || new Set());
 const rU = runU(tDef);
-check("Uber Eats: Defaults wie Wolt (Quinoa base AN, No dip AN, No crunch AUS, 2 Portionen), aber 6 Extras (Wolt seit 29.11.2026: 8)", stU0.sw.quinoa === true && stU0.sw.noDip === true && stU0.sw.noCrunch === false && stU0.extra.maxExtras === 6 && stU0.extra.cap === 2, true);
+check("Uber Eats: Defaults wie Wolt (Quinoa base AN, No dip AN, No crunch AUS, 2 Portionen, seit 02.12.2026 auch 8 Extras — vorher 6)", stU0.sw.quinoa === true && stU0.sw.noDip === true && stU0.sw.noCrunch === false && stU0.extra.maxExtras === 8 && stU0.extra.cap === 2, true);
 check("Uber Eats: Standardziele liefern Bowls — von selbst mit Base und Haupt-Protein, kein Dip", rU.length > 0 && rU.every(r => cntC(r, "base") >= 1 && cntC(r, "protein") >= 1 && !r.dip), true);
 check("Uber Eats: nie Limette, Chili, Schalentier oder eine gesperrte Zutat", rU.every(r => r.items.every(x => !T.COMPLEAT_BLOCKED.has(x.ing) && !/Limette/.test(x.name) && x.ing !== "chili_gewuerz" && !T.isShellfish(x))), true);
 const huC = r => { const m = {}; for (const pt of r.parts) if (["base", "protein"].includes(T.bowlRole(pt.opt))) m[pt.opt.ing] = (m[pt.opt.ing] || 0) + (pt.opt.half ? 1 : 2) * pt.qty; return m; };
@@ -1517,7 +1517,14 @@ check("Uber Eats: Standard-Einstellungen bleiben im Arbeitsbudget (Makro- und Ka
 check("Zeitbudget: maxMs 0 bei aufwendiger Uber-Eats-Suche → Abbruch mit approx, Bowls trotzdem gültig; Standard 500 ms", (() => { const r = T.bowlCombos(UE, tgt(140, 150, 50), "macros", {}, { cap: 4, maxExtras: 6, keep: x => !T.COMPLEAT_BLOCKED.has(x.ing), maxMs: 0 }); return r.approx === true && r.length > 0 && r.every(x => x.items.length > 0 && x.parts.every(pt => !pt.opt.half || pt.qty === 1)) && T.BOWL_MAX_MS === 500 && T.BOWL_MAX_WORK === Infinity; })(), true);
 check("Uber Eats: Ausschluss 'huehnchen' → nie Hühnchen (ganz + halb)", runU(tDef, stU, new Set(["huehnchen"])).every(r => r.items.every(x => x.ing !== "huehnchen")), true);
 const stepsU = T.orderStepsFor(CU, rU[0]);
-check("Uber Eats Order Guide: „Selbst zusammenstellen“ → Base → Proteine → … → Dips „ohne Dip“, jede Auswahl mit Menge", stepsU[0].l === "Item" && stepsU[0].v === "Selbst zusammenstellen" && stepsU[1].l === "Base" && stepsU.some(s => s.l === "Proteine") && stepsU[stepsU.length - 1].l === "Dips" && stepsU[stepsU.length - 1].v === "ohne Dip" && stepsU.slice(1, -1).every(s => s.v.split(" · ").every(v => /^\d× /.test(v))), true);
+check("Uber Eats Order Guide in der Reihenfolge des Uber-Eats-Fensters (User 02.12.2026; Erfassung: Dips → Base → Proteine → Vitamine → Toppings): „Selbst zusammenstellen“ → „Dips: ohne Dip“ → Base → Proteine → …, jede Auswahl mit Menge; windowOrder = Erfassung; Wolt ohne eigene Reihenfolge (Fenster = Menü)", (() => {
+  const capU = U.readJSON(__dirname + "/data/compleat-ubereats-menu.json"), titles = capU.groups.map(g => g.title), seq = stepsU.slice(1).map(x => x.l);
+  const wo = capU.groups.map(g => (UE.groups.find(x => x.name === g.title) || {}).id).filter(Boolean), stW0 = T.orderStepsFor(CR, rDef[0]).slice(1).map(x => x.l);
+  return stepsU[0].l === "Item" && stepsU[0].v === "Selbst zusammenstellen" && JSON.stringify(UE.windowOrder) === JSON.stringify(wo) && JSON.stringify(updC.buildMenu(rawC, "ubereats").windowOrder) === JSON.stringify(UE.windowOrder) &&
+    seq.join() === titles.filter(x => seq.includes(x)).join() && stepsU[1].l === "Dips" && stepsU[1].v === "ohne Dip" && seq.includes("Base") && seq.includes("Proteine") &&
+    stepsU.slice(2).every(x => x.v.split(" · ").every(v => /^\d× /.test(v))) && !W.windowOrder && updC.buildMenu(rawC, "wolt").windowOrder === null && stW0.join() === W.groups.map(g => g.name).filter(n => stW0.includes(n)).join() &&
+    T.bowlOrderSteps({ ...UE, windowOrder: null }, rU[0]).slice(1).map(x => x.l)[0] === "Base";
+})(), true);
 const exclU = T.excludablesFor(CU);
 check("Uber Eats Ausschluss-Liste: je Zutat einmal (ganz + halb zusammen, Quinoa einmal), ohne Limette, Name ohne Menge", new Set(exclU.map(x => x.id)).size === exclU.length && exclU.filter(x => x.id === "bunter_bio_quinoa").length === 1 && !exclU.some(x => /Limette/.test(x.name)) && exclU.find(x => x.id === "huehnchen").name === "Hühnchen" && exclU.find(x => x.id === "huehnchen").group === "Proteine", true);
 // Uber Eats exakt — kleine Konfigurationen, damit die vollständige Durchrechnung schnell bleibt
@@ -1948,12 +1955,12 @@ check("All: Preislimit gilt auch dort", T.optimizeAll({ ...tDef, maxPrice: 12 },
 check("resultKey stabil über Neuberechnung (Karten-Markierung)", T.resultKey(run(tDef, stC)[0]) === T.resultKey(rDef[0]), true);
 
 // ── Compleat (Wolt): Fibre Min startet bei 18 g (User 28.11.2026: „mache bei compleat wolt standardmässig ballaststoffe minimum auf 18g“) ──
-sect("Compleat (Wolt): Fibre Min 18 g und 8 Extras als Startwerte (User 28./29.11.2026)");
+sect("Compleat: Fibre Min 18 g, 8 Extras und Min. price als Startwerte (Wolt seit 28./29.11.2026, Uber Eats seit 02.12.2026)");
 const fT = more => Object.assign({ fibMin: "", fibMax: "", sMin: "", sMax: "", maxPrice: "" }, more || {});
-check("Registry: nur Compleat (Wolt) hat eigene Startwerte (targetDefaults { fibMin: 18, minPrice: null } — „Min. price“ seit 29.11.2026, Start leer) — Uber Eats und alle anderen Tabs nicht; validateRegistry ohne Problem",
-  JSON.stringify(CR.targetDefaults) === '{"fibMin":18,"minPrice":null}' && T.RESTAURANTS.filter(r => r.targetDefaults).map(r => r.key).join() === "compleat" && !CU.targetDefaults && T.validateRegistry(T.RESTAURANTS).length === 0, true);
-check("initTabTargets: { compleat: { fibMin: 18, minPrice: \"\" } } (null → leeres Feld); tabTargetValue: eigener Wert des Tabs (auch geleert) vor dem globalen, ohne eigenen der globale",
-  JSON.stringify(T.initTabTargets(T.RESTAURANTS)) === '{"compleat":{"fibMin":18,"minPrice":""}}' && JSON.stringify(T.initTabTargets([{ key: "x", targetDefaults: { sMax: null } }])) === '{"x":{"sMax":""}}' &&
+check("Registry: nur die beiden Compleat-Tabs haben eigene Startwerte (targetDefaults { fibMin: 18, minPrice: null } — Wolt seit 28./29.11.2026, Uber Eats seit 02.12.2026: „Ja, 3. aber nicht für die Chili und Curry“); die Chili-&-Curry-Tabs und alle anderen nicht; validateRegistry ohne Problem",
+  JSON.stringify(CR.targetDefaults) === '{"fibMin":18,"minPrice":null}' && JSON.stringify(CU.targetDefaults) === '{"fibMin":18,"minPrice":null}' && T.RESTAURANTS.filter(r => r.targetDefaults).map(r => r.key).join() === "compleat,compleatuber" && T.RESTAURANTS.filter(r => /^compleatwinter/.test(r.key)).every(r => !r.targetDefaults) && T.validateRegistry(T.RESTAURANTS).length === 0, true);
+check("initTabTargets: { compleat: { fibMin: 18, minPrice: \"\" }, compleatuber: dasselbe } (null → leeres Feld); tabTargetValue: eigener Wert des Tabs (auch geleert) vor dem globalen, ohne eigenen der globale",
+  JSON.stringify(T.initTabTargets(T.RESTAURANTS)) === '{"compleat":{"fibMin":18,"minPrice":""},"compleatuber":{"fibMin":18,"minPrice":""}}' && JSON.stringify(T.initTabTargets([{ key: "x", targetDefaults: { sMax: null } }])) === '{"x":{"sMax":""}}' &&
   T.tabTargetValue({ fibMin: 18 }, "fibMin", "") === 18 && T.tabTargetValue({ fibMin: "" }, "fibMin", 5) === "" && T.tabTargetValue({ fibMin: 18 }, "sMax", 3) === 3 && T.tabTargetValue(null, "fibMin", 7) === 7, true);
 check("buildTargets: Makro-Modus kcal aus P/C/F, Fibre Min 18 → t.fibMin 18, leere Felder → null, Preislimit nur ≥ 0, Mindestpreis nur > 0 (fehlt das Feld → null); Kalorien-Modus nur kcal", (() => {
   const a = T.buildTargets("macros", 65, 85, 20, 450, fT({ fibMin: 18, sMax: 5, maxPrice: 12 })), b = T.buildTargets("calories", 65, 85, 20, 450, fT({ maxPrice: -1 }));
@@ -1961,12 +1968,12 @@ check("buildTargets: Makro-Modus kcal aus P/C/F, Fibre Min 18 → t.fibMin 18, l
   return a.kcal === 780 && a.protein === 65 && a.carbs === 85 && a.fat === 20 && a.fibMin === 18 && a.fibMax === null && a.sMin === null && a.sMax === 5 && a.maxPrice === 12 && a.minPrice === null &&
     b.kcal === 450 && b.protein === 0 && b.fibMin === null && b.sMax === null && b.maxPrice === null && c.minPrice === 15 && d.minPrice === null && T.buildTargets("macros", 65, 85, 20, 450, { fibMin: "" }).minPrice === null;
 })(), true);
-check("Eingeklappter Link „Fibre / Salt / Price ▾“ nennt die aktiven Grenzen („ · fibre ≥ 18 g · min €15.00 · max €25.00“); Hinweis im Tab: „Compleat (Wolt) keeps its own Fibre Min (starts at 18 g) and Min. price …“, im Uber-Eats-Tab keiner",
+check("Eingeklappter Link „Fibre / Salt / Price ▾“ nennt die aktiven Grenzen („ · fibre ≥ 18 g · min €15.00 · max €25.00“); Hinweis in beiden Compleat-Tabs: „Compleat (Wolt) keeps its own Fibre Min (starts at 18 g) and Min. price …“, im Chili-&-Curry-Tab keiner",
   T.advSummary(T.buildTargets("macros", 65, 85, 20, 450, fT({ fibMin: 18 }))) === " · fibre ≥ 18 g" &&
   T.advSummary(T.buildTargets("macros", 65, 85, 20, 450, fT({ fibMin: 17.5, fibMax: 40, sMin: 1, sMax: 5, maxPrice: 12 }))) === " · fibre ≥ 17.5 g · fibre ≤ 40 g · salt ≥ 1 g · salt ≤ 5 g · max €12.00" &&
   T.advSummary(T.buildTargets("macros", 65, 85, 20, 450, fT())) === "" && T.advSummary(T.buildTargets("macros", 65, 85, 20, 450, fT({ maxPrice: 9.5 }))) === " · max €9.50" &&
   T.advSummary(T.buildTargets("macros", 65, 85, 20, 450, fT({ fibMin: 18, minPrice: 15, maxPrice: 25 }))) === " · fibre ≥ 18 g · min €15.00 · max €25.00" &&
-  T.tabTargetsHint(CR) === "Compleat (Wolt) keeps its own Fibre Min (starts at 18 g) and Min. price — changing them here doesn't affect the other tabs." && T.tabTargetsHint(CU) === "" &&
+  T.tabTargetsHint(CR) === "Compleat (Wolt) keeps its own Fibre Min (starts at 18 g) and Min. price — changing them here doesn't affect the other tabs." && T.tabTargetsHint(CU) === "Compleat (Uber Eats) keeps its own Fibre Min (starts at 18 g) and Min. price — changing them here doesn't affect the other tabs." && T.tabTargetsHint(T.RESTO_BY_KEY.compleatwinter) === "" &&
   T.tabTargetsHint({ name: "X", targetDefaults: { minPrice: 12 } }) === "X keeps its own Min. price (starts at €12.00) — changing it here doesn't affect the other tabs.", true);
 check("validateRegistry: targetDefaults mit unbekanntem Feld, negativem Wert, leerem Objekt oder geerbtem Namen → Problem; { fibMin: 18, sMax: null } ok", (() => {
   const bad = d => T.validateRegistry([Object.assign({}, CR, { targetDefaults: d })]).some(x => /targetDefaults/.test(x));
@@ -1992,12 +1999,12 @@ check("All restaurants rechnet mit den globalen Zielen: ohne Fibre Min hat Compl
   return !!w && w._resto === "compleat" && w.nutrition.fibre < 18;
 })(), true);
 // Extras-Chip startet im Wolt-Tab bei 8 (User 29.11.2026: „und bitte 8 als maximum extras per bowl als default anstatt der derzeitigen 6“)
-check("Extras-Chip startet im Wolt-Tab bei 8 (aktiver Chip in der Config-Karte), im Uber-Eats-Tab bei 6; „All restaurants“ rechnet mit denselben Defaults (allState)", (() => {
+check("Extras-Chip startet im Wolt-Tab bei 8 (aktiver Chip in der Config-Karte), seit 02.12.2026 auch im Uber-Eats-Tab (vorher 6); „All restaurants“ rechnet mit denselben Defaults (allState)", (() => {
   global.__h = (type, props, ...children) => ({ type, props: props || {}, children });
   const act = n => { const out = []; const walk = x => { if (x == null || typeof x !== "object") return; if (Array.isArray(x)) return x.forEach(walk); if (x.props && x.props.small && /^\d$/.test(String(x.props.label))) out.push(x.props.label + (x.props.active ? "*" : "")); walk(x.children); }; walk(n); return out.slice(0, 9).filter(l => l.endsWith("*")).join(); };
   const w = act(CR.renderConfig({ R: CR, st: T.defaultRestoState(CR), update: () => {} })), u = act(CU.renderConfig({ R: CU, st: T.defaultRestoState(CU), update: () => {} }));
   global.__h = null;
-  return w === "8*" && u === "6*" && T.allState(CR, 5).extra.maxExtras === 8 && T.allState(CU, 5).extra.maxExtras === 6;
+  return w === "8*" && u === "8*" && T.allState(CR, 5).extra.maxExtras === 8 && T.allState(CU, 5).extra.maxExtras === 8;
 })(), true);
 check("Default 8 Extras (Wolt) mit Fibre Min 18: Standardziele, kleine und große Ziele sowie Kalorien-Modus 450 kcal (HP + LF) im Zeitbudget (kein approx), höchstens 8 Extras je Bowl", (() => {
   const go = (t, md, pp) => T.runOptimize(CR, t, md, pp, stC0, new Set(), new Set());
@@ -2005,12 +2012,12 @@ check("Default 8 Extras (Wolt) mit Fibre Min 18: Standardziele, kleine und groß
   return rs.every(r => r.length > 0 && !r.approx && r.every(x => cntC(x, "extra") <= 8));
 })(), true);
 // „Min. price“ (User 29.11.2026: „Und mache wie Max Price auch noch Minimum Price Schalter rein bei compleat Wolt“)
-check("Min. price im Wolt-Tab (Default-Tab: 8 Extras, Quinoa base, Fibre Min 18): Mindestpreis 25 € → jede Bowl ≥ 25 € (Preis = Menüpreise), kein approx; ohne Mindestpreis ist die beste Bowl billiger; mit Preislimit 27 € nur dazwischen; Uber Eats hat kein eigenes Feld", (() => {
+check("Min. price im Wolt-Tab (Default-Tab: 8 Extras, Quinoa base, Fibre Min 18): Mindestpreis 25 € → jede Bowl ≥ 25 € (Preis = Menüpreise), kein approx; ohne Mindestpreis ist die beste Bowl billiger; mit Preislimit 27 € nur dazwischen; die Chili-&-Curry-Tabs haben kein eigenes Feld", (() => {
   const go = (t, md, pp) => T.runOptimize(CR, t, md || "macros", pp || {}, stC0, new Set(), new Set());
   const a = go(tgt(65, 85, 20, { fibMin: 18 })), b = go(tgt(65, 85, 20, { fibMin: 18, minPrice: 25 })), c = go(tgt(65, 85, 20, { fibMin: 18, minPrice: 25, maxPrice: 27 }));
   const k = go(kcalT(450, { fibMin: 18, minPrice: 22 }), "calories", { hp: true, lf: true });
   return a[0].price < 25 && b.length > 0 && !b.approx && b.every(r => r.price >= 25 - 1e-9 && Math.abs(r.price - priceC(W, r)) < 1e-9) && c.length > 0 && c.every(r => r.price >= 25 - 1e-9 && r.price <= 27 + 1e-9) &&
-    !k.approx && k.length > 0 && k.every(r => r.price >= 22 - 1e-9) && !Object.prototype.hasOwnProperty.call(T.initTabTargets(T.RESTAURANTS), "compleatuber");
+    !k.approx && k.length > 0 && k.every(r => r.price >= 22 - 1e-9) && !Object.prototype.hasOwnProperty.call(T.initTabTargets(T.RESTAURANTS), "compleatwinter");
 })(), true);
 check("Min. price: Top 30 = vollständige Durchrechnung (Compleat Wolt klein mit Quinoa-Pflicht bzw. inkl. Dips; Makro-, Kalorien-Modus, mit Fibre Min 18 und Preislimit)", (() => {
   const ok = (tt, md, pp, oo) => sameTop(rawTop(W, tt, md, pp, oo), exhaustiveBowl(W, tt, md, pp, oo));
@@ -2022,6 +2029,29 @@ check("Min. price: Top 30 = vollständige Durchrechnung (Compleat Wolt klein mit
 check("Min. price beim Ergänzen in „Build my order“ (Wolt): die ganze Bowl inkl. eigener Auswahl kostet mindestens den Mindestpreis", (() => {
   const r = runB(CR, tgt(65, 85, 20, { minPrice: 24 }), stBuild(CR, { protein_haehnchen_80_g: 1 }));
   return r.length > 0 && r.every(x => qtyOf(x, "protein_haehnchen_80_g") >= 1 && x.price >= 24 - 1e-9 && Math.abs(x.price - sumPrice(W, x)) < 1e-9);
+})(), true);
+// Compleat (Uber Eats) bekommt dieselben Startwerte (User 02.12.2026: Punkt 3 „Fibre Min 18 g, 8 Extras und Min. price auch für Compleat (Uber Eats)“ — „Ja, 3. aber nicht für die Chili und Curry“)
+check("Uber Eats (Default-Tab: 8 Extras, Quinoa base, Fibre Min 18): Standardziele, P60/C40/F20, P40/C50/F15 und 450 kcal (HP + LF) im Zeitbudget, jede der besten 8 mit mindestens 17 g Ballaststoffen und höchstens 8 Extras; bei P60/C40/F20 ohne Grenze unter 18 g", (() => {
+  const go = (t, md, pp) => T.runOptimize(CU, t, md || "macros", pp || {}, stU0, new Set(), new Set());
+  const rs = [go(tgt(65, 85, 20, { fibMin: 18 })), go(tgt(60, 40, 20, { fibMin: 18 })), go(tgt(40, 50, 15, { fibMin: 18 })), go(kcalT(450, { fibMin: 18 }), "calories", { hp: true, lf: true })];
+  return rs.every(r => r.length >= 8 && !r.approx && r.slice(0, 8).every(x => x.nutrition.fibre >= 17 && cntC(x, "extra") <= 8)) && go(tgt(60, 40, 20))[0].nutrition.fibre < 18;
+})(), true);
+check("Min. price im Uber-Eats-Tab (seit 02.12.2026): Mindestpreis 25 € → jede Bowl ≥ 25 € (Preis = Menüpreise inkl. 3 € Grundpreis), kein approx; ohne Mindestpreis ist die beste Bowl billiger; mit Preislimit 27 € nur dazwischen; Kalorien-Modus mit 22 €", (() => {
+  const go = (t, md, pp) => T.runOptimize(CU, t, md || "macros", pp || {}, stU0, new Set(), new Set());
+  const a = go(tgt(65, 85, 20, { fibMin: 18 })), b = go(tgt(65, 85, 20, { fibMin: 18, minPrice: 25 })), c = go(tgt(65, 85, 20, { fibMin: 18, minPrice: 25, maxPrice: 27 }));
+  const k = go(kcalT(450, { fibMin: 18, minPrice: 22 }), "calories", { hp: true, lf: true });
+  return a[0].price < 25 && b.length > 0 && !b.approx && b.every(r => r.price >= 25 - 1e-9 && Math.abs(r.price - priceC(UE, r)) < 1e-9) && c.length > 0 && !c.approx && c.every(r => r.price >= 25 - 1e-9 && r.price <= 27 + 1e-9) &&
+    k.length > 0 && !k.approx && k.every(r => r.price >= 22 - 1e-9);
+})(), true);
+check("Min. price (Uber Eats): Top 30 = vollständige Durchrechnung (halbe Portionen, Dip, Fibre Min 18; Makro- und Kalorien-Modus, mit Preislimit)", (() => {
+  const ok = (tt, md, pp, oo) => sameTop(rawTop(UE, tt, md, pp, oo), exhaustiveBowl(UE, tt, md, pp, oo));
+  return ok(tgt(80, 100, 20), "macros", {}, { ...oUh, minPrice: 14 }) && ok(kcalT(700), "calories", { hp: true }, { ...oUh, minPrice: 12, maxPrice: 16 }) &&
+    ok(tgt(65, 85, 20, { fibMin: 18 }), "macros", {}, { ...oU1, minPrice: 11 }) && ok(tgt(50, 70, 25, { fibMin: 18 }), "macros", {}, { ...oUh, minPrice: 15 });
+})(), true);
+check("Min. price beim Ergänzen in „Build my order“ (Uber Eats): die ganze Bowl inkl. eigener Auswahl kostet mindestens den Mindestpreis", (() => {
+  const id = UE.groups.flatMap(g => g.options).find(o => o.name === "Hühnchen (80g)").id;
+  const r = runB(CU, tgt(65, 85, 20, { minPrice: 24 }), stBuild(CU, { [id]: 1 }));
+  return r.length > 0 && r.every(x => qtyOf(x, id) >= 1 && x.price >= 24 - 1e-9 && Math.abs(x.price - sumPrice(UE, x)) < 1e-9);
 })(), true);
 
 // ── Dean & David (Wolt, Mix Your Own) ──
@@ -2287,10 +2317,10 @@ sect("Compleat Chili & Curry (Compleat-Shop, Cozy Winter Specials; User 01.12.20
       txt(panel).includes("In the dish: Basmati Reis (200g) · Kokos Curry (250g) · Schwarzer Sesam (3g) + Doppelt Hühnchen (200g) · left out (untick in the shop): Rotkohl geraspelt (25g), Erbsen (25g), Erdnüsse (20g)") &&
       /Total price/.test(txt(panel)) && /Compleat shop menu prices, no fees/.test(txt(panel));
   })(), true);
-  check("Hinweis der Config-Karte: Abholung im Shop, Uber Eats seit 02.12.2026 je 13,90 € (Preise hier = Shop), Preise und Happy Hour 08:00–14:00, Protein-Aufpreise, abwählbare Zutaten dürfen weg, Ballaststoffe nicht angegeben, Salz, gerade ausverkaufte Extras", (() => {
+  check("Hinweis der Config-Karte: Abholung im Shop, Uber Eats seit 02.12.2026 je 13,90 € mit eigenem Tab (Preise hier = Shop), Preise und Happy Hour 08:00–14:00, Protein-Aufpreise, abwählbare Zutaten dürfen weg, Ballaststoffe nicht angegeben, Salz, gerade ausverkaufte Extras", (() => {
     const n = T.CW_NOTE;
     return /— pickup or eat in: Chili sin Carne and Thai Lemon Curry, €10\.90 each \(08:00–14:00 daily as “Happy Hour” for €9\.90, same values\)\./.test(n) &&
-      /Uber Eats has both since 02\.12\.2026 for €13\.90 each \(same options, extras at shop prices\) — the prices here are the shop's\./.test(n) && !/Not on Wolt or Uber Eats/.test(n) && /single \+€2\.00 or double \+€5\.00/.test(n) &&
+      /Uber Eats has both since 02\.12\.2026 for €13\.90 each \(tab “Compleat Chili & Curry \(Uber Eats\)”\) — the prices here are the shop's\./.test(n) && !/Not on Wolt or Uber Eats/.test(n) && /single \+€2\.00 or double \+€5\.00/.test(n) &&
       /what the shop lets you untick may be left out \(Thai Lemon Curry: Rotkohl geraspelt, Erbsen, Erdnüsse, Schwarzer Sesam — the order guide says what to untick\)/.test(n) &&
       /fibre isn't declared for the chili and the coconut curry/.test(n) && /the Thai Lemon Curry has about 9 g salt/.test(n) && /Sold out in the shop on 02\.12\.2026: (Trüffel Light \(Inlead\), Honey Muscle Mustard|Honey Muscle Mustard, Trüffel Light \(Inlead\))/.test(n) &&
       /leaves the peanuts and sesame off the Thai Lemon Curry/.test(T.CW_SWITCHES.find(s => s.id === "noCrunch").hint);
@@ -2302,6 +2332,196 @@ sect("Compleat Chili & Curry (Compleat-Shop, Cozy Winter Specials; User 01.12.20
       T.searchItems("Thai Lemon Curry Doppelt Hühnchen").some(x => x.name === "Thai Lemon Curry · Doppelt Hühnchen (200g)") && !T.searchItems("Thai Lemon Curry without").length && all.filter(r => r._resto === "compleatwinter").length === 1;
   })(), true);
   check("Laufzeit (Node): Standard, Chip 6, Kalorien-Modus, fettarmes Ziel und Chip 6 mit Dips im Zeitbudget (kein approx)", [goW(tgt(65, 85, 20)), goW(tgt(65, 85, 20), null, null, stW({ extra: { maxExtras: 6 } })), goW(kcalT(450), "calories", { hp: true, lf: true }), goW(tgt(50, 80, 12)), goW(tgt(110, 150, 40), null, null, stW({ extra: { maxExtras: 6 }, sw: { noDip: false } }))].every(r => r.length > 0 && !r.approx), true);
+
+  // ── Uber-Eats-Tab (User 02.12.2026: „Ja, 3. aber nicht für die Chili und Curry“ — Punkt 1: eigener Tab mit 13,90 € und der Bestellanleitung von Uber Eats) ──
+  const CUR = T.RESTO_BY_KEY.compleatwinteruber, UEB = CWB.ubereats, ueRaw = rawW.ubereats, capWU = U.readJSON(__dirname + "/data/compleatwinter-ubereats.json");
+  const capMod = require("./compleatwinter-ubereats-capture.js");
+  const UG2 = id => UEB.menu.groups.find(g => g.id === id), UVAR = UG2("gericht").options, UXP = UG2("xprot").options, UEX = UG2("extras").options, UEXTRA = [...UXP, ...UEX];
+  const uByName = n => UVAR.find(v => v.name === n);
+  const stU2 = patch => { const s0 = T.defaultRestoState(CUR); return Object.assign(s0, patch || {}, { extra: Object.assign({}, s0.extra, (patch && patch.extra) || {}), sw: Object.assign({}, s0.sw, (patch && patch.sw) || {}) }); };
+  const goU = (t, md, pp, st, ex, inc) => CUR.optimize(t, md || "macros", pp || {}, st || stU2(), ex || new Set(), CUR, inc || new Set());
+  const isChili = r => dishOf(r).dish === "gericht_chili_sin_carne";
+  const CW_UE_V = id => T.CW_UE.VARIANTS.find(v => v.id === id);
+  check("Uber Eats: Tab „Compleat Chili & Curry (Uber Eats)“ direkt nach dem Shop-Tab — Build-Your-Own, Plattform Uber Eats, offizielle Daten, dieselbe Ausschluss-/Pflicht-Liste (compleatwinter), Extras-Chip 2 von 0–6, Schalter „No dip“ (AN), „No crunch“ (AUS), „Exclude unavailable ingredients“ (AN); keine eigenen Startwerte für Fibre/Min. price (User: „nicht für die Chili und Curry“); nicht in den Freundes-Links", (() => {
+    const i = T.RESTAURANTS.indexOf(CUR), keys = v => T.visibleTabs(T.SHARE_VIEWS[v]).restos.map(r => r.key);
+    return !!CUR && T.RESTAURANTS[i - 1].key === "compleatwinter" && CUR.kind === "byo" && CUR.platform === "Uber Eats" && CUR.accurate === true && CUR.exclusionKey === "compleatwinter" && CUR.menu === UEB.menu &&
+      CUR.extras.def === 2 && CUR.extras.max === 6 && JSON.stringify(T.defaultRestoState(CUR).sw) === '{"noDip":true,"noCrunch":false,"noUnavailable":true}' && T.defaultRestoState(CUR).extra.maxExtras === 2 &&
+      !CUR.targetDefaults && T.tabTargetsHint(CUR) === "" && CUR.validate().length === 0 && T.validateRegistry(T.RESTAURANTS).length === 0 &&
+      ["friends", "compleat", "compleat-only"].every(v => !keys(v).includes("compleatwinteruber")) && keys("friends").includes("compleatwinter");
+  })(), true);
+  check("Uber Eats: Erfassung der beiden Produktseiten (02.12.2026, sha256 des kanonischen JSON im Browser und lokal verglichen) — Chili sin Carne und Thai Lemon Curry je 13,90 €, Abschnitt „Cozy Winter Specials“; die Prüfsumme in _source passt zum Inhalt", (() => {
+    const sha = (capWU._source.match(/([0-9a-f]{64})/) || [])[1], got = require("crypto").createHash("sha256").update(capMod.canonical({ dishes: capWU.dishes }), "utf8").digest("hex");
+    return !!sha && sha === got && capWU.dishes.map(d => d.item.title + ":" + d.item.price).join() === "Chili sin Carne:1390,Thai Lemon Curry:1390" && capWU.dishes.every(d => /43b521d0-a77f-5dd2-9577-a8ff8f98ea72/.test(d.pageUrl) && /^2026-12-02T/.test(d.capturedAt)) &&
+      ueRaw.section === "Cozy Winter Specials" && UEB.section === "Cozy Winter Specials" && UEB.capturedAt === "2026-12-02" && capMod.canonical({ b: [1, { d: 2, c: "x" }], a: null }) === '{"a":null,"b":[1,{"c":"x","d":2}]}';
+  })(), true);
+  check("Uber Eats: Block = compleatwinter-update.js(raw).ubereats; Rohdaten aus der Erfassung: Gruppen in Fenster-Reihenfolge (Chili: Proteine → Extras → „Entferne den Haken …“; Thai: Base → Proteine → Extras → „Entferne den Haken …“), „Bock auf unsere Seasonals?“ übersprungen; Protein-Optionen und Aufpreise wie im Shop", (() => {
+    const b = updW.build(rawW).ubereats, [c, t] = ueRaw.dishes;
+    return JSON.stringify(b) === JSON.stringify(UEB) && c.steps.join() === "protein,extras,remove" && t.steps.join() === "base,protein,extras,remove" &&
+      ueRaw.skippedGroups.length === 2 && ueRaw.skippedGroups.every(x => /Bock auf unsere Seasonals\?/.test(x)) &&
+      ueRaw.dishes.every(d => d.proteins.map(p => p.name + ":" + p.price).join() === rawW.dishes.find(x => x.id === d.id).proteins.map(p => p.name + ":" + p.price).join()) &&
+      UEB.dishes.every(d => d.price === 13.9 && !d.hhName) && UEB.dishes[0].proteinGroup === "Wähle deine Proteine - Unsere Empfehlung: Rinderhackbällchen" && UEB.dishes[1].baseGroup === "Base";
+  })(), true);
+  check("Uber Eats: abwählbar, was Uber Eats abwählen lässt — Thai wie im Shop (Rotkohl, Erbsen, Erdnüsse, Sesam; Base Basmati + Kokos Curry fest), beim Chili sin Carne Basmati Reis (250g) und Mais (25g); das Chili selbst lässt Uber Eats auch abwählen, der Tab nicht (UE_KEEP, User 02.12.2026) → Chili 5 × 4 = 20, Thai 5 × 16 = 80 Varianten, keine ohne Chili", (() => {
+    const c = UEB.dishes[0], t = UEB.dishes[1];
+    return c.parts.map(p => p.name + (p.removable ? "*" : p.keep ? "!" : "")).join("|") === "Basmati Reis (250g)*|Chili sin Carne (200g)!|Mais (25g)*" &&
+      t.parts.map(p => p.name + ":" + p.group + (p.removable ? "*" : "")).join("|") === "Basmati Reis (200g):base|Kokos Curry (250g):base|Rotkohl geraspelt (25g):remove*|Erbsen (25g):remove*|Erdnüsse (20g):remove*|Schwarzer Sesam (3g):remove*" &&
+      UVAR.length === 100 && UVAR.filter(v => v.dish === "gericht_chili_sin_carne").length === 20 && UVAR.filter(v => v.dish === "gericht_thai_lemon_curry").length === 80 &&
+      UVAR.every(v => v.contains.chili_sin_carne === 200 || v.dish !== "gericht_chili_sin_carne") && UVAR.every(v => v.contains.kokos_curry === 250 || v.dish !== "gericht_thai_lemon_curry") &&
+      /const UE_KEEP = \{ "Chili sin Carne": \["Chili sin Carne \(200g\)"\] \};/.test(fs.readFileSync(__dirname + "/compleatwinter-crawl.js", "utf8"));
+  })(), true);
+  check("Uber Eats: Werte je Variante wie im Shop-Tab (gleiche Zutaten, gleiche Mengen), Preis 13,90 € + Aufpreis (+2 € / +5 €) — also 3 € mehr als im Shop; ohne Basmati 330 kcal weniger (Chili sin Carne · Doppelt Vegane Hackbällchen ohne Basmati Reis = 433 kcal / 40,0 g E / 29,0 g KH / 14,7 g F, 18,90 €)", (() => {
+    const shop = new Map(VAR.map(v => [v.id, v]));
+    const both = UVAR.filter(v => shop.has(v.id)), a = uByName("Chili sin Carne · Doppelt Vegane Hackbällchen (200g)"), b = uByName("Chili sin Carne · Doppelt Vegane Hackbällchen (200g) · without Basmati Reis (250g)");
+    return both.length === 85 && both.every(v => T.KEYS.every(k => v[k] === shop.get(v.id)[k]) && Math.abs(v.price - shop.get(v.id).price - 3) < 1e-9) &&
+      UVAR.every(v => Math.abs(v.price - 13.9 - v.proteinPrice) < 1e-9 && [0, 2, 5].includes(v.proteinPrice)) && Math.abs(a.kcal - b.kcal - 330) < 1e-6 &&
+      Math.round(b.kcal) === 433 && Math.abs(b.protein - 40.03) < 0.006 && Math.abs(b.carbs - 28.95) < 0.006 && Math.abs(b.fat - 14.7) < 0.006 && b.price === 18.9;
+  })(), true);
+  check("Uber Eats: Extras — 49 gelistet mit Uber-Eats-Preisen (= Shop-Preise, keine Abweichung), dazu die zwei im Shop ausverkauften, die Uber Eats ausblendet (Trüffel Light, Honey Muscle Mustard): bleiben mit Shop-Preis und Werten, markiert notListed (02.12.2026, User 03.11.2026); Hart gekochtes Ei mit 50 g laut kcal-Angabe „adds 78 Cal.“ (Name 40 g, nameAmount) — im Shop-Tab 40 g", (() => {
+    const o = ing => UEXTRA.find(x => x.ing === ing), sh = ing => EXTRA_ALL.find(x => x.ing === ing);
+    return UEXTRA.length === 51 && UXP.length === 6 && UEXTRA.filter(x => x.notListed).map(x => x.ing).sort().join() === "honey_muscle_mustard,trueffel_light_inlead" && UEXTRA.filter(x => x.notListed).every(x => x.notListed === "2026-12-02") &&
+      ueRaw.priceDiffs.length === 0 && UEXTRA.every(x => Math.abs(x.price - sh(x.ing).price) < 1e-9) && o("hart_gekochtes_ei").amount === 50 && o("hart_gekochtes_ei").nameAmount === 40 && Math.abs(o("hart_gekochtes_ei").kcal - 77.5) < 0.01 &&
+      sh("hart_gekochtes_ei").amount === 40 && UEXTRA.filter(x => x.ing !== "hart_gekochtes_ei").every(x => T.KEYS.every(k => x[k] === sh(x.ing)[k])) && !UEXTRA.some(x => x.soldOut);
+  })(), true);
+  check("Uber Eats: kcal-Angaben („adds N Cal.“) jeder Option = Shop-Werte × Menge (Rundung toleriert) — einzige Abweichung Granatapfelkerne (15g) mit 15 statt 11,1 kcal (= der Anzeige-Fehler des Shops mit 20 g); das Ei passt nur mit 50 g", (() => {
+    const kc = st => Number((String(st).match(/adds (\d+) Cal\./) || [])[1]);
+    const shopV = id => { const x = rawW.ingredients.find(y => y.id === id); return x.shopPer100 || x.per100; };
+    const bad = [];
+    for (const d of capWU.dishes) for (const g of d.groups) {
+      if (/^Bock/.test(g.title)) continue;
+      for (const op of g.options) {
+        const dish = rawW.dishes.find(x => x.name === d.item.title), part = dish.parts.find(p => p.name === op.title), prot = dish.proteins.find(p => p.name === op.title), ex = rawW.extras.find(e => e.name === op.title);
+        const want = part ? shopV(part.ing).kcal * part.amount / 100 : prot ? (prot.ing ? shopV(prot.ing).kcal * prot.amount / 100 : 0) : ex ? shopV(ex.ing).kcal * (op.title === "Hart gekochtes Ei (40g)" ? 50 : ex.amount) / 100 : NaN;
+        if (!(Math.abs(kc(op.subtitle) - want) < 1)) bad.push(op.title);
+      }
+    }
+    return [...new Set(bad)].join() === "Granatapfelkerne (15g)" && ueRaw.kcalDiffs.map(x => x.ubereats).join() === "Granatapfelkerne (15g)" && ueRaw.amountFixed.length === 1 && ueRaw.amountFixed[0].amount === 50;
+  })(), true);
+  // Optimizer
+  const rU2 = goU(tgt(65, 85, 20));
+  check("Uber Eats Optimizer: Standardziele → dieselbe beste Bestellung wie im Shop (Thai Lemon Curry · Doppelt Hühnchen ohne Rotkohl, Erbsen und Erdnüsse + Baby Spinat + Avocado = 829 kcal), aber 21,90 € statt 18,90 €; Preis = Σ Optionspreise; nie ein nicht gelistetes Extra", rU2.length > 0 && !rU2.approx &&
+    T.summarizeResult(CUR, rU2[0]) === T.summarizeResult(CWR, rD[0]) && Math.round(rU2[0].nutrition.kcal) === 829 && rU2[0].price === 21.9 &&
+    rU2.every(r => Math.abs(r.price - priceW(r)) < 1e-9 && !r.items.some(x => x.notListed) && (!r.dip || !r.dip.notListed)), true);
+  check("Uber Eats Optimizer: wenig Kohlenhydrate (P50/C40/F15) → Chili sin Carne ohne Basmati Reis (bei Uber Eats abwählbar; im Shop-Tab nicht), das Chili bleibt immer; nie „ohne Basmati“ + Extra Basmati Reis (250g) (dasselbe gratis, noWith)", (() => {
+    const r = goU(tgt(50, 40, 15)), s0 = goW(tgt(50, 40, 15));
+    const noBas = UVAR.filter(v => (v.removed || []).includes("basmati_reis"));
+    return r.length > 0 && isChili(r[0]) && (dishOf(r[0]).removed || []).includes("basmati_reis") && r.every(x => dishOf(x).contains.chili_sin_carne === 200 || !isChili(x)) &&
+      s0.every(x => !(dishOf(x).removed || []).includes("basmati_reis")) && noBas.every(v => CW_UE_V(v.id).noWith.includes("basmati_reis")) &&
+      r.every(x => !((dishOf(x).removed || []).includes("basmati_reis") && x.parts.some(pt => pt.opt.ing === "basmati_reis" && pt.opt.group !== "gericht")));
+  })(), true);
+  check("Uber Eats Optimizer: „Exclude unavailable ingredients“ AN (Default) → nie Trüffel Light/Honey Muscle Mustard; AUS (mit Dips) dürfen sie; „Must include“ geht vorbei (Honey Muscle Mustard in jeder Bestellung, das Panel warnt „not available right now — check the Uber Eats order window“)", (() => {
+    const a = goU(tgt(55, 100, 35), null, null, stU2({ sw: { noDip: false }, extra: { maxExtras: 3 } })), b = goU(tgt(55, 100, 35), null, null, stU2({ sw: { noDip: false, noUnavailable: false }, extra: { maxExtras: 3 } }));
+    const c = goU(tgt(65, 85, 20), null, null, null, null, new Set(["honey_muscle_mustard"]));
+    global.__h = (type, props, ...children) => ({ type, props: props || {}, children });
+    const panel = CUR.renderPanel(c[0], { R: CUR, inc: new Set(["honey_muscle_mustard"]) });
+    global.__h = null;
+    const txt = n => { if (n == null || typeof n !== "object") return n == null ? "" : String(n); if (Array.isArray(n)) return n.map(txt).join(" "); return txt(n.children); };
+    const off = r => [...r.items, ...(r.dip ? [r.dip] : [])].some(x => x.notListed);
+    return a.length > 0 && !a.some(off) && a.some(r => r.dip) && b.length > 0 && c.length > 0 && c.every(r => r.dip && r.dip.ing === "honey_muscle_mustard") &&
+      txt(panel).includes("Honey Muscle Mustard: not available right now — check the Uber Eats order window.");
+  })(), true);
+  // gleichwertige Anordnungen (unabhängig nachgerechnet wie im Shop-Tab, mit den Uber-Eats-Daten)
+  const redOfU = v => {
+    const s0 = new Set(), d = UEB.dishes.find(x => x.id === v.dish), rem = (v.removed || []).join();
+    const find = (prot, g, r) => UVAR.find(w => w.dish === v.dish && (w.proteinIng || null) === prot && (w.proteinGrams || 0) === g && (w.removed || []).join() === r);
+    for (const id of v.removed || []) {
+      const x = UEXTRA.find(e => e.ing === id), q = d.parts.find(y => y.ing === id);
+      if (x && q && x.amount === q.amount && find(v.proteinIng || null, v.proteinGrams || 0, (v.removed || []).filter(r => r !== id).join())) s0.add(id);
+    }
+    for (const x of UXP) {
+      if (!v.proteinIng || v.proteinIng === x.ing) { const w = find(x.ing, (v.proteinGrams || 0) + x.amount, rem); if (w && w.price <= v.price + x.price + 1e-9) s0.add(x.ing); continue; }
+      const y = UXP.find(e => e.ing === v.proteinIng), w = find(x.ing, x.amount, rem);
+      if (y && w && y.amount === v.proteinGrams && (w.price + y.price < v.price + x.price - 1e-9 || (Math.abs(w.price + y.price - v.price - x.price) < 1e-9 && UVAR.indexOf(w) < UVAR.indexOf(v)))) s0.add(x.ing);
+    }
+    return s0;
+  };
+  check("Uber Eats: gleichwertige Anordnungen nur einmal — die App setzt genau die unabhängig nachgerechneten noWith (Erdnüsse/Sesam beim Thai, Basmati Reis beim Chili, Extra-Proteine wie im Shop-Tab); 82 von 100 Varianten mit noWith", T.CW_UE.VARIANTS.length === 100 &&
+    UVAR.every(v => [...((CW_UE_V(v.id) || {}).noWith || [])].sort().join() === [...redOfU(v)].sort().join()) && T.CW_UE.VARIANTS.filter(v => v.noWith).length === 82 && UVAR.every(v => !v.noWith), true);
+  const exhaustiveU = (t, mode, p, o) => {
+    const KIND = Object.fromEntries(CWB.ingredients.map(x => [x.id, x.kind])), ex = o.ex || new Set(), inc = new Set([...(o.inc || [])].filter(id => !ex.has(id)));
+    const vec = x => T.KEYS.map(k => x[k] || 0), cents = x => Math.round(x.price * 100);
+    let sd = 7;
+    const rr = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    const matters = T.KEYS.map((_, k) => { for (let i = 0; i < 40; i++) { const n = T.KEYS.map(() => rr() * 300 + 1); const n2 = n.slice(); n2[k] += 0.5 + rr() * 40; if (Math.abs(T.scoreVec(n2, t, mode, p) - T.scoreVec(n, t, mode, p)) > 1e-12) return true; } return false; });
+    const pass = x => inc.has(x.ing) || (!(o.noDip && x.role === "dip") && !(o.noCrunch && x.crunch) && !(o.noUnav !== false && x.notListed));
+    const dishPick = [...inc].find(id => KIND[id] === "dish"), ingPicks = [...inc].filter(id => KIND[id] === "extra");
+    const budget = o.maxPrice == null ? Infinity : Math.round(o.maxPrice * 100);
+    const top = [];
+    let thr = Infinity;
+    for (const v of UVAR) {
+      if (ex.has(v.ing) || Object.keys(v.contains).some(id => ex.has(id)) || (dishPick && v.ing !== dishPick)) continue;
+      if (o.noCrunch && (v.crunchParts || []).some(id => !inc.has(id))) continue;
+      const forced = ingPicks.filter(id => !v.contains[id]).map(id => UEXTRA.find(x => x.ing === id)), red = redOfU(v);
+      if (forced.some(x => red.has(x.ing))) continue;
+      const fDip = forced.filter(x => x.role === "dip"), fNon = forced.filter(x => x.role !== "dip");
+      if (fDip.length > 1) continue;
+      const free = Math.max(0, o.chip - fNon.length);
+      const pool = UEXTRA.filter(x => x.role !== "dip" && !ex.has(x.ing) && !red.has(x.ing) && !forced.includes(x) && pass(x) && vec(x).some((val, k) => val > 0 && matters[k]));
+      const dips = fDip.length ? fDip : [null, ...UEXTRA.filter(x => x.role === "dip" && !ex.has(x.ing) && pass(x))];
+      const base = vec(v);
+      let bp = cents(v);
+      for (const x of fNon) { const w = vec(x); for (let k = 0; k < 8; k++) base[k] += w[k]; bp += cents(x); }
+      const rec = (i, n, pr, left) => {
+        for (const d of dips) {
+          const pc = pr + (d ? cents(d) : 0);
+          if (pc > budget) continue;
+          const tot = d ? n.map((y, k) => y + vec(d)[k]) : n, sc = T.scoreVec(tot, t, mode, p);
+          if (sc >= thr) continue;
+          let j = top.length; top.push(sc); while (j > 0 && top[j - 1] > sc) { top[j] = top[j - 1]; j--; } top[j] = sc;
+          if (top.length > 30) top.pop();
+          if (top.length === 30) thr = top[29];
+        }
+        if (!left) return;
+        for (let j = i; j < pool.length; j++) { const w = vec(pool[j]); rec(j + 1, n.map((y, k) => y + w[k]), pr + cents(pool[j]), left - 1); }
+      };
+      rec(0, base, bp, free);
+    }
+    return top;
+  };
+  const rawU2 = (t, mode, p, o) => {
+    const ex = o.ex || new Set(), inc = new Set([...(o.inc || [])].filter(id => !ex.has(id)));
+    const keep = T.compleatWinterKeep(T.switchPass(CUR, stU2({ sw: { noDip: !!o.noDip, noCrunch: !!o.noCrunch, noUnavailable: o.noUnav !== false } })), ex, inc);
+    return T.variantMenuCombos(T.CW_UE.menus(ex, inc, o.chip), t, mode, p, { cap: 1, maxExtras: o.chip, maxPrice: o.maxPrice, keep, raw: true, maxMs: Infinity }, T.compleatWinterSameKey).map(r => r.rawScore);
+  };
+  const casesU = [
+    [tgt(65, 85, 20), "macros", {}, { chip: 2, noDip: true }], [tgt(50, 40, 15), "macros", {}, { chip: 2, noDip: true }], [tgt(45, 30, 12), "macros", {}, { chip: 1, noDip: true }],
+    [kcalT(450), "calories", { hp: true, lf: true }, { chip: 2, noDip: true }], [kcalT(700), "calories", { lc: true, hp: true }, { chip: 2, noDip: true, noCrunch: true }],
+    [tgt(60, 95, 25), "macros", {}, { chip: 2, noDip: true, maxPrice: 19 }], [tgt(55, 100, 30), "macros", {}, { chip: 2, noDip: false }], [tgt(55, 100, 30), "macros", {}, { chip: 2, noDip: false, noUnav: false }],
+    [tgt(70, 60, 22), "macros", {}, { chip: 2, noDip: true, inc: ["basmati_reis"] }], [tgt(60, 50, 22), "macros", {}, { chip: 1, noDip: true, inc: ["gericht_chili_sin_carne", "edamame"] }],
+    [tgt(60, 90, 30), "macros", {}, { chip: 2, noDip: true, inc: ["honey_muscle_mustard"] }], [tgt(65, 85, 20), "macros", {}, { chip: 2, noDip: true, ex: new Set(["basmati_reis", "erdnuesse"]) }],
+  ];
+  check("Uber Eats: Top 30 = vollständige Durchrechnung (" + casesU.length + " Fälle: Makro- und Kalorien-Modus, Chip 1–2, Preislimit, Dips mit und ohne „Exclude unavailable ingredients“, Pflicht-Basmati beim Chili ohne Reis, Pflicht-Gericht + Extra, Pflicht-Dip, der nicht gelistet ist, ausgeschlossene Toppings)",
+    casesU.filter(([t, md, pp, oo]) => sameTop(rawU2(t, md, pp, oo), exhaustiveU(t, md, pp, oo))).length, casesU.length);
+  check("Uber Eats Order Guide in der Reihenfolge des Bestellfensters: Thai „Thai Lemon Curry (Cozy Winter Specials) — €13.90“ (keine Happy Hour) → „Base: Basmati Reis (200g) · Kokos Curry (250g) — keep both ticked (required)“ → Proteine → Extras → „Entferne den Haken …“; Chili ohne Base, „Entferne den Haken …“ mit Reis, Chili und Mais („keep Chili sin Carne (200g) … ticked“)", (() => {
+    const one = n => T.orderStepsFor(CUR, { parts: [{ opt: uByName(n), qty: 1 }], dip: null });
+    const t1 = T.orderStepsFor(CUR, rU2[0]), c1 = one("Chili sin Carne · Rinderhackbällchen (90g)"), c2 = one("Chili sin Carne · Doppelt Vegane Hackbällchen (200g) · without Basmati Reis (250g), Mais (25g)");
+    return t1.map(x => x.l).join("|") === "Item|Base|Wähle deine Proteine - Unsere Empfehlung: Hühnchen|Wähle deine Extras|Entferne den Haken bei Zutaten, die du nicht möchtest" &&
+      t1[0].v === "Thai Lemon Curry (Cozy Winter Specials) — €13.90" && t1[1].v === "Basmati Reis (200g) · Kokos Curry (250g) — keep both ticked (required)" && t1[2].v === "Doppelt Hühnchen (200g) (+€5.00)" &&
+      t1[3].v === "1× Baby Spinat (20g) · 1× Avocado (35g)" && t1[4].v === "untick Rotkohl geraspelt (25g), Erbsen (25g), Erdnüsse (20g) · keep Schwarzer Sesam (3g) ticked — the values are without the unticked ones" &&
+      c1.map(x => x.l).join("|") === "Item|Wähle deine Proteine - Unsere Empfehlung: Rinderhackbällchen|Wähle deine Extras|Entferne den Haken bei Zutaten, die du nicht möchtest" && c1[0].v === "Chili sin Carne (Cozy Winter Specials) — €13.90" &&
+      c1[2].v === "none" && c1[3].v === "leave all ticked (Basmati Reis (250g), Chili sin Carne (200g), Mais (25g)) — they're counted" &&
+      c2[3].v === "untick Basmati Reis (250g), Mais (25g) · keep Chili sin Carne (200g) ticked — the values are without the unticked ones";
+  })(), true);
+  check("Uber Eats: Karte und Panel wie im Shop-Tab, aber „left out (untick on Uber Eats)“ und Untertitel „Uber Eats · …“; Hinweis der Config-Karte: 13,90 € ohne Happy Hour (Shop 10,90 €), was Uber Eats abwählen lässt (Chili: Basmati Reis, Mais), Ei mit 50 g, nicht gelistet am 02.12.2026: Trüffel Light, Honey Muscle Mustard; Fußzeile mit dem Tag der Erfassung", (() => {
+    global.__h = (type, props, ...children) => ({ type, props: props || {}, children });
+    const card = CUR.renderCard(rU2[0], { selected: false, onSelect: () => {} }), panel = CUR.renderPanel(rU2[0], { R: CUR, inc: new Set() });
+    global.__h = null;
+    const txt = n => { if (n == null || typeof n !== "object") return n == null ? "" : String(n); if (Array.isArray(n)) return n.map(txt).join(" "); return txt(n.children); };
+    const n = T.CWU_NOTE;
+    return card.props.sub === "protein +€5.00 · 2 extras · no dip" && txt(panel).includes("left out (untick on Uber Eats): Rotkohl geraspelt (25g), Erbsen (25g), Erdnüsse (20g)") && !/not available right now/.test(txt(panel)) &&
+      CUR.panelSubtitle(rU2[0]) === "Uber Eats · Thai Lemon Curry · €21.90" &&
+      /^Cozy Winter Specials on Uber Eats \(Compleat Frankfurt Nordend\): Chili sin Carne and Thai Lemon Curry, €13\.90 each — no Happy Hour \(in the Compleat shop €10\.90, tab “Compleat Chili & Curry \(Shop\)”\)\./.test(n) &&
+      /what Uber Eats lets you untick may be left out \(Chili sin Carne: Basmati Reis, Mais; Thai Lemon Curry: Rotkohl geraspelt, Erbsen, Erdnüsse, Schwarzer Sesam/.test(n) && /The chili and the coconut curry always stay/.test(n) &&
+      /Uber Eats labels Hart gekochtes Ei 40 g, but its own calorie figure fits 50 g — the values here use 50 g\./.test(n) && /Not on Uber Eats on 02\.12\.2026: Trüffel Light \(Inlead\), Honey Muscle Mustard — “Exclude unavailable ingredients”/.test(n) &&
+      /menu & prices: Uber Eats, captured 02\.12\.2026$/.test(CUR.footer) && /untick them on Uber Eats/.test(CUR.switches.find(x => x.id === "noCrunch").hint);
+  })(), true);
+  check("Uber Eats: Listen wie im Shop-Tab (2 Gerichte + 51 Extras, gemeinsame Liste compleatwinter), Such-Index mit den 10 Varianten wie geliefert unter „Compleat Chili & Curry (Uber Eats)“, „All restaurants“ mit je einem Treffer pro Tab", (() => {
+    const inc = T.includablesFor(CUR), all = T.optimizeAll(tgt(65, 85, 20), "macros", {}, 5, false, T.RESTAURANTS);
+    return inc.length === 53 && T.excludablesFor(CUR).length === 53 && inc.map(x => x.id).sort().join() === T.includablesFor(CWR).map(x => x.id).sort().join() && CUR.searchEntries().length === 10 &&
+      T.SEARCH_INDEX.filter(x => x.resto === "Compleat Chili & Curry (Uber Eats)").length === 10 && all.filter(r => r._resto === "compleatwinteruber").length === 1 && all.filter(r => r._resto === "compleatwinter").length === 1;
+  })(), true);
+  check("Uber Eats Laufzeit (Node): Standard, Chip 6, Kalorien-Modus, wenig Kohlenhydrate und Chip 6 mit Dips im Zeitbudget (kein approx — der einmalige Aufbau der Extras-Indizes zählt seit 02.12.2026 nicht mehr zum Budget der Mehr-Menü-Suche, indexMs)",
+    [goU(tgt(65, 85, 20)), goU(tgt(65, 85, 20), null, null, stU2({ extra: { maxExtras: 6 } })), goU(kcalT(450), "calories", { hp: true, lf: true }), goU(tgt(50, 40, 15)), goU(tgt(110, 150, 40), null, null, stU2({ extra: { maxExtras: 6 }, sw: { noDip: false } }))].every(r => r.length > 0 && !r.approx) &&
+    typeof T.bowlCombos(UEB.menu, tgt(65, 85, 20), "macros", {}, { cap: 1, maxExtras: 2, keep: () => true }).indexMs === "number", true);
 }
 
 sect("Dean & David (Wolt, Mix Your Own Salad bar + Bowl bar)");

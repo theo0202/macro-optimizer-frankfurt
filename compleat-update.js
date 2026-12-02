@@ -82,7 +82,11 @@ function buildMenu(raw, platform) {
   // „ohne …“-Option hat. Wolt und Uber Eats: Basis und Proteine 0–… → keine (User 11.10.2026: „bei Compleat muss keine Basis gewählt
   // werden … genau das gleiche gilt für alle anderen Kategorien“; bis dahin rechnete der Tracker mit ≥1 Base + ≥1 Protein)
   const needs = role => groups.some(g => g.min >= 1 && !g.none && g.options.some(o => o.role === role));
-  return { item: menu.item, page: menu.page, basePrice: menu.itemPrice, require: { base: needs("base"), protein: needs("protein") }, preselected, groups, skipped };
+  // Reihenfolge der Gruppen im Bestellfenster der Plattform (Reihenfolge in raw.json = Plattform; seit 02.12.2026 für den Order Guide, User 02.12.2026:
+  // Uber Eats zeigt die Dips zuerst und wechselt die Reihenfolge ab und zu) — nur, wenn sie von der festen Reihenfolge der Gruppen abweicht
+  const windowOrder = menu.groups.map(g => g.id).filter(id => groups.some(g => g.id === id));
+  return { item: menu.item, page: menu.page, basePrice: menu.itemPrice, require: { base: needs("base"), protein: needs("protein") }, preselected, groups, skipped,
+    windowOrder: windowOrder.join() === groups.map(g => g.id).join() ? null : windowOrder };
 }
 
 function blockLines(raw) {
@@ -119,6 +123,7 @@ function blockLines(raw) {
     lines.push("    require: " + lit(m.require) + ", // Pflicht-Rollen laut Plattform (Gruppen-Minimum; keine → jede Gruppe optional)");
     // Vorausgewählte Pflicht-Optionen der Plattform (nur für den Hinweistext „Menükarte zeigt …“)
     if (m.preselected.length) lines.push("    preselected: [" + m.preselected.map(lit).join(",") + "],");
+    if (m.windowOrder) lines.push("    windowOrder: " + JSON.stringify(m.windowOrder) + ", // Reihenfolge im Bestellfenster der Plattform (Order Guide)");
     lines.push("    groups: [");
     for (const g of m.groups) {
       lines.push("      { id:" + JSON.stringify(g.id) + ",name:" + JSON.stringify(g.name) + ",min:" + g.min + ",max:" + g.max + ",none:" + JSON.stringify(g.none) + ",options:[");

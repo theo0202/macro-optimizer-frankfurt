@@ -2459,8 +2459,784 @@
       "fibreNotDeclared": true
     }
   ],
+  "ubereats": {
+    "capturedAt": "2026-12-02T10:17:11.001Z",
+    "section": "Cozy Winter Specials",
+    "dishes": [
+      {
+        "id": "gericht_chili_sin_carne",
+        "name": "Chili sin Carne",
+        "uuid": "d6f742f0-4aa2-5923-844e-2d80e2cbf094",
+        "price": 13.9,
+        "pageUrl": "https://www.ubereats.com/de-en/store/compleat-frankfurt-nordend/eYMk_k0wVIWdpa9-gxeDhg/aabb7948-0359-5803-84b7-977f85d0c2a4/43b521d0-a77f-5dd2-9577-a8ff8f98ea72/d6f742f0-4aa2-5923-844e-2d80e2cbf094",
+        "capturedAt": "2026-12-02T10:17:11.001Z",
+        "description": "Chili sin Carne: Unser Chili sin Carne vereint ein herzhaft-würziges, veganes Chili mit lockerem Basmati-Reis und knackigem Mais zu einer ausgewogenen, sättigenden Mahlzeit. Die aromatische Würzung sorgt für einen angenehm pikanten Geschmack und macht das Gericht zu einer pflanzlichen Alternative zum klassischen Chili con Carne - nach Belieben kann es mit Rinderhackbällchen für extra Proteine ergänzt werden. Wärmend, vielseitig und voller Geschmack – ideal als Ballaststoffquelle und für alle, die diesen Winter bewusst genießen möchten.\n\nZutaten:\nBase:  🍚 Basmati-Reis – 250g\nProteine: Rinderhackbällchen - 90g oder vegane Hackbällchen - 80g\nVitamine & Greens: Chili sin Carne - 200g 🌽 Mais - 25g",
+        "groups": {
+          "protein": "Wähle deine Proteine - Unsere Empfehlung: Rinderhackbällchen",
+          "extras": "Wähle deine Extras",
+          "remove": "Entferne den Haken bei Zutaten, die du nicht möchtest"
+        },
+        "groupRange": {
+          "protein": [
+            1,
+            1
+          ],
+          "extras": [
+            0,
+            99
+          ],
+          "remove": [
+            0,
+            3
+          ]
+        },
+        "steps": [
+          "protein",
+          "extras",
+          "remove"
+        ],
+        "parts": [
+          {
+            "ing": "basmati_reis",
+            "name": "Basmati Reis (250g)",
+            "amount": 250,
+            "unit": "g",
+            "group": "remove",
+            "removable": true
+          },
+          {
+            "ing": "chili_sin_carne",
+            "name": "Chili sin Carne (200g)",
+            "amount": 200,
+            "unit": "g",
+            "group": "remove",
+            "keep": true
+          },
+          {
+            "ing": "mais",
+            "name": "Mais (25g)",
+            "amount": 25,
+            "unit": "g",
+            "group": "remove",
+            "removable": true
+          }
+        ],
+        "proteins": [
+          {
+            "name": "Keine Proteine",
+            "ing": null,
+            "amount": 0,
+            "price": 0,
+            "preselected": true
+          },
+          {
+            "name": "Rinderhackbällchen (90g)",
+            "ing": "rinderhackbaellchen",
+            "amount": 90,
+            "price": 2
+          },
+          {
+            "name": "Vegane Hackbällchen (80g)",
+            "ing": "vegane_hackbaellchen",
+            "amount": 80,
+            "price": 2
+          },
+          {
+            "name": "Doppelt Rinderhackbällchen (200g)",
+            "ing": "rinderhackbaellchen",
+            "amount": 200,
+            "price": 5
+          },
+          {
+            "name": "Doppelt Vegane Hackbällchen (200g)",
+            "ing": "vegane_hackbaellchen",
+            "amount": 200,
+            "price": 5
+          }
+        ]
+      },
+      {
+        "id": "gericht_thai_lemon_curry",
+        "name": "Thai Lemon Curry",
+        "uuid": "3a955352-0b09-53fc-b57f-8821b69c511b",
+        "price": 13.9,
+        "pageUrl": "https://www.ubereats.com/de-en/store/compleat-frankfurt-nordend/eYMk_k0wVIWdpa9-gxeDhg/aabb7948-0359-5803-84b7-977f85d0c2a4/43b521d0-a77f-5dd2-9577-a8ff8f98ea72/3a955352-0b09-53fc-b57f-8821b69c511b",
+        "capturedAt": "2026-12-02T10:17:31.606Z",
+        "description": "Thai Lemon Curry: Unser winterliches Thai-Curry vereint aromatische Kokosnoten mit lockerem Basmati-Reis, knackigen Erbsen und frischem Rotkraut. Geröstete Erdnüsse und Sesam sorgen für einen angenehmen Crunch und runden das asiatisch inspirierte Gericht geschmacklich ab. Die mild-würzige Kombination aus verschiedenen Gemüse- und Pflanzenzutaten bietet eine vegane Basis, die nach Belieben mit extra Protein ergänzt werden kann. Erbsen, Erdnüsse und Sesam liefern pflanzliches Protein, Ballaststoffe sowie überwiegend ungesättigte Fettsäuren. Cremiges Comfort Food, das perfekt zu der kalten Jahreszeit passt.\n\nZutaten:\nBase:  🍚 Basmati-Reis - 200 g  Kokos Curry - 250g\nProteine: 🍗 Hühnchen - 80g oder planted - 80g\nVitamine & Greens: 🟣 Rotkraut - 25g 🫛 Erbsen - 25g\nToppings: 🥜 Erdnüsse - 20g ⚫️ Sesam - 3g",
+        "groups": {
+          "base": "Base",
+          "protein": "Wähle deine Proteine - Unsere Empfehlung: Hühnchen",
+          "extras": "Wähle deine Extras",
+          "remove": "Entferne den Haken bei Zutaten, die du nicht möchtest"
+        },
+        "groupRange": {
+          "base": [
+            2,
+            2
+          ],
+          "protein": [
+            1,
+            1
+          ],
+          "extras": [
+            0,
+            99
+          ],
+          "remove": [
+            0,
+            4
+          ]
+        },
+        "steps": [
+          "base",
+          "protein",
+          "extras",
+          "remove"
+        ],
+        "parts": [
+          {
+            "ing": "basmati_reis",
+            "name": "Basmati Reis (200g)",
+            "amount": 200,
+            "unit": "g",
+            "group": "base"
+          },
+          {
+            "ing": "kokos_curry",
+            "name": "Kokos Curry (250g)",
+            "amount": 250,
+            "unit": "g",
+            "group": "base"
+          },
+          {
+            "ing": "rotkohl_geraspelt",
+            "name": "Rotkohl geraspelt (25g)",
+            "amount": 25,
+            "unit": "g",
+            "group": "remove",
+            "removable": true
+          },
+          {
+            "ing": "erbsen",
+            "name": "Erbsen (25g)",
+            "amount": 25,
+            "unit": "g",
+            "group": "remove",
+            "removable": true
+          },
+          {
+            "ing": "erdnuesse",
+            "name": "Erdnüsse (20g)",
+            "amount": 20,
+            "unit": "g",
+            "group": "remove",
+            "removable": true
+          },
+          {
+            "ing": "schwarzer_sesam",
+            "name": "Schwarzer Sesam (3g)",
+            "amount": 3,
+            "unit": "g",
+            "group": "remove",
+            "removable": true
+          }
+        ],
+        "proteins": [
+          {
+            "name": "Keine Proteine",
+            "ing": null,
+            "amount": 0,
+            "price": 0,
+            "preselected": true
+          },
+          {
+            "name": "Hühnchen (80g)",
+            "ing": "huehnchen",
+            "amount": 80,
+            "price": 2
+          },
+          {
+            "name": "Veganes Hühnchen planted.chicken (80g)",
+            "ing": "veganes_huehnchen_planted_chicken",
+            "amount": 80,
+            "price": 2
+          },
+          {
+            "name": "Doppelt Veganes Hühnchen planted.chicken (160g)",
+            "ing": "veganes_huehnchen_planted_chicken",
+            "amount": 160,
+            "price": 5
+          },
+          {
+            "name": "Doppelt Hühnchen (200g)",
+            "ing": "huehnchen",
+            "amount": 200,
+            "price": 5
+          }
+        ]
+      }
+    ],
+    "extras": [
+      {
+        "name": "Basmati Reis (250g)",
+        "ing": "basmati_reis",
+        "amount": 250,
+        "unit": "g",
+        "price": 2.5,
+        "maxQty": 10,
+        "group": "base",
+        "proteinMain": false
+      },
+      {
+        "name": "Bunter Bio Quinoa (250g)",
+        "ing": "bunter_bio_quinoa",
+        "amount": 250,
+        "unit": "g",
+        "price": 3.5,
+        "maxQty": 10,
+        "group": "base",
+        "proteinMain": false
+      },
+      {
+        "name": "Hart gekochtes Ei (40g)",
+        "ing": "hart_gekochtes_ei",
+        "amount": 50,
+        "unit": "g",
+        "price": 1,
+        "maxQty": 10,
+        "group": "proteine",
+        "proteinMain": false,
+        "nameAmount": 40
+      },
+      {
+        "name": "Erbsen (50g)",
+        "ing": "erbsen",
+        "amount": 50,
+        "unit": "g",
+        "price": 1,
+        "maxQty": 10,
+        "group": "proteine",
+        "proteinMain": false
+      },
+      {
+        "name": "Baby Spinat (20g)",
+        "ing": "baby_spinat",
+        "amount": 20,
+        "unit": "g",
+        "price": 1.5,
+        "maxQty": 10,
+        "group": "vitamine",
+        "proteinMain": false
+      },
+      {
+        "name": "Baby-Grünkohl (20g)",
+        "ing": "baby_gruenkohl",
+        "amount": 20,
+        "unit": "g",
+        "price": 1.5,
+        "maxQty": 10,
+        "group": "vitamine",
+        "proteinMain": false
+      },
+      {
+        "name": "Tomaten (50g)",
+        "ing": "tomaten",
+        "amount": 50,
+        "unit": "g",
+        "price": 1.5,
+        "maxQty": 9,
+        "group": "vitamine",
+        "proteinMain": false
+      },
+      {
+        "name": "Edamame (50g)",
+        "ing": "edamame",
+        "amount": 50,
+        "unit": "g",
+        "price": 1.5,
+        "maxQty": 10,
+        "group": "proteine",
+        "proteinMain": false
+      },
+      {
+        "name": "Brokkoli (100g)",
+        "ing": "brokkoli",
+        "amount": 100,
+        "unit": "g",
+        "price": 2.5,
+        "maxQty": 10,
+        "group": "vitamine",
+        "proteinMain": false
+      },
+      {
+        "name": "Rote Beete (70g)",
+        "ing": "rote_beete",
+        "amount": 70,
+        "unit": "g",
+        "price": 1,
+        "maxQty": 110,
+        "group": "vitamine",
+        "proteinMain": false
+      },
+      {
+        "name": "Avocado (35g)",
+        "ing": "avocado",
+        "amount": 35,
+        "unit": "g",
+        "price": 1.5,
+        "maxQty": 10,
+        "group": "vitamine",
+        "proteinMain": false
+      },
+      {
+        "name": "Karotten (50g)",
+        "ing": "karotten",
+        "amount": 50,
+        "unit": "g",
+        "price": 1,
+        "maxQty": 10,
+        "group": "vitamine",
+        "proteinMain": false
+      },
+      {
+        "name": "Mais (50g)",
+        "ing": "mais",
+        "amount": 50,
+        "unit": "g",
+        "price": 1,
+        "maxQty": 10,
+        "group": "vitamine",
+        "proteinMain": false
+      },
+      {
+        "name": "Kürbiswürfel mariniert (50g)",
+        "ing": "kuerbiswuerfel_mariniert_50g",
+        "amount": 50,
+        "unit": "g",
+        "price": 1.5,
+        "maxQty": 10,
+        "group": "vitamine",
+        "proteinMain": false
+      },
+      {
+        "name": "Gurke (50g)",
+        "ing": "gurke",
+        "amount": 50,
+        "unit": "g",
+        "price": 1,
+        "maxQty": 10,
+        "group": "vitamine",
+        "proteinMain": false
+      },
+      {
+        "name": "Mango (70g)",
+        "ing": "mango",
+        "amount": 70,
+        "unit": "g",
+        "price": 2,
+        "maxQty": 10,
+        "group": "vitamine",
+        "proteinMain": false
+      },
+      {
+        "name": "Ziegenkäse (60g)",
+        "ing": "ziegenkaese",
+        "amount": 60,
+        "unit": "g",
+        "price": 2.5,
+        "maxQty": 10,
+        "group": "proteine",
+        "proteinMain": false
+      },
+      {
+        "name": "Feta Käse (50g)",
+        "ing": "feta_kaese",
+        "amount": 50,
+        "unit": "g",
+        "price": 2.5,
+        "maxQty": 10,
+        "group": "proteine",
+        "proteinMain": false
+      },
+      {
+        "name": "Mushroots Pilzbällchen (75g)",
+        "ing": "mushroots_pilzbaellchen",
+        "amount": 75,
+        "unit": "g",
+        "price": 3,
+        "maxQty": 10,
+        "group": "proteine",
+        "proteinMain": true
+      },
+      {
+        "name": "Pulled Salmon (80g)",
+        "ing": "pulled_salmon",
+        "amount": 80,
+        "unit": "g",
+        "price": 4,
+        "maxQty": 10,
+        "group": "proteine",
+        "proteinMain": true
+      },
+      {
+        "name": "Hühnchen (80g)",
+        "ing": "huehnchen",
+        "amount": 80,
+        "unit": "g",
+        "price": 3,
+        "maxQty": 10,
+        "group": "proteine",
+        "proteinMain": true
+      },
+      {
+        "name": "Veganes Hühnchen planted.chicken (80g)",
+        "ing": "veganes_huehnchen_planted_chicken",
+        "amount": 80,
+        "unit": "g",
+        "price": 3,
+        "maxQty": 10,
+        "group": "proteine",
+        "proteinMain": true
+      },
+      {
+        "name": "Rinderhackbällchen (90g)",
+        "ing": "rinderhackbaellchen",
+        "amount": 90,
+        "unit": "g",
+        "price": 3,
+        "maxQty": 10,
+        "group": "proteine",
+        "proteinMain": true
+      },
+      {
+        "name": "Vegane Hackbällchen (80g)",
+        "ing": "vegane_hackbaellchen",
+        "amount": 80,
+        "unit": "g",
+        "price": 3,
+        "maxQty": 10,
+        "group": "proteine",
+        "proteinMain": true
+      },
+      {
+        "name": "Rote Bete Falafel (100g)",
+        "ing": "rote_bete_falafel",
+        "amount": 100,
+        "unit": "g",
+        "price": 3,
+        "maxQty": 10,
+        "group": "vitamine",
+        "proteinMain": false
+      },
+      {
+        "name": "Gemüsemix (100g)",
+        "ing": "gemuesemix",
+        "amount": 100,
+        "unit": "g",
+        "price": 3,
+        "maxQty": 10,
+        "group": "vitamine",
+        "proteinMain": false
+      },
+      {
+        "name": "Rotkohl geraspelt (50g)",
+        "ing": "rotkohl_geraspelt",
+        "amount": 50,
+        "unit": "g",
+        "price": 1,
+        "maxQty": 10,
+        "group": "vitamine",
+        "proteinMain": false
+      },
+      {
+        "name": "Functional Fall Crunch (20g)",
+        "ing": "functional_fall_crunch",
+        "amount": 20,
+        "unit": "g",
+        "price": 1,
+        "maxQty": 10,
+        "group": "toppings",
+        "proteinMain": false
+      },
+      {
+        "name": "Schwarzer Sesam (3g)",
+        "ing": "schwarzer_sesam",
+        "amount": 3,
+        "unit": "g",
+        "price": 1,
+        "maxQty": 10,
+        "group": "toppings",
+        "proteinMain": false
+      },
+      {
+        "name": "Granatapfelkerne (15g)",
+        "ing": "granatapfelkerne",
+        "amount": 15,
+        "unit": "g",
+        "price": 1,
+        "maxQty": 10,
+        "group": "toppings",
+        "proteinMain": false
+      },
+      {
+        "name": "Erdnüsse (20g)",
+        "ing": "erdnuesse",
+        "amount": 20,
+        "unit": "g",
+        "price": 1,
+        "maxQty": 10,
+        "group": "toppings",
+        "proteinMain": false
+      },
+      {
+        "name": "Walnusskerne (20g)",
+        "ing": "walnusskerne",
+        "amount": 20,
+        "unit": "g",
+        "price": 1,
+        "maxQty": 10,
+        "group": "toppings",
+        "proteinMain": false
+      },
+      {
+        "name": "Röstzwiebeln (20g)",
+        "ing": "roestzwiebeln",
+        "amount": 20,
+        "unit": "g",
+        "price": 1,
+        "maxQty": 10,
+        "group": "toppings",
+        "proteinMain": false
+      },
+      {
+        "name": "Chili Gewürz (1g)",
+        "ing": "chili_gewuerz",
+        "amount": 1,
+        "unit": "g",
+        "price": 0,
+        "maxQty": 10,
+        "group": "toppings",
+        "proteinMain": false
+      },
+      {
+        "name": "Grana Padano (20g)",
+        "ing": "grana_padano",
+        "amount": 20,
+        "unit": "g",
+        "price": 1,
+        "maxQty": 10,
+        "group": "toppings",
+        "proteinMain": false
+      },
+      {
+        "name": "Power Peanut (80g)",
+        "ing": "power_peanut",
+        "amount": 80,
+        "unit": "g",
+        "price": 2.5,
+        "maxQty": 10,
+        "group": "dips",
+        "proteinMain": false
+      },
+      {
+        "name": "Sexy Sesame (80g)",
+        "ing": "sexy_sesame",
+        "amount": 80,
+        "unit": "g",
+        "price": 2.5,
+        "maxQty": 10,
+        "group": "dips",
+        "proteinMain": false
+      },
+      {
+        "name": "Champion Chili (80g)",
+        "ing": "champion_chili",
+        "amount": 80,
+        "unit": "g",
+        "price": 2.5,
+        "maxQty": 10,
+        "group": "dips",
+        "proteinMain": false
+      },
+      {
+        "name": "Curvy Curry (80g)",
+        "ing": "curvy_curry",
+        "amount": 80,
+        "unit": "g",
+        "price": 2.5,
+        "maxQty": 10,
+        "group": "dips",
+        "proteinMain": false
+      },
+      {
+        "name": "Guacamole (100g)",
+        "ing": "guacamole",
+        "amount": 100,
+        "unit": "g",
+        "price": 3.5,
+        "maxQty": 10,
+        "group": "dips",
+        "proteinMain": false
+      },
+      {
+        "name": "Protein Tzatziki (100g)",
+        "ing": "protein_tzatziki",
+        "amount": 100,
+        "unit": "g",
+        "price": 3.5,
+        "maxQty": 10,
+        "group": "dips",
+        "proteinMain": false
+      },
+      {
+        "name": "Joghurt-Salatdressing (80g)",
+        "ing": "joghurt_salatdressing",
+        "amount": 80,
+        "unit": "g",
+        "price": 2.5,
+        "maxQty": 10,
+        "group": "dips",
+        "proteinMain": false
+      },
+      {
+        "name": "Sojasauce (20ml)",
+        "ing": "sojasauce",
+        "amount": 20,
+        "unit": "ml",
+        "price": 1,
+        "maxQty": 10,
+        "group": "dips",
+        "proteinMain": false
+      },
+      {
+        "name": "Olivenöl (20ml), Salz & halbe Zitrone",
+        "ing": "olivenoel_salz_halbe_zitrone",
+        "amount": 20,
+        "unit": "ml",
+        "price": 2,
+        "maxQty": 10,
+        "group": "dips",
+        "proteinMain": false
+      },
+      {
+        "name": "Balsamico Dressing (80g)",
+        "ing": "balsamico_dressing",
+        "amount": 80,
+        "unit": "g",
+        "price": 2.5,
+        "maxQty": 10,
+        "group": "dips",
+        "proteinMain": false
+      },
+      {
+        "name": "Ajvar (100g)",
+        "ing": "ajvar",
+        "amount": 100,
+        "unit": "g",
+        "price": 3.5,
+        "maxQty": 10,
+        "group": "dips",
+        "proteinMain": false
+      },
+      {
+        "name": "Rotes Pesto (80g)",
+        "ing": "rotes_pesto",
+        "amount": 80,
+        "unit": "g",
+        "price": 3.5,
+        "maxQty": 10,
+        "group": "dips",
+        "proteinMain": false
+      },
+      {
+        "name": "Aioli Light (Inlead) (80g)",
+        "ing": "aioli_light_inlead",
+        "amount": 80,
+        "unit": "g",
+        "price": 3,
+        "maxQty": 10,
+        "group": "dips",
+        "proteinMain": false
+      },
+      {
+        "name": "Sriracha Light (Inlead) (80g)",
+        "ing": "sriracha_light_inlead",
+        "amount": 80,
+        "unit": "g",
+        "price": 3,
+        "maxQty": 10,
+        "group": "dips",
+        "proteinMain": false
+      },
+      {
+        "name": "Trüffel Light (Inlead) (80g)",
+        "ing": "trueffel_light_inlead",
+        "amount": 80,
+        "unit": "g",
+        "price": 3,
+        "maxQty": 1,
+        "group": "dips",
+        "proteinMain": false,
+        "notListed": true,
+        "notListedSince": "2026-12-02",
+        "priceFrom": "shop"
+      },
+      {
+        "name": "Honey Muscle Mustard (80g)",
+        "ing": "honey_muscle_mustard",
+        "amount": 80,
+        "unit": "g",
+        "price": 2.5,
+        "maxQty": 1,
+        "group": "dips",
+        "proteinMain": false,
+        "notListed": true,
+        "notListedSince": "2026-12-02",
+        "priceFrom": "shop"
+      }
+    ],
+    "kcalDiffs": [
+      {
+        "ubereats": "Granatapfelkerne (15g)",
+        "ubereatsKcal": 15,
+        "shopKcal": 11.1
+      }
+    ],
+    "amountFixed": [
+      {
+        "ubereats": "Hart gekochtes Ei (40g)",
+        "nameAmount": 40,
+        "amount": 50,
+        "unit": "g",
+        "ubereatsKcal": 78,
+        "why": "Uber Eats nennt „Hart gekochtes Ei (40g)“ wie der Shop, gibt aber „adds 78 Cal.“ an (= 50 g × 155 kcal je 100 g; 40 g wären 62 kcal) — wie im Tab Compleat (Uber Eats) rechnet der Tab mit 50 g"
+      }
+    ],
+    "priceDiffs": [],
+    "notListed": [
+      {
+        "name": "Trüffel Light (Inlead) (80g)",
+        "since": "2026-12-02",
+        "soldOutInShop": true
+      },
+      {
+        "name": "Honey Muscle Mustard (80g)",
+        "since": "2026-12-02",
+        "soldOutInShop": true
+      }
+    ],
+    "skippedGroups": [
+      "Chili sin Carne: Bock auf unsere Seasonals? (Apfeltasche - High Protein, SPRAGA Kombucha - Granatapfel, SPRAGA Kombucha - Apfel Birne)",
+      "Thai Lemon Curry: Bock auf unsere Seasonals? (Apfeltasche - High Protein, SPRAGA Kombucha - Granatapfel, SPRAGA Kombucha - Apfel Birne)"
+    ],
+    "extrasGroup": {
+      "name": "Wähle deine Extras",
+      "min": 0,
+      "max": 99
+    }
+  },
   "_meta": {
-    "fetchedAt": "2026-12-02T08:23:38.909Z",
+    "fetchedAt": "2026-12-02T10:22:38.468Z",
     "user": "User 01.12.2026: „Baue bei compleat separat die neuen Chili sin carne und Thai lemon Curry ein (separater Tab, nicht beim normalen compleat Build your order). Schaue auf Website nach alle Daten zu denen“",
     "sources": [
       "Compleat-Onlineshop compleat.vmos.io, Store Frankfurt Nordend, Kategorie „Cozy Winter Specials“ (vmos-API: Bundles, item-types mit Werten je 100 g, Mengen, Preisen, Vorauswahl, Allergenen, Zutaten)",
@@ -2474,7 +3250,8 @@
       "Extras je höchstens 1× (der Shop erlaubt bis 10×), Dips/Dressings unter den Extras höchstens einer (wie in den übrigen Compleat-Tabs)"
     ],
     "decisions": [
-      "Plattform: Compleat-Onlineshop (Abholen & hier essen) — am 01.12.2026 bei Wolt und Uber Eats nicht gelistet; seit 02.12.2026 bei Uber Eats je 13,90 € (der Tab rechnet weiter mit den Shop-Preisen, Rückfrage an den User)",
+      "Plattform: Compleat-Onlineshop (Abholen & hier essen) — am 01.12.2026 bei Wolt und Uber Eats nicht gelistet; seit 02.12.2026 bei Uber Eats je 13,90 € → eigener Tab „Compleat Chili & Curry (Uber Eats)“ mit dem Menü und den Preisen von Uber Eats (User 02.12.2026); der Shop-Tab rechnet weiter mit den Shop-Preisen",
+      "Uber Eats (User 02.12.2026, Vorschlag angenommen): was Uber Eats abwählen lässt, darf der Optimizer weglassen — beim Chili sin Carne Reis und Mais, nicht das Chili selbst (UE_KEEP); Hart gekochtes Ei mit 50 g laut kcal-Angabe (UE_AMOUNT); im Shop ausverkaufte Extras, die Uber Eats ausblendet, bleiben mit dem Shop-Preis markiert (notListed, Schalter „Exclude unavailable ingredients“)",
       "Preise: regulärer Grundpreis; die „Happy Hour“-Variante (08:00–14:00 täglich) kostet 1 € weniger und hat dieselben Werte (nur Hinweis)",
       "User 02.12.2026 („Darf der Optimizer Rotkohl, Erbsen, Erdnüsse und Sesam weglassen?“ — „ja“): je Gericht jede Kombination der im Shop abwählbaren Zutaten als eigene Variante; „No crunch“ wählt auch Erdnüsse und Sesam des Gerichts ab",
       "Mengen laut Name, auch wo die Shop-Anzeige anders rechnet (Extras: Hart gekochtes Ei 40 statt 50 g, Granatapfelkerne 15 statt 20 g, Sojasauce 20 statt 40 ml — wie die Anzeige-Bugs in „Selbst zusammenstellen“)"
@@ -2501,7 +3278,7 @@
         "checkedAt": "2026-12-02",
         "listed": true,
         "since": "2026-12-02",
-        "how": "Store-Seite und Produktseiten im Browser (__REACT_QUERY_STATE__): Kategorie „Cozy Winter Specials“ mit Chili sin Carne und Thai Lemon Curry",
+        "how": "Browser-Erfassung der Produktseiten: data/compleatwinter-ubereats.json (2026-12-02T10:17:11.001Z)",
         "items": [
           {
             "name": "Chili sin Carne",
@@ -2511,12 +3288,6 @@
             "name": "Thai Lemon Curry",
             "price": 13.9
           }
-        ],
-        "notes": [
-          "Protein-Optionen, Aufpreise (+2 € / +5 €) und Mengen wie im Shop; Extras (49) mit den Shop-Preisen, die im Shop ausverkauften (Honey Muscle Mustard, Trüffel Light) ausgeblendet",
-          "Thai Lemon Curry: Base „Basmati Reis (200g)“ (adds 264 Cal.) + „Kokos Curry (250g)“ (adds 218 Cal.), „Entferne den Haken …“ mit Rotkohl, Erbsen, Erdnüsse, Sesam wie im Shop",
-          "Chili sin Carne: „Entferne den Haken …“ mit Basmati Reis (250g), Chili sin Carne (200g), Mais (25g) (im Shop nicht sichtbar)",
-          "keine Happy Hour"
         ],
         "history": [
           {
@@ -2536,14 +3307,9 @@
         "Trüffel Light (Inlead) (80g)"
       ]
     },
-    "previousFetch": "2026-12-01T10:49:36.450Z",
-    "lastChanges": [
-      "Chili sin Carne: Happy Hour 9,90 € 12:00–14:00 täglich → 9,90 € 08:00–14:00 täglich",
-      "Chili sin Carne: Bundles Chili sin Carne \"Happy Hour\" 4f56b0d9 [Ausgewogen/Balanced, Cozy Winter Specials] 12:00–14:00 täglich · Chili sin Carne 05b7d2a4 [Ausgewogen/Balanced, Cozy Winter Specials] 00:00–11:59 täglich · Chili sin Carne 14a40e28 [Ausgewogen/Balanced, Cozy Winter Specials] 14:01–23:59 täglich → Chili sin Carne \"Happy Hour\" 4f56b0d9 [Ausgewogen/Balanced, Happy Hour Deals, Cozy Winter Specials] 08:00–14:00 täglich · Chili sin Carne 05b7d2a4 [Ausgewogen/Balanced] 00:00–11:59 täglich · Chili sin Carne 14a40e28 [Ausgewogen/Balanced, Cozy Winter Specials] 14:01–23:59 täglich",
-      "Thai Lemon Curry: „Kokos Curry (200g)“ → „Kokos Curry (250g)“ (200 → 250 g)",
-      "Thai Lemon Curry: Happy Hour 9,90 € 12:00–14:00 täglich → 9,90 € 08:00–14:00 täglich",
-      "Thai Lemon Curry: Bundles Thai Lemon Curry \"Happy Hour\" cda5621d [Ausgewogen/Balanced, Cozy Winter Specials] 12:00–14:00 täglich · Thai Lemon Curry 77f00a3e [Ausgewogen/Balanced, Cozy Winter Specials] 14:01–23:59 täglich · Thai Lemon Curry 86577303 [Ausgewogen/Balanced, Cozy Winter Specials] 00:00–11:59 täglich → Thai Lemon Curry \"Happy Hour\" cda5621d [Ausgewogen/Balanced, Happy Hour Deals, Cozy Winter Specials] 08:00–14:00 täglich · Thai Lemon Curry 77f00a3e [Ausgewogen/Balanced, Cozy Winter Specials] 14:01–23:59 täglich · Thai Lemon Curry 86577303 [Ausgewogen/Balanced] 00:00–11:59 täglich"
-    ],
+    "previousFetch": "2026-12-02T08:23:38.909Z",
+    "lastChanges": [],
+    "ubereatsChanges": [],
     "changes": [
       {
         "date": "2026-12-02",
