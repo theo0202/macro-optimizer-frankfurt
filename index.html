@@ -1145,6 +1145,7 @@ const MCDONALDS = {
   amountDiffs: [{wolt:"Balsamico Dressing 30ml",site:"Balsamico Dressing 25 ml",g:27}],
   idFixes: [{name:"Big Rösti No Bacon",shows:"McCrispy® Truffle Style"},{name:"Big Rösti Alpenwinter",shows:"McCrispy® Truffle Style"}],
   dbOnly: ["McShaker® Fries Cheesy Style"],
+  blocked: ["Chickenburger","McPops® Milky Red Velvet"],
   cats: [
     {id:"burger",name:"Burger",on:true},
     {id:"mcwrap",name:"McWrap®",on:true},
@@ -1177,7 +1178,6 @@ const MCDONALDS = {
     {id:"cheeseburger",name:"Cheeseburger",cat:"burger",kcal:307,fat:13,sat:6.3,carbs:30,sugars:7.4,fibre:2.2,protein:16,salt:1.6,price:3.19},
     {id:"hamburger",name:"Hamburger",cat:"burger",kcal:259,fat:9.5,sat:3.7,carbs:29,sugars:6.9,fibre:2.2,protein:13,salt:1.1,price:2.79},
     {id:"double_chickenburger",name:"Double Chickenburger",cat:"burger",kcal:425,fat:17,sat:2.5,carbs:51,sugars:11,fibre:3.2,protein:17,salt:1.8,price:4.29},
-    {id:"chickenburger",name:"Chickenburger",cat:"burger",kcal:293,fat:8.7,sat:1.4,carbs:34,sugars:11,fibre:2.2,protein:11,salt:1.3,price:3.19,warn:"mcdonalds.com's values don't add up: 293 kcal, but 4·carbs + 4·protein + 9·fat = 258 kcal"},
     {id:"mcwrap_chicken_bacon",name:"McWrap® Chicken & Bacon",cat:"mcwrap",kcal:695,fat:41,sat:10,carbs:52,sugars:4.7,fibre:5,protein:28,salt:3.1,price:5.99},
     {id:"mcwrap_chicken_honig_senf",name:"McWrap® Chicken Honig-Senf",cat:"mcwrap",kcal:501,fat:25,sat:6.6,carbs:51,sugars:5.8,fibre:4.7,protein:21,salt:2.4,price:5.99},
     {id:"mcwrap_veggie_honig_senf",name:"McWrap® Veggie Honig-Senf",cat:"mcwrap",kcal:487,fat:20,sat:5.1,carbs:52,sugars:6.5,fibre:8.3,protein:20,salt:2.5,price:5.99},
@@ -1217,7 +1217,6 @@ const MCDONALDS = {
     {id:"heisse_apfeltasche",name:"Heiße Apfeltasche",cat:"desserts",kcal:228,fat:12,sat:2.8,carbs:28,sugars:9.2,fibre:1.5,protein:2.3,salt:0.33,price:2.29},
     {id:"mcpops_germknoedel",name:"McPops® Germknödel",cat:"desserts",kcal:107,fat:5.5,sat:2.3,carbs:13,sugars:6.5,fibre:0.8,protein:1.6,salt:0.15,price:0.89},
     {id:"mcpops_mit_nutella",name:"McPops® mit nutella®",cat:"desserts",kcal:122,fat:7,sat:3,carbs:13,sugars:6.8,fibre:0.1,protein:1.8,salt:0.17,price:0.89},
-    {id:"mcpops_milky_red_velvet",name:"McPops® Milky Red Velvet",cat:"desserts",kcal:105,fat:2.8,sat:1.1,carbs:14,sugars:8.2,fibre:0.2,protein:1.1,salt:0.19,price:0.89,warn:"mcdonalds.com's values don't add up: 105 kcal, but 4·carbs + 4·protein + 9·fat = 86 kcal"},
     {id:"mcpops_berry_bomb",name:"McPops® Berry Bomb",cat:"desserts",kcal:104,fat:6,sat:2.8,carbs:11,sugars:5.3,fibre:0.4,protein:1.4,salt:0.17,price:0.89},
     {id:"pecannuss_caramel_muffin",name:"Pecannuss Caramel Muffin",cat:"desserts",kcal:491,fat:31,sat:5.4,carbs:45,sugars:28,fibre:2.5,protein:6.4,salt:0.6,price:3.59},
     {id:"schoko_banane_donut",name:"Schoko-Banane Donut",cat:"desserts",kcal:247,fat:12,sat:5.5,carbs:30,sugars:15,fibre:1.1,protein:3.4,salt:0.39,price:2.79},
@@ -1233,6 +1232,7 @@ const MCDONALDS_ALL = {
   asOf: "2026-12-06", readAt: "2026-12-06", pages: 165,
   idFixes: [{name:"Big Rösti No Bacon",shows:"McCrispy® Truffle Style"},{name:"Big Rösti Alpenwinter",shows:"McCrispy® Truffle Style"}],
   dbOnly: ["McShaker® Fries Cheesy Style"],
+  blocked: ["Chickenburger","McPops® Milky Red Velvet","Matcha Latte Blueberry","Mezzo Mix","Lipton Ice Tea Pfirsich 0,5l"],
   cats: [
     {id:"burger",name:"Burger",on:true},
     {id:"mcwrap",name:"McWrap®",on:true},
@@ -1267,7 +1267,6 @@ const MCDONALDS_ALL = {
     {id:"cheeseburger",name:"Cheeseburger",cat:"burger",kcal:307,fat:13,sat:6.3,carbs:30,sugars:7.4,fibre:2.2,protein:16,salt:1.6,g:121},
     {id:"hamburger",name:"Hamburger",cat:"burger",kcal:259,fat:9.5,sat:3.7,carbs:29,sugars:6.9,fibre:2.2,protein:13,salt:1.1,g:106},
     {id:"double_chickenburger",name:"Double Chickenburger",cat:"burger",kcal:425,fat:17,sat:2.5,carbs:51,sugars:11,fibre:3.2,protein:17,salt:1.8,g:179},
-    {id:"chickenburger",name:"Chickenburger",cat:"burger",kcal:293,fat:8.7,sat:1.4,carbs:34,sugars:11,fibre:2.2,protein:11,salt:1.3,g:127,warn:"mcdonalds.com's values don't add up: 293 kcal, but 4·carbs + 4·protein + 9·fat = 258 kcal"},
     {id:"mcwrap_chicken_bacon",name:"McWrap® Chicken & Bacon",cat:"mcwrap",kcal:695,fat:41,sat:10,carbs:52,sugars:4.7,fibre:5,protein:28,salt:3.1,g:241},
     {id:"mcwrap_chicken_honig_senf",name:"McWrap® Chicken Honig-Senf",cat:"mcwrap",kcal:501,fat:25,sat:6.6,carbs:51,sugars:5.8,fibre:4.7,protein:21,salt:2.4,g:241},
     {id:"mcwrap_veggie_honig_senf",name:"McWrap® Veggie Honig-Senf",cat:"mcwrap",kcal:487,fat:20,sat:5.1,carbs:52,sugars:6.5,fibre:8.3,protein:20,salt:2.5,g:255},
@@ -1331,7 +1330,6 @@ const MCDONALDS_ALL = {
     {id:"heisse_apfeltasche",name:"Heiße Apfeltasche",cat:"desserts",kcal:228,fat:12,sat:2.8,carbs:28,sugars:9.2,fibre:1.5,protein:2.3,salt:0.33,g:80},
     {id:"mcpops_germknoedel",name:"McPops® Germknödel",cat:"desserts",kcal:107,fat:5.5,sat:2.3,carbs:13,sugars:6.5,fibre:0.8,protein:1.6,salt:0.15,g:25},
     {id:"mcpops_mit_nutella",name:"McPops® mit nutella®",cat:"desserts",kcal:122,fat:7,sat:3,carbs:13,sugars:6.8,fibre:0.1,protein:1.8,salt:0.17,g:25},
-    {id:"mcpops_milky_red_velvet",name:"McPops® Milky Red Velvet",cat:"desserts",kcal:105,fat:2.8,sat:1.1,carbs:14,sugars:8.2,fibre:0.2,protein:1.1,salt:0.19,g:26,warn:"mcdonalds.com's values don't add up: 105 kcal, but 4·carbs + 4·protein + 9·fat = 86 kcal"},
     {id:"mcpops_berry_bomb",name:"McPops® Berry Bomb",cat:"desserts",kcal:104,fat:6,sat:2.8,carbs:11,sugars:5.3,fibre:0.4,protein:1.4,salt:0.17,g:25},
     {id:"mcpops_pistachio_dream",name:"McPops® Pistachio Dream",cat:"desserts",kcal:119,fat:7.9,sat:3.6,carbs:9.4,sugars:5.8,fibre:0.6,protein:2,salt:0.23,g:24},
     {id:"apfel_zimt_kuchen",name:"Apfel-Zimt Kuchen",cat:"desserts",kcal:401,fat:20,sat:13,carbs:51,sugars:31,fibre:2.2,protein:4.2,salt:0.2,g:183},
@@ -1367,7 +1365,6 @@ const MCDONALDS_ALL = {
     {id:"iced_cozy_pink",name:"Iced Cozy Pink",cat:"drinks",kcal:212,fat:8.8,sat:5.8,carbs:24,sugars:23,fibre:0,protein:8.3,salt:0.39,g:422},
     {id:"winter_spiced_latte",name:"Winter Spiced Latte",cat:"drinks",kcal:291,fat:13,sat:8.8,carbs:36,sugars:36,fibre:0,protein:7.5,salt:0.29,g:375},
     {id:"iced_winter_spiced_latte",name:"Iced Winter Spiced Latte",cat:"drinks",kcal:323,fat:15,sat:10,carbs:39,sugars:38,fibre:0,protein:9.1,salt:0.36,g:526},
-    {id:"matcha_latte_blueberry",name:"Matcha Latte Blueberry",cat:"drinks",kcal:309,fat:7.3,sat:4.6,carbs:44,sugars:44,fibre:2.1,protein:7.4,salt:0.32,g:309,warn:"mcdonalds.com's values don't add up: 309 kcal, but 4·carbs + 4·protein + 9·fat = 271 kcal"},
     {id:"iced_matcha_blueberry",name:"Iced Matcha Blueberry",cat:"drinks",kcal:341,fat:9,sat:5.8,carbs:47,sugars:47,fibre:2.1,protein:9.1,salt:0.38,g:461},
     {id:"matcha_latte",name:"Matcha Latte",cat:"drinks",kcal:181,fat:7.1,sat:4.6,carbs:21,sugars:21,fibre:1.2,protein:7.3,salt:0.26,g:270},
     {id:"iced_matcha_latte",name:"Iced Matcha Latte",cat:"drinks",kcal:142,fat:5.4,sat:3.5,carbs:17,sugars:17,fibre:1,protein:5.6,salt:0.2,g:297},
@@ -1397,8 +1394,6 @@ const MCDONALDS_ALL = {
     {id:"red_bull_blueberry_energizer",name:"Red Bull Blueberry Energizer",cat:"drinks",kcal:193,fat:0.1,sat:0,carbs:46,sugars:45,fibre:1,protein:0.1,salt:0.3,g:476},
     {id:"coca_cola_classic_0_5l",name:"Coca-Cola Classic 0,5l",cat:"drinks",kcal:200,fat:0,sat:0,carbs:50,sugars:50,fibre:0,protein:0,salt:0,g:500},
     {id:"coca_cola_zero_sugar_0_5l",name:"Coca-Cola Zero Sugar 0,5l",cat:"drinks",kcal:1,fat:0,sat:0,carbs:0.1,sugars:0,fibre:0,protein:0,salt:0.02,g:543},
-    {id:"mezzo_mix",name:"Mezzo Mix",cat:"drinks",kcal:160,fat:0,sat:0,carbs:0,sugars:38,fibre:0,protein:0,salt:0.05,g:543,warn:"mcdonalds.com's values don't add up: 160 kcal, but 4·carbs + 4·protein + 9·fat = 0 kcal; 38 g sugar but only 0 g carbs"},
-    {id:"lipton_ice_tea_pfirsich_0_5l",name:"Lipton Ice Tea Pfirsich 0,5l",cat:"drinks",kcal:95,fat:2.5,sat:0.5,carbs:22,sugars:22,fibre:0,protein:2.5,salt:0.15,g:500,warn:"mcdonalds.com's values don't add up: 95 kcal, but 4·carbs + 4·protein + 9·fat = 121 kcal"},
     {id:"lipton_ice_tea_peach_zero",name:"Lipton Ice Tea Peach Zero",cat:"drinks",kcal:5,fat:0,sat:0,carbs:0,sugars:0,fibre:0,protein:0,salt:0.2,g:543},
     {id:"fanta_0_5l",name:"Fanta 0,5l",cat:"drinks",kcal:185,fat:0,sat:0,carbs:45,sugars:44,fibre:0,protein:0,salt:0,g:500},
     {id:"sprite_zero_0_5l",name:"Sprite® Zero 0,5l",cat:"drinks",kcal:5,fat:0,sat:0,carbs:0,sugars:0,fibre:0,protein:0,salt:0.2,g:543},
@@ -5628,7 +5623,8 @@ const CWU_NOTE = "Cozy Winter Specials on Uber Eats (Compleat Frankfurt Nordend)
   compleatAmountNote(CWU.menu, "Uber Eats") + compleatUnavailableNote(CWU.menu, "Uber Eats");
 // Wolt-Tab (User 02.12.2026: „Die neuen zwei Gerichte sind jetzt auch bei Wolt, baue bitte ein“): Preise, Gruppen und Protein-Mengen von Wolt (es gelten
 // Wolts Mengen, User 15.09./03.11.2026), keine Extras; weglassbar über „Dein Sonderwunsch“ (Thai). Wolts eigene Nährwertangaben je 100 g weichen vom Shop
-// ab (mehr Kohlenhydrate und Ballaststoffe) → nur Hinweis, gerechnet wird mit den Shop-Werten wie in allen Compleat-Tabs
+// ab (mehr Kohlenhydrate und Ballaststoffe) → nur Hinweis, gerechnet wird mit den Shop-Werten wie in allen Compleat-Tabs (User 06.12.2026: „bitte weiterhin
+// mit compleat shop werten rechnen“)
 const CWW = CW.wolt;
 const cwwAmountNote = () => CWW.amountDiffs.length ? " Wolt's amounts count: " + CWW.amountDiffs.map(x => x.name + " (shop " + x.shopAmount + " " + x.unit + ")").join(", ") + "." : "";
 const cwwInfoNote = () => {
@@ -6036,15 +6032,18 @@ function mcdFixNote(fixes) {
     " (wrong product number) — the values here are " + (one ? "its" : "their") + " own entries in McDonald's nutrition database.";
 }
 const mcdDbNote = names => (names.length ? " " + mcdList(names) + ": not listed on mcdonalds.com, but in McDonald's nutrition database (the source of the product pages) — the values come from there." : "");
+// Gesperrt (User 06.12.2026): offizielle Werte passen nicht zusammen → in diesem Tab nicht dabei
+const mcdBlockedNote = names => ((names || []).length ? " Left out because mcdonalds.com's own values don't add up: " + mcdList(names) + "." : "");
 const MCD_WOLT_NOTE = "Official nutrition values per product from mcdonalds.com; names and prices from Wolt (McDonald's An der Hauptwache). Products where Wolt asks for an included sauce, dressing or topping count without it — the order guide says “Ohne …”." +
   mcdFixNote(MCDONALDS.idFixes) + mcdDbNote(MCDONALDS.dbOnly) +
   MCDONALDS.amountDiffs.map(a => " " + a.wolt + ": mcdonalds.com now lists “" + a.site + "” (" + a.g + " g) — the values are the website's.").join("") +
+  mcdBlockedNote(MCDONALDS.blocked) +
   " Not in the optimizer: breakfast, drinks, McMenüs, Happy Meals, bundles" + (MCDONALDS.noData.length ? ", " + MCDONALDS.noData.join(", ") + " (no official values)" : "") + ".";
 const MCD_WOLT_FOOTER = "Data: mcdonalds.com/de (official, per product; every product page read on " + deDate(MCDONALDS_ALL.readAt) + ") · menu & prices: Wolt McDonald's An der Hauptwache · " + deDate(MCDONALDS.asOf);
 // builder = „Build my order“ verfügbar (volle App); in den Freundes-Links fehlt der Verweis darauf
 const mcdAllNote = builder => "Every product from mcdonalds.com with its official values per product — all " + MCDONALDS_ALL.pages + " product pages read one by one on " + deDate(MCDONALDS_ALL.readAt) +
   ". No prices: the website has none. Drinks (incl. McCafé) never come up in the suggestions" + (builder ? " — add them in “Build my order”" : "") + ". Sauces, dips and dressings are separate products; nuggets, boxes, fries and salads count without them. Wahlzutaten only with a McFlurry® Original Mix & Match (up to 2 each)." +
-  mcdFixNote(MCDONALDS_ALL.idFixes) + mcdDbNote(MCDONALDS_ALL.dbOnly);
+  mcdFixNote(MCDONALDS_ALL.idFixes) + mcdDbNote(MCDONALDS_ALL.dbOnly) + mcdBlockedNote(MCDONALDS_ALL.blocked);
 const MCD_ALL_FOOTER = "Data: mcdonalds.com/de (official, per product; every product page read on " + deDate(MCDONALDS_ALL.readAt) + ") · " + deDate(MCDONALDS_ALL.asOf);
 
 // ═══ McDonald's (all products): „Build my order“ (User 06.12.2026: „… einen der alle produkte bei mcdonalds reinnimmt, nicht nur die die es bei wolt

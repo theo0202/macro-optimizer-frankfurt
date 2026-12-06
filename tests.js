@@ -2163,7 +2163,7 @@ sect("Compleat Chili & Curry (Compleat-Shop, Cozy Winter Specials; User 01.12.20
     return EXTRA_ALL.length === 51 && XP.length === 6 && XP.every(x => main.has(x.ing) && x.role === "base") && EXG.options.filter(x => x.role === "dip").length === 16 && EXG.options.filter(x => x.role === "extra").length === 29 &&
       o("huehnchen").price === 3 && o("edamame").price === 1.5 && o("hart_gekochtes_ei").price === 1 && o("guacamole").price === 3.5 && Math.abs(o("hart_gekochtes_ei").kcal - 62) < 0.01 && o("hart_gekochtes_ei").amount === 40 &&
       Math.abs(o("sojasauce").kcal - 11.47) < 0.01 && o("pulled_salmon").fibre === 0 && EXTRA_ALL.every(x => T.KEYS.every(k => Math.abs(x[k] - ingC(x.ing).per100[k] * x.amount / 100) < 0.006)) &&
-      EXTRA_ALL.filter(x => x.soldOut).map(x => x.ing).sort().join() === "honey_muscle_mustard,trueffel_light_inlead";
+      EXTRA_ALL.filter(x => x.soldOut).map(x => x.ing).sort().join() === rawW.extras.filter(x => x.soldOut).map(x => x.ing).sort().join();
   })(), true);
   // Optimizer
   const rD = goW(tgt(65, 85, 20)), r0 = goW(tgt(65, 85, 20), null, null, stW({ extra: { maxExtras: 0 } }));
@@ -2325,7 +2325,8 @@ sect("Compleat Chili & Curry (Compleat-Shop, Cozy Winter Specials; User 01.12.20
     return /— pickup or eat in: Chili sin Carne and Thai Lemon Curry, €10\.90 each \(08:00–14:00 daily as “Happy Hour” for €9\.90, same values\)\./.test(n) &&
       /Uber Eats has both since 02\.12\.2026 for €13\.90 each \(tab “Compleat Chili & Curry \(Uber Eats\)”\) — the prices here are the shop's\./.test(n) && !/Not on Wolt or Uber Eats/.test(n) && /single \+€2\.00 or double \+€5\.00/.test(n) &&
       /what the shop lets you untick may be left out \(Thai Lemon Curry: Rotkohl geraspelt, Erbsen, Erdnüsse, Schwarzer Sesam — the order guide says what to untick\)/.test(n) &&
-      /fibre isn't declared for the chili and the coconut curry/.test(n) && /the Thai Lemon Curry has about 9 g salt/.test(n) && /Sold out in the shop on 02\.12\.2026: (Trüffel Light \(Inlead\), Honey Muscle Mustard|Honey Muscle Mustard, Trüffel Light \(Inlead\))/.test(n) &&
+      /fibre isn't declared for the chili and the coconut curry/.test(n) && /the Thai Lemon Curry has about 9 g salt/.test(n) &&
+      (() => { const so = rawW.extras.filter(x => x.soldOut); return so.length ? new RegExp("Sold out in the shop on " + T.deDate(rawW._meta.fetchedAt).replace(/\./g, "\\.") + ": ").test(n) && so.every(x => n.includes(x.name.replace(/\s*\(\d+(?:[.,]\d+)?\s*(?:g|ml)\)/i, ""))) : !/Sold out in the shop/.test(n); })() &&
       /leaves the peanuts and sesame off the Thai Lemon Curry/.test(T.CW_SWITCHES.find(s => s.id === "noCrunch").hint);
   })(), true);
   check("Listen und Suche: Exclude/Must include = 2 Gerichte (Rolle dish) + 51 Extras (Dips Rolle dip); Such-Index mit den 10 Varianten wie geliefert („Thai Lemon Curry · Doppelt Hühnchen (200g)“, ohne die mit weggelassenen Zutaten); in „All restaurants“ mit einem Treffer", (() => {
@@ -2539,9 +2540,9 @@ sect("Compleat Chili & Curry (Compleat-Shop, Cozy Winter Specials; User 01.12.20
       JSON.stringify(T.defaultRestoState(CWT).sw) === '{"noCrunch":false,"noUnavailable":true}' && CWT.validate().length === 0 && T.validateRegistry(T.RESTAURANTS).length === 0 &&
       keys("friends").includes("compleatwinterwolt") && !keys("compleat").includes("compleatwinterwolt") && !keys("compleat-only").includes("compleatwinterwolt");
   })(), true);
-  check("Wolt: Block = compleatwinter-update.js(raw).wolt; Rohdaten aus der Wolt-API (02.12.2026): beide Gerichte je 13,90 € in „WINTER-MENÜ ❄✨“ (derselbe Artikel noch einmal unter „VEGAN 🌿“), Wolt-Namen „Chili Sin Carne“ / „Thai Lemon Curry“; Gruppen Chili „Deine Basis“ → „Deine Proteine“, Thai dazu „Dein Sonderwunsch“ (0–4); keine Extras", (() => {
+  check("Wolt: Block = compleatwinter-update.js(raw).wolt; Rohdaten aus der Wolt-API (seit 02.12.2026): beide Gerichte je 13,90 € in „WINTER-MENÜ ❄✨“ (derselbe Artikel noch einmal unter „VEGAN 🌿“), Wolt-Namen „Chili Sin Carne“ / „Thai Lemon Curry“; Gruppen Chili „Deine Basis“ → „Deine Proteine“, Thai dazu „Dein Sonderwunsch“ (0–4); keine Extras", (() => {
     const b = updW.build(rawW).wolt, [c, t] = woRaw.dishes;
-    return JSON.stringify(b) === JSON.stringify(WB) && woRaw.category === "WINTER-MENÜ ❄✨" && WB.category === "WINTER-MENÜ ❄✨" && WB.fetchedAt === "2026-12-02" &&
+    return JSON.stringify(b) === JSON.stringify(WB) && woRaw.category === "WINTER-MENÜ ❄✨" && WB.category === "WINTER-MENÜ ❄✨" && WB.fetchedAt === woRaw.fetchedAt && woRaw.fetchedAt >= "2026-12-02" &&
       woRaw.dishes.map(d => d.name + ":" + d.price).join() === "Chili Sin Carne:13.9,Thai Lemon Curry:13.9" && woRaw.dishes.every(d => d.alsoIn.length === 1 && d.alsoIn[0].category === "VEGAN 🌿") &&
       c.steps.join() === "base,protein" && t.steps.join() === "base,protein,remove" && JSON.stringify(t.groups) === '{"base":"Deine Basis","protein":"Deine Proteine","remove":"Dein Sonderwunsch"}' &&
       JSON.stringify(t.groupRange.remove) === "[0,4]" && JSON.stringify(c.groupRange.protein) === "[1,1]" && WB.menu.groups.length === 1 && WB.dishes.every(d => d.extrasGroup === null && d.price === 13.9) &&
@@ -2567,7 +2568,7 @@ sect("Compleat Chili & Curry (Compleat-Shop, Cozy Winter Specials; User 01.12.20
       !WB.dishes[0].parts.some(p => p.removable) && WVAR.length === 85 && WVAR.filter(v => v.dish === "gericht_chili_sin_carne").length === 5 && WVAR.filter(v => v.dish === "gericht_thai_lemon_curry").length === 80 &&
       WVAR.every(v => v.contains.basmati_reis > 0 && (v.contains.chili_sin_carne === 200 || v.contains.kokos_curry === 250)) && woRaw.defaultsIgnored.length === 1 && /ohne Rotkohl.*nicht vorausgewählt/.test(woRaw.defaultsIgnored[0]);
   })(), true);
-  check("Wolt: Werte = Shop-Werte je 100 g × Wolts Menge (Chili · Vegane Hackbällchen, 90 g = 455,3 + 138,6 = 593,9 kcal; Thai · Hühnchen, 160 g = 649 + 200 = 849 kcal); bei gleicher Menge wie im Shop dieselben Werte wie der Shop-Tab; Preis 13,90 € + Wolt-Aufpreis", (() => {
+  check("Wolt: Werte = Shop-Werte je 100 g × Wolts Menge (User 06.12.2026: „bitte weiterhin mit compleat shop werten rechnen“) (Chili · Vegane Hackbällchen, 90 g = 455,3 + 138,6 = 593,9 kcal; Thai · Hühnchen, 160 g = 649 + 200 = 849 kcal); bei gleicher Menge wie im Shop dieselben Werte wie der Shop-Tab; Preis 13,90 € + Wolt-Aufpreis", (() => {
     const shop = n => VAR.find(v => v.name === n), per = id => CWB.ingredients.find(x => x.id === id).per100;
     const v1 = wByName("Chili Sin Carne · Vegane Hackbällchen, 90 g"), v0 = wByName("Chili Sin Carne · Ohne Proteinbeilage"), v2 = wByName("Thai Lemon Curry · Hühnchen, 160 g");
     return T.KEYS.every(k => Math.abs(v1[k] - v0[k] - per("vegane_hackbaellchen")[k] * 0.9) < 0.006) && Math.abs(v1.kcal - 593.85) < 0.006 && Math.round(v2.kcal) === 849 &&
@@ -2662,7 +2663,7 @@ sect("Compleat Chili & Curry (Compleat-Shop, Cozy Winter Specials; User 01.12.20
       /\(none, single \+€2\.50 or double \+€5\.00\)/.test(n) && /Wolt's amounts count: Rinderhackbällchen, 180 g \(shop 200 g\), Vegane Hackbällchen, 90 g \(shop 80 g\), Vegane Hackbällchen, 180 g \(shop 200 g\), Hühnchen, 160 g \(shop 200 g\)\./.test(n) &&
       /what Wolt lets you leave off may be left out \(Thai Lemon Curry: Rotkohl geraspelt, Erbsen, Erdnüsse, Schwarzer Sesam — the order guide says what to tick under “Dein Sonderwunsch”\)/.test(n) &&
       /Wolt's own figures per 100 g are higher for Chili Sin Carne \(110\.7 instead of 95\.8 kcal, 22\.1 instead of 17\.9 g carbs, 1\.5 instead of 0\.5 g fibre\)/.test(n) && !/Not on Wolt/.test(n) &&
-      /× Wolt's amounts · menu, amounts & prices: Wolt, 02\.12\.2026$/.test(CWT.footer) && /tick “ohne geröstete Erdnüsse” and “ohne Sesam” on Wolt/.test(CWT.switches.find(x => x.id === "noCrunch").hint);
+      CWT.footer.endsWith("× Wolt's amounts · menu, amounts & prices: Wolt, " + T.deDate(woRaw.fetchedAt)) && /tick “ohne geröstete Erdnüsse” and “ohne Sesam” on Wolt/.test(CWT.switches.find(x => x.id === "noCrunch").hint);
   })(), true);
   check("Wolt: Listen = 2 Gerichte (Rolle dish) + 4 Proteine („Deine Proteine“) + 8 Zutaten der Gerichte („In the dish“) — gemeinsame Liste compleatwinter; Such-Index mit den 10 Varianten wie geliefert unter „Compleat Chili & Curry (Wolt)“; „All restaurants“ mit einem Treffer je Chili-&-Curry-Tab", (() => {
     const inc = T.includablesFor(CWT), all = T.optimizeAll(tgt(65, 85, 20), "macros", {}, 5, false, T.RESTAURANTS);
@@ -2705,7 +2706,7 @@ sect("Compleat Chili & Curry (Compleat-Shop, Cozy Winter Specials; User 01.12.20
       if (d) return { ok: true, status: 200, text: async () => infoHtml(d) };
       throw new Error("unerwartete Adresse " + url);
     };
-    try { return { out: await crawlW.readWolt(rawW.dishes, new Map(rawW.ingredients.map(x => [x.id, x])), prev, problems, "2026-12-02"), problems }; } finally { global.fetch = save; }
+    try { return { out: await crawlW.readWolt(rawW.dishes, new Map(rawW.ingredients.map(x => [x.id, x])), prev, problems, woRaw.fetchedAt), problems }; } finally { global.fetch = save; }
   };
   checkAsync("Wolt-Crawl (readWolt, ohne Netz mit nachgebauter Wolt-Antwort): dieselben Rohdaten wie im Datensatz; fehlt „Hühnchen, 160 g“ bei Wolt, bleibt die Option mit notListed (seit dem Abruf) und kommt in _meta.notListed; ein fehlendes Gericht ohne früheren Stand, eine unbekannte Gruppe, ein anderes Gewicht und eine andere Menge in „Deine Basis“ brechen ab", async () => {
     const pick = o => JSON.stringify([o.dishes, o.amountDiffs, o.priceDiffs, o.productInfo, o.notListed, o.defaultsIgnored, o.category, o.fetchedAt]);
@@ -2716,7 +2717,7 @@ sect("Compleat Chili & Curry (Compleat-Shop, Cozy Winter Specials; User 01.12.20
     const d = await runWolt(woltFixture(x => { x.items[0].options = [...x.items[0].options, { id: "neu", option_id: x.options[0].id, name: "Deine Extras", multi_choice_config: { total_range: { min: 0, max: 5 } } }]; }));
     const e = await runWolt(woltFixture(x => { for (const i of x.items) if (i.name === "Thai Lemon Curry") i.unit_info = "500 g"; }));
     const f = await runWolt(woltFixture(x => { x.options[0].values[0].name = "Basmati Reis (300 g) und Chili sin Carne (200 g)"; }));
-    return a.problems.length === 0 && pick(a.out) === pick(woRaw) && b.problems.length === 0 && !!hb && hb.notListed === true && hb.notListedSince === "2026-12-02" &&
+    return a.problems.length === 0 && pick(a.out) === pick(woRaw) && b.problems.length === 0 && !!hb && hb.notListed === true && hb.notListedSince === woRaw.fetchedAt &&
       b.out.notListed.map(x => x.name).join() === "Thai Lemon Curry: Hühnchen, 160 g" && c.problems.some(p => /„Chili Sin Carne“ nicht gefunden/.test(p)) && d.problems.some(p => /unbekannte Gruppe „Deine Extras“/.test(p)) &&
       e.problems.some(p => /Gewicht „500 g“ ≠ Summe der Standard-Zutaten im Shop \(523 g\)/.test(p)) && f.problems.some(p => /Menge anders als im Shop/.test(p));
   });
@@ -2868,10 +2869,10 @@ const mcDisp = p => ctlMC.pages.find(d => d[0] === crawlMC.sitePath(p.page));
 check("Registry: McDonald's (Wolt) — à la carte, accurate, Schalter „No sauces & dressings“ Default AN, Desserts-Chip aus", !!MC && MC.kind === "ac" && MC.accurate === true && MC.platform === "Wolt" && MC.name === "McDonald's (Wolt)" && MC.switches.length === 1 && MC.switches[0].id === "noSauce" && MC.switches[0].def === true && MCD.cats.map(c => c.id + ":" + c.on).join() === "burger:true,mcwrap:true,nuggets:true,beilagen:true,desserts:false", true);
 check("MCDONALDS- und MCDONALDS_ALL-Block = mcdonalds-update.js(data/mcdonalds-raw.json) (Block aktuell)", (() => {
   const d = updMC.buildData(rawMC), a = updMC.buildAll(rawMC);
-  return JSON.stringify(d) === JSON.stringify({ asOf: MCD.asOf, noData: MCD.noData, amountDiffs: MCD.amountDiffs, idFixes: MCD.idFixes, dbOnly: MCD.dbOnly, cats: MCD.cats, items: MCD.items }) &&
-    JSON.stringify(a) === JSON.stringify({ asOf: MCA.asOf, readAt: MCA.readAt, pages: MCA.pages, idFixes: MCA.idFixes, dbOnly: MCA.dbOnly, cats: MCA.cats, items: MCA.items });
+  return JSON.stringify(d) === JSON.stringify({ asOf: MCD.asOf, noData: MCD.noData, amountDiffs: MCD.amountDiffs, idFixes: MCD.idFixes, dbOnly: MCD.dbOnly, blocked: MCD.blocked, cats: MCD.cats, items: MCD.items }) &&
+    JSON.stringify(a) === JSON.stringify({ asOf: MCA.asOf, readAt: MCA.readAt, pages: MCA.pages, idFixes: MCA.idFixes, dbOnly: MCA.dbOnly, blocked: MCA.blocked, cats: MCA.cats, items: MCA.items });
 })(), true);
-check("Wolt: 73 bestellbare Produkte (Stand 06.12.2026), jedes mit Wolt-Preis und den offiziellen Werten der Website (Big Mac® 6,99 €, Hamburger 2,79 €, Pommes Frites Groß 463 kcal, 9 Chicken McNuggets® 401 kcal)", MCD.items.length === 73 && MCD.items.every(x => typeof x.price === "number" && x.price > 0) &&
+check("Wolt: 71 bestellbare Produkte im Tracker (Stand 06.12.2026: 73 bei Wolt, 2 gesperrt), jedes mit Wolt-Preis und den offiziellen Werten der Website (Big Mac® 6,99 €, Hamburger 2,79 €, Pommes Frites Groß 463 kcal, 9 Chicken McNuggets® 401 kcal)", MCD.items.length === 71 && rawMC.wolt.items.length === 73 && MCD.items.every(x => typeof x.price === "number" && x.price > 0) &&
   mcItem("Big Mac®").price === 6.99 && mcItem("Hamburger").price === 2.79 && T.KEYS.every(k => mcItem("Big Mac®")[k] === mcSite("Big Mac®").perServing[k]) && mcItem("Pommes Frites Groß").kcal === 463 && mcItem("9 Chicken McNuggets®").kcal === 401 &&
   MCD.items.every(x => { const w = rawMC.wolt.items.find(i => i.name === x.name), p = w && rawMC.products.find(q => q.siteId === w.siteId); return !!p && T.KEYS.every(k => x[k] === p.perServing[k]); }), true);
 check("Neue Winter-Produkte bei Wolt mit Website-Werten (kcal/E/KH/F) und Preis: Big Rösti 875/38/60/53 8,79 € (= „Big Rösti Original“), McChicken® 451/18/49/20 5,99 €, Fish Filet Classic 393/17/40/18 5,49 €, McCrispy® Truffle Style 780/36/59/43 6,89 €, Chicken Box 1126/62/73/66 11,99 € (3 Saucen: Ohne Sauce), Curly Fries 458/6/55/23 4,69 € (Sauce: Ohne Sauce), 5 Käsespätzle Snackers 384/14/36/20, Wichtel Mystery Sauce 25ml 44 kcal (Sauce)",
@@ -2917,9 +2918,25 @@ check("Mengenangabe Wolt ≠ Website: „Balsamico Dressing 30ml“ bei Wolt, au
 check("Nicht im Wolt-Tab: Frühstück, Getränke, McMenüs, Happy Meals, Bundles, Mehrweg, Milchshakes, McPops-Trios", !MCD.items.some(x => /McMenü|Happy Meal|Bundle|Mehrweg|Milchshake|Iced Coffee|McMuffin|Coca-Cola|Trio$/.test(x.name)) && rawMC._meta.skipped.some(x => /Mehrweg/.test(x)) && rawMC._meta.skipped.some(x => /Milchshake/.test(x)) && rawMC._meta.skipped.some(x => /Trio/.test(x)), true);
 check("Pflicht-Auswahlen bei Wolt → Order-Guide-Hinweis: Nuggets „Ohne Sauce“, Salate „Ohne Dressing“, McFlurry Mix & Match „Ohne Zutat“", mcItem("9 Chicken McNuggets®").orderNote === "Sauce 1/2, Sauce 2/2: Ohne Sauce" && mcItem("Big Chicken Salad").orderNote === "Dressing: Ohne Dressing" && mcItem("McFlurry® Original Mix & Match").orderNote === "Zutat (inklusive) 1/2, Zutat (inklusive) 2/2: Ohne Zutat" && !mcItem("Big Mac®").orderNote && mcSite("McFlurry® Original Mix & Match").name === "McFlurry (ohne Wahlzutat)", true);
 check("Saucen, Dips und Dressings markiert (12, nur Beilagen & Extras), Burger/Pommes/McFlurry mit „Sauce“ im Namen nicht", MCD.items.filter(x => x.sauce).length === 12 && MCD.items.every(x => !x.sauce || x.cat === "beilagen") && mcItem("Ketchup 20ml").sauce && mcItem("Honig-Senf Dressing 50ml").sauce && mcItem("Hüttengaudi Sauce 25ml").sauce && !mcItem("Big Mac®").sauce && !mcItem("Pommes Frites Groß").sauce && !mcItem("McFlurry® Cookie Dough mit Vanille Sauce").sauce, true);
-check("_meta: Entscheidungen mit Datum, Schalentier/Koriander geprüft (Minze nur im Fresh Mint Tee, nicht bei Wolt), Auffälligkeiten (Chickenburger, McPops® Milky Red Velvet) mit Hinweis „values don't add up“ am Item", rawMC._meta.decisions.every(d => /^(User )?(16[.]09|06[.]12)[.]2026/.test(d)) && /kein Produkt/.test(rawMC._meta.shellfish) && /kein Produkt des Wolt-Tabs/.test(rawMC._meta.dislikes) &&
+check("_meta: Entscheidungen mit Datum, Schalentier/Koriander geprüft (Minze nur im Fresh Mint Tee, nicht bei Wolt), Auffälligkeiten dokumentiert (Chickenburger, McPops® Milky Red Velvet, nur kJ: McWrap® Chicken Honig-Senf)", rawMC._meta.decisions.every(d => /^(User )?(16[.]09|06[.]12)[.]2026/.test(d)) && /kein Produkt/.test(rawMC._meta.shellfish) && /kein Produkt des Wolt-Tabs/.test(rawMC._meta.dislikes) &&
   Array.isArray(rawMC._meta.dislikesAll) && rawMC._meta.dislikesAll.length === 1 && /^Fresh Mint Tee: Krauseminze/.test(rawMC._meta.dislikesAll[0]) && rawMC._meta.anomalies.some(a => a.name === "Chickenburger") && rawMC._meta.anomalies.some(a => a.name === "McPops® Milky Red Velvet") &&
-  /^mcdonalds\.com's values don't add up: 293 kcal, but 4·carbs \+ 4·protein \+ 9·fat = 258 kcal$/.test(mcItem("Chickenburger").warn) && !!mcItem("McPops® Milky Red Velvet").warn && !mcItem("Big Mac®").warn && !mcItem("Double Chickenburger").warn, true);
+  rawMC._meta.anomalies.some(a => a.name === "McWrap® Chicken Honig-Senf" && a.issues.every(s => /kJ/.test(s))), true);
+check("Gesperrt (User 06.12.2026: „ja“ — wie bei Lorys, beets&roots, Chidoba und Block House): genau die Produkte, deren offizielle Werte nicht zusammenpassen (Chickenburger, McPops® Milky Red Velvet, Matcha Latte Blueberry, Mezzo Mix, Lipton Ice Tea Pfirsich) — mit Grund im Datensatz, in keinem Tab, nicht in Suche, Listen und Baukasten; der Hinweis nennt sie; nur kJ ≠ kcal sperrt nicht", (() => {
+  const names = ["Chickenburger", "McPops® Milky Red Velvet", "Matcha Latte Blueberry", "Mezzo Mix", "Lipton Ice Tea Pfirsich"];
+  const odd = rawMC.products.filter(p => U.checkItem(p.perServing).length).map(p => p.listName).sort();
+  const bl = rawMC._meta.blocked, allNames = MCA.blocked.slice().sort();
+  const lists = [...T.excludablesFor(MC), ...T.includablesFor(MC), ...T.excludablesFor(MCALL), ...T.includablesFor(MCALL)];
+  return JSON.stringify(odd) === JSON.stringify(names.slice().sort()) && JSON.stringify(bl.map(b => b.name).sort()) === JSON.stringify(odd) && JSON.stringify(crawlMC.BLOCKED.slice().sort()) === JSON.stringify(odd) &&
+    bl.every(b => /^Werte passen nicht zusammen: .*\(gesperrt, User 06\.12\.2026\)$/.test(b.why)) && bl.filter(b => b.onWolt).map(b => b.name).join() === "Chickenburger,McPops® Milky Red Velvet" &&
+    rawMC.products.filter(p => p.blocked).length === 5 && MCD.blocked.join() === "Chickenburger,McPops® Milky Red Velvet" &&
+    JSON.stringify(allNames) === JSON.stringify(["Chickenburger", "Lipton Ice Tea Pfirsich 0,5l", "Matcha Latte Blueberry", "McPops® Milky Red Velvet", "Mezzo Mix"]) &&
+    !mcItem("Chickenburger") && !mcItem("McPops® Milky Red Velvet") && MCA.blocked.every(n => !mcAll(n)) && ![...MCD.items, ...MCA.items].some(x => x.warn) &&
+    !T.SEARCH_INDEX.some(x => /^McDonald's/.test(x.resto) && (names.includes(x.name) || MCA.blocked.includes(x.name))) && !lists.some(e => names.includes(e.name) || MCA.blocked.includes(e.name)) &&
+    /Left out because mcdonalds\.com's own values don't add up: Chickenburger and McPops® Milky Red Velvet\./.test(MC.note) &&
+    /Left out because mcdonalds\.com's own values don't add up: Chickenburger, McPops® Milky Red Velvet, Matcha Latte Blueberry, Mezzo Mix and Lipton Ice Tea Pfirsich 0,5l\./.test(MCALL.note(T.defaultRestoState(MCALL))) &&
+    JSON.stringify(T.mcdBuildClean({ chickenburger: 2, mezzo_mix: 1, big_mac: 1 })) === '{"big_mac":1}' && !!mcItem("Double Chickenburger") && !!mcAll("McWrap® Chicken Honig-Senf") && !!mcAll("Coca-Cola Classic 0,5l") &&
+    /^mcdonalds\.com's values don't add up: 293 kcal, but 4·carbs \+ 4·protein \+ 9·fat = 258 kcal$/.test(updMC.warnOf(mcSite("Chickenburger").perServing)) && updMC.warnOf(mcSite("Big Mac®").perServing) === null;
+})(), true);
 check("Hinweis und Fußzeile aus den Daten: falsche Produktnummern, nur Datenbank, Mengenangabe; Fußzeile mit „every product page read on 06.12.2026“ und Stand", /Products where Wolt asks for an included sauce, dressing or topping count without it/.test(MC.note) && /Not in the optimizer: breakfast, drinks, McMenüs, Happy Meals, bundles\.$/.test(MC.note) &&
   MC.footer === "Data: mcdonalds.com/de (official, per product; every product page read on 06.12.2026) · menu & prices: Wolt McDonald's An der Hauptwache · " + T.deDate(MCD.asOf), true);
 const stMC = T.defaultRestoState(MC);
@@ -2940,24 +2957,23 @@ check("Registry: McDonald's (all products) direkt nach dem Wolt-Tab — à la ca
     MCALL.switches.map(s => s.id + ":" + s.def).join() === "noSauce:true" && MCA.cats.map(c => c.id + ":" + c.on + (c.drink ? ":drink" : "")).join() === "burger:true,mcwrap:true,nuggets:true,beilagen:true,fruehstueck:false,desserts:false,drinks:false:drink" &&
     MCA.items.every(x => x.price == null) && !MCALL.exclusionKey;
 })(), true);
-check("Alle 166 Produkte (165 Produktseiten + McShaker® Fries Cheesy Style aus der Datenbank) mit den Werten der Website und der Portionsgröße; je Kategorie 25 Burger, 3 McWraps, 14 Nuggets & Fingerfood, 21 Beilagen & Extras, 15 Frühstück, 30 Desserts & Gebäck, 58 Getränke & McCafé", (() => {
+check("Alle 161 Produkte im Tracker (166 mit Werten: 165 Produktseiten + McShaker® Fries Cheesy Style aus der Datenbank; 5 gesperrt) mit den Werten der Website und der Portionsgröße; je Kategorie 24 Burger, 3 McWraps, 14 Nuggets & Fingerfood, 21 Beilagen & Extras, 15 Frühstück, 29 Desserts & Gebäck, 55 Getränke & McCafé", (() => {
   const n = id => MCA.items.filter(x => x.cat === id).length;
-  return MCA.items.length === 166 && MCA.items.length === rawMC.products.filter(p => !p.shellfish).length && [n("burger"), n("mcwrap"), n("nuggets"), n("beilagen"), n("fruehstueck"), n("desserts"), n("drinks")].join() === "25,3,14,21,15,30,58" &&
-    rawMC.products.every(p => { const x = mcAll(p.allName); return !!x && T.KEYS.every(k => x[k] === p.perServing[k]) && x.g === p.servingG; }) && new Set(MCA.items.map(x => x.id)).size === MCA.items.length;
+  return MCA.items.length === 161 && rawMC.products.length === 166 && MCA.items.length === rawMC.products.filter(p => !p.shellfish && !p.blocked).length && [n("burger"), n("mcwrap"), n("nuggets"), n("beilagen"), n("fruehstueck"), n("desserts"), n("drinks")].join() === "24,3,14,21,15,29,55" &&
+    rawMC.products.every(p => { const x = mcAll(p.allName); if (p.blocked) return !x; return !!x && T.KEYS.every(k => x[k] === p.perServing[k]) && x.g === p.servingG; }) && new Set(MCA.items.map(x => x.id)).size === MCA.items.length;
 })(), true);
-check("Kategorien und Namen: Big Mac® Burger, McMuffin® Bacon & Egg und Buttercroissant Frühstück, McSundae® und Bio McFreezy® Desserts, 4 Chicken McNuggets® Nuggets, Milchshakes und „Coca-Cola Classic 0,5l“, „Sprite 0,5l“, „Lipton Ice Tea Pfirsich 0,5l“ Getränke (Menge aus der Schnittstelle), Big Rösti Alpenwinter mit eigenen Werten (882 kcal), McShaker® Fries Cheesy Style aus der Datenbank", (() => {
+check("Kategorien und Namen: Big Mac® Burger, McMuffin® Bacon & Egg und Buttercroissant Frühstück, McSundae® und Bio McFreezy® Desserts, 4 Chicken McNuggets® Nuggets, Milchshakes und „Coca-Cola Classic 0,5l“, „Sprite 0,5l“, „Lipton Ice Tea Peach Zero“ Getränke (Menge aus der Schnittstelle), Big Rösti Alpenwinter mit eigenen Werten (882 kcal), McShaker® Fries Cheesy Style aus der Datenbank", (() => {
   const c = n => (mcAll(n) || {}).cat;
   return c("Big Mac®") === "burger" && c("McMuffin® Bacon & Egg") === "fruehstueck" && c("Buttercroissant") === "fruehstueck" && c("McSundae® Original") === "desserts" && c("Bio McFreezy® Erdbeer-Banane") === "desserts" && c("4 Chicken McNuggets®") === "nuggets" &&
-    c("Milchshake Vanillegeschmack 0,4l") === "drinks" && c("Coca-Cola Classic 0,5l") === "drinks" && c("Sprite 0,5l") === "drinks" && c("Lipton Ice Tea Pfirsich 0,5l") === "drinks" && c("Fresh Mint Tee") === "drinks" &&
+    c("Milchshake Vanillegeschmack 0,4l") === "drinks" && c("Coca-Cola Classic 0,5l") === "drinks" && c("Sprite 0,5l") === "drinks" && c("Lipton Ice Tea Peach Zero") === "drinks" && c("Fresh Mint Tee") === "drinks" &&
     mcAll("Big Rösti Alpenwinter").kcal === 882 && mcAll("Big Rösti Alpenwinter").fixed === true && mcAll("McShaker® Fries Cheesy Style").db === true && c("McShaker® Fries Cheesy Style") === "beilagen" && mcAll("Big Rösti Original").kcal === 875 &&
     MCA.idFixes.length === 2 && MCA.dbOnly.join() === "McShaker® Fries Cheesy Style";
 })(), true);
-check("Wahlzutaten nur am McFlurry® Original Mix & Match (bis 2 je McFlurry, Order Guide „… — Wahlzutat: …“); offizielle Unstimmigkeiten mit Hinweis (Mezzo Mix: 0 g KH bei 38 g Zucker)", (() => {
+check("Wahlzutaten nur am McFlurry® Original Mix & Match (bis 2 je McFlurry, Order Guide „… — Wahlzutat: …“)", (() => {
   const host = mcAll("McFlurry® Original Mix & Match"), adds = MCA.items.filter(x => x.addon);
   const steps = T.acOrderSteps([host, mcAll("Wahlzutat OREO®"), mcAll("Wahlzutat Smarties®")]);
   return adds.map(x => x.name).join() === "Wahlzutat OREO®,Wahlzutat Smarties®,Wahlzutat Schoko-Sauce,Wahlzutat Karamell-Sauce" && host.addons.length === 1 && host.addons[0].max === 2 && Object.keys(host.addons[0].opts).length === 4 &&
-    steps.length === 1 && steps[0].v === "McFlurry® Original Mix & Match — Wahlzutat: Wahlzutat OREO® · Wahlzutat Smarties®" &&
-    /0 g carbs|38 g sugar but only 0 g carbs/.test(mcAll("Mezzo Mix").warn) && !!mcAll("Chickenburger").warn && !mcAll("Big Mac®").warn;
+    steps.length === 1 && steps[0].v === "McFlurry® Original Mix & Match — Wahlzutat: Wahlzutat OREO® · Wahlzutat Smarties®";
 })(), true);
 const stMA = T.defaultRestoState(MCALL);
 const runMA = (t, st, ex, inc, mode, p) => T.runOptimize(MCALL, t, mode || "macros", p || {}, st || stMA, new Set(ex || []), new Set(inc || []));
@@ -3012,7 +3028,7 @@ check("Speichern und Laden (fra_mcdonalds_build): nur die Auswahl, nicht Modus u
   return T.LS.mcdonaldsBuild === "mcdonalds_build" && JSON.stringify(saved) === '{"picks":{"big_mac":2}}' && st.sel === null && st.extra.build === true && st.extra.q === "cola" &&
     l.build === false && l.q === "" && JSON.stringify(l.picks) === '{"big_mac":9}';
 })(), true);
-check("Baukasten (gerendert): Umschalter „🎯 Suggest orders“ | „🛠 Build my order“, Suchfeld über alle 166 Produkte, Kategorien zum Aufklappen (gewählte genannt), Suche „cola“ findet die Colas; „Your order“ mit MacroBars, Kopier-Text, Liste und Order Guide (McFlurry mit Wahlzutaten); ⚠ bei Mezzo Mix", (() => {
+check("Baukasten (gerendert): Umschalter „🎯 Suggest orders“ | „🛠 Build my order“, Suchfeld über alle 161 Produkte, Kategorien zum Aufklappen (gewählte genannt), Suche „cola“ findet die Colas; „Your order“ mit MacroBars, Kopier-Text, Liste und Order Guide (McFlurry mit Wahlzutaten); das gesperrte Mezzo Mix findet die Suche nicht", (() => {
   global.__h = (type, props, ...children) => ({ type, props: props || {}, children });
   const texts = n => { const out = []; const walk = x => { if (x == null || x === false || x === true) return; if (Array.isArray(x)) return x.forEach(walk); if (typeof x !== "object") return out.push(String(x)); if (x.props && x.props.placeholder) out.push("{" + x.props.placeholder + "}"); walk(x.children); }; walk(n); return out.join(" "); };
   const find = (n, type) => { let hit = null; const walk = x => { if (hit || x == null || typeof x !== "object") return; if (Array.isArray(x)) return x.forEach(walk); if (x.type === type) { hit = x; return; } walk(x.children); }; walk(n); return hit; };
@@ -3023,9 +3039,9 @@ check("Baukasten (gerendert): Umschalter „🎯 Suggest orders“ | „🛠 Bui
   const empty = texts(T.mcdBuilder({ ...ctx, st: { ...ctx.st, extra: { build: true, picks: {}, q: "", open: {} } } }, MCALL));
   const og = find(tree, T.OrderGuide), cn = find(tree, T.CopyNutrition), mb = find(tree, T.MacroBars);
   global.__h = null;
-  return /🎯 Suggest orders/.test(top) && /🛠 Build my order/.test(top) && /Build my order · 3 picked/.test(ui) && /\{Search all 166 products/.test(ui) && /▸ Burger 1 picked Big Mac®/.test(ui) && /▸ McNuggets® & Fingerfood 14 products/.test(ui) && /▸ Desserts & Gebäck 2 picked McFlurry® Original Mix & Match · Wahlzutat OREO®/.test(ui) &&
+  return /🎯 Suggest orders/.test(top) && /🛠 Build my order/.test(top) && /Build my order · 3 picked/.test(ui) && /\{Search all 161 products/.test(ui) && /▸ Burger 1 picked Big Mac®/.test(ui) && /▸ McNuggets® & Fingerfood 14 products/.test(ui) && /▸ Desserts & Gebäck 2 picked McFlurry® Original Mix & Match · Wahlzutat OREO®/.test(ui) &&
     /Your order/.test(ui) && !!og && !!cn && !!mb && og.props.platform === "Restaurant" && og.props.steps.some(s => s.v === "McFlurry® Original Mix & Match — Wahlzutat: Wahlzutat OREO®") && og.props.steps.some(s => s.v === "Big Mac®") &&
-    /Coca-Cola Classic 0,5l/.test(srch) && /Coca-Cola Zero Sugar/.test(srch) && !/▸ Burger/.test(srch) && /⚠ mcdonalds\.com's values don't add up/.test(mz) && /Nothing picked yet/.test(empty);
+    /Coca-Cola Classic 0,5l/.test(srch) && /Coca-Cola Zero Sugar/.test(srch) && !/▸ Burger/.test(srch) && /No product matches “mezzo”\./.test(mz) && !/Mezzo Mix/.test(mz) && /Nothing picked yet/.test(empty);
 })(), true);
 
 // ── Chidoba (Wolt, Cup + Salat) ──

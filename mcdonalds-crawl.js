@@ -51,6 +51,12 @@ const SITE_NAME_OK = {
 const DB_ONLY = {
   "McShaker® Fries Cheesy Style": { id: 203199, siteCat: "beilagen-extras", why: "Wolt verkauft sie (Highlights, Beilagen & Extras, 4,59 €), mcdonalds.com listet am 06.12.2026 nur die McShaker® Fries Cheeseburger Style (andere Würzmischung „Typ Cheeseburger“, andere Werte); unter 203199 steht die Cheesy Style mit der Beschreibung von Wolt („Alles schmeckt besser mit Cheese …“, Würzmischung mit Käsepulver), die McMenü-Einträge 203200/203201 nennen dieselben 483 kcal" },
 };
+// Gesperrt (User 06.12.2026: „ja“ auf „Soll ich die fünf ⚠-Produkte sperren, wie bei Lorys, beets&roots, Chidoba und Block House?“): Produkte, deren
+// offizielle Werte nicht zusammenpassen (checkItem: kcal ≠ 4·KH + 4·E + 9·F bzw. mehr Zucker als Kohlenhydrate). Sie bleiben mit Grund im Datensatz
+// (blocked, _meta.blocked) und fehlen in beiden Tabs. Abbruch, wenn ein Name nicht mehr auf der Website steht oder seine Werte jetzt zusammenpassen
+// (dann Sperre prüfen); neue Unstimmigkeiten druckt der Crawl (dem User nennen — tests.js verlangt: gesperrt = genau die unstimmigen Produkte).
+// Nur kJ ≠ kcal (McWrap® Chicken Honig-Senf, Coca-Cola Classic) sperrt nicht.
+const BLOCKED = ["Chickenburger", "McPops® Milky Red Velvet", "Matcha Latte Blueberry", "Mezzo Mix", "Lipton Ice Tea Pfirsich"];
 // Tab „McDonald's (all products)“: Kategorie je Produkt. Getränke = Website-Kategorie „getraenke“, Milchshakes (stehen unter Desserts; Getränk laut
 // User 16.09.2026) oder nur McCafé; sonst die erste passende Website-Kategorie dieser Liste. Produkte nur unter Happy Meal, McSmart oder McMenü
 // stehen in ALL_CAT_OVERRIDE (sonst Abbruch)
@@ -186,17 +192,20 @@ function changeReport(prev, out) {
   const key = p => matchKey(p.listName);
   const prevCats = new Set(((prev._meta.sources || {}).nutrition || {}).categories || []);
   const onWolt = new Set(out.wolt.items.map(i => i.siteId)), wasOnWolt = new Set(prev.wolt.items.map(i => i.siteId));
-  const prevByKey = new Map(prev.products.map(p => [key(p), p])), prevById = new Map(prev.products.map(p => [p.siteId, p]));
-  const used = new Set();
+  // Zuordnung alt ↔ neu in zwei Durchgängen, damit Produkte mit gleichem Namen ohne Mengenangabe („Wasser Still“ 0,5 l und „Wasser Still 0,25l“)
+  // nicht vertauscht werden: 1. gleicher Name (zuerst mit gleicher Nummer) · 2. umbenannt — gleiche Nummer und gleicher Schlüssel, dann gleicher
+  // Schlüssel (ohne Mengen, ®, „+“/„&“), dann gleiche Nummer
+  const used = new Set(), match = new Map();
+  const pick = (p, pred) => { const o = prev.products.find(x => !used.has(x) && pred(x)); if (o) { used.add(o); match.set(p, o); } return o; };
+  for (const p of out.products) pick(p, o => o.listName === p.listName && o.siteId === p.siteId) || pick(p, o => o.listName === p.listName);
+  for (const p of out.products) if (!match.has(p)) pick(p, o => o.siteId === p.siteId && key(o) === key(p)) || pick(p, o => key(o) === key(p)) || pick(p, o => o.siteId === p.siteId);
   for (const p of out.products) {
-    let o = prevByKey.get(key(p));
-    if (!o) { const c = prevById.get(p.siteId); if (c && !out.products.some(q => q !== p && key(q) === key(c))) o = c; } // gleiche Nummer, neuer Name
-    if (!o || used.has(o)) {
+    const o = match.get(p);
+    if (!o) {
       const unread = prevCats.size && (p.siteCategories || []).length && !(p.siteCategories || []).some(c => prevCats.has(c));
       (unread ? r.site.firstRead : r.site.added).push(p.listName + (onWolt.has(p.siteId) ? " (Wolt)" : ""));
       continue;
     }
-    used.add(o);
     if (o.listName !== p.listName) r.site.renamed.push(o.listName + " → " + p.listName);
     const d = {};
     for (const k of U.KEYS) if (o.perServing[k] !== p.perServing[k]) d[k] = [o.perServing[k], p.perServing[k]];
@@ -310,7 +319,13 @@ async function main() {
     const issues = U.checkItem(p.perServing);
     if (issues.length) anomalies.push({ name: p.listName, issues });
     if (p.kj != null && Math.abs(p.kj / 4.184 - p.perServing.kcal) > Math.max(5, p.perServing.kcal * 0.03)) anomalies.push({ name: p.listName, issues: ["kcal " + p.perServing.kcal + " ≠ " + p.kj + " kJ (= " + U.round(p.kj / 4.184, 1) + " kcal)"] });
+    if (BLOCKED.includes(p.listName)) {
+      if (!issues.length) problems.push("BLOCKED: die Werte von „" + p.listName + "“ passen jetzt zusammen — Sperre prüfen (Eintrag streichen?)");
+      else p.blocked = "Werte passen nicht zusammen: " + issues.join("; ") + " (gesperrt, User 06.12.2026)";
+    }
   }
+  for (const n of BLOCKED) if (!products.some(p => p.listName === n)) problems.push("BLOCKED: „" + n + "“ steht nicht mehr auf der Website — Eintrag streichen");
+  const unblocked = products.filter(p => !p.blocked && U.checkItem(p.perServing).length).map(p => p.listName);
   for (const n of Object.keys(ALL_CAT_OVERRIDE)) if (!products.some(p => p.listName === n)) problems.push("ALL_CAT_OVERRIDE: „" + n + "“ steht nicht mehr auf der Website — Eintrag streichen");
   const dupIds = products.map(p => p.siteId).filter((id, i, a) => a.indexOf(id) !== i);
   if (dupIds.length) problems.push("Website: Nummer(n) " + [...new Set(dupIds)].join(", ") + " für mehrere Produkte");
@@ -417,11 +432,14 @@ async function main() {
         "06.12.2026: Produktseiten mit falscher Produktnummer (Big Rösti Alpenwinter, Big Rösti No Bacon zeigen die Werte des McCrispy® Truffle Style) → die eigenen Einträge derselben Schnittstelle (SITE_ID_FIX, _meta.idFixes); dem User genannt",
         "06.12.2026: McShaker® Fries Cheesy Style steht nicht auf der Website, aber in McDonald's Nährwert-Datenbank (DB_ONLY, _meta.dbOnly); dem User genannt",
         "06.12.2026: Mengenangabe Wolt ≠ Website (Balsamico Dressing: Wolt 30ml, Website 25 ml) → Werte der Website (_meta.amountDiffs); dem User genannt",
+        "User 06.12.2026: Produkte mit unstimmigen offiziellen Werten gesperrt wie bei Lorys, beets&roots, Chidoba und Block House (BLOCKED, _meta.blocked): " + BLOCKED.join(", ") + " — nur kJ ≠ kcal sperrt nicht",
       ],
       mapping: Object.fromEntries(items.filter(i => i.name !== i.siteName).map(i => [i.name, i.siteName])),
       idFixes, nameDiffs, dbOnly, amountDiffs, displayControl,
       allCats: ALL_CATS.map(c => ({ id: c.id, name: c.name, on: c.on, drink: !!c.drink, site: c.site })), allCatOverride: [...usedOverride],
-      skipped, noData, notOnWolt, anomalies, shellfish: shellfish.length ? shellfish : "kein Produkt mit Krebs- oder Weichtieren laut Allergenangabe (Fisch = erlaubt)",
+      skipped, noData, notOnWolt, anomalies,
+      blocked: products.filter(p => p.blocked).map(p => ({ name: p.listName, why: p.blocked, onWolt: onWolt.has(p.siteId) })),
+      shellfish: shellfish.length ? shellfish : "kein Produkt mit Krebs- oder Weichtieren laut Allergenangabe (Fisch = erlaubt)",
       dislikes: dislikes.length ? dislikes : "kein Produkt des Wolt-Tabs mit Koriander oder Minze in der Zutatenliste",
       dislikesAll: dislikesAll.length ? dislikesAll : "kein Produkt mit Koriander oder Minze in der Zutatenliste",
     },
@@ -463,6 +481,8 @@ async function main() {
   console.log("Schalentier: " + (Array.isArray(out._meta.shellfish) ? out._meta.shellfish.join(", ") : out._meta.shellfish));
   console.log("Koriander/Minze (alle Produkte): " + (Array.isArray(out._meta.dislikesAll) ? out._meta.dislikesAll.join(" · ") : out._meta.dislikesAll));
   console.log("Auffälligkeiten (" + anomalies.length + "):\n  " + anomalies.map(a => a.name + ": " + a.issues.join("; ")).join("\n  "));
+  console.log("Gesperrt (nicht im Tracker): " + (out._meta.blocked.map(b => b.name + (b.onWolt ? " [Wolt]" : "")).join(" · ") || "–"));
+  if (unblocked.length) console.log("ACHTUNG — unstimmige Werte ohne Sperre (dem User nennen; BLOCKED ergänzen?): " + unblocked.join(" · "));
 }
 if (require.main === module) main().catch(e => { console.error("FEHLER: " + e.stack); process.exit(1); });
-module.exports = { SITE, CONTROL, SITE_CATEGORIES, matchKey, amounts, sameProduct, changeReport, reportEmpty, noDataName, readSite, apiItem, displayRecord, controlHash, sitePath, allCatOf, allNameOf, ALL_CATS };
+module.exports = { SITE, CONTROL, SITE_CATEGORIES, matchKey, amounts, sameProduct, changeReport, reportEmpty, noDataName, readSite, apiItem, displayRecord, controlHash, sitePath, allCatOf, allNameOf, ALL_CATS, BLOCKED };

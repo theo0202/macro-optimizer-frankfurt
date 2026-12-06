@@ -1,7 +1,7 @@
 {
   "_meta": {
     "restaurant": "McDonald's",
-    "fetchedAt": "2026-12-06T19:10:25.424Z",
+    "fetchedAt": "2026-12-06T20:10:44.374Z",
     "sources": {
       "nutrition": {
         "site": "https://www.mcdonalds.com/de/de-de/produkte/alle-produkte.html",
@@ -72,7 +72,8 @@
       "User 06.12.2026: zusätzlich ein Tab mit allen Produkten von McDonald's, unabhängig von Wolt, mit „Build my order“; die Nährwerte aller Produkte zu 100 % nachschauen (jede Produktseite im Browser abgelesen: data/mcdonalds-anzeige.json)",
       "06.12.2026: Produktseiten mit falscher Produktnummer (Big Rösti Alpenwinter, Big Rösti No Bacon zeigen die Werte des McCrispy® Truffle Style) → die eigenen Einträge derselben Schnittstelle (SITE_ID_FIX, _meta.idFixes); dem User genannt",
       "06.12.2026: McShaker® Fries Cheesy Style steht nicht auf der Website, aber in McDonald's Nährwert-Datenbank (DB_ONLY, _meta.dbOnly); dem User genannt",
-      "06.12.2026: Mengenangabe Wolt ≠ Website (Balsamico Dressing: Wolt 30ml, Website 25 ml) → Werte der Website (_meta.amountDiffs); dem User genannt"
+      "06.12.2026: Mengenangabe Wolt ≠ Website (Balsamico Dressing: Wolt 30ml, Website 25 ml) → Werte der Website (_meta.amountDiffs); dem User genannt",
+      "User 06.12.2026: Produkte mit unstimmigen offiziellen Werten gesperrt wie bei Lorys, beets&roots, Chidoba und Block House (BLOCKED, _meta.blocked): Chickenburger, McPops® Milky Red Velvet, Matcha Latte Blueberry, Mezzo Mix, Lipton Ice Tea Pfirsich — nur kJ ≠ kcal sperrt nicht"
     ],
     "mapping": {
       "Big Rösti": "Big Rösti Original",
@@ -385,337 +386,61 @@
         ]
       }
     ],
+    "blocked": [
+      {
+        "name": "Chickenburger",
+        "why": "Werte passen nicht zusammen: kcal 293 ≠ 4·C+4·P+9·F = 258 (gesperrt, User 06.12.2026)",
+        "onWolt": true
+      },
+      {
+        "name": "McPops® Milky Red Velvet",
+        "why": "Werte passen nicht zusammen: kcal 105 ≠ 4·C+4·P+9·F = 86 (gesperrt, User 06.12.2026)",
+        "onWolt": true
+      },
+      {
+        "name": "Matcha Latte Blueberry",
+        "why": "Werte passen nicht zusammen: kcal 309 ≠ 4·C+4·P+9·F = 271 (gesperrt, User 06.12.2026)",
+        "onWolt": false
+      },
+      {
+        "name": "Mezzo Mix",
+        "why": "Werte passen nicht zusammen: kcal 160 ≠ 4·C+4·P+9·F = 0; sugars 38 > carbs 0 (gesperrt, User 06.12.2026)",
+        "onWolt": false
+      },
+      {
+        "name": "Lipton Ice Tea Pfirsich",
+        "why": "Werte passen nicht zusammen: kcal 95 ≠ 4·C+4·P+9·F = 121 (gesperrt, User 06.12.2026)",
+        "onWolt": false
+      }
+    ],
     "shellfish": "kein Produkt mit Krebs- oder Weichtieren laut Allergenangabe (Fisch = erlaubt)",
     "dislikes": "kein Produkt des Wolt-Tabs mit Koriander oder Minze in der Zutatenliste",
     "dislikesAll": [
       "Fresh Mint Tee: Krauseminze 40%"
     ],
     "lastChanges": {
-      "since": "2026-09-16T11:13:36.251Z",
-      "at": "2026-12-06T19:10:25.424Z",
+      "since": "2026-12-06T19:10:25.424Z",
+      "at": "2026-12-06T20:10:44.374Z",
       "site": {
-        "added": [
-          "Big Rösti Original (Wolt)",
-          "Big Rösti No Bacon (Wolt)",
-          "Big Rösti Chicken (Wolt)",
-          "Big Rösti Alpenwinter (Wolt)",
-          "McVeggie® Honig-Senf (Wolt)",
-          "McChicken® (Wolt)",
-          "Chicken Cheeseburger (Wolt)",
-          "McChicken® Bacon Deluxe (Wolt)",
-          "Fish Filet Classic (Wolt)",
-          "McCrispy® Truffle Style (Wolt)",
-          "McWrap® Chicken & Bacon (Wolt)",
-          "Chicken Box (Wolt)",
-          "5 McWings (Wolt)",
-          "3 McWings (Wolt)",
-          "5 Käsespätzle Snackers (Wolt)",
-          "3 Käsespätzle Snackers (Wolt)",
-          "McShaker® Fries Cheeseburger Style",
-          "Curly Fries (Wolt)",
-          "Hüttengaudi Sauce 25ml (Wolt)",
-          "Wichtel Mystery Sauce (Wolt)",
-          "McFlurry® Cookie Dough mit Wichtel Knister (Wolt)",
-          "McFlurry® Cookie Dough mit Vanille Sauce (Wolt)",
-          "Heiße Pflaume Zimt Tasche (Wolt)",
-          "Milchshake Schokogeschmack 0,4l",
-          "McPops® Germknödel (Wolt)",
-          "McPops® mit nutella® (Wolt)",
-          "McPops® Milky Red Velvet (Wolt)",
-          "Apfel-Zimt Kuchen",
-          "Pecannuss Caramel Muffin (Wolt)",
-          "Schoko-Banane Donut (Wolt)",
-          "Popcorn Latte",
-          "Iced Popcorn Latte",
-          "Cozy Pink",
-          "Iced Cozy Pink",
-          "Winter Spiced Latte",
-          "Iced Winter Spiced Latte",
-          "Matcha Latte Blueberry",
-          "Iced Matcha Blueberry",
-          "Matcha Latte",
-          "Iced Matcha Latte",
-          "Iced Latte",
-          "McShaker® Fries Cheesy Style (Wolt)"
-        ],
-        "firstRead": [
-          "Coca-Cola Zero Sugar Christmas Magic",
-          "Coca-Cola Christmas Magic",
-          "Ginger Lemon Refresher",
-          "Berry Blue & Sprite Zero",
-          "Red Bull Dragonberry Energizer",
-          "Red Bull Zero Dragonberry Energizer",
-          "Pink Dragonfruit & Sprite Zero",
-          "Strawberry Melon Refresher",
-          "Red Bull Zero Blueberry Energizer",
-          "Red Bull Blueberry Energizer",
-          "Rührei Bacon",
-          "McMuffin® Bacon & Egg",
-          "McMuffin® Sausage & Egg",
-          "McMuffin® Fresh Chicken",
-          "McMuffin® Egg",
-          "McWrap® Rührei Cheese",
-          "McWrap® Rührei Bacon",
-          "Big Morning Farmer",
-          "Big Morning Chicken",
-          "Big Morning Egg",
-          "McToast® Bacon & Cheese",
-          "McToast® Cheese",
-          "6 Mini Pancakes",
-          "12 Mini Pancakes",
-          "Coca-Cola Classic",
-          "Coca-Cola Zero Sugar",
-          "Mezzo Mix",
-          "Lipton Ice Tea Pfirsich",
-          "Lipton Ice Tea Peach Zero",
-          "Fanta",
-          "Sprite Zero",
-          "Wasser Still",
-          "Wasser Sprudelnd",
-          "Lift Apfelschorle 0,5l",
-          "Orangensaft 0,25l",
-          "Red Bull Zero 0,25l",
-          "Red Bull 0,25l",
-          "Sprite"
-        ],
-        "removed": [
-          "Der M® (war bei Wolt)",
-          "Der M® Bacon (war bei Wolt)",
-          "Big Tasty® Pepper Bacon (war bei Wolt)",
-          "McCrispy® Pepper Delight (war bei Wolt)",
-          "McChicken® Classic (war bei Wolt)",
-          "McRib® (war bei Wolt)",
-          "Filet-O-Fish® (war bei Wolt)",
-          "McWrap® Chicken Sweet-Chili (war bei Wolt)",
-          "McWrap® Veggie Sweet Chili (war bei Wolt)",
-          "McWrap® Mozzarella Balsamico",
-          "7 Mozzarella Snackers (war bei Wolt)",
-          "4 Mozzarella Snackers (war bei Wolt)",
-          "20 Spicy Chicken McNuggets (war bei Wolt)",
-          "9 Spicy Chicken McNuggets (war bei Wolt)",
-          "6 Spicy Chicken McNuggets (war bei Wolt)",
-          "McVeggie® Sweet Chili (war bei Wolt)",
-          "McVeggie® Pepper Delight (war bei Wolt)",
-          "Potato Dippers (war bei Wolt)",
-          "Sunny Tomato Sauce 25ml (Extra) (war bei Wolt)",
-          "Spicy Pepper Sauce (Extra) (war bei Wolt)",
-          "McFlurry® KitKat® White Erdbeersauce (war bei Wolt)",
-          "McFlurry® Choc Pretzel (war bei Wolt)",
-          "Milchshake mit Bananengeschmack 0,4l",
-          "Heiße Lychee Tasche (war bei Wolt)",
-          "McPops® Lucky Lemon",
-          "McPops® Coco Kiss",
-          "McPops® Hazel Hero (war bei Wolt)",
-          "Tropical Mango Kuchen",
-          "Marmor Muffin (war bei Wolt)",
-          "Himbeer Cheesecake Muffin",
-          "Hhmmbeer Donut (war bei Wolt)",
-          "Wahlzutat KitKat® White",
-          "Wahlzutat Erdbeer-Sauce",
-          "Matcha Latte Regular"
-        ],
-        "renamed": [
-          "Balsamico Dressing 30ml → Balsamico Dressing 25 ml",
-          "Café Grande → Café",
-          "Cappuccino Grande → Cappuccino",
-          "Latte Macchiato Grande → Latte Macchiato",
-          "Espresso Grande → Espresso",
-          "Espresso Macchiato Grande → Espresso Macchiato",
-          "Heißes Kakaogetränk Grande → Heißes Kakaogetränk",
-          "Earl Grey Tee Regular → Earl Grey Tee",
-          "Fresh Mint Tee Regular → Fresh Mint Tee"
-        ],
-        "values": [
-          {
-            "name": "Double Chickenburger",
-            "onWolt": true,
-            "changes": {
-              "kcal": [
-                410,
-                425
-              ],
-              "fat": [
-                16,
-                17
-              ],
-              "carbs": [
-                34,
-                51
-              ],
-              "fibre": [
-                2.5,
-                3.2
-              ],
-              "salt": [
-                1.7,
-                1.8
-              ]
-            }
-          },
-          {
-            "name": "Chicken & Cheese Box",
-            "onWolt": true,
-            "changes": {
-              "kcal": [
-                1051,
-                911
-              ],
-              "fat": [
-                56,
-                47
-              ],
-              "sat": [
-                18,
-                9.4
-              ],
-              "carbs": [
-                76,
-                73
-              ],
-              "sugars": [
-                4,
-                3.3
-              ],
-              "fibre": [
-                4.9,
-                3.9
-              ],
-              "protein": [
-                58,
-                47
-              ],
-              "salt": [
-                4.8,
-                4.9
-              ]
-            }
-          },
-          {
-            "name": "Balsamico Dressing 25 ml",
-            "onWolt": true,
-            "changes": {
-              "kcal": [
-                22,
-                19
-              ],
-              "fat": [
-                0.8,
-                0.7
-              ],
-              "carbs": [
-                3.2,
-                2.7
-              ],
-              "sugars": [
-                3.2,
-                2.7
-              ],
-              "salt": [
-                0.57,
-                0.48
-              ]
-            }
-          }
-        ],
-        "serving": [
-          {
-            "name": "Chicken & Cheese Box",
-            "from": 380,
-            "to": 358
-          },
-          {
-            "name": "Balsamico Dressing 25 ml",
-            "from": 32,
-            "to": 27
-          }
-        ],
-        "allergens": [
-          "Chicken & Cheese Box",
-          "Balsamico Dressing 25 ml"
-        ],
-        "ingredients": [
-          "Chicken & Cheese Box",
-          "Balsamico Dressing 25 ml",
-          "Espresso",
-          "Espresso Macchiato",
-          "Haferdrink"
-        ]
+        "added": [],
+        "firstRead": [],
+        "removed": [],
+        "renamed": [],
+        "values": [],
+        "serving": [],
+        "allergens": [],
+        "ingredients": []
       },
       "wolt": {
-        "added": [
-          "Big Rösti (8.79 €)",
-          "Big Rösti No Bacon (8.79 €)",
-          "Big Rösti Chicken (8.79 €)",
-          "Big Rösti Alpenwinter (8.79 €)",
-          "McCrispy® Truffle Style (6.89 €)",
-          "Chicken Cheeseburger (4.49 €)",
-          "McVeggie® Honig-Senf (5.79 €)",
-          "McChicken® (5.99 €)",
-          "McChicken® Bacon Deluxe (6.99 €)",
-          "Fish Filet Classic (5.49 €)",
-          "McWrap® Chicken & Bacon (5.99 €)",
-          "5 Käsespätzle Snackers (4.39 €)",
-          "3 Käsespätzle Snackers (3.19 €)",
-          "Chicken Box (11.99 €)",
-          "5 McWings (6.39 €)",
-          "3 McWings (3.79 €)",
-          "McShaker® Fries Cheesy Style (4.59 €)",
-          "Curly Fries (4.69 €)",
-          "Wichtel Mystery Sauce 25ml (0.6 €)",
-          "Hüttengaudi Sauce 25ml (0.6 €)",
-          "McFlurry® Cookie Dough Wichtel Knister (4.49 €)",
-          "McFlurry® Cookie Dough mit Vanille Sauce (4.49 €)",
-          "Heiße Pflaume Zimt Tasche (2.29 €)",
-          "McPops® Germknödel (0.89 €)",
-          "McPops® mit nutella® (0.89 €)",
-          "McPops® Milky Red Velvet (0.89 €)",
-          "Pecannuss Caramel Muffin (3.59 €)",
-          "Schoko-Banane Donut (2.79 €)"
-        ],
-        "removed": [
-          "Big Tasty® Pepper Bacon (9.79 €)",
-          "Der M® (9.99 €)",
-          "Der M® Bacon (10.49 €)",
-          "McCrispy® Pepper Delight (6.39 €)",
-          "McVeggie® Sweet Chili (5.49 €)",
-          "McVeggie® Pepper Delight (5.49 €)",
-          "McChicken® Classic (6.19 €)",
-          "McRib® (6.59 €)",
-          "Filet-o-Fish® (5.19 €)",
-          "McWrap® Chicken Sweet Chili (5.49 €)",
-          "McWrap® Veggie Sweet Chili (5.49 €)",
-          "7 Mozzarella Snackers (3.79 €)",
-          "4 Mozzarella Snackers (2.79 €)",
-          "20 Spicy Chicken McNuggets (11.99 €)",
-          "9 Spicy Chicken McNuggets (7.69 €)",
-          "6 Spicy Chicken McNuggets (5.69 €)",
-          "20 McPlant® Nuggets (11.99 €)",
-          "9 McPlant® Nuggets (7.79 €)",
-          "6 McPlant® Nuggets (6.19 €)",
-          "Potato Dippers (4.49 €)",
-          "Sunny Tomato Sauce 25ml (0.6 €)",
-          "Spicy Pepper Sauce 25ml (0.6 €)",
-          "McFlurry® Kitkat White mit Erdbeer Sauce (4.49 €)",
-          "McFlurry® Choc Pretzel (4.49 €)",
-          "Heiße Lychee Tasche (2.29 €)",
-          "McPops® Hazel Hero (0.89 €)",
-          "Marmor Muffin (3.29 €)",
-          "Hhmmbeer Donut (2.79 €)",
-          "Bio McFreezy® Erdbeer-Banane 70ml (1.89 €)"
-        ],
-        "renamed": [
-          "Chicken + Cheese Box → Chicken & Cheese Box"
-        ],
+        "added": [],
+        "removed": [],
+        "renamed": [],
         "prices": [],
         "cats": [],
         "orderNotes": [],
-        "mapping": [
-          "Balsamico Dressing 30ml: Balsamico Dressing 30ml → Balsamico Dressing 25 ml"
-        ],
+        "mapping": [],
         "noDataAdded": [],
-        "noDataRemoved": [
-          "Mild Wasabi Sauce 25ml"
-        ]
+        "noDataRemoved": []
       }
     },
     "changes": [
@@ -1987,7 +1712,8 @@
       "allergens": "Glutenhaltiges Getreide: Weizen (wie Dinkel und Khorasan-Weizen),Sellerie",
       "ingredients": "Hähnchenfleisch: Zutaten: Hähnchenfleisch , Wasser, WEIZENMEHL, pflanzliche Öle (Sonnenblume, Raps), Maismehl, HARTWEIZENGRIESS, Stärke (enthält WEIZEN), Salz, WEIZENGLUTEN, Zucker, Gewürze (enthält SELLERIE), Backtriebmittel (Natriumcarbonate), natürliche Aromen, Gewürzextrakte (enthält SELLERIE). oder. Hähnchenfleisch , WEIZENMEHL, Wasser, pflanzliches Öl (Sonnenblume, Raps), Brotbrösel (WEIZENMEHL, Salz, Sonnenblumenöl, Hefe), Stärke, WEIZENGRIESS, WEIZENGLUTEN, Maismehl, Salz, Dextrose, Reismehl, modifizierte Stärke (WEIZEN), Hefeextrakt, Pfeffer, Knoblauchpulver. oder: Hähnchenfleisch , WEIZENMEHL, Wasser, pflanzliche Öle (Sonnenblume, Raps), Stärke, WEIZENGRIESS, Salz, WEIZENGLUTEN, Gewürze, Hefeextrakt, modifizierte Stärke (enthält WEIZEN), Dextrose.\" Weizenbrötchen: Zutaten: WEIZENMEHL, Wasser, Invertzuckersirup, Hefe, Rapsöl, Speisesalz, modifizierte Stärke (aus Mais), Emulgator (E322, E471, E472e), Mehlbehandlungsmittel (E300). produziert in Deutschland mit Weizenmehl aus der EU. Kann Spuren von Sesam, Milch und Gluten anderer Getreidesorten enthalten. Oder: WEIZENMEHL, Wasser, Zucker, Rapsöl, Hefe, Salz, Emulgator: E471, E472e; Erbsenprotein, Sonnenblumenöl, Dextrose, Maltodextrin, Stärke, Mehlbehandlungsmittel: E300. süß-scharfe Chili Sauce: Zutaten: Zucker, Glukosesirup, Tomatenmark, Gemüsepaprika, Branntweinessig, 3,0% Chilis, Salz, Verdickungsmittel (E 415), Gewürze, Zitronensaft aus Konzentrat, Rapsöl, natürliches Zwiebelaroma.. Salat: Zutaten: 100% Eisbergsalat.",
       "allCat": "burger",
-      "allName": "Chickenburger"
+      "allName": "Chickenburger",
+      "blocked": "Werte passen nicht zusammen: kcal 293 ≠ 4·C+4·P+9·F = 258 (gesperrt, User 06.12.2026)"
     },
     {
       "name": "McWrap® Chicken Bacon",
@@ -3830,7 +3556,8 @@
       "allergens": "Glutenhaltiges Getreide: Weizen (wie Dinkel und Khorasan-Weizen),Sojabohnen,Milch (einschl. Laktose)",
       "ingredients": "Siedegebäck mit Füllung und Dekor: Zutaten: Zucker, WEIZENMEHL, Pflanzenfett (Kokos, Palm, Palmkern), Wasser, Pflanzenöle (Sonnenblume, Palm, Raps), MOLKENPULVER (MILCH) 5.18%, LAKTOSE (MILCH) 2.07%, Dextrose, Hefe, Stärke, MAGERMILCHPULVER 0.73%, Emulgatoren (E471, E481, E492, E322), SOJAMEHL, Backtriebmittel (E450, E500), Salz, Farbstoffe (E160a, E162), Rote-Bete-Konzentrat, natürliche Aromen, Paprikaextrakt, Mehlbehandlungsmittel (E300), Glukosesirup.",
       "allCat": "desserts",
-      "allName": "McPops® Milky Red Velvet"
+      "allName": "McPops® Milky Red Velvet",
+      "blocked": "Werte passen nicht zusammen: kcal 105 ≠ 4·C+4·P+9·F = 86 (gesperrt, User 06.12.2026)"
     },
     {
       "name": "McPops® Berry Bomb",
@@ -5091,7 +4818,8 @@
       "allergens": "Milch (einschl. Laktose)",
       "ingredients": "H-Vollmilch; ultrahocherhitz, homogenisiert, 3,5% Fett: Zutaten: H-VOLLMILCH 3,5 % Fett.\n\nWasser: Zutaten: Trinkwasser.\n\nBlaubeersauce: Zutaten: Zucker, Blaubeeren (Stücke und Püree), natürliches Aroma, färbende Lebensmittel: Extrakte aus schwarzer Karotte und Hibiskus, Säuerungsmittel: Citronensäure, Verdickungsmittel: Pektine, Konservierungsstoff: Kaliumsorbat. Enthält umgerechnet 50,1% Blaubeeren.\n\nGetränkepulver aus Zucker und Grünteepulver: Zutaten: Zucker*, 20% Grünteepulver*, Stabilisator Pektin.\n\n*aus ökologischen Landbau.",
       "allCat": "drinks",
-      "allName": "Matcha Latte Blueberry"
+      "allName": "Matcha Latte Blueberry",
+      "blocked": "Werte passen nicht zusammen: kcal 309 ≠ 4·C+4·P+9·F = 271 (gesperrt, User 06.12.2026)"
     },
     {
       "name": "Iced Matcha Blueberry",
@@ -6765,7 +6493,8 @@
       "allergens": "Keine Allergene enthalten",
       "ingredients": "Sirup zur Herstellung eines koffeinhaltigen Erfrischungsgetränkes mit Pflanzenextrakten und feinem Orangengeschmack: Zutaten: Wasser, Zucker, Fruktose, Orangensaft aus Orangensaftkonzentrat (1,5%), Kohlensäure, Farbstoff E150d, Säuerungsmittel (Citronensäure, Äpfelsäure), Konservierungsstoffe (E211, E202), Aroma, Aroma Koffein, Stabilisator E412, Schaumverhüter E900.\n\nWasser: Zutaten: Trinkwasser\n\nEiswürfel: Zutaten: Trinkwasser gefroren.",
       "allCat": "drinks",
-      "allName": "Mezzo Mix"
+      "allName": "Mezzo Mix",
+      "blocked": "Werte passen nicht zusammen: kcal 160 ≠ 4·C+4·P+9·F = 0; sugars 38 > carbs 0 (gesperrt, User 06.12.2026)"
     },
     {
       "name": "Lipton Ice Tea Peach 0,5l",
@@ -6802,7 +6531,8 @@
       "allergens": "",
       "ingredients": "Lipton Icetea Peach:\nZutaten: Wasser, Invertzucker, Säuerungsmittel (Zitronensäure), Schwarztee-Extrakt (0,1%), Aroma, Konservierungsstoffe (Natriumbenzoat, Kaliumsorbat), Säureregulator (Trinatriumcitrat), Stabilisator (Pektin), Süßungsmittel (Steviolglycoside).\n\nTrinkwasser:\nZutaten: Trinkwasser mit Kohlensäure.\n\nEiswürfel:\nZutaten: Trinkwasser gefroren.",
       "allCat": "drinks",
-      "allName": "Lipton Ice Tea Pfirsich 0,5l"
+      "allName": "Lipton Ice Tea Pfirsich 0,5l",
+      "blocked": "Werte passen nicht zusammen: kcal 95 ≠ 4·C+4·P+9·F = 121 (gesperrt, User 06.12.2026)"
     },
     {
       "name": "Lipton Ice Tea Peach Zero 7518",

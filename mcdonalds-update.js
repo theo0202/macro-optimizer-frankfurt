@@ -7,7 +7,8 @@
 //                   ohne Preise; Wahlzutaten des McFlurry® Original Mix & Match als Extras am McFlurry (addon/addons, höchstens 2 je McFlurry)
 // Für Hinweis und Fußzeile der App: asOf (Abruf), readAt (Anzeige jeder Produktseite abgelesen), noData (Wolt-Artikel ohne Werte), amountDiffs
 // (Mengenangabe Wolt ≠ Website, es gelten die Werte der Website), idFixes (Produktseite mit falscher Nummer → Werte des eigenen Eintrags),
-// dbOnly (nur in McDonald's Nährwert-Datenbank, nicht auf der Website). warn = die offiziellen Werte passen nicht zusammen (Hinweis in der App).
+// dbOnly (nur in McDonald's Nährwert-Datenbank, nicht auf der Website), blocked (gesperrte Produkte — offizielle Werte passen nicht zusammen, User
+// 06.12.2026; fehlen in beiden Tabs, der Hinweis nennt sie). warn = Werte passen nicht zusammen, aber (noch) nicht gesperrt (Hinweis in der App).
 "use strict";
 const path = require("path");
 const U = require("./update-lib.js");
@@ -45,7 +46,8 @@ function buildData(raw) {
   const cats = raw.wolt.cats.map(c => ({ id: c.id, name: c.name, on: !!c.on }));
   const catIds = new Set(cats.map(c => c.id));
   const used = new Set();
-  const items = raw.wolt.items.map(w => {
+  const blocked = raw.wolt.items.filter(w => bySite[w.siteId] && bySite[w.siteId].blocked).map(w => w.name);
+  const items = raw.wolt.items.filter(w => !(bySite[w.siteId] && bySite[w.siteId].blocked)).map(w => {
     const p = bySite[w.siteId];
     if (!p) throw new Error("Website-Produkt fehlt: " + w.siteName + " (" + w.siteId + ")");
     if (!catIds.has(w.cat)) throw new Error("Unbekannte Kategorie bei " + w.name + ": " + w.cat);
@@ -68,7 +70,7 @@ function buildData(raw) {
   const amountDiffs = (raw._meta.amountDiffs || []).map(a => ({ wolt: a.wolt, site: a.site, g: a.servingG }));
   const idFixes = (raw._meta.idFixes || []).filter(f => woltBySite.has(f.apiId)).map(f => ({ name: woltBySite.get(f.apiId), shows: f.pageShows }));
   const dbOnly = (raw._meta.dbOnly || []).filter(d => woltBySite.has(d.apiId)).map(d => woltBySite.get(d.apiId));
-  return { asOf: raw._meta.fetchedAt.slice(0, 10), noData, amountDiffs, idFixes, dbOnly, cats, items };
+  return { asOf: raw._meta.fetchedAt.slice(0, 10), noData, amountDiffs, idFixes, dbOnly, blocked, cats, items };
 }
 
 // Tab „McDonald's (all products)“: Kategorien in der Reihenfolge von _meta.allCats, Produkte je Kategorie in der Reihenfolge der Website
@@ -77,7 +79,8 @@ function buildAll(raw) {
   if (!cats.length) throw new Error("_meta.allCats fehlt");
   const used = new Set();
   const items = [];
-  for (const c of cats) for (const p of raw.products.filter(x => x.allCat === c.id && !x.shellfish)) {
+  const blocked = cats.flatMap(c => raw.products.filter(x => x.allCat === c.id && !x.shellfish && x.blocked).map(x => x.allName || x.listName));
+  for (const c of cats) for (const p of raw.products.filter(x => x.allCat === c.id && !x.shellfish && !x.blocked)) {
     const name = p.allName || p.listName;
     let id = U.slugId(name);
     while (used.has(id)) id += "_2";
@@ -101,7 +104,7 @@ function buildAll(raw) {
   const idFixes = (raw._meta.idFixes || []).map(f => ({ name: (raw.products.find(p => p.siteId === f.apiId) || {}).allName || f.name, shows: f.pageShows }));
   const dbOnly = (raw._meta.dbOnly || []).map(d => (raw.products.find(p => p.siteId === d.apiId) || {}).allName || d.name);
   const dc = raw._meta.displayControl || {};
-  return { asOf: raw._meta.fetchedAt.slice(0, 10), readAt: dc.readAt || null, pages: dc.pages || 0, idFixes, dbOnly, cats, items };
+  return { asOf: raw._meta.fetchedAt.slice(0, 10), readAt: dc.readAt || null, pages: dc.pages || 0, idFixes, dbOnly, blocked, cats, items };
 }
 
 function blockLines(raw) {
@@ -114,6 +117,7 @@ function blockLines(raw) {
     "  amountDiffs: " + lit(data.amountDiffs) + ",",
     "  idFixes: " + lit(data.idFixes) + ",",
     "  dbOnly: " + lit(data.dbOnly) + ",",
+    "  blocked: " + lit(data.blocked) + ",",
     "  cats: [",
   ];
   for (const c of data.cats) lines.push("    " + lit(c) + ",");
@@ -125,6 +129,7 @@ function blockLines(raw) {
     "  asOf: " + JSON.stringify(all.asOf) + ", readAt: " + JSON.stringify(all.readAt) + ", pages: " + all.pages + ",",
     "  idFixes: " + lit(all.idFixes) + ",",
     "  dbOnly: " + lit(all.dbOnly) + ",",
+    "  blocked: " + lit(all.blocked) + ",",
     "  cats: [");
   for (const c of all.cats) lines.push("    " + lit(c) + ",");
   lines.push("  ],", "  items: [");
@@ -142,5 +147,6 @@ if (require.main === module) {
   console.log("Wolt: " + data.items.length + " Produkte → index.html (" + KEY + "-Block): " + data.cats.map(c => c.name + " " + data.items.filter(x => x.cat === c.id).length + (c.on ? "" : " (aus)")).join(", "));
   console.log("Alle: " + all.items.length + " Produkte (" + KEY + "_ALL): " + all.cats.map(c => c.name + " " + all.items.filter(x => x.cat === c.id).length + (c.on ? "" : " (aus)")).join(", "));
   const warns = [...data.items, ...all.items].filter(x => x.warn).map(x => x.name);
-  console.log("Mit Hinweis (Werte passen nicht zusammen): " + ([...new Set(warns)].join(", ") || "–"));
+  console.log("Gesperrt: Wolt " + (data.blocked.join(", ") || "–") + " · alle Produkte " + (all.blocked.join(", ") || "–"));
+  console.log("Mit Hinweis (Werte passen nicht zusammen, nicht gesperrt): " + ([...new Set(warns)].join(", ") || "–"));
 }
