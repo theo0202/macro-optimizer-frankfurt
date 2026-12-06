@@ -31,7 +31,7 @@ const { useState, useMemo, useEffect, createElement: h } = React;
 // London- und Frankfurt-Tool laufen auf DERSELBEN Origin (theo0202.github.io) → gleichnamige Keys würden sich gegenseitig
 // überschreiben. Deshalb läuft JEDER Zugriff über lsGet/lsSet, die das Präfix "fra_" voranstellen (tests.js prüft das statisch).
 const LS_PREFIX = "fra_";
-const LS = { ownOrder: "own_order", excluded: "excluded", included: "included", edeka: "edeka", edekaFix: "edeka_fix", unlocked: "unlocked", compleatBuild: "compleat_build", aiKey: "ai_key", edekaAi: "edeka_ai", blockhouseBuild: "blockhouse_build" }; // → "fra_own_order", "fra_excluded", "fra_included", "fra_edeka", "fra_edeka_fix", "fra_unlocked", "fra_compleat_build", "fra_ai_key", "fra_edeka_ai", "fra_blockhouse_build"
+const LS = { ownOrder: "own_order", excluded: "excluded", included: "included", edeka: "edeka", edekaFix: "edeka_fix", unlocked: "unlocked", compleatBuild: "compleat_build", aiKey: "ai_key", edekaAi: "edeka_ai", blockhouseBuild: "blockhouse_build", mcdonaldsBuild: "mcdonalds_build" }; // → "fra_own_order", "fra_excluded", "fra_included", "fra_edeka", "fra_edeka_fix", "fra_unlocked", "fra_compleat_build", "fra_ai_key", "fra_edeka_ai", "fra_blockhouse_build", "fra_mcdonalds_build"
 function lsGet(key, fallback) {
   try { const raw = localStorage.getItem(LS_PREFIX + key); return raw == null ? fallback : JSON.parse(raw); }
   catch (e) { return fallback; }
@@ -1138,8 +1138,13 @@ const SUBWAY = {
 };
 // __SUBWAY_DATA_END__
 // __MCDONALDS_DATA_START__ (generiert via: node mcdonalds-update.js aus data/mcdonalds-raw.json — nicht von Hand editieren)
-// Quelle: mcdonalds.com/de (offizielle Nährwerte je Produkt) · Menü, Namen + Preise: Wolt mcdonalds-an-der-hauptwache, Stand 2026-09-16
+// Quelle: mcdonalds.com/de (offizielle Nährwerte je Produkt) · Menü, Namen + Preise: Wolt mcdonalds-an-der-hauptwache, Stand 2026-12-06
 const MCDONALDS = {
+  asOf: "2026-12-06",
+  noData: [],
+  amountDiffs: [{wolt:"Balsamico Dressing 30ml",site:"Balsamico Dressing 25 ml",g:27}],
+  idFixes: [{name:"Big Rösti No Bacon",shows:"McCrispy® Truffle Style"},{name:"Big Rösti Alpenwinter",shows:"McCrispy® Truffle Style"}],
+  dbOnly: ["McShaker® Fries Cheesy Style"],
   cats: [
     {id:"burger",name:"Burger",on:true},
     {id:"mcwrap",name:"McWrap®",on:true},
@@ -1148,12 +1153,16 @@ const MCDONALDS = {
     {id:"desserts",name:"Desserts",on:false},
   ],
   items: [
-    {id:"big_tasty_pepper_bacon",name:"Big Tasty® Pepper Bacon",cat:"burger",kcal:897,fat:54,sat:22,carbs:51,sugars:12,fibre:4.3,protein:50,salt:3.3,price:9.79},
-    {id:"der_m",name:"Der M®",cat:"burger",kcal:1141,fat:74,sat:28,carbs:52,sugars:10,fibre:4.7,protein:62,salt:3.8,price:9.99},
-    {id:"der_m_bacon",name:"Der M® Bacon",cat:"burger",kcal:1254,fat:83,sat:32,carbs:52,sugars:10,fibre:4.7,protein:71,salt:4.6,price:10.49},
-    {id:"mccrispy_pepper_delight",name:"McCrispy® Pepper Delight",cat:"burger",kcal:545,fat:21,sat:2.1,carbs:61,sugars:9.8,fibre:4.3,protein:24,salt:2.3,price:6.39},
-    {id:"mcveggie_sweet_chili",name:"McVeggie® Sweet Chili",cat:"burger",kcal:461,fat:13,sat:3.9,carbs:62,sugars:20,fibre:6.7,protein:20,salt:2.8,price:5.49},
-    {id:"mcveggie_pepper_delight",name:"McVeggie® Pepper Delight",cat:"burger",kcal:417,fat:15,sat:1.8,carbs:49,sugars:10,fibre:6.8,protein:18,salt:2.2,price:5.49},
+    {id:"big_roesti",name:"Big Rösti",cat:"burger",kcal:875,fat:53,sat:17,carbs:60,sugars:5.5,fibre:4.6,protein:38,salt:3.7,price:8.79},
+    {id:"big_roesti_no_bacon",name:"Big Rösti No Bacon",cat:"burger",kcal:750,fat:44,sat:13,carbs:57,sugars:7.2,fibre:4.4,protein:30,salt:2.6,price:8.79},
+    {id:"big_roesti_chicken",name:"Big Rösti Chicken",cat:"burger",kcal:855,fat:47,sat:11,carbs:73,sugars:5.8,fibre:5.8,protein:32,salt:4.5,price:8.79},
+    {id:"big_roesti_alpenwinter",name:"Big Rösti Alpenwinter",cat:"burger",kcal:882,fat:54,sat:16,carbs:64,sugars:7.2,fibre:5.1,protein:33,salt:3.3,price:8.79},
+    {id:"mccrispy_truffle_style",name:"McCrispy® Truffle Style",cat:"burger",kcal:780,fat:43,sat:9.8,carbs:59,sugars:8.7,fibre:3.8,protein:36,salt:3.3,price:6.89},
+    {id:"chicken_cheeseburger",name:"Chicken Cheeseburger",cat:"burger",kcal:428,fat:20,sat:7,carbs:38,sugars:7.5,fibre:2.3,protein:22,salt:1.9,price:4.49},
+    {id:"mcveggie_honig_senf",name:"McVeggie® Honig-Senf",cat:"burger",kcal:458,fat:19,sat:4.4,carbs:48,sugars:9.5,fibre:6.7,protein:21,salt:2.5,price:5.79},
+    {id:"mcchicken",name:"McChicken®",cat:"burger",kcal:451,fat:20,sat:3.1,carbs:49,sugars:7.9,fibre:3.8,protein:18,salt:2.1,price:5.99},
+    {id:"mcchicken_bacon_deluxe",name:"McChicken® Bacon Deluxe",cat:"burger",kcal:644,fat:36,sat:8.7,carbs:49,sugars:8.5,fibre:3.5,protein:28,salt:3.2,price:6.99},
+    {id:"fish_filet_classic",name:"Fish Filet Classic",cat:"burger",kcal:393,fat:18,sat:4.3,carbs:40,sugars:5.6,fibre:2,protein:17,salt:2,price:5.49},
     {id:"big_tasty_bacon",name:"Big Tasty® Bacon",cat:"burger",kcal:912,fat:57,sat:22,carbs:51,sugars:12,fibre:2.4,protein:49,salt:4,price:8.79},
     {id:"mccrispy",name:"McCrispy®",cat:"burger",kcal:525,fat:21,sat:2.2,carbs:58,sugars:7.8,fibre:3.3,protein:24,salt:2.3,price:6.89},
     {id:"double_hamburger_royal_ts",name:"Double Hamburger Royal TS",cat:"burger",kcal:835,fat:52,sat:22,carbs:37,sugars:9.3,fibre:3,protein:54,salt:2.8,price:9.99},
@@ -1162,41 +1171,35 @@ const MCDONALDS = {
     {id:"big_mac",name:"Big Mac®",cat:"burger",kcal:545,fat:29,sat:11,carbs:42,sugars:8.6,fibre:3.9,protein:27,salt:2.3,price:6.99},
     {id:"hamburger_royal_ts",name:"Hamburger Royal TS",cat:"burger",kcal:536,fat:29,sat:12,carbs:36,sugars:8.8,fibre:3,protein:30,salt:1.9,price:6.89},
     {id:"hamburger_royal_cheese",name:"Hamburger Royal Cheese",cat:"burger",kcal:549,fat:29,sat:14,carbs:38,sugars:10,fibre:2.9,protein:33,salt:2.5,price:6.59},
-    {id:"mcchicken_classic",name:"McChicken® Classic",cat:"burger",kcal:467,fat:22,sat:3,carbs:49,sugars:4.1,fibre:3.6,protein:19,salt:2,price:6.19},
     {id:"double_beef_classic",name:"Double Beef Classic",cat:"burger",kcal:497,fat:28,sat:7.4,carbs:37,sugars:8.9,fibre:2.3,protein:23,salt:2,price:5.69},
-    {id:"mcrib",name:"McRib®",cat:"burger",kcal:470,fat:22,sat:8.5,carbs:42,sugars:11,fibre:1.9,protein:24,salt:2.9,price:6.59},
-    {id:"filet_o_fish",name:"Filet-o-Fish®",cat:"burger",kcal:331,fat:14,sat:2.7,carbs:35,sugars:5.2,fibre:2.2,protein:15,salt:1.4,price:5.19},
     {id:"mcdouble_chili_cheese",name:"McDouble® Chili Cheese",cat:"burger",kcal:435,fat:24,sat:11,carbs:28,sugars:5.7,fibre:2.3,protein:26,salt:2.2,price:4.29},
     {id:"double_cheeseburger",name:"Double Cheeseburger",cat:"burger",kcal:460,fat:25,sat:12,carbs:31,sugars:8,fibre:2.4,protein:27,salt:2.4,price:4.29},
     {id:"cheeseburger",name:"Cheeseburger",cat:"burger",kcal:307,fat:13,sat:6.3,carbs:30,sugars:7.4,fibre:2.2,protein:16,salt:1.6,price:3.19},
     {id:"hamburger",name:"Hamburger",cat:"burger",kcal:259,fat:9.5,sat:3.7,carbs:29,sugars:6.9,fibre:2.2,protein:13,salt:1.1,price:2.79},
-    {id:"double_chickenburger",name:"Double Chickenburger",cat:"burger",kcal:410,fat:16,sat:2.5,carbs:34,sugars:11,fibre:2.5,protein:17,salt:1.7,price:4.29},
-    {id:"chickenburger",name:"Chickenburger",cat:"burger",kcal:293,fat:8.7,sat:1.4,carbs:34,sugars:11,fibre:2.2,protein:11,salt:1.3,price:3.19},
-    {id:"mcwrap_chicken_sweet_chili",name:"McWrap® Chicken Sweet Chili",cat:"mcwrap",kcal:543,fat:22,sat:6,carbs:65,sugars:14,fibre:5.5,protein:21,salt:2.2,price:5.49},
-    {id:"mcwrap_veggie_sweet_chili",name:"McWrap® Veggie Sweet Chili",cat:"mcwrap",kcal:466,fat:13,sat:4.4,carbs:63,sugars:15,fibre:8.3,protein:20,salt:2.5,price:5.49},
-    {id:"mcwrap_veggie_honig_senf",name:"McWrap® Veggie Honig-Senf",cat:"mcwrap",kcal:487,fat:20,sat:5.1,carbs:52,sugars:6.5,fibre:8.3,protein:20,salt:2.5,price:5.99},
+    {id:"double_chickenburger",name:"Double Chickenburger",cat:"burger",kcal:425,fat:17,sat:2.5,carbs:51,sugars:11,fibre:3.2,protein:17,salt:1.8,price:4.29},
+    {id:"chickenburger",name:"Chickenburger",cat:"burger",kcal:293,fat:8.7,sat:1.4,carbs:34,sugars:11,fibre:2.2,protein:11,salt:1.3,price:3.19,warn:"mcdonalds.com's values don't add up: 293 kcal, but 4·carbs + 4·protein + 9·fat = 258 kcal"},
+    {id:"mcwrap_chicken_bacon",name:"McWrap® Chicken & Bacon",cat:"mcwrap",kcal:695,fat:41,sat:10,carbs:52,sugars:4.7,fibre:5,protein:28,salt:3.1,price:5.99},
     {id:"mcwrap_chicken_honig_senf",name:"McWrap® Chicken Honig-Senf",cat:"mcwrap",kcal:501,fat:25,sat:6.6,carbs:51,sugars:5.8,fibre:4.7,protein:21,salt:2.4,price:5.99},
-    {id:"chicken_cheese_box",name:"Chicken + Cheese Box",cat:"nuggets",kcal:1051,fat:56,sat:18,carbs:76,sugars:4,fibre:4.9,protein:58,salt:4.8,price:11.99,orderNote:"Sauce 1/3, Sauce 2/3, Sauce 3/3: Ohne Sauce"},
-    {id:"7_mozzarella_snackers",name:"7 Mozzarella Snackers",cat:"nuggets",kcal:533,fat:31,sat:14,carbs:37,sugars:2.9,fibre:3,protein:26,salt:2.4,price:3.79},
-    {id:"4_mozzarella_snackers",name:"4 Mozzarella Snackers",cat:"nuggets",kcal:305,fat:17,sat:8.1,carbs:21,sugars:1.7,fibre:1.7,protein:15,salt:1.4,price:2.79},
-    {id:"20_spicy_chicken_mcnuggets",name:"20 Spicy Chicken McNuggets",cat:"nuggets",kcal:932,fat:50,sat:4.7,carbs:66,sugars:2.6,fibre:2.3,protein:55,salt:3.9,price:11.99,orderNote:"Sauce 1/3, Sauce 2/3, Sauce 3/3: Ohne Sauce"},
-    {id:"9_spicy_chicken_mcnuggets",name:"9 Spicy Chicken McNuggets",cat:"nuggets",kcal:420,fat:22,sat:2.1,carbs:30,sugars:1.2,fibre:1,protein:25,salt:1.8,price:7.69,orderNote:"Sauce 1/2, Sauce 2/2: Ohne Sauce"},
-    {id:"6_spicy_chicken_mcnuggets",name:"6 Spicy Chicken McNuggets",cat:"nuggets",kcal:280,fat:15,sat:1.4,carbs:20,sugars:0.8,fibre:0.7,protein:16,salt:1.2,price:5.69,orderNote:"Sauce: Ohne Sauce"},
+    {id:"mcwrap_veggie_honig_senf",name:"McWrap® Veggie Honig-Senf",cat:"mcwrap",kcal:487,fat:20,sat:5.1,carbs:52,sugars:6.5,fibre:8.3,protein:20,salt:2.5,price:5.99},
+    {id:"chicken_cheese_box",name:"Chicken & Cheese Box",cat:"nuggets",kcal:911,fat:47,sat:9.4,carbs:73,sugars:3.3,fibre:3.9,protein:47,salt:4.9,price:11.99,orderNote:"Sauce 1/3, Sauce 2/3, Sauce 3/3: Ohne Sauce"},
+    {id:"5_kaesespaetzle_snackers",name:"5 Käsespätzle Snackers",cat:"nuggets",kcal:384,fat:20,sat:6,carbs:36,sugars:1.7,fibre:1.7,protein:14,salt:2.5,price:4.39,orderNote:"Sauce: Ohne Sauce"},
+    {id:"3_kaesespaetzle_snackers",name:"3 Käsespätzle Snackers",cat:"nuggets",kcal:230,fat:12,sat:3.6,carbs:21,sugars:1,fibre:1,protein:8.5,salt:1.5,price:3.19,orderNote:"Sauce: Ohne Sauce"},
+    {id:"chicken_box",name:"Chicken Box",cat:"nuggets",kcal:1126,fat:66,sat:9,carbs:73,sugars:2.5,fibre:6.7,protein:62,salt:6.2,price:11.99,orderNote:"Sauce 1/3, Sauce 2/3, Sauce 3/3: Ohne Sauce"},
+    {id:"5_mcwings",name:"5 McWings",cat:"nuggets",kcal:992,fat:64,sat:9.2,carbs:59,sugars:1.5,fibre:7.4,protein:48,salt:6.3,price:6.39},
+    {id:"3_mcwings",name:"3 McWings",cat:"nuggets",kcal:595,fat:38,sat:5.5,carbs:36,sugars:0.9,fibre:4.4,protein:29,salt:3.8,price:3.79},
     {id:"20_chicken_mcnuggets",name:"20 Chicken McNuggets®",cat:"nuggets",kcal:892,fat:47,sat:5.6,carbs:60,sugars:2.7,fibre:4.1,protein:54,salt:3.7,price:11.99,orderNote:"Sauce 1/3, Sauce 2/3, Sauce 3/3: Ohne Sauce"},
     {id:"9_chicken_mcnuggets",name:"9 Chicken McNuggets®",cat:"nuggets",kcal:401,fat:21,sat:2.5,carbs:27,sugars:1.2,fibre:1.8,protein:24,salt:1.7,price:7.79,orderNote:"Sauce 1/2, Sauce 2/2: Ohne Sauce"},
     {id:"6_chicken_mcnuggets",name:"6 Chicken McNuggets®",cat:"nuggets",kcal:267,fat:14,sat:1.7,carbs:18,sugars:0.8,fibre:1.2,protein:16,salt:1.1,price:6.19,orderNote:"Sauce: Ohne Sauce"},
-    {id:"20_mcplant_nuggets",name:"20 McPlant® Nuggets",cat:"nuggets",kcal:947,fat:52,sat:5,carbs:69,sugars:3,fibre:14,protein:44,salt:3.7,price:11.99,orderNote:"Sauce 1/3, Sauce 2/3, Sauce 3/3: Ohne Sauce"},
-    {id:"9_mcplant_nuggets",name:"9 McPlant® Nuggets",cat:"nuggets",kcal:426,fat:23,sat:2.2,carbs:31,sugars:1.3,fibre:6.1,protein:20,salt:1.7,price:7.79,orderNote:"Sauce 1/2, Sauce 2/2: Ohne Sauce"},
-    {id:"6_mcplant_nuggets",name:"6 McPlant® Nuggets",cat:"nuggets",kcal:284,fat:16,sat:1.5,carbs:21,sugars:0.9,fibre:4.1,protein:13,salt:1.1,price:6.19,orderNote:"Sauce: Ohne Sauce"},
-    {id:"potato_dippers",name:"Potato Dippers",cat:"beilagen",kcal:373,fat:20,sat:1.9,carbs:42,sugars:0.7,fibre:5.5,protein:4.2,salt:2.3,price:4.49,orderNote:"Sauce: Ohne Sauce"},
+    {id:"mcshaker_fries_cheesy_style",name:"McShaker® Fries Cheesy Style",cat:"beilagen",kcal:483,fat:24,sat:2.5,carbs:57,sugars:1.2,fibre:6.1,protein:5.4,salt:1.1,price:4.59,orderNote:"Sauce: Ohne Sauce"},
+    {id:"curly_fries",name:"Curly Fries",cat:"beilagen",kcal:458,fat:23,sat:2.3,carbs:55,sugars:0.7,fibre:6.3,protein:6,salt:3.5,price:4.69,orderNote:"Sauce: Ohne Sauce"},
     {id:"pommes_frites_gross",name:"Pommes Frites Groß",cat:"beilagen",kcal:463,fat:22,sat:2.1,carbs:58,sugars:0.5,fibre:5.6,protein:5.5,salt:0.75,price:4.49},
     {id:"pommes_frites_mittel",name:"Pommes Frites Mittel",cat:"beilagen",kcal:329,fat:16,sat:1.5,carbs:41,sugars:0.4,fibre:4,protein:3.9,salt:0.53,price:4.19},
     {id:"pommes_frites_klein",name:"Pommes Frites Klein",cat:"beilagen",kcal:231,fat:11,sat:1,carbs:29,sugars:0.3,fibre:2.8,protein:2.8,salt:0.37,price:3.49},
     {id:"big_veggie_salad",name:"Big Veggie Salad",cat:"beilagen",kcal:191,fat:6.9,sat:1.2,carbs:16,sugars:4,fibre:6.1,protein:13,salt:1.2,price:5.49,orderNote:"Dressing: Ohne Dressing"},
     {id:"big_chicken_salad",name:"Big Chicken Salad",cat:"beilagen",kcal:280,fat:15,sat:2.3,carbs:19,sugars:3,fibre:4.5,protein:14,salt:1.1,price:5.59,orderNote:"Dressing: Ohne Dressing"},
     {id:"snack_salad",name:"Snack Salad",cat:"beilagen",kcal:21,fat:0.2,sat:0,carbs:3.1,sugars:2.2,fibre:1.2,protein:1.1,salt:0.03,price:3.29,orderNote:"Dressing: Ohne Dressing"},
-    {id:"sunny_tomato_sauce_25ml",name:"Sunny Tomato Sauce 25ml",cat:"beilagen",kcal:65,fat:2.9,sat:0.3,carbs:8.3,sugars:6.6,fibre:0.4,protein:0.4,salt:0.5,price:0.6,sauce:true},
-    {id:"spicy_pepper_sauce_25ml",name:"Spicy Pepper Sauce 25ml",cat:"beilagen",kcal:83,fat:7.5,sat:0.7,carbs:3.3,sugars:2.8,fibre:0.2,protein:0.3,salt:0.42,price:0.6,sauce:true},
+    {id:"wichtel_mystery_sauce_25ml",name:"Wichtel Mystery Sauce 25ml",cat:"beilagen",kcal:44,fat:0.2,sat:0,carbs:9.8,sugars:8.7,fibre:0.3,protein:0.4,salt:0.27,price:0.6,sauce:true},
+    {id:"huettengaudi_sauce_25ml",name:"Hüttengaudi Sauce 25ml",cat:"beilagen",kcal:29,fat:0.2,sat:0,carbs:6.4,sugars:5.4,fibre:0.2,protein:0.1,salt:0.23,price:0.6,sauce:true},
     {id:"sweet_chili_sauce_25ml",name:"Sweet Chili Sauce 25ml",cat:"beilagen",kcal:67,fat:0,sat:0,carbs:16,sugars:15,fibre:0.2,protein:0.2,salt:0.5,price:0.6,sauce:true},
     {id:"sour_cream_schnittlauch_dip_25ml",name:"Sour Cream-Schnittlauch Dip 25ml",cat:"beilagen",kcal:112,fat:12,sat:1.1,carbs:0.5,sugars:0.2,fibre:0.1,protein:0.3,salt:0.22,price:0.6,sauce:true},
     {id:"ketchup_20ml",name:"Ketchup 20ml",cat:"beilagen",kcal:28,fat:0.1,sat:0,carbs:6.4,sugars:4.3,fibre:0.5,protein:0.4,salt:0.45,price:0.6,sauce:true},
@@ -1205,23 +1208,207 @@ const MCDONALDS = {
     {id:"suesssauer_sauce_25ml",name:"Süßsauer Sauce 25ml",cat:"beilagen",kcal:49,fat:0.3,sat:0,carbs:11,sugars:9.7,fibre:0.4,protein:0.1,salt:0.31,price:0.6,sauce:true},
     {id:"barbecue_sauce_25ml",name:"Barbecue Sauce 25ml",cat:"beilagen",kcal:48,fat:0.3,sat:0,carbs:11,sugars:9.5,fibre:0,protein:0.2,salt:0.44,price:0.6,sauce:true},
     {id:"senf_sauce_25ml",name:"Senf Sauce 25ml",cat:"beilagen",kcal:59,fat:3.3,sat:0.3,carbs:6.4,sugars:5.7,fibre:0.4,protein:0.6,salt:0.52,price:0.6,sauce:true},
-    {id:"balsamico_dressing_30ml",name:"Balsamico Dressing 30ml",cat:"beilagen",kcal:22,fat:0.8,sat:0.1,carbs:3.2,sugars:3.2,fibre:0.1,protein:0,salt:0.57,price:0.6,sauce:true},
+    {id:"balsamico_dressing_30ml",name:"Balsamico Dressing 30ml",cat:"beilagen",kcal:19,fat:0.7,sat:0.1,carbs:2.7,sugars:2.7,fibre:0.1,protein:0,salt:0.48,price:0.6,sauce:true},
     {id:"honig_senf_dressing_50ml",name:"Honig-Senf Dressing 50ml",cat:"beilagen",kcal:118,fat:8.4,sat:0.6,carbs:9.3,sugars:8.9,fibre:0.6,protein:0.6,salt:1.1,price:0.8,sauce:true},
-    {id:"mcflurry_kitkat_white_mit_erdbeer_sauce",name:"McFlurry® Kitkat White mit Erdbeer Sauce",cat:"desserts",kcal:401,fat:11,sat:7.2,carbs:67,sugars:55,fibre:0.7,protein:7,salt:0.37,price:4.49},
-    {id:"mcflurry_choc_pretzel",name:"McFlurry® Choc Pretzel",cat:"desserts",kcal:388,fat:11,sat:7.8,carbs:64,sugars:50,fibre:1.7,protein:8.2,salt:0.82,price:4.49},
+    {id:"mcflurry_cookie_dough_wichtel_knister",name:"McFlurry® Cookie Dough Wichtel Knister",cat:"desserts",kcal:505,fat:16,sat:12,carbs:82,sugars:60,fibre:0.5,protein:7.4,salt:0.8,price:4.49},
+    {id:"mcflurry_cookie_dough_mit_vanille_sauce",name:"McFlurry® Cookie Dough mit Vanille Sauce",cat:"desserts",kcal:453,fat:15,sat:11,carbs:72,sugars:51,fibre:0.5,protein:7.4,salt:0.8,price:4.49},
     {id:"mcflurry_original_mix_match",name:"McFlurry® Original Mix & Match",cat:"desserts",kcal:197,fat:5.2,sat:3.8,carbs:33,sugars:30,fibre:0,protein:4.8,salt:0.03,price:4.49,orderNote:"Zutat (inklusive) 1/2, Zutat (inklusive) 2/2: Ohne Zutat"},
-    {id:"heisse_lychee_tasche",name:"Heiße Lychee Tasche",cat:"desserts",kcal:249,fat:12,sat:3.3,carbs:34,sugars:14,fibre:1,protein:2.5,salt:0.33,price:2.29},
+    {id:"heisse_pflaume_zimt_tasche",name:"Heiße Pflaume Zimt Tasche",cat:"desserts",kcal:262,fat:12,sat:3.4,carbs:35,sugars:16,fibre:1,protein:2.7,salt:0.25,price:2.29},
     {id:"heisse_apfeltasche",name:"Heiße Apfeltasche",cat:"desserts",kcal:228,fat:12,sat:2.8,carbs:28,sugars:9.2,fibre:1.5,protein:2.3,salt:0.33,price:2.29},
+    {id:"mcpops_germknoedel",name:"McPops® Germknödel",cat:"desserts",kcal:107,fat:5.5,sat:2.3,carbs:13,sugars:6.5,fibre:0.8,protein:1.6,salt:0.15,price:0.89},
+    {id:"mcpops_mit_nutella",name:"McPops® mit nutella®",cat:"desserts",kcal:122,fat:7,sat:3,carbs:13,sugars:6.8,fibre:0.1,protein:1.8,salt:0.17,price:0.89},
+    {id:"mcpops_milky_red_velvet",name:"McPops® Milky Red Velvet",cat:"desserts",kcal:105,fat:2.8,sat:1.1,carbs:14,sugars:8.2,fibre:0.2,protein:1.1,salt:0.19,price:0.89,warn:"mcdonalds.com's values don't add up: 105 kcal, but 4·carbs + 4·protein + 9·fat = 86 kcal"},
     {id:"mcpops_berry_bomb",name:"McPops® Berry Bomb",cat:"desserts",kcal:104,fat:6,sat:2.8,carbs:11,sugars:5.3,fibre:0.4,protein:1.4,salt:0.17,price:0.89},
-    {id:"mcpops_hazel_hero",name:"McPops® Hazel Hero",cat:"desserts",kcal:121,fat:7.3,sat:2.8,carbs:12,sugars:6.5,fibre:0.4,protein:1.7,salt:0.2,price:0.89},
-    {id:"marmor_muffin",name:"Marmor Muffin",cat:"desserts",kcal:488,fat:28,sat:4.9,carbs:53,sugars:30,fibre:2.3,protein:6,salt:0.81,price:3.29},
-    {id:"hhmmbeer_donut",name:"Hhmmbeer Donut",cat:"desserts",kcal:278,fat:15,sat:4.9,carbs:32,sugars:12,fibre:1.4,protein:3.7,salt:0.44,price:2.79},
+    {id:"pecannuss_caramel_muffin",name:"Pecannuss Caramel Muffin",cat:"desserts",kcal:491,fat:31,sat:5.4,carbs:45,sugars:28,fibre:2.5,protein:6.4,salt:0.6,price:3.59},
+    {id:"schoko_banane_donut",name:"Schoko-Banane Donut",cat:"desserts",kcal:247,fat:12,sat:5.5,carbs:30,sugars:15,fibre:1.1,protein:3.4,salt:0.39,price:2.79},
     {id:"pistachio_cream_donut",name:"Pistachio Cream Donut",cat:"desserts",kcal:356,fat:21,sat:5.9,carbs:36,sugars:18,fibre:1.7,protein:5,salt:0.46,price:2.79},
     {id:"himbeer_white_choc_cookie",name:"Himbeer White Choc Cookie",cat:"desserts",kcal:385,fat:19,sat:10,carbs:49,sugars:29,fibre:0.8,protein:3.9,salt:0.55,price:1.99},
     {id:"triple_choc_cookie",name:"Triple Choc Cookie",cat:"desserts",kcal:383,fat:19,sat:11,carbs:46,sugars:31,fibre:1.8,protein:4.2,salt:0.46,price:1.99},
-    {id:"bio_mcfreezy_erdbeer_banane_70ml",name:"Bio McFreezy® Erdbeer-Banane 70ml",cat:"desserts",kcal:40,fat:0.1,sat:0,carbs:9,sugars:8.6,fibre:0.4,protein:0.3,salt:0.01,price:1.89},
     {id:"bio_apfeltuete_60g",name:"Bio Apfeltüte 60g",cat:"desserts",kcal:34,fat:0.1,sat:0.1,carbs:7.6,sugars:6.4,fibre:1.1,protein:0.1,salt:0.01,price:2.29},
     {id:"frucht_quatsch_80g",name:"Frucht-Quatsch 80g",cat:"desserts",kcal:41,fat:0.5,sat:0.1,carbs:7.8,sugars:7.1,fibre:1.4,protein:0.4,salt:0.01,price:2.39},
+  ],
+};
+// Tab „McDonald's (all products)“: alle Produkte von mcdonalds.com/de (jede Produktseite abgelesen am 2026-12-06), keine Preise
+const MCDONALDS_ALL = {
+  asOf: "2026-12-06", readAt: "2026-12-06", pages: 165,
+  idFixes: [{name:"Big Rösti No Bacon",shows:"McCrispy® Truffle Style"},{name:"Big Rösti Alpenwinter",shows:"McCrispy® Truffle Style"}],
+  dbOnly: ["McShaker® Fries Cheesy Style"],
+  cats: [
+    {id:"burger",name:"Burger",on:true},
+    {id:"mcwrap",name:"McWrap®",on:true},
+    {id:"nuggets",name:"McNuggets® & Fingerfood",on:true},
+    {id:"beilagen",name:"Beilagen & Extras",on:true},
+    {id:"fruehstueck",name:"Frühstück",on:false},
+    {id:"desserts",name:"Desserts & Gebäck",on:false},
+    {id:"drinks",name:"Getränke & McCafé",on:false,drink:true},
+  ],
+  items: [
+    {id:"big_roesti_original",name:"Big Rösti Original",cat:"burger",kcal:875,fat:53,sat:17,carbs:60,sugars:5.5,fibre:4.6,protein:38,salt:3.7,g:297},
+    {id:"big_roesti_no_bacon",name:"Big Rösti No Bacon",cat:"burger",kcal:750,fat:44,sat:13,carbs:57,sugars:7.2,fibre:4.4,protein:30,salt:2.6,g:267,fixed:true},
+    {id:"big_roesti_chicken",name:"Big Rösti Chicken",cat:"burger",kcal:855,fat:47,sat:11,carbs:73,sugars:5.8,fibre:5.8,protein:32,salt:4.5,g:295},
+    {id:"big_roesti_alpenwinter",name:"Big Rösti Alpenwinter",cat:"burger",kcal:882,fat:54,sat:16,carbs:64,sugars:7.2,fibre:5.1,protein:33,salt:3.3,g:312,fixed:true},
+    {id:"mcveggie_honig_senf",name:"McVeggie® Honig-Senf",cat:"burger",kcal:458,fat:19,sat:4.4,carbs:48,sugars:9.5,fibre:6.7,protein:21,salt:2.5,g:199},
+    {id:"double_cheeseburger",name:"Double Cheeseburger",cat:"burger",kcal:460,fat:25,sat:12,carbs:31,sugars:8,fibre:2.4,protein:27,salt:2.4,g:179},
+    {id:"mcchicken",name:"McChicken®",cat:"burger",kcal:451,fat:20,sat:3.1,carbs:49,sugars:7.9,fibre:3.8,protein:18,salt:2.1,g:181},
+    {id:"chicken_cheeseburger",name:"Chicken Cheeseburger",cat:"burger",kcal:428,fat:20,sat:7,carbs:38,sugars:7.5,fibre:2.3,protein:22,salt:1.9,g:168},
+    {id:"big_tasty_bacon",name:"Big Tasty® Bacon",cat:"burger",kcal:912,fat:57,sat:22,carbs:51,sugars:12,fibre:2.4,protein:49,salt:4,g:359},
+    {id:"mcchicken_bacon_deluxe",name:"McChicken® Bacon Deluxe",cat:"burger",kcal:644,fat:36,sat:8.7,carbs:49,sugars:8.5,fibre:3.5,protein:28,salt:3.2,g:216},
+    {id:"fish_filet_classic",name:"Fish Filet Classic",cat:"burger",kcal:393,fat:18,sat:4.3,carbs:40,sugars:5.6,fibre:2,protein:17,salt:2,g:156},
+    {id:"double_hamburger_royal_ts",name:"Double Hamburger Royal TS",cat:"burger",kcal:835,fat:52,sat:22,carbs:37,sugars:9.3,fibre:3,protein:54,salt:2.8,g:345},
+    {id:"mccrispy",name:"McCrispy®",cat:"burger",kcal:525,fat:21,sat:2.2,carbs:58,sugars:7.8,fibre:3.3,protein:24,salt:2.3,g:219},
+    {id:"mccrispy_truffle_style",name:"McCrispy® Truffle Style",cat:"burger",kcal:780,fat:43,sat:9.8,carbs:59,sugars:8.7,fibre:3.8,protein:36,salt:3.3,g:256},
+    {id:"mcveggie_ts",name:"McVeggie® TS",cat:"burger",kcal:449,fat:17,sat:4.4,carbs:50,sugars:10,fibre:6.2,protein:20,salt:2.6,g:233},
+    {id:"double_hamburger_royal_cheese",name:"Double Hamburger Royal Cheese",cat:"burger",kcal:800,fat:48,sat:22,carbs:38,sugars:10,fibre:2.9,protein:54,salt:3,g:304},
+    {id:"big_mac",name:"Big Mac®",cat:"burger",kcal:545,fat:29,sat:11,carbs:42,sugars:8.6,fibre:3.9,protein:27,salt:2.3,g:232},
+    {id:"hamburger_royal_ts",name:"Hamburger Royal TS",cat:"burger",kcal:536,fat:29,sat:12,carbs:36,sugars:8.8,fibre:3,protein:30,salt:1.9,g:241},
+    {id:"hamburger_royal_cheese",name:"Hamburger Royal Cheese",cat:"burger",kcal:549,fat:29,sat:14,carbs:38,sugars:10,fibre:2.9,protein:33,salt:2.5,g:213},
+    {id:"double_beef_classic",name:"Double Beef Classic",cat:"burger",kcal:497,fat:28,sat:7.4,carbs:37,sugars:8.9,fibre:2.3,protein:23,salt:2,g:189},
+    {id:"mcdouble_chili_cheese",name:"McDouble® Chili Cheese",cat:"burger",kcal:435,fat:24,sat:11,carbs:28,sugars:5.7,fibre:2.3,protein:26,salt:2.2,g:173},
+    {id:"cheeseburger",name:"Cheeseburger",cat:"burger",kcal:307,fat:13,sat:6.3,carbs:30,sugars:7.4,fibre:2.2,protein:16,salt:1.6,g:121},
+    {id:"hamburger",name:"Hamburger",cat:"burger",kcal:259,fat:9.5,sat:3.7,carbs:29,sugars:6.9,fibre:2.2,protein:13,salt:1.1,g:106},
+    {id:"double_chickenburger",name:"Double Chickenburger",cat:"burger",kcal:425,fat:17,sat:2.5,carbs:51,sugars:11,fibre:3.2,protein:17,salt:1.8,g:179},
+    {id:"chickenburger",name:"Chickenburger",cat:"burger",kcal:293,fat:8.7,sat:1.4,carbs:34,sugars:11,fibre:2.2,protein:11,salt:1.3,g:127,warn:"mcdonalds.com's values don't add up: 293 kcal, but 4·carbs + 4·protein + 9·fat = 258 kcal"},
+    {id:"mcwrap_chicken_bacon",name:"McWrap® Chicken & Bacon",cat:"mcwrap",kcal:695,fat:41,sat:10,carbs:52,sugars:4.7,fibre:5,protein:28,salt:3.1,g:241},
+    {id:"mcwrap_chicken_honig_senf",name:"McWrap® Chicken Honig-Senf",cat:"mcwrap",kcal:501,fat:25,sat:6.6,carbs:51,sugars:5.8,fibre:4.7,protein:21,salt:2.4,g:241},
+    {id:"mcwrap_veggie_honig_senf",name:"McWrap® Veggie Honig-Senf",cat:"mcwrap",kcal:487,fat:20,sat:5.1,carbs:52,sugars:6.5,fibre:8.3,protein:20,salt:2.5,g:255},
+    {id:"chicken_box",name:"Chicken Box",cat:"nuggets",kcal:1126,fat:66,sat:9,carbs:73,sugars:2.5,fibre:6.7,protein:62,salt:6.2,g:405},
+    {id:"5_mcwings",name:"5 McWings",cat:"nuggets",kcal:992,fat:64,sat:9.2,carbs:59,sugars:1.5,fibre:7.4,protein:48,salt:6.3,g:310},
+    {id:"3_mcwings",name:"3 McWings",cat:"nuggets",kcal:595,fat:38,sat:5.5,carbs:36,sugars:0.9,fibre:4.4,protein:29,salt:3.8,g:186},
+    {id:"chicken_cheese_box",name:"Chicken & Cheese Box",cat:"nuggets",kcal:911,fat:47,sat:9.4,carbs:73,sugars:3.3,fibre:3.9,protein:47,salt:4.9,g:358},
+    {id:"5_kaesespaetzle_snackers",name:"5 Käsespätzle Snackers",cat:"nuggets",kcal:384,fat:20,sat:6,carbs:36,sugars:1.7,fibre:1.7,protein:14,salt:2.5,g:140},
+    {id:"3_kaesespaetzle_snackers",name:"3 Käsespätzle Snackers",cat:"nuggets",kcal:230,fat:12,sat:3.6,carbs:21,sugars:1,fibre:1,protein:8.5,salt:1.5,g:84},
+    {id:"20_chicken_mcnuggets",name:"20 Chicken McNuggets®",cat:"nuggets",kcal:892,fat:47,sat:5.6,carbs:60,sugars:2.7,fibre:4.1,protein:54,salt:3.7,g:363},
+    {id:"9_chicken_mcnuggets",name:"9 Chicken McNuggets®",cat:"nuggets",kcal:401,fat:21,sat:2.5,carbs:27,sugars:1.2,fibre:1.8,protein:24,salt:1.7,g:163},
+    {id:"6_chicken_mcnuggets",name:"6 Chicken McNuggets®",cat:"nuggets",kcal:267,fat:14,sat:1.7,carbs:18,sugars:0.8,fibre:1.2,protein:16,salt:1.1,g:109},
+    {id:"20_mcplant_nuggets",name:"20 McPlant® Nuggets",cat:"nuggets",kcal:947,fat:52,sat:5,carbs:69,sugars:3,fibre:14,protein:44,salt:3.7,g:330},
+    {id:"9_mcplant_nuggets",name:"9 McPlant® Nuggets",cat:"nuggets",kcal:426,fat:23,sat:2.2,carbs:31,sugars:1.3,fibre:6.1,protein:20,salt:1.7,g:149},
+    {id:"6_mcplant_nuggets",name:"6 McPlant® Nuggets",cat:"nuggets",kcal:284,fat:16,sat:1.5,carbs:21,sugars:0.9,fibre:4.1,protein:13,salt:1.1,g:99},
+    {id:"4_mcplant_nuggets",name:"4 McPlant® Nuggets",cat:"nuggets",kcal:189,fat:10,sat:1,carbs:14,sugars:0.6,fibre:2.7,protein:8.8,salt:0.75,g:66},
+    {id:"4_chicken_mcnuggets",name:"4 Chicken McNuggets®",cat:"nuggets",kcal:178,fat:9.5,sat:1.1,carbs:12,sugars:0.5,fibre:0.8,protein:11,salt:0.73,g:72},
+    {id:"big_veggie_salad",name:"Big Veggie Salad",cat:"beilagen",kcal:191,fat:6.9,sat:1.2,carbs:16,sugars:4,fibre:6.1,protein:13,salt:1.2,g:261},
+    {id:"mcshaker_fries_cheeseburger_style",name:"McShaker® Fries Cheeseburger Style",cat:"beilagen",kcal:467,fat:22,sat:2.2,carbs:59,sugars:0.8,fibre:5.9,protein:6,salt:0.96,g:163},
+    {id:"curly_fries",name:"Curly Fries",cat:"beilagen",kcal:458,fat:23,sat:2.3,carbs:55,sugars:0.7,fibre:6.3,protein:6,salt:3.5,g:176},
+    {id:"pommes_frites_gross",name:"Pommes Frites groß",cat:"beilagen",kcal:463,fat:22,sat:2.1,carbs:58,sugars:0.5,fibre:5.6,protein:5.5,salt:0.75,g:160},
+    {id:"pommes_frites_mittel",name:"Pommes Frites mittel",cat:"beilagen",kcal:329,fat:16,sat:1.5,carbs:41,sugars:0.4,fibre:4,protein:3.9,salt:0.53,g:114},
+    {id:"pommes_frites_klein",name:"Pommes Frites klein",cat:"beilagen",kcal:231,fat:11,sat:1,carbs:29,sugars:0.3,fibre:2.8,protein:2.8,salt:0.37,g:80},
+    {id:"big_chicken_salad",name:"Big Chicken Salad",cat:"beilagen",kcal:280,fat:15,sat:2.3,carbs:19,sugars:3,fibre:4.5,protein:14,salt:1.1,g:271},
+    {id:"snack_salad",name:"Snack Salad",cat:"beilagen",kcal:21,fat:0.2,sat:0,carbs:3.1,sugars:2.2,fibre:1.2,protein:1.1,salt:0.03,g:124},
+    {id:"huettengaudi_sauce_25ml",name:"Hüttengaudi Sauce 25ml",cat:"beilagen",kcal:29,fat:0.2,sat:0,carbs:6.4,sugars:5.4,fibre:0.2,protein:0.1,salt:0.23,g:28,sauce:true},
+    {id:"wichtel_mystery_sauce",name:"Wichtel Mystery Sauce",cat:"beilagen",kcal:44,fat:0.2,sat:0,carbs:9.8,sugars:8.7,fibre:0.3,protein:0.4,salt:0.27,g:29,sauce:true},
+    {id:"sweet_chili_sauce",name:"Sweet Chili Sauce",cat:"beilagen",kcal:67,fat:0,sat:0,carbs:16,sugars:15,fibre:0.2,protein:0.2,salt:0.5,g:31,sauce:true},
+    {id:"sour_cream_schnittlauch_dip_25ml",name:"Sour Cream-Schnittlauch Dip 25ml",cat:"beilagen",kcal:112,fat:12,sat:1.1,carbs:0.5,sugars:0.2,fibre:0.1,protein:0.3,salt:0.22,g:24,sauce:true},
+    {id:"ketchup_20ml",name:"Ketchup 20ml",cat:"beilagen",kcal:28,fat:0.1,sat:0,carbs:6.4,sugars:4.3,fibre:0.5,protein:0.4,salt:0.45,g:23,sauce:true},
+    {id:"mayonnaise_20ml",name:"Mayonnaise 20ml",cat:"beilagen",kcal:141,fat:15,sat:1.7,carbs:0.4,sugars:0.4,fibre:0,protein:0.2,salt:0.19,g:19,sauce:true},
+    {id:"curry_sauce_25ml",name:"Curry Sauce 25ml",cat:"beilagen",kcal:47,fat:0.4,sat:0.1,carbs:10,sugars:9.6,fibre:0.4,protein:0.3,salt:0.32,g:29,sauce:true},
+    {id:"suesssauer_sauce_25ml",name:"Süßsauer Sauce 25ml",cat:"beilagen",kcal:49,fat:0.3,sat:0,carbs:11,sugars:9.7,fibre:0.4,protein:0.1,salt:0.31,g:30,sauce:true},
+    {id:"barbecue_sauce_25ml",name:"Barbecue Sauce 25ml",cat:"beilagen",kcal:48,fat:0.3,sat:0,carbs:11,sugars:9.5,fibre:0,protein:0.2,salt:0.44,g:29,sauce:true},
+    {id:"senf_sauce_25ml",name:"Senf Sauce 25ml",cat:"beilagen",kcal:59,fat:3.3,sat:0.3,carbs:6.4,sugars:5.7,fibre:0.4,protein:0.6,salt:0.52,g:28,sauce:true},
+    {id:"balsamico_dressing_25_ml",name:"Balsamico Dressing 25 ml",cat:"beilagen",kcal:19,fat:0.7,sat:0.1,carbs:2.7,sugars:2.7,fibre:0.1,protein:0,salt:0.48,g:27,sauce:true},
+    {id:"honig_senf_dressing_50_ml",name:"Honig-Senf Dressing 50 ml",cat:"beilagen",kcal:118,fat:8.4,sat:0.6,carbs:9.3,sugars:8.9,fibre:0.6,protein:0.6,salt:1.1,g:54,sauce:true},
+    {id:"mcshaker_fries_cheesy_style",name:"McShaker® Fries Cheesy Style",cat:"beilagen",kcal:483,fat:24,sat:2.5,carbs:57,sugars:1.2,fibre:6.1,protein:5.4,salt:1.1,g:161,db:true},
+    {id:"ruehrei_bacon",name:"Rührei Bacon",cat:"fruehstueck",kcal:464,fat:25,sat:7.5,carbs:27,sugars:2,fibre:2.8,protein:32,salt:1.7,g:246},
+    {id:"mcmuffin_bacon_egg",name:"McMuffin® Bacon & Egg",cat:"fruehstueck",kcal:297,fat:13,sat:5.5,carbs:26,sugars:2.3,fibre:1.7,protein:17,salt:1.5,g:132},
+    {id:"mcmuffin_sausage_egg",name:"McMuffin® Sausage & Egg",cat:"fruehstueck",kcal:417,fat:23,sat:9.4,carbs:26,sugars:2.3,fibre:1.9,protein:25,salt:1.8,g:175},
+    {id:"mcmuffin_fresh_chicken",name:"McMuffin® Fresh Chicken",cat:"fruehstueck",kcal:355,fat:16,sat:4.4,carbs:37,sugars:3.4,fibre:2.5,protein:15,salt:1.9,g:159},
+    {id:"mcmuffin_egg",name:"McMuffin® Egg",cat:"fruehstueck",kcal:273,fat:12,sat:4.8,carbs:26,sugars:2.2,fibre:1.9,protein:16,salt:1.1,g:128},
+    {id:"mcwrap_ruehrei_cheese",name:"McWrap® Rührei Cheese",cat:"fruehstueck",kcal:487,fat:27,sat:9.8,carbs:38,sugars:5.2,fibre:3.9,protein:22,salt:1.8,g:251},
+    {id:"mcwrap_ruehrei_bacon",name:"McWrap® Rührei Bacon",cat:"fruehstueck",kcal:565,fat:33,sat:13,carbs:39,sugars:4.8,fibre:3.7,protein:27,salt:2.4,g:237},
+    {id:"big_morning_farmer",name:"Big Morning Farmer",cat:"fruehstueck",kcal:534,fat:30,sat:9.6,carbs:38,sugars:4.3,fibre:5.5,protein:26,salt:2.7,g:194},
+    {id:"big_morning_chicken",name:"Big Morning Chicken",cat:"fruehstueck",kcal:469,fat:22,sat:5,carbs:37,sugars:4.8,fibre:6,protein:19,salt:2.2,g:206},
+    {id:"big_morning_egg",name:"Big Morning Egg",cat:"fruehstueck",kcal:453,fat:24,sat:6.3,carbs:37,sugars:4.4,fibre:5.6,protein:21,salt:1.9,g:195},
+    {id:"mctoast_bacon_cheese",name:"McToast® Bacon & Cheese",cat:"fruehstueck",kcal:279,fat:13,sat:6.7,carbs:27,sugars:5.4,fibre:1.8,protein:13,salt:1.7,g:88},
+    {id:"mctoast_cheese",name:"McToast® Cheese",cat:"fruehstueck",kcal:239,fat:9.6,sat:5.6,carbs:27,sugars:5.3,fibre:1.8,protein:10,salt:1.4,g:78},
+    {id:"6_mini_pancakes",name:"6 Mini Pancakes",cat:"fruehstueck",kcal:183,fat:10,sat:1.6,carbs:19,sugars:8.2,fibre:0.5,protein:3.4,salt:0.43,g:51},
+    {id:"12_mini_pancakes",name:"12 Mini Pancakes",cat:"fruehstueck",kcal:365,fat:21,sat:3.3,carbs:37,sugars:16,fibre:0.9,protein:6.7,salt:0.87,g:102},
+    {id:"buttercroissant",name:"Buttercroissant",cat:"fruehstueck",kcal:335,fat:17,sat:13,carbs:39,sugars:3.6,fibre:1.1,protein:6.1,salt:0.58,g:83},
+    {id:"mcflurry_cookie_dough_mit_wichtel_knister",name:"McFlurry® Cookie Dough mit Wichtel Knister",cat:"desserts",kcal:505,fat:16,sat:12,carbs:82,sugars:60,fibre:0.5,protein:7.4,salt:0.8,g:221},
+    {id:"mcflurry_cookie_dough_mit_vanille_sauce",name:"McFlurry® Cookie Dough mit Vanille Sauce",cat:"desserts",kcal:453,fat:15,sat:11,carbs:72,sugars:51,fibre:0.5,protein:7.4,salt:0.8,g:209},
+    {id:"mcflurry_original_mix_match",name:"McFlurry® Original Mix & Match",cat:"desserts",kcal:197,fat:5.2,sat:3.8,carbs:33,sugars:30,fibre:0,protein:4.8,salt:0.03,g:142,addons:[{group:"Wahlzutat",max:2,opts:{wahlzutat_oreo:"Wahlzutat OREO®",wahlzutat_smarties:"Wahlzutat Smarties®",wahlzutat_schoko_sauce:"Wahlzutat Schoko-Sauce",wahlzutat_karamell_sauce:"Wahlzutat Karamell-Sauce"}}]},
+    {id:"mcsundae_original",name:"McSundae® Original",cat:"desserts",kcal:155,fat:4.1,sat:2.8,carbs:25,sugars:23,fibre:0,protein:4,salt:0.16,g:113},
+    {id:"mcsundae_original_mit_schoko_sauce",name:"McSundae® Original mit Schoko-Sauce",cat:"desserts",kcal:285,fat:8.4,sat:6.4,carbs:46,sugars:43,fibre:0.7,protein:5.5,salt:0.25,g:152},
+    {id:"mcsundae_original_mit_karamell_sauce",name:"McSundae® Original mit Karamell-Sauce",cat:"desserts",kcal:286,fat:6.1,sat:4.1,carbs:53,sugars:38,fibre:0,protein:4.7,salt:0.28,g:154},
+    {id:"heisse_pflaume_zimt_tasche",name:"Heiße Pflaume Zimt Tasche",cat:"desserts",kcal:262,fat:12,sat:3.4,carbs:35,sugars:16,fibre:1,protein:2.7,salt:0.25,g:83},
+    {id:"heisse_apfeltasche",name:"Heiße Apfeltasche",cat:"desserts",kcal:228,fat:12,sat:2.8,carbs:28,sugars:9.2,fibre:1.5,protein:2.3,salt:0.33,g:80},
+    {id:"mcpops_germknoedel",name:"McPops® Germknödel",cat:"desserts",kcal:107,fat:5.5,sat:2.3,carbs:13,sugars:6.5,fibre:0.8,protein:1.6,salt:0.15,g:25},
+    {id:"mcpops_mit_nutella",name:"McPops® mit nutella®",cat:"desserts",kcal:122,fat:7,sat:3,carbs:13,sugars:6.8,fibre:0.1,protein:1.8,salt:0.17,g:25},
+    {id:"mcpops_milky_red_velvet",name:"McPops® Milky Red Velvet",cat:"desserts",kcal:105,fat:2.8,sat:1.1,carbs:14,sugars:8.2,fibre:0.2,protein:1.1,salt:0.19,g:26,warn:"mcdonalds.com's values don't add up: 105 kcal, but 4·carbs + 4·protein + 9·fat = 86 kcal"},
+    {id:"mcpops_berry_bomb",name:"McPops® Berry Bomb",cat:"desserts",kcal:104,fat:6,sat:2.8,carbs:11,sugars:5.3,fibre:0.4,protein:1.4,salt:0.17,g:25},
+    {id:"mcpops_pistachio_dream",name:"McPops® Pistachio Dream",cat:"desserts",kcal:119,fat:7.9,sat:3.6,carbs:9.4,sugars:5.8,fibre:0.6,protein:2,salt:0.23,g:24},
+    {id:"apfel_zimt_kuchen",name:"Apfel-Zimt Kuchen",cat:"desserts",kcal:401,fat:20,sat:13,carbs:51,sugars:31,fibre:2.2,protein:4.2,salt:0.2,g:183},
+    {id:"kirsch_streusel_kuchen",name:"Kirsch-Streusel Kuchen",cat:"desserts",kcal:358,fat:13,sat:5.5,carbs:55,sugars:32,fibre:2.3,protein:4.5,salt:0.33,g:142},
+    {id:"n_y_style_cheesecake_mit_oreo_topping_und_schoko_sauce",name:"N.Y. Style Cheesecake mit OREO®-Topping und Schoko-Sauce",cat:"desserts",kcal:708,fat:39,sat:22,carbs:78,sugars:56,fibre:2.4,protein:11,salt:1.1,g:202},
+    {id:"n_y_style_cheesecake",name:"N.Y. Style Cheesecake",cat:"desserts",kcal:469,fat:30,sat:16,carbs:42,sugars:28,fibre:0.6,protein:8,salt:0.7,g:140},
+    {id:"choc_nut_brownie",name:"Choc-Nut Brownie",cat:"desserts",kcal:275,fat:17,sat:4.2,carbs:27,sugars:18,fibre:2.1,protein:3.5,salt:0.24,g:63},
+    {id:"pecannuss_caramel_muffin",name:"Pecannuss Caramel Muffin",cat:"desserts",kcal:491,fat:31,sat:5.4,carbs:45,sugars:28,fibre:2.5,protein:6.4,salt:0.6,g:110},
+    {id:"schoko_banane_donut",name:"Schoko-Banane Donut",cat:"desserts",kcal:247,fat:12,sat:5.5,carbs:30,sugars:15,fibre:1.1,protein:3.4,salt:0.39,g:70},
+    {id:"pistachio_cream_donut",name:"Pistachio Cream Donut",cat:"desserts",kcal:356,fat:21,sat:5.9,carbs:36,sugars:18,fibre:1.7,protein:5,salt:0.46,g:76},
+    {id:"himbeer_white_choc_cookie",name:"Himbeer-White Choc Cookie",cat:"desserts",kcal:385,fat:19,sat:10,carbs:49,sugars:29,fibre:0.8,protein:3.9,salt:0.55,g:80},
+    {id:"triple_choc_cookie",name:"Triple Choc Cookie",cat:"desserts",kcal:383,fat:19,sat:11,carbs:46,sugars:31,fibre:1.8,protein:4.2,salt:0.46,g:80},
+    {id:"bio_apfeltuete_60g",name:"Bio Apfeltüte 60g",cat:"desserts",kcal:34,fat:0.1,sat:0.1,carbs:7.6,sugars:6.4,fibre:1.1,protein:0.1,salt:0.01,g:60},
+    {id:"fruchtquatsch_80g",name:"Fruchtquatsch 80g",cat:"desserts",kcal:41,fat:0.5,sat:0.1,carbs:7.8,sugars:7.1,fibre:1.4,protein:0.4,salt:0.01,g:80},
+    {id:"wahlzutat_oreo",name:"Wahlzutat OREO®",cat:"desserts",kcal:114,fat:4.8,sat:1.3,carbs:16,sugars:8.9,fibre:0.7,protein:1.2,salt:0.18,g:24,addon:true},
+    {id:"wahlzutat_smarties",name:"Wahlzutat Smarties®",cat:"desserts",kcal:170,fat:7.1,sat:4.6,carbs:25,sugars:24,fibre:0.9,protein:1.5,salt:0.05,g:36,addon:true},
+    {id:"wahlzutat_schoko_sauce",name:"Wahlzutat Schoko-Sauce",cat:"desserts",kcal:127,fat:4.2,sat:3.4,carbs:20,sugars:18,fibre:0.7,protein:1.6,salt:0.23,g:38,addon:true},
+    {id:"wahlzutat_karamell_sauce",name:"Wahlzutat Karamell-Sauce",cat:"desserts",kcal:133,fat:1.9,sat:1.3,carbs:28,sugars:14,fibre:0,protein:0.7,salt:0.12,g:41,addon:true},
+    {id:"bio_mcfreezy_erdbeer_banane",name:"Bio McFreezy® Erdbeer-Banane",cat:"desserts",kcal:40,fat:0.1,sat:0,carbs:9,sugars:8.6,fibre:0.4,protein:0.3,salt:0.01,g:74},
+    {id:"milchshake_vanillegeschmack_0_4l",name:"Milchshake Vanillegeschmack 0,4l",cat:"drinks",kcal:313,fat:5.9,sat:3.9,carbs:57,sugars:52,fibre:0,protein:8.1,salt:0.29,g:276},
+    {id:"milchshake_erdbeergeschmack_0_4l",name:"Milchshake Erdbeergeschmack 0,4l",cat:"drinks",kcal:316,fat:5.9,sat:3.9,carbs:58,sugars:54,fibre:0,protein:8.1,salt:0.3,g:276},
+    {id:"milchshake_schokogeschmack_0_4l",name:"Milchshake Schokogeschmack 0,4l",cat:"drinks",kcal:325,fat:6.5,sat:4.4,carbs:57,sugars:47,fibre:1.1,protein:9.1,salt:0.63,g:277},
+    {id:"iced_coffee_shake_choc_0_4l",name:"Iced Coffee Shake Choc 0,4l",cat:"drinks",kcal:485,fat:15,sat:12,carbs:76,sugars:68,fibre:2.1,protein:9.5,salt:0.54,g:361},
+    {id:"cafe_small",name:"Café Small",cat:"drinks",kcal:1,fat:0,sat:0,carbs:0.2,sugars:0.2,fibre:0,protein:0.1,salt:0.01,g:180},
+    {id:"cappuccino_small",name:"Cappuccino Small",cat:"drinks",kcal:41,fat:2.2,sat:1.4,carbs:3.1,sugars:3.1,fibre:0,protein:2.2,salt:0.08,g:140},
+    {id:"bio_schorle_apfel_birne_0_2l",name:"Bio Schorle Apfel-Birne 0,2l",cat:"drinks",kcal:47,fat:1,sat:0.2,carbs:11,sugars:11,fibre:0,protein:1,salt:0.02,g:206},
+    {id:"wasser_still_0_25l",name:"Wasser Still 0,25l",cat:"drinks",kcal:0,fat:0,sat:0,carbs:0,sugars:0,fibre:0,protein:0,salt:0,g:293},
+    {id:"wasser_sprudelnd_0_25l",name:"Wasser Sprudelnd 0,25l",cat:"drinks",kcal:0,fat:0,sat:0,carbs:0,sugars:0,fibre:0,protein:0,salt:0,g:293},
+    {id:"capri_sun_tropical_0_2_l",name:"Capri-Sun Tropical 0,2 l",cat:"drinks",kcal:43,fat:0,sat:0,carbs:10,sugars:10,fibre:0,protein:0,salt:0.01,g:204},
+    {id:"popcorn_latte",name:"Popcorn Latte",cat:"drinks",kcal:270,fat:7.5,sat:4.7,carbs:43,sugars:40,fibre:0.4,protein:7,salt:0.31,g:355},
+    {id:"iced_popcorn_latte",name:"Iced Popcorn Latte",cat:"drinks",kcal:302,fat:9.2,sat:5.8,carbs:45,sugars:42,fibre:0.4,protein:8.7,salt:0.38,g:507},
+    {id:"cozy_pink",name:"Cozy Pink",cat:"drinks",kcal:180,fat:7,sat:4.6,carbs:22,sugars:21,fibre:0,protein:6.7,salt:0.32,g:270},
+    {id:"iced_cozy_pink",name:"Iced Cozy Pink",cat:"drinks",kcal:212,fat:8.8,sat:5.8,carbs:24,sugars:23,fibre:0,protein:8.3,salt:0.39,g:422},
+    {id:"winter_spiced_latte",name:"Winter Spiced Latte",cat:"drinks",kcal:291,fat:13,sat:8.8,carbs:36,sugars:36,fibre:0,protein:7.5,salt:0.29,g:375},
+    {id:"iced_winter_spiced_latte",name:"Iced Winter Spiced Latte",cat:"drinks",kcal:323,fat:15,sat:10,carbs:39,sugars:38,fibre:0,protein:9.1,salt:0.36,g:526},
+    {id:"matcha_latte_blueberry",name:"Matcha Latte Blueberry",cat:"drinks",kcal:309,fat:7.3,sat:4.6,carbs:44,sugars:44,fibre:2.1,protein:7.4,salt:0.32,g:309,warn:"mcdonalds.com's values don't add up: 309 kcal, but 4·carbs + 4·protein + 9·fat = 271 kcal"},
+    {id:"iced_matcha_blueberry",name:"Iced Matcha Blueberry",cat:"drinks",kcal:341,fat:9,sat:5.8,carbs:47,sugars:47,fibre:2.1,protein:9.1,salt:0.38,g:461},
+    {id:"matcha_latte",name:"Matcha Latte",cat:"drinks",kcal:181,fat:7.1,sat:4.6,carbs:21,sugars:21,fibre:1.2,protein:7.3,salt:0.26,g:270},
+    {id:"iced_matcha_latte",name:"Iced Matcha Latte",cat:"drinks",kcal:142,fat:5.4,sat:3.5,carbs:17,sugars:17,fibre:1,protein:5.6,salt:0.2,g:297},
+    {id:"iced_latte",name:"Iced Latte",cat:"drinks",kcal:97,fat:5.3,sat:3.5,carbs:7.2,sugars:7.2,fibre:0,protein:5.1,salt:0.2,g:385},
+    {id:"cafe",name:"Café",cat:"drinks",kcal:2,fat:0,sat:0,carbs:0.2,sugars:0.2,fibre:0,protein:0.2,salt:0.02,g:370},
+    {id:"cappuccino",name:"Cappuccino",cat:"drinks",kcal:82,fat:4.4,sat:2.9,carbs:6.1,sugars:6.1,fibre:0,protein:4.3,salt:0.17,g:279},
+    {id:"latte_macchiato",name:"Latte Macchiato",cat:"drinks",kcal:110,fat:6,sat:3.9,carbs:8.1,sugars:8.1,fibre:0,protein:5.7,salt:0.22,g:262},
+    {id:"espresso",name:"Espresso",cat:"drinks",kcal:1,fat:0,sat:0,carbs:0.2,sugars:0.2,fibre:0,protein:0.1,salt:0,g:75},
+    {id:"espresso_macchiato",name:"Espresso Macchiato",cat:"drinks",kcal:8,fat:0.4,sat:0.2,carbs:0.7,sugars:0.7,fibre:0,protein:0.5,salt:0.02,g:85},
+    {id:"dark_chocolate_grande",name:"Dark Chocolate Grande",cat:"drinks",kcal:356,fat:13,sat:8.4,carbs:43,sugars:41,fibre:5.8,protein:12,salt:0.49,g:311},
+    {id:"heisses_kakaogetraenk",name:"Heißes Kakaogetränk",cat:"drinks",kcal:378,fat:14,sat:9.7,carbs:45,sugars:43,fibre:4.4,protein:14,salt:0.62,g:351},
+    {id:"earl_grey_tee",name:"Earl Grey Tee",cat:"drinks",kcal:0,fat:0,sat:0,carbs:0,sugars:0,fibre:0,protein:0,salt:0.01,g:301},
+    {id:"aromatisierter_gruentee",name:"Aromatisierter Grüntee",cat:"drinks",kcal:0,fat:0,sat:0,carbs:0,sugars:0,fibre:0,protein:0,salt:0.01,g:301},
+    {id:"fresh_mint_tee",name:"Fresh Mint Tee",cat:"drinks",kcal:0,fat:0,sat:0,carbs:0,sugars:0,fibre:0,protein:0,salt:0.01,g:300},
+    {id:"sahne_portion",name:"Sahne Portion",cat:"drinks",kcal:50,fat:4.3,sat:3.2,carbs:2.5,sugars:2.1,fibre:0,protein:0.6,salt:0.02,g:23},
+    {id:"haferdrink",name:"Haferdrink",cat:"drinks",kcal:50,fat:2.5,sat:0.3,carbs:6.4,sugars:3.1,fibre:0,protein:2.4,salt:0.08,g:84},
+    {id:"laktosefreie_milch",name:"Laktosefreie Milch",cat:"drinks",kcal:39,fat:1.3,sat:0.8,carbs:4,sugars:4,fibre:0,protein:0,salt:0.11,g:84},
+    {id:"coca_cola_zero_sugar_christmas_magic",name:"Coca-Cola Zero Sugar Christmas Magic",cat:"drinks",kcal:144,fat:3,sat:1.9,carbs:28,sugars:26,fibre:0.2,protein:0.8,salt:0.06,g:423},
+    {id:"coca_cola_christmas_magic",name:"Coca-Cola Christmas Magic",cat:"drinks",kcal:164,fat:3,sat:1.9,carbs:32,sugars:30,fibre:0.2,protein:0.8,salt:0.05,g:423},
+    {id:"ginger_lemon_refresher",name:"Ginger Lemon Refresher",cat:"drinks",kcal:85,fat:0,sat:0,carbs:22,sugars:19,fibre:0,protein:0,salt:0.03,g:465},
+    {id:"berry_blue_sprite_zero",name:"Berry Blue & Sprite Zero",cat:"drinks",kcal:94,fat:0.1,sat:0,carbs:22,sugars:15,fibre:1,protein:0.1,salt:0.02,g:464},
+    {id:"red_bull_dragonberry_energizer",name:"Red Bull Dragonberry Energizer",cat:"drinks",kcal:221,fat:0.2,sat:0.1,carbs:52,sugars:45,fibre:0.5,protein:0.3,salt:0.26,g:478},
+    {id:"red_bull_zero_dragonberry_energizer",name:"Red Bull Zero Dragonberry Energizer",cat:"drinks",kcal:105,fat:0.2,sat:0.1,carbs:29,sugars:16,fibre:0.5,protein:0.3,salt:0.05,g:468},
+    {id:"pink_dragonfruit_sprite_zero",name:"Pink Dragonfruit & Sprite Zero",cat:"drinks",kcal:45,fat:0.2,sat:0.1,carbs:9.6,sugars:9.6,fibre:0.5,protein:0.3,salt:0.1,g:452},
+    {id:"strawberry_melon_refresher",name:"Strawberry Melon Refresher",cat:"drinks",kcal:64,fat:0.1,sat:0,carbs:15,sugars:13,fibre:0.4,protein:0.2,salt:0,g:437},
+    {id:"red_bull_zero_blueberry_energizer",name:"Red Bull Zero Blueberry Energizer",cat:"drinks",kcal:77,fat:0.1,sat:0,carbs:22,sugars:16,fibre:1,protein:0.1,salt:0.09,g:465},
+    {id:"red_bull_blueberry_energizer",name:"Red Bull Blueberry Energizer",cat:"drinks",kcal:193,fat:0.1,sat:0,carbs:46,sugars:45,fibre:1,protein:0.1,salt:0.3,g:476},
+    {id:"coca_cola_classic_0_5l",name:"Coca-Cola Classic 0,5l",cat:"drinks",kcal:200,fat:0,sat:0,carbs:50,sugars:50,fibre:0,protein:0,salt:0,g:500},
+    {id:"coca_cola_zero_sugar_0_5l",name:"Coca-Cola Zero Sugar 0,5l",cat:"drinks",kcal:1,fat:0,sat:0,carbs:0.1,sugars:0,fibre:0,protein:0,salt:0.02,g:543},
+    {id:"mezzo_mix",name:"Mezzo Mix",cat:"drinks",kcal:160,fat:0,sat:0,carbs:0,sugars:38,fibre:0,protein:0,salt:0.05,g:543,warn:"mcdonalds.com's values don't add up: 160 kcal, but 4·carbs + 4·protein + 9·fat = 0 kcal; 38 g sugar but only 0 g carbs"},
+    {id:"lipton_ice_tea_pfirsich_0_5l",name:"Lipton Ice Tea Pfirsich 0,5l",cat:"drinks",kcal:95,fat:2.5,sat:0.5,carbs:22,sugars:22,fibre:0,protein:2.5,salt:0.15,g:500,warn:"mcdonalds.com's values don't add up: 95 kcal, but 4·carbs + 4·protein + 9·fat = 121 kcal"},
+    {id:"lipton_ice_tea_peach_zero",name:"Lipton Ice Tea Peach Zero",cat:"drinks",kcal:5,fat:0,sat:0,carbs:0,sugars:0,fibre:0,protein:0,salt:0.2,g:543},
+    {id:"fanta_0_5l",name:"Fanta 0,5l",cat:"drinks",kcal:185,fat:0,sat:0,carbs:45,sugars:44,fibre:0,protein:0,salt:0,g:500},
+    {id:"sprite_zero_0_5l",name:"Sprite® Zero 0,5l",cat:"drinks",kcal:5,fat:0,sat:0,carbs:0,sugars:0,fibre:0,protein:0,salt:0.2,g:543},
+    {id:"wasser_still",name:"Wasser Still",cat:"drinks",kcal:0,fat:0,sat:0,carbs:0,sugars:0,fibre:0,protein:0,salt:0,g:543},
+    {id:"wasser_sprudelnd",name:"Wasser Sprudelnd",cat:"drinks",kcal:0,fat:0,sat:0,carbs:0,sugars:0,fibre:0,protein:0,salt:0,g:543},
+    {id:"lift_apfelschorle_0_5l",name:"Lift Apfelschorle 0,5l",cat:"drinks",kcal:128,fat:0,sat:0,carbs:31,sugars:30,fibre:0,protein:0,salt:0.05,g:511},
+    {id:"orangensaft_0_25l",name:"Orangensaft 0,25l",cat:"drinks",kcal:107,fat:0,sat:0,carbs:24,sugars:22,fibre:1.6,protein:2.1,salt:0,g:262},
+    {id:"red_bull_zero_0_25l",name:"Red Bull Zero 0,25l",cat:"drinks",kcal:5,fat:0,sat:0,carbs:5,sugars:0,fibre:0,protein:0,salt:0.05,g:252},
+    {id:"red_bull_0_25l",name:"Red Bull 0,25l",cat:"drinks",kcal:121,fat:0,sat:0,carbs:29,sugars:29,fibre:0,protein:0,salt:0.26,g:263},
+    {id:"sprite_0_5l",name:"Sprite 0,5l",cat:"drinks",kcal:159,fat:0,sat:0,carbs:38,sugars:38,fibre:0,protein:0,salt:0,g:500},
   ],
 };
 // __MCDONALDS_DATA_END__
@@ -5837,6 +6024,150 @@ function blockhouseBuilder(ctx, R) {
     h("div", { style: { marginTop: 12 } }, bottom));
 }
 
+// ═══ McDonald's: Hinweise beider Tabs aus den Daten (User 06.12.2026: „aktualisiere bitte komplett mcdonalds“) ═══
+// idFixes = Produktseiten mit falscher Produktnummer (zeigen die Werte eines anderen Produkts; der Tracker nimmt den eigenen Eintrag derselben
+// Schnittstelle), dbOnly = nur in McDonald's Nährwert-Datenbank (nicht auf der Website), amountDiffs = Mengenangabe Wolt ≠ Website, noData = Wolt-Artikel
+// ohne Werte. Stand und „jede Produktseite abgelesen am …“ (data/mcdonalds-anzeige.json) kommen aus dem Block.
+const mcdList = a => (a.length <= 1 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
+function mcdFixNote(fixes) {
+  if (!fixes.length) return "";
+  const one = fixes.length === 1;
+  return " " + mcdList(fixes.map(f => f.name)) + ": " + (one ? "its page" : "their pages") + " on mcdonalds.com show the values of the " + mcdList([...new Set(fixes.map(f => f.shows))]) +
+    " (wrong product number) — the values here are " + (one ? "its" : "their") + " own entries in McDonald's nutrition database.";
+}
+const mcdDbNote = names => (names.length ? " " + mcdList(names) + ": not listed on mcdonalds.com, but in McDonald's nutrition database (the source of the product pages) — the values come from there." : "");
+const MCD_WOLT_NOTE = "Official nutrition values per product from mcdonalds.com; names and prices from Wolt (McDonald's An der Hauptwache). Products where Wolt asks for an included sauce, dressing or topping count without it — the order guide says “Ohne …”." +
+  mcdFixNote(MCDONALDS.idFixes) + mcdDbNote(MCDONALDS.dbOnly) +
+  MCDONALDS.amountDiffs.map(a => " " + a.wolt + ": mcdonalds.com now lists “" + a.site + "” (" + a.g + " g) — the values are the website's.").join("") +
+  " Not in the optimizer: breakfast, drinks, McMenüs, Happy Meals, bundles" + (MCDONALDS.noData.length ? ", " + MCDONALDS.noData.join(", ") + " (no official values)" : "") + ".";
+const MCD_WOLT_FOOTER = "Data: mcdonalds.com/de (official, per product; every product page read on " + deDate(MCDONALDS_ALL.readAt) + ") · menu & prices: Wolt McDonald's An der Hauptwache · " + deDate(MCDONALDS.asOf);
+// builder = „Build my order“ verfügbar (volle App); in den Freundes-Links fehlt der Verweis darauf
+const mcdAllNote = builder => "Every product from mcdonalds.com with its official values per product — all " + MCDONALDS_ALL.pages + " product pages read one by one on " + deDate(MCDONALDS_ALL.readAt) +
+  ". No prices: the website has none. Drinks (incl. McCafé) never come up in the suggestions" + (builder ? " — add them in “Build my order”" : "") + ". Sauces, dips and dressings are separate products; nuggets, boxes, fries and salads count without them. Wahlzutaten only with a McFlurry® Original Mix & Match (up to 2 each)." +
+  mcdFixNote(MCDONALDS_ALL.idFixes) + mcdDbNote(MCDONALDS_ALL.dbOnly);
+const MCD_ALL_FOOTER = "Data: mcdonalds.com/de (official, per product; every product page read on " + deDate(MCDONALDS_ALL.readAt) + ") · " + deDate(MCDONALDS_ALL.asOf);
+
+// ═══ McDonald's (all products): „Build my order“ (User 06.12.2026: „… einen der alle produkte bei mcdonalds reinnimmt, nicht nur die die es bei wolt
+// gibt, und baue noch build your own order ein bitte dort“) ═══
+// Nur volle App (wie Compleat und Block House, nicht in den Freundes-Links). Kein Optimizer: jedes Produkt per Stepper (bis MCD_BUILD_QTY×), Suche über
+// alle Produkte, Kategorien zum Aufklappen; darunter genau diese Bestellung mit Summe gegen die Ziele, Kopier-Text, Aufschlüsselung und Bestellliste.
+// Auch Getränke (in den Vorschlägen nie). Wahlzutaten nur so viele, wie McFlurrys sie aufnehmen (acAddonPlan: je McFlurry bis 2 verschiedene).
+// Gespeichert in fra_mcdonalds_build: { picks } (Produkt-ids → Menge); der Modus und die Suche nicht (Start mit „Suggest orders“).
+const MCD_BUILD_QTY = 9;
+const MCD_ALL_BY_ID = Object.fromEntries(MCDONALDS_ALL.items.map(x => [x.id, x]));
+const MCD_BUILD_NOTE = "Pick your order product by product — every McDonald's product, also breakfast, desserts and drinks (up to " + MCD_BUILD_QTY + " of each). Search or open a category; below you get exactly this order with its totals, the data for your app and the list to order. Nothing is added.";
+const mcdBuildMode = st => compleatBuilderOn() && !!(st && st.extra && st.extra.build);
+// Auswahl als Item-Liste in Katalog-Reihenfolge (Menge = Wiederholung) — dieselbe Form wie die Vorschläge (Panel, Kopier-Text, Order Guide)
+const mcdBuildItems = picks => MCDONALDS_ALL.items.flatMap(x => Array.from({ length: Math.max(0, Math.min(MCD_BUILD_QTY, ((picks || {})[x.id] | 0))) }, () => x));
+// Bereinigen: unbekannte Produkte raus, Mengen 1–MCD_BUILD_QTY; passen die Wahlzutaten nicht mehr auf die McFlurrys, fällt je Schritt eine der
+// häufigsten weg (bei Gleichstand die zuletzt gelistete) — so bleiben möglichst viele verschiedene (2× OREO + Smarties auf einem McFlurry → OREO + Smarties)
+function mcdBuildClean(picks) {
+  const out = {};
+  for (const [id, q] of Object.entries(picks || {})) if (MCD_ALL_BY_ID[id] && q >= 1) out[id] = Math.min(MCD_BUILD_QTY, Math.floor(q));
+  for (let guard = 0; guard < 200 && !acAddonPlan(mcdBuildItems(out)); guard++) {
+    const adds = MCDONALDS_ALL.items.filter(x => x.addon && out[x.id]);
+    if (!adds.length) break;
+    const drop = adds.reduce((a, x) => (out[x.id] >= out[a.id] ? x : a));
+    if (--out[drop.id] <= 0) delete out[drop.id];
+  }
+  return out;
+}
+function mcdBuildStep(picks, id, delta) {
+  const out = Object.assign({}, picks), q = (out[id] || 0) + delta;
+  if (q <= 0) delete out[id]; else out[id] = Math.min(MCD_BUILD_QTY, q);
+  return mcdBuildClean(out);
+}
+const mcdCanAdd = (picks, x) => ((picks || {})[x.id] || 0) < MCD_BUILD_QTY &&
+  (!x.addon || !!acAddonPlan(mcdBuildItems(Object.assign({}, picks, { [x.id]: ((picks || {})[x.id] || 0) + 1 }))));
+function mcdBuildLoad() { const s = lsGet(LS.mcdonaldsBuild, null) || {}; return { build: false, picks: mcdBuildClean(s.picks), q: "", open: {} }; }
+function mcdBuildSet(ctx, patch) {
+  ctx.update(s => { const ext = Object.assign({}, s.extra, patch); if (patch.picks) lsSet(LS.mcdonaldsBuild, { picks: ext.picks }); return { extra: ext, sel: null }; });
+}
+function mcdBuildResult(picks, t, mode, p) {
+  const items = mcdBuildItems(picks), n = sumN(items, 1);
+  return { items, nutrition: n, score: score(n, t, mode, p) };
+}
+// Modus-Umschalter oben in der Config-Karte (configTop; nur volle App)
+function mcdConfigTop(ctx) {
+  if (!compleatBuilderOn()) return null;
+  const build = mcdBuildMode(ctx.st);
+  return h("div", { style: { display: "flex", gap: 8, marginBottom: 12 } },
+    h("button", { onClick: () => mcdBuildSet(ctx, { build: false }), style: EDEKA_BTN(!build) }, "🎯 Suggest orders"),
+    h("button", { onClick: () => mcdBuildSet(ctx, { build: true }), style: EDEKA_BTN(build) }, "🛠 Build my order"));
+}
+// Baukasten (renderExtra im Modus „Build my order“)
+function mcdBuilder(ctx, R) {
+  const x = (ctx.st && ctx.st.extra) || {}, picks = x.picks || {}, q = x.q || "";
+  const items = mcdBuildItems(picks), nPicked = items.length;
+  const r1 = v => Math.round(v * 10) / 10;
+  const catName = id => (MCDONALDS_ALL.cats.find(c => c.id === id) || {}).name || id;
+  const step = (id, d) => mcdBuildSet(ctx, { picks: mcdBuildStep(picks, id, d) });
+  const isOpen = (id, def) => (x.open && x.open[id] != null ? !!x.open[id] : def);
+  const setOpen = patch => ctx.update(st => ({ extra: Object.assign({}, st.extra, { open: Object.assign({}, (st.extra || {}).open, patch) }) }));
+  const stepBtn = (label, onClick, off) => h("button", { onClick: off ? undefined : onClick, disabled: !!off,
+    style: { width: 28, height: 28, borderRadius: 7, border: "1px solid #333", background: "#1c1c1c", color: "#ccc", fontSize: 16, lineHeight: 1, cursor: off ? "default" : "pointer", fontFamily: S.font, opacity: off ? 0.3 : 1 } }, label);
+  const macro = o => (o.g ? o.g + " g · " : "") + Math.round(o.kcal) + " kcal · P " + r1(o.protein) + " · C " + r1(o.carbs) + " · F " + r1(o.fat);
+  const row = o => {
+    const n = picks[o.id] || 0;
+    return h("div", { key: o.id, style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, background: n ? "rgba(0,151,67,0.08)" : "#161616", border: "1px solid " + (n ? "#1f5a35" : "#222"), borderRadius: 8, padding: "7px 9px" } },
+      h("div", { style: { minWidth: 0, flex: 1 } },
+        h("div", { style: { fontSize: 12, color: n ? "#fff" : "#ddd" } }, o.name),
+        h("div", { style: { fontSize: 10, color: "#888", fontFamily: S.mono } }, macro(o) + (o.addon ? " · goes with a McFlurry® Original Mix & Match (up to 2)" : "") + (o.db ? " · not on mcdonalds.com, values from McDonald's database" : "")),
+        o.warn && h("div", { style: { fontSize: 10, color: "#d9a441", lineHeight: 1.35, marginTop: 2 } }, "⚠ " + o.warn)),
+      h("div", { style: { display: "flex", alignItems: "center", gap: 6, flexShrink: 0 } },
+        stepBtn("−", () => step(o.id, -1), !n),
+        h("span", { style: { fontSize: 13, fontFamily: S.mono, color: n ? "#fff" : "#555", minWidth: 16, textAlign: "center" } }, n),
+        stepBtn("+", () => step(o.id, 1), !mcdCanAdd(picks, o))));
+  };
+  const box = c => {
+    const list = MCDONALDS_ALL.items.filter(o => o.cat === c.id), nC = list.reduce((a, o) => a + (picks[o.id] || 0), 0), open = isOpen(c.id, false);
+    return h("div", { key: c.id, style: { marginBottom: 8, border: "1px solid #222", borderRadius: 10, background: "#121212" } },
+      h("button", { onClick: () => setOpen({ [c.id]: !open }), style: { width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, background: "none", border: "none", padding: "10px 12px", cursor: "pointer", color: "#ddd", fontFamily: S.font, textAlign: "left" } },
+        h("span", { style: { fontSize: 13, fontWeight: 600 } }, (open ? "▾ " : "▸ ") + c.name),
+        h("span", { style: { fontSize: 10, color: nC ? "#4ade80" : "#666", fontFamily: S.mono, whiteSpace: "nowrap" } }, nC ? nC + " picked" : list.length + " products")),
+      !open && nC > 0 && h("div", { style: { fontSize: 11, color: "#9a9", padding: "0 12px 10px", lineHeight: 1.4 } }, list.filter(o => picks[o.id]).map(o => (picks[o.id] > 1 ? picks[o.id] + "× " : "") + o.name).join(" · ")),
+      open && h("div", { style: { display: "flex", flexDirection: "column", gap: 4, padding: "0 8px 8px" } }, ...list.map(row)));
+  };
+  const hits = q.trim() ? MCDONALDS_ALL.items.filter(o => matchesQuery(o.name + " " + catName(o.cat), q)) : null;
+  const res = nPicked ? mcdBuildResult(picks, ctx.targets, ctx.mode, ctx.prefs) : null, n = res && res.nutrition;
+  const line = res ? "Total: " + Math.round(n.kcal) + " kcal · P " + r1(n.protein) + " · C " + r1(n.carbs) + " · F " + r1(n.fat) : null;
+  const linkBtn = { background: "none", border: "none", color: "#777", fontSize: 11, cursor: "pointer", fontFamily: S.mono, textDecoration: "underline", padding: 0 };
+  const plan = res ? acAddonPlan(items) : null;
+  const lines = res ? MCDONALDS_ALL.items.filter(o => picks[o.id]).map(o => h("div", { key: o.id, style: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 8, fontSize: 12, padding: "4px 0", borderBottom: "1px solid #1f1f1f" } },
+    h("span", { style: { color: "#e0e0e0", minWidth: 0, flex: 1 } }, (picks[o.id] > 1 ? picks[o.id] + "× " : "") + o.name,
+      o.addon && h("span", { style: { color: "#777", fontSize: 10 } }, "  on the McFlurry"),
+      o.warn && h("div", { style: { fontSize: 10, color: "#d9a441", lineHeight: 1.35, marginTop: 2 } }, "⚠ " + o.warn)),
+    h("span", { style: { color: "#999", fontFamily: S.mono, whiteSpace: "nowrap" } }, r1(o.kcal * picks[o.id]) + " kcal · P " + r1(o.protein * picks[o.id]) + "g"))) : [];
+  const bottom = !res
+    ? h("div", { style: { fontSize: 12, color: "#666" } }, "Nothing picked yet — search a product or open a category.")
+    : h("div", { style: { background: "#151515", borderRadius: 12, border: "1px solid " + S.green, padding: 16 } },
+        h("div", { style: { ...LBL, marginBottom: 6 } }, "Your order"),
+        h("div", { style: { fontSize: 15, fontWeight: 700, color: "#fff", marginBottom: 4 } }, comboLabel(items)),
+        h("div", { style: { fontSize: 11, color: "#777", marginBottom: 12, fontFamily: S.mono } }, "à la carte · " + nPicked + (nPicked === 1 ? " Item" : " Items") + " · no prices on mcdonalds.com"),
+        h(MacroBars, { n, tg: ctx.tg }),
+        h(CopyNutrition, { n }),
+        h("div", { style: { marginBottom: 16 } },
+          h("div", { style: { fontSize: 10, color: "#555", fontFamily: S.mono, textTransform: "uppercase", letterSpacing: 1, marginBottom: 6 } }, "Items"),
+          ...lines),
+        h(OrderGuide, { platform: R.platform, steps: plan ? acOrderSteps(items) : [] }));
+  return h("div", { key: "mcd_build", style: { marginBottom: 20 } },
+    h("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 } },
+      h("div", { style: { ...LBL, marginBottom: 0 } }, "Build my order" + (nPicked ? " · " + nPicked + " picked" : "")),
+      nPicked > 0 && h("button", { onClick: () => mcdBuildSet(ctx, { picks: {}, open: {} }), style: linkBtn }, "Clear")),
+    h("div", { style: { fontSize: 11, color: "#777", marginBottom: line ? 6 : 10, lineHeight: 1.5 } }, "Tap + to add, − to remove. Below you get exactly this order — nothing is added."),
+    line && h("div", { style: { fontSize: 11, color: "#4ade80", fontFamily: S.mono, marginBottom: 10 } }, line),
+    h("div", { style: { position: "relative", marginBottom: 10 } },
+      h("input", { type: "text", value: q, placeholder: "Search all " + MCDONALDS_ALL.items.length + " products (e.g. big mac, cola, muffin)…",
+        onChange: e => { const v = e.target.value; ctx.update(st => ({ extra: Object.assign({}, st.extra, { q: v }) })); },
+        style: { width: "100%", boxSizing: "border-box", background: "#151515", border: "1px solid #2a2a2a", borderRadius: 10, padding: "10px 34px 10px 12px", color: "#fff", fontSize: 14, fontFamily: S.font, outline: "none" } }),
+      q && h("button", { onClick: () => ctx.update(st => ({ extra: Object.assign({}, st.extra, { q: "" }) })), style: { position: "absolute", right: 8, top: 7, background: "none", border: "none", color: "#888", fontSize: 16, cursor: "pointer" } }, "✕")),
+    hits ? h("div", { style: { display: "flex", flexDirection: "column", gap: 4, marginBottom: 10 } },
+        ...(hits.length ? hits.slice(0, 40).map(row) : [h("div", { key: "none", style: { fontSize: 12, color: "#666", fontFamily: S.mono } }, "No product matches “" + q.trim() + "”.")]),
+        hits.length > 40 && h("div", { key: "more", style: { fontSize: 11, color: "#666" } }, (hits.length - 40) + " more — type more to narrow it down."))
+      : MCDONALDS_ALL.cats.map(box),
+    h("div", { style: { marginTop: 12 } }, bottom));
+}
+
 // ═══ Registry-Hilfsfunktionen (generisch für alle Einträge) ═══
 const RESERVED_TABS = ["search", "all", "accurate"];
 
@@ -7226,8 +7557,21 @@ const RESTAURANTS = [
     switches:[
       { id:"noSauce", label:"No sauces & dressings", def:true, filter:x=>!x.sauce },   // Default AN (wie alle „No …“)
     ],
-    note:"Official nutrition values per product from mcdonalds.com; names and prices from Wolt (McDonald's An der Hauptwache). Nuggets, Potato Dippers, salads and McFlurry Mix & Match count without their included sauce, dressing or topping — the order guide says “Ohne …”. Not in the optimizer: breakfast, drinks, McMenüs, Happy Meals, bundles, Mild Wasabi Sauce (no official values).",
-    footer:"Data: mcdonalds.com/de (official, per product) · menu & prices: Wolt McDonald's An der Hauptwache · 16.09.2026" },
+    note:MCD_WOLT_NOTE,   // aus den Daten: falsche Produktnummern, nur Datenbank, Mengenangaben, ohne Werte (User 06.12.2026)
+    footer:MCD_WOLT_FOOTER },
+  // McDonald's — alle Produkte von mcdonalds.com/de, unabhängig von Wolt (User 06.12.2026): à la carte ohne Preise, Frühstück/Desserts/Getränke als
+  // Kategorien (Getränke nie in den Vorschlägen), Wahlzutaten am McFlurry, „Build my order“ (nur volle App). Daten: derselbe Crawl, Konstante MCDONALDS_ALL
+  { key:"mcdonaldsall", name:"McDonald's (all products)", kind:"ac", data:MCDONALDS_ALL, gradient:["#b3261e","#4a2c00"], label:"MCDONALD'S · ALL PRODUCTS", platform:"Restaurant", accurate:true, maxN:5,
+    switches:[
+      { id:"noSauce", label:"No sauces & dressings", def:true, filter:x=>!x.sauce },   // Default AN (wie alle „No …“)
+    ],
+    note:st => (mcdBuildMode(st) ? MCD_BUILD_NOTE : mcdAllNote(compleatBuilderOn())),
+    footer:MCD_ALL_FOOTER,
+    initState:mcdBuildLoad,
+    configTop:mcdConfigTop, configHide:st => mcdBuildMode(st),                                         // Umschalter „Build my order“; im Baukasten keine Chips
+    renderExtra:ctx => (mcdBuildMode(ctx.st) ? mcdBuilder(ctx, ctx.R) : null),
+    hideResults:st => mcdBuildMode(st),
+    controls:st => (mcdBuildMode(st) ? { switches: false, include: false, exclude: false } : null) },
   // chidoba Frankfurt Kaiserstraße (Wolt; User 16.09.2026, Burritos/Tacos/Snacks & Sides User 27.09.2026). Daten: node chidoba-crawl.js
   // (Nährwertrechner chidoba.com, Kontrolle data/chidoba-rechner.json, Wolt-Menü → data/chidoba-raw.json) → node chidoba-update.js
   { key:"chidoba", name:"Chidoba (Wolt)", kind:"byo", data:CHIDOBA, menu:CHIDOBA.cup, exclusionKey:"chidoba",
@@ -8125,19 +8469,21 @@ function App() {
           :"Add a restaurant to the registry to get started.")
       ),
 
-      // À la carte: Kategorien + Max-Items (+ Hinweis) — generisch aus der Registry
-      R&&R.kind==="ac"&&h("div",{style:CARD},
-        h("div",{style:LBL},"Categories",overrideSw&&h("span",{style:{color:"#777",textTransform:"none",letterSpacing:0}},"  · ignored while “"+overrideSw.label+"” is on")),
-        h("div",{style:{display:"flex",flexWrap:"wrap",gap:5,marginBottom:12,opacity:overrideSw?0.45:1}},
+      // À la carte: Kategorien + Max-Items (+ Hinweis) — generisch aus der Registry; optional configTop(ctx) (z.B. Umschalter „Build my order“),
+      // configHide(st) (Kategorien und Max-Items aus) und note als Funktion des States (McDonald's (all products), User 06.12.2026)
+      R&&R.kind==="ac"&&(()=>{const hideCfg=!!(R.configHide&&R.configHide(st)),note=typeof R.note==="function"?R.note(st):R.note;return h("div",{style:CARD},
+        R.configTop&&R.configTop(ctx),
+        !hideCfg&&h("div",{style:LBL},"Categories",overrideSw&&h("span",{style:{color:"#777",textTransform:"none",letterSpacing:0}},"  · ignored while “"+overrideSw.label+"” is on")),
+        !hideCfg&&h("div",{style:{display:"flex",flexWrap:"wrap",gap:5,marginBottom:12,opacity:overrideSw?0.45:1}},
           ...R.data.cats.filter(c=>!c.drink).map(c=>h(Chip,{key:c.id,label:c.name,active:!!st.cats[c.id],
             onClick:()=>updRS(R.key,s=>({cats:{...s.cats,[c.id]:!s.cats[c.id]}}))}))
         ),
-        h("div",{style:LBL},"Max. items per order"),
-        h("div",{style:{display:"flex",gap:5,marginBottom:R.note?10:0}},
+        !hideCfg&&h("div",{style:LBL},"Max. items per order"),
+        !hideCfg&&h("div",{style:{display:"flex",gap:5,marginBottom:note?10:0}},
           ...[1,2,3,5,Infinity].map(n=>h(Chip,{key:String(n),label:n===Infinity?"∞":String(n),active:st.maxN===n,onClick:()=>updRS(R.key,()=>({maxN:n})),small:true}))
         ),
-        R.note&&h("div",{style:{fontSize:10,color:"#666",lineHeight:1.4}},R.note)
-      ),
+        note&&h("div",{style:{fontSize:10,color:"#666",lineHeight:1.4}},note)
+      );})(),
       // Build-Your-Own: eigene Config
       R&&R.kind==="byo"&&R.renderConfig(ctx),
 
@@ -8265,7 +8611,8 @@ function App() {
           h("div",{style:{fontSize:10,color:"#555",fontFamily:S.mono,textTransform:"uppercase",letterSpacing:1,marginBottom:6}},"Items"),
           ...(()=>{const plan=sel.items.some(y=>y.addon)?acAddonPlan(sel.items):null;return sel.items.map((x,xi)=>h("div",{key:xi,style:{display:"flex",alignItems:"flex-start",justifyContent:"space-between",gap:8,fontSize:12,padding:"4px 0",borderBottom:xi<sel.items.length-1?"1px solid #1f1f1f":"none"}},
             h("span",{style:{color:"#e0e0e0",minWidth:0,flex:1}},(inSet.has(x.id)||(x.product&&inSet.has(x.product))?"★ ":"")+x.name,
-              plan&&plan.at.has(xi)&&h("span",{style:{color:"#777",fontSize:10}},"  on "+sel.items[plan.at.get(xi)].name)),
+              plan&&plan.at.has(xi)&&h("span",{style:{color:"#777",fontSize:10}},"  on "+sel.items[plan.at.get(xi)].name),
+              x.warn&&h("div",{style:{fontSize:10,color:"#d9a441",lineHeight:1.35,marginTop:2}},"⚠ "+x.warn)),
             h("span",{style:{color:"#999",fontFamily:S.mono,whiteSpace:"nowrap"}},x.kcal+" kcal · P "+x.protein+"g"+(x.price!=null?" · "+bowlEuro(x.price):""))
           ));})(),
           sel.price!=null&&h("div",{style:{display:"flex",justifyContent:"space-between",gap:8,fontSize:12,padding:"6px 0 0",marginTop:4,borderTop:"1px solid #1f1f1f"}},
