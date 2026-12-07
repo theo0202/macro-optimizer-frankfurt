@@ -60,7 +60,7 @@ Prüfen, ob sich nichts geändert hat: `await window.UE_CAPTURE("<capturedAt der
 
 ## 3b. Wolt-Bestellfenster ansehen (User 03.11.2026: die Wolt-Mengen zählen)
 
-Die Wolt-Seite aus dem Kopf von `compleat-crawl.js` öffnen (`WOLT_PAGE`), „Build your Bowl“ anklicken und die Texte des Fensters gegen den Wolt-Tab
+Die Wolt-Seite aus dem Kopf von `compleat-crawl.js` öffnen (`WOLT_PAGE`), „Build your Bowl“ anklicken (über die Karte: die Artikel-URL mit `itemid` ändert sich — am 07.12.2026 bekam der Artikel eine neue id, der alte Link führte nur zur Restaurantseite; eine Anmelde-Aufforderung mit „Dialogfeld schließen“ schließen, nie anmelden; eine Adressabfrage hinter dem Fenster einfach stehen lassen) und die Texte des Fensters gegen den Wolt-Tab
 vergleichen: Namen, Mengen, Preise, Dips. Nichts in den Warenkorb. Option mit neuer Menge → Schritt 1. Dips ohne Mengenangabe rechnet der Tab mit der
 Shop-Portion (`_meta.portionAssumed`): dem User nennen. Wolts „Produktinfo“ im Fenster nennt für einige Optionen eigene Nährwerte (teils mit „pro 100 g“,
 die Zahlen gelten aber für die Portion); der Crawl vergleicht sie automatisch (`_meta.woltProductInfo`) und bricht bei mehr als 1 kcal bzw. 0,15 g Abweichung ab.

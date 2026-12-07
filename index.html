@@ -42,7 +42,7 @@ function lsSet(key, value) {
 
 // ═══ Restaurant-Daten (generierte Blöcke — NIE von Hand editieren, immer über <key>-update.js) ═══
 // __COMPLEAT_DATA_START__ (generiert via: node compleat-update.js aus data/compleat-raw.json — nicht von Hand editieren)
-// Quelle: Compleat-Onlineshop (compleat.vmos.io, Frankfurt Nordend), Stand 2026-12-02 · Shop-Werte pro 100 g × Menge · Menüs + Preise: Wolt „Build your Bowl“, Uber Eats „Selbst zusammenstellen“ (erfasst 2026-12-02)
+// Quelle: Compleat-Onlineshop (compleat.vmos.io, Frankfurt Nordend), Stand 2026-12-07 · Shop-Werte pro 100 g × Menge · Menüs + Preise: Wolt „Build your Bowl“, Uber Eats „Selbst zusammenstellen“ (erfasst 2026-12-07)
 // TYPISCHE WERTE statt der Shop-Werte: Sojasauce (20ml) — USDA FoodData Central, SR Legacy #174277 „Soy sauce made from soy and wheat (shoyu)“ (gebraute Sojasauce aus Soja und Weizen) (USDA-Portionsgewicht 1 tbsp (14,79 ml) = 16 g → 1,082 g je ml)
 // KORRIGIERT (Shop-Wert sicher falsch): Pulled Salmon (80g) — fibre 6 → 0 je 100 g (salmon, salt and smoke contain no fibre)
 const COMPLEAT = {
@@ -51,7 +51,7 @@ const COMPLEAT = {
     {id:"kuerbiswuerfel_mariniert",name:"Kürbiswürfel mariniert",group:"base",portion:200,unit:"g",per100:{kcal:56.4,fat:2.6,sat:0.4,carbs:5.7,sugars:1.5,fibre:1.6,protein:0.8,salt:0.6},allergens:[],halfPortion:100},
     {id:"salatmix",name:"Salatmix",group:"base",portion:80,unit:"g",per100:{kcal:17,fat:0.3,sat:0.1,carbs:2.1,sugars:1.1,fibre:0,protein:1.5,salt:0.1},allergens:[],halfPortion:40},
     {id:"bunter_bio_quinoa",name:"Bunter Bio Quinoa",group:"base",portion:250,unit:"g",per100:{kcal:122,fat:2,sat:0.2,carbs:19.4,sugars:0.7,fibre:2.3,protein:4.7,salt:0.7},allergens:[],halfPortion:125},
-    {id:"protein_pasta",name:"Protein-Pasta",group:"base",portion:200,unit:"g",per100:{kcal:190.5,fat:2.75,sat:0.2,carbs:25,sugars:0.75,fibre:7,protein:13,salt:1},allergens:["Glutenhaltig"],halfPortion:100},
+    {id:"protein_pasta",name:"Protein-Pasta",group:"base",portion:200,unit:"g",per100:{kcal:190.5,fat:2.75,sat:0.2,carbs:25,sugars:0.75,fibre:7,protein:13,salt:1},allergens:["Glutenhaltig"],halfPortion:100,soldOut:true},
     {id:"basmati_reis",name:"Basmati Reis",group:"base",portion:250,unit:"g",per100:{kcal:132,fat:0.3,sat:0,carbs:28,sugars:0.1,fibre:0.6,protein:3,salt:1},allergens:[],halfPortion:125},
     {id:"ziegenkaese",name:"Ziegenkäse",group:"proteine",portion:60,unit:"g",per100:{kcal:291,fat:23,sat:16.1,carbs:1,sugars:1,fibre:0,protein:20,salt:1.5},allergens:["Milch"]},
     {id:"erbsen",name:"Erbsen",group:"proteine",portion:50,unit:"g",per100:{kcal:69,fat:0.3,sat:0.1,carbs:9,sugars:3.1,fibre:5,protein:5.2,salt:1},allergens:[]},
@@ -100,12 +100,12 @@ const COMPLEAT = {
     {id:"curvy_curry",name:"Curvy Curry",group:"dips",portion:80,unit:"g",per100:{kcal:377,fat:37.5,sat:2.7,carbs:10.6,sugars:2.1,fibre:1,protein:0.4,salt:1.4},allergens:["Senf"]},
     {id:"joghurt_salatdressing",name:"Joghurt-Salatdressing",group:"dips",portion:80,unit:"g",per100:{kcal:143,fat:13.6,sat:1.6,carbs:4.6,sugars:2.5,fibre:0,protein:1.1,salt:1.3},allergens:["Milch"]},
     {id:"olivenoel_salz_halbe_zitrone",name:"Olivenöl, Salz & halbe Zitrone",group:"dips",portion:20,unit:"ml",per100:{kcal:900,fat:100,sat:13,carbs:0,sugars:0,fibre:0,protein:0,salt:0},allergens:[]},
-    {id:"honey_muscle_mustard",name:"Honey Muscle Mustard",group:"dips",portion:80,unit:"g",per100:{kcal:250,fat:23,sat:1.6,carbs:10.6,sugars:2.3,fibre:35,protein:0.7,salt:2.4},allergens:["Senf"],soldOut:true},
+    {id:"honey_muscle_mustard",name:"Honey Muscle Mustard",group:"dips",portion:80,unit:"g",per100:{kcal:250,fat:23,sat:1.6,carbs:10.6,sugars:2.3,fibre:35,protein:0.7,salt:2.4},allergens:["Senf"]},
     {id:"guacamole",name:"Guacamole",group:"dips",portion:100,unit:"g",per100:{kcal:194,fat:17,sat:2.7,carbs:8.4,sugars:2.3,fibre:6,protein:1.7,salt:0.42},allergens:[]},
   ],
   // Stand des letzten Crawls (Shop-Werte, Menüs, Ausverkauft-Status)
-  asOf: "2026-12-02",
-  shopCheckedAt: "2026-11-30",
+  asOf: "2026-12-07",
+  shopCheckedAt: "2026-12-07",
   wolt: {
     item: "Build your Bowl", page: "https://wolt.com/de/deu/frankfurt/restaurant/compleat-nordend", basePrice: 3,
     require: {base:false,protein:false}, // Pflicht-Rollen laut Plattform (Gruppen-Minimum; keine → jede Gruppe optional)
@@ -171,14 +171,14 @@ const COMPLEAT = {
         {id:"dip_sojasosse_20ml",name:"Sojasoße , 20ml",short:"Sojasoße",group:"dip",role:"dip",ing:"sojasauce",amount:20,unit:"ml",maxQty:1,price:1,kcal:11.47,fat:0.12,sat:0.02,carbs:0.89,sugars:0.09,fibre:0.17,protein:1.76,salt:2.97},
         {id:"dip_olivenoel_und_halbe_zitrone",name:"Olivenöl und halbe Zitrone",short:"Olivenöl und halbe Zitrone",group:"dip",role:"dip",ing:"olivenoel_salz_halbe_zitrone",amount:20,unit:"ml",maxQty:1,price:2,kcal:180,fat:20,sat:2.6,carbs:0,sugars:0,fibre:0,protein:0,salt:0},
         {id:"dip_balsamico_dressing_80g",name:"Balsamico Dressing , 80g",short:"Balsamico Dressing",group:"dip",role:"dip",ing:"balsamico_dressing",amount:80,unit:"g",maxQty:1,price:1,kcal:46.4,fat:1.84,sat:0.16,carbs:7.04,sugars:6.72,fibre:0.17,protein:0.08,salt:1.6},
-        {id:"dip_trueffel_light_inlead_80_g",name:"Trüffel Light (Inlead), 80 g",short:"Trüffel Light (Inlead)",group:"dip",role:"dip",ing:"trueffel_light_inlead",amount:80,unit:"g",maxQty:1,price:3,kcal:78.4,fat:4.8,sat:0.72,carbs:8,sugars:2.64,fibre:0.16,protein:0.56,salt:1.51},
         {id:"dip_siracha_mayo_light_inlead_80_g",name:"Siracha Mayo Light (Inlead), 80 g",short:"Siracha Mayo Light (Inlead)",group:"dip",role:"dip",ing:"sriracha_light_inlead",amount:80,unit:"g",maxQty:1,price:3,kcal:76,fat:4.64,sat:0.72,carbs:7.6,sugars:3.52,fibre:0.16,protein:0.72,salt:1.52},
         {id:"dip_aioli_light_inlead_80_g",name:"Aioli Light (Inlead), 80 g",short:"Aioli Light (Inlead)",group:"dip",role:"dip",ing:"aioli_light_inlead",amount:80,unit:"g",maxQty:1,price:3,kcal:77.6,fat:4.8,sat:0.72,carbs:7.76,sugars:4.08,fibre:0.16,protein:0.08,salt:1.52},
+        {id:"dip_trueffel_light_inlead_80_g",name:"Trüffel Light (Inlead), 80 g",short:"Trüffel Light (Inlead)",group:"dip",role:"dip",ing:"trueffel_light_inlead",amount:80,unit:"g",maxQty:1,price:3,kcal:78.4,fat:4.8,sat:0.72,carbs:8,sugars:2.64,fibre:0.16,protein:0.56,salt:1.51,notListed:"2026-12-07"},
       ] },
     ],
   },
   ubereats: {
-    item: "Selbst zusammenstellen", page: "https://www.ubereats.com/de-en/store/compleat-frankfurt-nordend/eYMk_k0wVIWdpa9-gxeDhg/aabb7948-0359-5803-84b7-977f85d0c2a4/75af6782-2b0f-54a2-833f-27881b849267/04ac2ecb-2761-58c9-ae0f-7719ec443440", basePrice: 3, capturedAt: "2026-12-02",
+    item: "Selbst zusammenstellen", page: "https://www.ubereats.com/de-en/store/compleat-frankfurt-nordend/eYMk_k0wVIWdpa9-gxeDhg/aabb7948-0359-5803-84b7-977f85d0c2a4/75af6782-2b0f-54a2-833f-27881b849267/04ac2ecb-2761-58c9-ae0f-7719ec443440", basePrice: 3, capturedAt: "2026-12-07",
     require: {base:false,protein:false}, // Pflicht-Rollen laut Plattform (Gruppen-Minimum; keine → jede Gruppe optional)
     windowOrder: ["dip","base","protein","vitamine","toppings"], // Reihenfolge im Bestellfenster der Plattform (Order Guide)
     groups: [
@@ -187,12 +187,12 @@ const COMPLEAT = {
         {id:"base_kuerbiswuerfel_mariniert_200g",name:"Kürbiswürfel mariniert (200g)",short:"Kürbiswürfel mariniert",group:"base",role:"base",ing:"kuerbiswuerfel_mariniert",amount:200,unit:"g",maxQty:10,price:3.5,kcal:112.8,fat:5.2,sat:0.8,carbs:11.4,sugars:3,fibre:3.2,protein:1.6,salt:1.2},
         {id:"base_salatmix_80g",name:"Salatmix (80g)",short:"Salatmix",group:"base",role:"base",ing:"salatmix",amount:80,unit:"g",maxQty:10,price:2.5,kcal:13.6,fat:0.24,sat:0.08,carbs:1.68,sugars:0.88,fibre:0,protein:1.2,salt:0.08},
         {id:"base_bunter_bio_quinoa_250g",name:"Bunter Bio Quinoa (250g)",short:"Bunter Bio Quinoa",group:"base",role:"base",ing:"bunter_bio_quinoa",amount:250,unit:"g",maxQty:10,price:3.5,kcal:305,fat:5,sat:0.5,carbs:48.5,sugars:1.75,fibre:5.75,protein:11.75,salt:1.75},
-        {id:"base_protein_pasta_200g",name:"Protein-Pasta (200g)",short:"Protein-Pasta",group:"base",role:"base",ing:"protein_pasta",amount:200,unit:"g",maxQty:10,price:3.5,kcal:381,fat:5.5,sat:0.4,carbs:50,sugars:1.5,fibre:14,protein:26,salt:2},
         {id:"base_bunter_bio_quinoa_halbe_portion_125g",name:"Bunter Bio Quinoa - Halbe Portion (125g)",short:"½ Bunter Bio Quinoa",group:"base",role:"base",ing:"bunter_bio_quinoa",amount:125,unit:"g",maxQty:10,price:1.75,half:true,kcal:152.5,fat:2.5,sat:0.25,carbs:24.25,sugars:0.88,fibre:2.88,protein:5.88,salt:0.88},
         {id:"base_basmati_reis_halbe_portion_125g",name:"Basmati Reis - Halbe Portion (125g)",short:"½ Basmati Reis",group:"base",role:"base",ing:"basmati_reis",amount:125,unit:"g",maxQty:10,price:1.25,half:true,kcal:165,fat:0.38,sat:0,carbs:35,sugars:0.13,fibre:0.75,protein:3.75,salt:1.25},
-        {id:"base_protein_pasta_halbe_portion_100g",name:"Protein-Pasta - Halbe Portion (100g)",short:"½ Protein-Pasta",group:"base",role:"base",ing:"protein_pasta",amount:100,unit:"g",maxQty:10,price:1.75,half:true,kcal:190.5,fat:2.75,sat:0.2,carbs:25,sugars:0.75,fibre:7,protein:13,salt:1},
         {id:"base_salatmix_halbe_portion_40g",name:"Salatmix - Halbe Portion (40g)",short:"½ Salatmix",group:"base",role:"base",ing:"salatmix",amount:40,unit:"g",maxQty:10,price:1.25,half:true,kcal:6.8,fat:0.12,sat:0.04,carbs:0.84,sugars:0.44,fibre:0,protein:0.6,salt:0.04},
         {id:"base_kuerbiswuerfel_mariniert_halbe_portion_100g",name:"Kürbiswürfel mariniert - halbe Portion (100g)",short:"½ Kürbiswürfel mariniert",group:"base",role:"base",ing:"kuerbiswuerfel_mariniert",amount:100,unit:"g",maxQty:10,price:1.75,half:true,kcal:56.4,fat:2.6,sat:0.4,carbs:5.7,sugars:1.5,fibre:1.6,protein:0.8,salt:0.6},
+        {id:"base_protein_pasta_200g",name:"Protein-Pasta (200g)",short:"Protein-Pasta",group:"base",role:"base",ing:"protein_pasta",amount:200,unit:"g",maxQty:10,price:3.5,kcal:381,fat:5.5,sat:0.4,carbs:50,sugars:1.5,fibre:14,protein:26,salt:2,notListed:"2026-12-07"},
+        {id:"base_protein_pasta_halbe_portion_100g",name:"Protein-Pasta - Halbe Portion (100g)",short:"½ Protein-Pasta",group:"base",role:"base",ing:"protein_pasta",amount:100,unit:"g",maxQty:10,price:1.75,half:true,kcal:190.5,fat:2.75,sat:0.2,carbs:25,sugars:0.75,fibre:7,protein:13,salt:1,notListed:"2026-12-07"},
       ] },
       { id:"protein",name:"Proteine",min:0,max:100,none:null,options:[
         {id:"protein_huehnchen_80g",name:"Hühnchen (80g)",short:"Hühnchen",group:"protein",role:"protein",ing:"huehnchen",amount:80,unit:"g",maxQty:5,price:3,kcal:100,fat:2.16,sat:0.96,carbs:1.28,sugars:0.58,fibre:0,protein:18.56,salt:0.86},
@@ -241,6 +241,7 @@ const COMPLEAT = {
       ] },
       { id:"dip",name:"Dips",min:1,max:100,none:"ohne Dip",options:[
         {id:"dip_power_peanut_80g",name:"Power Peanut (80g)",short:"Power Peanut",group:"dip",role:"dip",ing:"power_peanut",amount:80,unit:"g",maxQty:5,price:2,kcal:249.6,fat:21.6,sat:2.16,carbs:11.04,sugars:1.92,fibre:0,protein:2.96,salt:2.16},
+        {id:"dip_honey_muscle_mustard_80g",name:"Honey Muscle Mustard (80g)",short:"Honey Muscle Mustard",group:"dip",role:"dip",ing:"honey_muscle_mustard",amount:80,unit:"g",maxQty:5,price:2,kcal:200,fat:18.4,sat:1.28,carbs:8.48,sugars:1.84,fibre:28,protein:0.56,salt:1.92},
         {id:"dip_champion_chili_80g",name:"Champion Chili (80g)",short:"Champion Chili",group:"dip",role:"dip",ing:"champion_chili",amount:80,unit:"g",maxQty:5,price:2,kcal:218.4,fat:20.48,sat:1.52,carbs:7.76,sugars:1.92,fibre:2,protein:1.04,salt:2.4},
         {id:"dip_curvy_curry_80g",name:"Curvy Curry (80g)",short:"Curvy Curry",group:"dip",role:"dip",ing:"curvy_curry",amount:80,unit:"g",maxQty:5,price:2,kcal:301.6,fat:30,sat:2.16,carbs:8.48,sugars:1.68,fibre:0.8,protein:0.32,salt:1.12},
         {id:"dip_sexy_sesame_80g",name:"Sexy Sesame (80g)",short:"Sexy Sesame",group:"dip",role:"dip",ing:"sexy_sesame",amount:80,unit:"g",maxQty:5,price:2,kcal:293.6,fat:27.6,sat:2.56,carbs:9.52,sugars:0.56,fibre:0,protein:1.92,salt:2.4},
@@ -254,7 +255,6 @@ const COMPLEAT = {
         {id:"dip_rotes_pesto_80g",name:"Rotes Pesto (80g)",short:"Rotes Pesto",group:"dip",role:"dip",ing:"rotes_pesto",amount:80,unit:"g",maxQty:5,price:3,kcal:264,fat:22.96,sat:3.12,carbs:10.24,sugars:6.56,fibre:1.58,protein:3.68,salt:1.92},
         {id:"dip_sriracha_light_inlead_80g",name:"Sriracha Light (Inlead) (80g)",short:"Sriracha Light (Inlead)",group:"dip",role:"dip",ing:"sriracha_light_inlead",amount:80,unit:"g",maxQty:5,price:3,kcal:76,fat:4.64,sat:0.72,carbs:7.6,sugars:3.52,fibre:0.16,protein:0.72,salt:1.52},
         {id:"dip_aioli_light_inlead_80g",name:"Aioli Light (Inlead) (80g)",short:"Aioli Light (Inlead)",group:"dip",role:"dip",ing:"aioli_light_inlead",amount:80,unit:"g",maxQty:5,price:3,kcal:77.6,fat:4.8,sat:0.72,carbs:7.76,sugars:4.08,fibre:0.16,protein:0.08,salt:1.52},
-        {id:"dip_honey_muscle_mustard_80g",name:"Honey Muscle Mustard (80g)",short:"Honey Muscle Mustard",group:"dip",role:"dip",ing:"honey_muscle_mustard",amount:80,unit:"g",maxQty:5,price:2,kcal:200,fat:18.4,sat:1.28,carbs:8.48,sugars:1.84,fibre:28,protein:0.56,salt:1.92,notListed:"2026-12-01"},
         {id:"dip_trueffel_light_inlead_80g",name:"Trüffel Light (Inlead) (80g)",short:"Trüffel Light (Inlead)",group:"dip",role:"dip",ing:"trueffel_light_inlead",amount:80,unit:"g",maxQty:5,price:3,kcal:78.4,fat:4.8,sat:0.72,carbs:8,sugars:2.64,fibre:0.16,protein:0.56,salt:1.51,notListed:"2026-11-30"},
       ] },
     ],
@@ -262,11 +262,11 @@ const COMPLEAT = {
 };
 // __COMPLEAT_DATA_END__
 // __COMPLEATWINTER_DATA_START__ (generiert via: node compleatwinter-update.js aus data/compleatwinter-raw.json — nicht von Hand editieren)
-// Quelle: Compleat-Onlineshop (compleat.vmos.io, Frankfurt Nordend, „Cozy Winter Specials“), Stand 2026-12-02 · Shop-Werte je 100 g × Menge laut Name · Preise des Shops (Abholen & hier essen) · Shop-Anzeige abgelesen 2026-12-02
-// Andere Plattformen: Uber Eats seit 2026-12-02 (Chili sin Carne 13.90 €, Thai Lemon Curry 13.90 €), Wolt seit 2026-12-02 (Chili Sin Carne 13.90 €, Thai Lemon Curry 13.90 €) (2026-12-02). Ballaststoffe nicht angegeben (→ 0): Chili sin Carne (200g), Kokos Curry (250g)
+// Quelle: Compleat-Onlineshop (compleat.vmos.io, Frankfurt Nordend, „Cozy Winter Specials“), Stand 2026-12-07 · Shop-Werte je 100 g × Menge laut Name · Preise des Shops (Abholen & hier essen) · Shop-Anzeige abgelesen 2026-12-07
+// Andere Plattformen: Uber Eats seit 2026-12-02 (Chili sin Carne 13.90 €, Thai Lemon Curry 13.90 €), Wolt seit 2026-12-02 (Chili Sin Carne 13.90 €, Thai Lemon Curry 13.90 €) (2026-12-07). Ballaststoffe nicht angegeben (→ 0): Chili sin Carne (200g), Kokos Curry (250g)
 const COMPLEATWINTER = {
-  asOf: "2026-12-02", shopCheckedAt: "2026-12-02", store: "Frankfurt Nordend (Glauburgstraße 5)", category: "Cozy Winter Specials", happyHour: {"from":"08:00","to":"14:00","daily":true},
-  platforms: {ubereats:{since:"2026-12-02",checkedAt:"2026-12-02",items:[{name:"Chili sin Carne",price:13.9},{name:"Thai Lemon Curry",price:13.9}]},wolt:{since:"2026-12-02",checkedAt:"2026-12-02",items:[{name:"Chili Sin Carne",price:13.9},{name:"Thai Lemon Curry",price:13.9}]}},
+  asOf: "2026-12-07", shopCheckedAt: "2026-12-07", store: "Frankfurt Nordend (Glauburgstraße 5)", category: "Cozy Winter Specials", happyHour: {"from":"08:00","to":"14:00","daily":true},
+  platforms: {ubereats:{since:"2026-12-02",checkedAt:"2026-12-07",items:[{name:"Chili sin Carne",price:13.9},{name:"Thai Lemon Curry",price:13.9}]},wolt:{since:"2026-12-02",checkedAt:"2026-12-07",items:[{name:"Chili Sin Carne",price:13.9},{name:"Thai Lemon Curry",price:13.9}]}},
   dishes: [
     {id:"gericht_chili_sin_carne",name:"Chili sin Carne",price:10.9,hhName:"Chili sin Carne \"Happy Hour\"",hhPrice:9.9,proteinGroup:"Wähle deine Proteine - Unsere Empfehlung: Rinderhackbällchen",removeGroup:null,extrasGroup:"Wähle deine Extras",parts:[{ing:"basmati_reis",name:"Basmati Reis (250g)",amount:250,unit:"g",kcal:330,fat:0.75,sat:0,carbs:70,sugars:0.25,fibre:1.5,protein:7.5,salt:2.5},{ing:"chili_sin_carne",name:"Chili sin Carne (200g)",amount:200,unit:"g",kcal:108,fat:5.4,sat:0.6,carbs:12.2,sugars:5.6,fibre:0,protein:4,salt:1.26},{ing:"mais",name:"Mais (25g)",amount:25,unit:"g",kcal:17.25,fat:0.3,sat:0.08,carbs:2.75,sugars:1.75,fibre:0.78,protein:0.63,salt:0.13}],standard:{kcal:455.25,fat:6.45,sat:0.68,carbs:84.95,sugars:7.6,fibre:2.28,protein:12.13,salt:3.89},allergens:["Sellerie","Soja"]},
     {id:"gericht_thai_lemon_curry",name:"Thai Lemon Curry",price:10.9,hhName:"Thai Lemon Curry \"Happy Hour\"",hhPrice:9.9,proteinGroup:"Wähle deine Proteine - Unsere Empfehlung: Hühnchen",removeGroup:"Entferne den Haken bei Zutaten, die du nicht möchtest",extrasGroup:"Wähle deine Extras",parts:[{ing:"basmati_reis",name:"Basmati Reis (200g)",amount:200,unit:"g",kcal:264,fat:0.6,sat:0,carbs:56,sugars:0.2,fibre:1.2,protein:6,salt:2},{ing:"kokos_curry",name:"Kokos Curry (250g)",amount:250,unit:"g",kcal:217.5,fat:8,sat:2,carbs:30,sugars:6.5,fibre:0,protein:9.25,salt:7},{ing:"rotkohl_geraspelt",name:"Rotkohl geraspelt (25g)",amount:25,unit:"g",removable:true,kcal:6.75,fat:0.03,sat:0.03,carbs:1,sugars:0.75,fibre:0.63,protein:0.5,salt:0.01},{ing:"erbsen",name:"Erbsen (25g)",amount:25,unit:"g",removable:true,kcal:17.25,fat:0.08,sat:0.03,carbs:2.25,sugars:0.78,fibre:1.25,protein:1.3,salt:0.25},{ing:"erdnuesse",name:"Erdnüsse (20g)",amount:20,unit:"g",removable:true,kcal:125.4,fat:10.6,sat:1.74,carbs:1.18,sugars:0.84,fibre:2.2,protein:5.6,salt:0.18},{ing:"schwarzer_sesam",name:"Schwarzer Sesam (3g)",amount:3,unit:"g",removable:true,kcal:17.79,fat:1.5,sat:0.24,carbs:0.3,sugars:0.01,fibre:0.33,protein:0.63,salt:0}],standard:{kcal:648.69,fat:20.8,sat:4.03,carbs:90.73,sugars:9.07,fibre:5.61,protein:23.28,salt:9.44},allergens:["Weizen","Glutenhaltig","Soja","Erdnüsse","Sesam"]},
@@ -469,21 +469,21 @@ const COMPLEATWINTER = {
         {id:"x_aioli_light_inlead",name:"Aioli Light (Inlead) (80g)",short:"Aioli Light (Inlead)",group:"extras",role:"dip",ing:"aioli_light_inlead",amount:80,unit:"g",maxQty:1,price:3,kcal:77.6,fat:4.8,sat:0.72,carbs:7.76,sugars:4.08,fibre:0.16,protein:0.08,salt:1.52},
         {id:"x_ziegenkaese",name:"Ziegenkäse (60g)",short:"Ziegenkäse",group:"extras",role:"extra",ing:"ziegenkaese",amount:60,unit:"g",maxQty:1,price:2.5,kcal:174.6,fat:13.8,sat:9.66,carbs:0.6,sugars:0.6,fibre:0,protein:12,salt:0.9},
         {id:"x_kuerbiswuerfel_mariniert_50g",name:"Kürbiswürfel mariniert (50g)",short:"Kürbiswürfel mariniert",group:"extras",role:"extra",ing:"kuerbiswuerfel_mariniert_50g",amount:50,unit:"g",maxQty:1,price:1.5,kcal:28.2,fat:1.3,sat:0.2,carbs:2.85,sugars:0.75,fibre:0.8,protein:0.4,salt:0.3},
-        {id:"x_honey_muscle_mustard",name:"Honey Muscle Mustard (80g)",short:"Honey Muscle Mustard",group:"extras",role:"dip",ing:"honey_muscle_mustard",amount:80,unit:"g",maxQty:1,price:2.5,soldOut:true,kcal:200,fat:18.4,sat:1.28,carbs:8.48,sugars:1.84,fibre:28,protein:0.56,salt:1.92},
+        {id:"x_honey_muscle_mustard",name:"Honey Muscle Mustard (80g)",short:"Honey Muscle Mustard",group:"extras",role:"dip",ing:"honey_muscle_mustard",amount:80,unit:"g",maxQty:1,price:2.5,kcal:200,fat:18.4,sat:1.28,carbs:8.48,sugars:1.84,fibre:28,protein:0.56,salt:1.92},
         {id:"x_mais",name:"Mais (50g)",short:"Mais",group:"extras",role:"extra",ing:"mais",amount:50,unit:"g",maxQty:1,price:1,kcal:34.5,fat:0.6,sat:0.15,carbs:5.5,sugars:3.5,fibre:1.55,protein:1.25,salt:0.25},
         {id:"x_rotes_pesto",name:"Rotes Pesto (80g)",short:"Rotes Pesto",group:"extras",role:"dip",ing:"rotes_pesto",amount:80,unit:"g",maxQty:1,price:3.5,kcal:264,fat:22.96,sat:3.12,carbs:10.24,sugars:6.56,fibre:1.58,protein:3.68,salt:1.92},
       ] },
     ],
   },
-  // Uber Eats (eigener Tab, Erfassung 2026-12-02, Abschnitt „Cozy Winter Specials“): Preise und Gruppen von Uber Eats, abwählbar laut Uber Eats (Chili: Reis und Mais, nicht das Chili)
+  // Uber Eats (eigener Tab, Erfassung 2026-12-07, Abschnitt „Cozy Winter Specials“): Preise und Gruppen von Uber Eats, abwählbar laut Uber Eats (Chili: Reis und Mais, nicht das Chili)
   ubereats: {
-    capturedAt: "2026-12-02", section: "Cozy Winter Specials",
+    capturedAt: "2026-12-07", section: "Cozy Winter Specials",
     dishes: [
       {id:"gericht_chili_sin_carne",name:"Chili sin Carne",price:13.9,page:"https://www.ubereats.com/de-en/store/compleat-frankfurt-nordend/eYMk_k0wVIWdpa9-gxeDhg/aabb7948-0359-5803-84b7-977f85d0c2a4/43b521d0-a77f-5dd2-9577-a8ff8f98ea72/d6f742f0-4aa2-5923-844e-2d80e2cbf094",proteinGroup:"Wähle deine Proteine - Unsere Empfehlung: Rinderhackbällchen",extrasGroup:"Wähle deine Extras",removeGroup:"Entferne den Haken bei Zutaten, die du nicht möchtest",baseGroup:null,steps:["protein","extras","remove"],parts:[{ing:"basmati_reis",name:"Basmati Reis (250g)",amount:250,unit:"g",group:"remove",removable:true,kcal:330,fat:0.75,sat:0,carbs:70,sugars:0.25,fibre:1.5,protein:7.5,salt:2.5},{ing:"chili_sin_carne",name:"Chili sin Carne (200g)",amount:200,unit:"g",group:"remove",keep:true,kcal:108,fat:5.4,sat:0.6,carbs:12.2,sugars:5.6,fibre:0,protein:4,salt:1.26},{ing:"mais",name:"Mais (25g)",amount:25,unit:"g",group:"remove",removable:true,kcal:17.25,fat:0.3,sat:0.08,carbs:2.75,sugars:1.75,fibre:0.78,protein:0.63,salt:0.13}],standard:{kcal:455.25,fat:6.45,sat:0.68,carbs:84.95,sugars:7.6,fibre:2.28,protein:12.13,salt:3.89},allergens:["Sellerie","Soja"]},
       {id:"gericht_thai_lemon_curry",name:"Thai Lemon Curry",price:13.9,page:"https://www.ubereats.com/de-en/store/compleat-frankfurt-nordend/eYMk_k0wVIWdpa9-gxeDhg/aabb7948-0359-5803-84b7-977f85d0c2a4/43b521d0-a77f-5dd2-9577-a8ff8f98ea72/3a955352-0b09-53fc-b57f-8821b69c511b",proteinGroup:"Wähle deine Proteine - Unsere Empfehlung: Hühnchen",extrasGroup:"Wähle deine Extras",removeGroup:"Entferne den Haken bei Zutaten, die du nicht möchtest",baseGroup:"Base",steps:["base","protein","extras","remove"],parts:[{ing:"basmati_reis",name:"Basmati Reis (200g)",amount:200,unit:"g",group:"base",kcal:264,fat:0.6,sat:0,carbs:56,sugars:0.2,fibre:1.2,protein:6,salt:2},{ing:"kokos_curry",name:"Kokos Curry (250g)",amount:250,unit:"g",group:"base",kcal:217.5,fat:8,sat:2,carbs:30,sugars:6.5,fibre:0,protein:9.25,salt:7},{ing:"rotkohl_geraspelt",name:"Rotkohl geraspelt (25g)",amount:25,unit:"g",group:"remove",removable:true,kcal:6.75,fat:0.03,sat:0.03,carbs:1,sugars:0.75,fibre:0.63,protein:0.5,salt:0.01},{ing:"erbsen",name:"Erbsen (25g)",amount:25,unit:"g",group:"remove",removable:true,kcal:17.25,fat:0.08,sat:0.03,carbs:2.25,sugars:0.78,fibre:1.25,protein:1.3,salt:0.25},{ing:"erdnuesse",name:"Erdnüsse (20g)",amount:20,unit:"g",group:"remove",removable:true,kcal:125.4,fat:10.6,sat:1.74,carbs:1.18,sugars:0.84,fibre:2.2,protein:5.6,salt:0.18},{ing:"schwarzer_sesam",name:"Schwarzer Sesam (3g)",amount:3,unit:"g",group:"remove",removable:true,kcal:17.79,fat:1.5,sat:0.24,carbs:0.3,sugars:0.01,fibre:0.33,protein:0.63,salt:0}],standard:{kcal:648.69,fat:20.8,sat:4.03,carbs:90.73,sugars:9.07,fibre:5.61,protein:23.28,salt:9.44},allergens:["Weizen","Glutenhaltig","Soja","Erdnüsse","Sesam"]},
     ],
     menu: {
-      item: "Chili sin Carne · Thai Lemon Curry", basePrice: 0, require: {base:false,protein:true}, capturedAt: "2026-12-02",
+      item: "Chili sin Carne · Thai Lemon Curry", basePrice: 0, require: {base:false,protein:true}, capturedAt: "2026-12-07",
       groups: [
         { id:"gericht",name:"Gericht",min:1,max:1,none:null,options:[
           {id:"chili_sin_carne_keine_proteine",name:"Chili sin Carne · Keine Proteine",short:"Chili sin Carne",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:13.9,proteinName:"Keine Proteine",proteinPrice:0,contains:{basmati_reis:250,chili_sin_carne:200,mais:25},kcal:455.25,fat:6.45,sat:0.68,carbs:84.95,sugars:7.6,fibre:2.28,protein:12.13,salt:3.89},
@@ -627,6 +627,7 @@ const COMPLEATWINTER = {
           {id:"x_grana_padano",name:"Grana Padano (20g)",short:"Grana Padano",group:"extras",role:"extra",ing:"grana_padano",amount:20,unit:"g",maxQty:1,price:1,kcal:79.6,fat:5.8,sat:3.6,carbs:0,sugars:0,fibre:0,protein:6.6,salt:0.3},
           {id:"x_power_peanut",name:"Power Peanut (80g)",short:"Power Peanut",group:"extras",role:"dip",ing:"power_peanut",amount:80,unit:"g",maxQty:1,price:2.5,kcal:249.6,fat:21.6,sat:2.16,carbs:11.04,sugars:1.92,fibre:0,protein:2.96,salt:2.16},
           {id:"x_sexy_sesame",name:"Sexy Sesame (80g)",short:"Sexy Sesame",group:"extras",role:"dip",ing:"sexy_sesame",amount:80,unit:"g",maxQty:1,price:2.5,kcal:293.6,fat:27.6,sat:2.56,carbs:9.52,sugars:0.56,fibre:0,protein:1.92,salt:2.4},
+          {id:"x_honey_muscle_mustard",name:"Honey Muscle Mustard (80g)",short:"Honey Muscle Mustard",group:"extras",role:"dip",ing:"honey_muscle_mustard",amount:80,unit:"g",maxQty:1,price:2.5,kcal:200,fat:18.4,sat:1.28,carbs:8.48,sugars:1.84,fibre:28,protein:0.56,salt:1.92},
           {id:"x_champion_chili",name:"Champion Chili (80g)",short:"Champion Chili",group:"extras",role:"dip",ing:"champion_chili",amount:80,unit:"g",maxQty:1,price:2.5,kcal:218.4,fat:20.48,sat:1.52,carbs:7.76,sugars:1.92,fibre:2,protein:1.04,salt:2.4},
           {id:"x_curvy_curry",name:"Curvy Curry (80g)",short:"Curvy Curry",group:"extras",role:"dip",ing:"curvy_curry",amount:80,unit:"g",maxQty:1,price:2.5,kcal:301.6,fat:30,sat:2.16,carbs:8.48,sugars:1.68,fibre:0.8,protein:0.32,salt:1.12},
           {id:"x_guacamole",name:"Guacamole (100g)",short:"Guacamole",group:"extras",role:"dip",ing:"guacamole",amount:100,unit:"g",maxQty:1,price:3.5,kcal:194,fat:17,sat:2.7,carbs:8.4,sugars:2.3,fibre:6,protein:1.7,salt:0.42},
@@ -640,14 +641,13 @@ const COMPLEATWINTER = {
           {id:"x_aioli_light_inlead",name:"Aioli Light (Inlead) (80g)",short:"Aioli Light (Inlead)",group:"extras",role:"dip",ing:"aioli_light_inlead",amount:80,unit:"g",maxQty:1,price:3,kcal:77.6,fat:4.8,sat:0.72,carbs:7.76,sugars:4.08,fibre:0.16,protein:0.08,salt:1.52},
           {id:"x_sriracha_light_inlead",name:"Sriracha Light (Inlead) (80g)",short:"Sriracha Light (Inlead)",group:"extras",role:"dip",ing:"sriracha_light_inlead",amount:80,unit:"g",maxQty:1,price:3,kcal:76,fat:4.64,sat:0.72,carbs:7.6,sugars:3.52,fibre:0.16,protein:0.72,salt:1.52},
           {id:"x_trueffel_light_inlead",name:"Trüffel Light (Inlead) (80g)",short:"Trüffel Light (Inlead)",group:"extras",role:"dip",ing:"trueffel_light_inlead",amount:80,unit:"g",maxQty:1,price:3,notListed:"2026-12-02",kcal:78.4,fat:4.8,sat:0.72,carbs:8,sugars:2.64,fibre:0.16,protein:0.56,salt:1.51},
-          {id:"x_honey_muscle_mustard",name:"Honey Muscle Mustard (80g)",short:"Honey Muscle Mustard",group:"extras",role:"dip",ing:"honey_muscle_mustard",amount:80,unit:"g",maxQty:1,price:2.5,notListed:"2026-12-02",kcal:200,fat:18.4,sat:1.28,carbs:8.48,sugars:1.84,fibre:28,protein:0.56,salt:1.92},
         ] },
       ],
     },
   },
-  // Wolt (eigener Tab, Abruf 2026-12-02, Kategorie „WINTER-MENÜ ❄✨“): Wolt-Namen, -Preise und -Gruppen, Protein-Mengen von Wolt, keine Extras; weglassbar über „Dein Sonderwunsch“ (Thai)
+  // Wolt (eigener Tab, Abruf 2026-12-07, Kategorie „WINTER-MENÜ ❄✨“): Wolt-Namen, -Preise und -Gruppen, Protein-Mengen von Wolt, keine Extras; weglassbar über „Dein Sonderwunsch“ (Thai)
   wolt: {
-    fetchedAt: "2026-12-02", category: "WINTER-MENÜ ❄✨",
+    fetchedAt: "2026-12-07", category: "WINTER-MENÜ ❄✨",
     amountDiffs: [{dish:"Chili Sin Carne",name:"Rinderhackbällchen, 180 g",amount:180,shopAmount:200,unit:"g"},{dish:"Chili Sin Carne",name:"Vegane Hackbällchen, 90 g",amount:90,shopAmount:80,unit:"g"},{dish:"Chili Sin Carne",name:"Vegane Hackbällchen, 180 g",amount:180,shopAmount:200,unit:"g"},{dish:"Thai Lemon Curry",name:"Hühnchen, 160 g",amount:160,shopAmount:200,unit:"g"}],
     notListed: [],
     productInfo: [
@@ -659,7 +659,7 @@ const COMPLEATWINTER = {
       {id:"gericht_thai_lemon_curry",name:"Thai Lemon Curry",price:13.9,page:"https://wolt.com/de/deu/frankfurt/restaurant/compleat-nordend/thai-lemon-curry-itemid-8b9047455c83a3a80ef45542",itemId:"8b9047455c83a3a80ef45542",alsoIn:["VEGAN 🌿"],proteinGroup:"Deine Proteine",extrasGroup:null,removeGroup:"Dein Sonderwunsch",baseGroup:"Deine Basis",baseOption:"Basmati Reis (200 g) und Kokos-Curry (250 g)",steps:["base","protein","remove"],unitG:523,parts:[{ing:"basmati_reis",name:"Basmati Reis (200g)",amount:200,unit:"g",group:"base",kcal:264,fat:0.6,sat:0,carbs:56,sugars:0.2,fibre:1.2,protein:6,salt:2},{ing:"kokos_curry",name:"Kokos Curry (250g)",amount:250,unit:"g",group:"base",kcal:217.5,fat:8,sat:2,carbs:30,sugars:6.5,fibre:0,protein:9.25,salt:7},{ing:"rotkohl_geraspelt",name:"Rotkohl geraspelt (25g)",amount:25,unit:"g",group:"remove",removable:true,removeName:"ohne Rotkohl",kcal:6.75,fat:0.03,sat:0.03,carbs:1,sugars:0.75,fibre:0.63,protein:0.5,salt:0.01},{ing:"erbsen",name:"Erbsen (25g)",amount:25,unit:"g",group:"remove",removable:true,removeName:"ohne Erbsen",kcal:17.25,fat:0.08,sat:0.03,carbs:2.25,sugars:0.78,fibre:1.25,protein:1.3,salt:0.25},{ing:"erdnuesse",name:"Erdnüsse (20g)",amount:20,unit:"g",group:"remove",removable:true,removeName:"ohne geröstete Erdnüsse",kcal:125.4,fat:10.6,sat:1.74,carbs:1.18,sugars:0.84,fibre:2.2,protein:5.6,salt:0.18},{ing:"schwarzer_sesam",name:"Schwarzer Sesam (3g)",amount:3,unit:"g",group:"remove",removable:true,removeName:"ohne Sesam",kcal:17.79,fat:1.5,sat:0.24,carbs:0.3,sugars:0.01,fibre:0.33,protein:0.63,salt:0}],standard:{kcal:648.69,fat:20.8,sat:4.03,carbs:90.73,sugars:9.07,fibre:5.61,protein:23.28,salt:9.44},allergens:["Weizen","Glutenhaltig","Soja","Erdnüsse","Sesam"]},
     ],
     menu: {
-      item: "Chili Sin Carne · Thai Lemon Curry", basePrice: 0, require: {base:false,protein:true}, capturedAt: "2026-12-02",
+      item: "Chili Sin Carne · Thai Lemon Curry", basePrice: 0, require: {base:false,protein:true}, capturedAt: "2026-12-07",
       groups: [
         { id:"gericht",name:"Gericht",min:1,max:1,none:null,options:[
           {id:"chili_sin_carne_keine_proteine",name:"Chili Sin Carne · Ohne Proteinbeilage",short:"Chili Sin Carne",group:"gericht",role:"protein",ing:"gericht_chili_sin_carne",dish:"gericht_chili_sin_carne",maxQty:1,price:13.9,proteinName:"Ohne Proteinbeilage",proteinPrice:0,contains:{basmati_reis:250,chili_sin_carne:200,mais:25},kcal:455.25,fat:6.45,sat:0.68,carbs:84.95,sugars:7.6,fibre:2.28,protein:12.13,salt:3.89},

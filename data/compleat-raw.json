@@ -2,7 +2,7 @@
   "_meta": {
     "restaurant": "Compleat",
     "store": "Frankfurt Nordend (Glauburgstraße 5, 60318 Frankfurt am Main)",
-    "fetchedAt": "2026-12-02T08:17:23.201Z",
+    "fetchedAt": "2026-12-07T07:45:13.978Z",
     "sources": {
       "shop": {
         "url": "https://compleat.vmos.io",
@@ -21,19 +21,19 @@
         "item": "Build your Bowl",
         "itemPrice": 3,
         "cardPrice": 3,
-        "productInfo": "https://prodinfo.wolt.com/de/6537b03e8fb9ce1db9714e2d/21e057f4508797cc8ef70efe?lang=de"
+        "productInfo": "https://prodinfo.wolt.com/de/6537b03e8fb9ce1db9714e2d/7ebbb0285b1e042b1e32e40d?lang=de"
       },
       "ubereats": {
         "page": "https://www.ubereats.com/de-en/store/compleat-frankfurt-nordend/eYMk_k0wVIWdpa9-gxeDhg/aabb7948-0359-5803-84b7-977f85d0c2a4/75af6782-2b0f-54a2-833f-27881b849267/04ac2ecb-2761-58c9-ae0f-7719ec443440",
         "file": "data/compleat-ubereats-menu.json",
-        "capturedAt": "2026-12-02T08:17:01.316Z",
+        "capturedAt": "2026-12-07T07:39:34.715Z",
         "item": "Selbst zusammenstellen",
         "itemPrice": 3,
         "cardPrice": 3,
         "how": "Uber Eats blockt Skript-Abrufe (Cloudflare) → Produktseite im Browser geöffnet, __REACT_QUERY_STATE__ gelesen (ubereats-capture.js)"
       },
       "word": "data/compleat-word.txt = Word-Copy-Paste des Users (Shop-Anzeige, 15.09.2026) → Abgleich: node verify-compleat.js",
-      "shopDisplay": "data/compleat-shop-anzeige.json = jede Zutat einzeln im Shop ausgewählt und die Anzeige abgelesen (compleat-shop-capture.js, 2026-11-30) → Abgleich: node verify-compleat-shop.js",
+      "shopDisplay": "data/compleat-shop-anzeige.json = jede Zutat einzeln im Shop ausgewählt und die Anzeige abgelesen (compleat-shop-capture.js, 2026-12-07) → Abgleich: node verify-compleat-shop.js",
       "stock": "Ausverkauft = mit ?forceStockStatus=1 im Bundle, ohne den Parameter nicht (27.09.2026 an den „Ausverkauft“-Karten des Shops bestätigt)"
     },
     "basis": "Shop-Werte pro 100 g/ml (nutritionalMeta); Portionswerte = pro 100 × Portion / 100, Portion = Mengenangabe im Shop-Namen (= defaultQuantity). Gerechnet wird immer mit der Menge der jeweiligen Plattform: Wolt nennt seit 02.11.2026 dieselben Mengen wie der Shop (außer dem Ei, 50 statt 40 g; der Salat-Mix hatte bis dahin 100 statt 80 g), Uber Eats nutzt die Namen des Shops, kann aber hinterherhinken (am 02./03.11.2026 noch 100 g bei Hühnchen, Vegane Hackbällchen, Rinderhackbällchen und Pulled Salmon, seit der Erfassung vom 10.11.2026 dieselben Mengen wie der Shop; _meta.ubereats.portionDiffs). Ausnahme Ei bei Uber Eats: Name „(40g)“, kcal-Angabe = 50 g → 50 g (UE_AMOUNT, _meta.ubereats.amountFixed). Ausnahme (User 27.10.2026): Sojasauce mit typischen Werten (USDA FoodData Central, _meta.referenceValues) statt der unplausiblen Shop-Werte. Ausnahme (User 11.11.2026): Pulled Salmon mit 0 statt 6 g Ballaststoffen je 100 g (Lachs, Salz, Rauch — sonst die Shop-Werte; _meta.corrections).",
@@ -185,16 +185,20 @@
     ],
     "notOnWolt": [
       "Kürbiswürfel mariniert (50g)",
-      "Gemüsemix (100g)"
+      "Gemüsemix (100g)",
+      "Trüffel Light (Inlead) (80g)"
     ],
-    "woltMapUnused": [],
+    "woltMapUnused": [
+      "Trüffel Light (Inlead), 80 g"
+    ],
     "dislikes": [
       "Guacamole (100g): Koriander in den Zutaten"
     ],
     "shellfish": [],
     "soldOut": [
-      "Trüffel Light (Inlead) (80g)",
-      "Honey Muscle Mustard (80g)"
+      "Protein-Pasta - Halbe Portion (100g)",
+      "Protein-Pasta (200g)",
+      "Trüffel Light (Inlead) (80g)"
     ],
     "removedIngredients": [
       {
@@ -536,13 +540,20 @@
       }
     ],
     "lastChanges": {
-      "since": "2026-12-01T07:04:30.380Z",
+      "since": "2026-12-02T08:17:23.201Z",
       "shopAdded": [],
       "shopRemoved": [],
       "woltAdded": [],
-      "woltRemoved": [],
-      "ubereatsAdded": [],
-      "ubereatsRemoved": [],
+      "woltRemoved": [
+        "Dein Dip: Trüffel Light (Inlead), 80 g"
+      ],
+      "ubereatsAdded": [
+        "Dips: Honey Muscle Mustard (80g)"
+      ],
+      "ubereatsRemoved": [
+        "Base: Protein-Pasta (200g)",
+        "Base: Protein-Pasta - Halbe Portion (100g)"
+      ],
       "prices": [],
       "values": [],
       "portions": []
@@ -601,8 +612,8 @@
       }
     ],
     "woltProductInfo": {
-      "url": "https://prodinfo.wolt.com/de/6537b03e8fb9ce1db9714e2d/21e057f4508797cc8ef70efe?lang=de",
-      "options": 46,
+      "url": "https://prodinfo.wolt.com/de/6537b03e8fb9ce1db9714e2d/7ebbb0285b1e042b1e32e40d?lang=de",
+      "options": 45,
       "values": [
         {
           "group": "Deine Basis",
@@ -768,33 +779,6 @@
         },
         {
           "group": "Dein Dip",
-          "name": "Trüffel Light (Inlead), 80 g",
-          "amount": 80,
-          "unit": "g",
-          "label": "pro 80 g",
-          "wolt": {
-            "kcal": 78,
-            "fat": 4.8,
-            "sat": 0.7,
-            "carbs": 8,
-            "sugars": 2.6,
-            "fibre": 0.2,
-            "protein": 0.6,
-            "salt": 1.5
-          },
-          "ours": {
-            "kcal": 78.4,
-            "fat": 4.8,
-            "sat": 0.72,
-            "carbs": 8,
-            "sugars": 2.64,
-            "fibre": 0.16,
-            "protein": 0.56,
-            "salt": 1.51
-          }
-        },
-        {
-          "group": "Dein Dip",
           "name": "Siracha Mayo Light (Inlead), 80 g",
           "amount": 80,
           "unit": "g",
@@ -850,17 +834,28 @@
       ]
     },
     "notListed": {
-      "wolt": [],
-      "ubereats": [
+      "wolt": [
         {
-          "group": "Dips",
-          "name": "Honey Muscle Mustard (80g)",
-          "since": "2026-12-01"
-        },
+          "group": "Dein Dip",
+          "name": "Trüffel Light (Inlead), 80 g",
+          "since": "2026-12-07"
+        }
+      ],
+      "ubereats": [
         {
           "group": "Dips",
           "name": "Trüffel Light (Inlead) (80g)",
           "since": "2026-11-30"
+        },
+        {
+          "group": "Base",
+          "name": "Protein-Pasta (200g)",
+          "since": "2026-12-07"
+        },
+        {
+          "group": "Base",
+          "name": "Protein-Pasta - Halbe Portion (100g)",
+          "since": "2026-12-07"
         }
       ]
     },
@@ -868,10 +863,18 @@
       "Kürbiswürfel mariniert - halbe Portion: Zucker 1,7 statt 1,5 g je 100 g (sonst identisch) → +0,2 g Zucker je halbe Portion; der Rechner nutzt die Werte der ganzen Portion (27.09.2026)"
     ],
     "shopControl": {
-      "readAt": "2026-11-30",
+      "readAt": "2026-12-07",
       "checked": 65,
       "values": 520,
       "earlier": [
+        {
+          "name": "Protein-Pasta - Halbe Portion (100g)",
+          "readAt": "2026-11-30"
+        },
+        {
+          "name": "Protein-Pasta (200g)",
+          "readAt": "2026-11-30"
+        },
         {
           "name": "Trüffel Light (Inlead) (80g)",
           "readAt": "2026-11-25"
@@ -893,19 +896,14 @@
       ],
       "kcalDiffs": [
         {
-          "ubereats": "Protein-Pasta - Halbe Portion (100g)",
-          "ubereatsKcal": 238,
-          "shopKcal": 190.5
-        },
-        {
           "ubereats": "Granatapfelkerne (15g)",
           "ubereatsKcal": 15,
           "shopKcal": 11.1
         }
       ],
       "notOnUberEats": [
-        "Trüffel Light (Inlead) (80g)",
-        "Honey Muscle Mustard (80g)"
+        "Protein-Pasta (200g)",
+        "Trüffel Light (Inlead) (80g)"
       ],
       "halfNotDouble": [
         "Rinderhackbällchen - Halbe Portion (50g) — Rinderhackbällchen - Halbe Portion = 50 g für 1,50 €, ganze Portion 90 g für 3,00 € (2 halbe = 100 g / 3,00 €; seit Uber Eats am 10.11.2026 die neue ganze Portion nennt, die halbe blieb bei 50 g wie im Shop) → der Rechner nimmt höchstens eine halbe neben der ganzen; 2 halbe statt einer ganzen schlägt er nicht vor (10.11.2026)",
@@ -1065,6 +1063,7 @@
         "uuid": "2cc29890-4d6f-434a-b552-00a56ef536ed",
         "displayAmount": 200
       },
+      "soldOut": true,
       "halfPortion": 100
     },
     {
@@ -2865,8 +2864,7 @@
       "vmos": {
         "uuid": "2939e81f-65f7-4080-be2d-2b0d97eabd55",
         "displayAmount": 80
-      },
-      "soldOut": true
+      }
     },
     {
       "id": "guacamole",
@@ -2977,7 +2975,8 @@
         "protein": 13,
         "salt": 1
       },
-      "displayAmount": 100
+      "displayAmount": 100,
+      "soldOut": true
     },
     {
       "name": "Protein-Pasta (200g)",
@@ -2992,7 +2991,8 @@
         "protein": 13,
         "salt": 1
       },
-      "displayAmount": 200
+      "displayAmount": 200,
+      "soldOut": true
     },
     {
       "name": "Bunter Bio Quinoa - Halbe Portion (125g)",
@@ -3863,8 +3863,7 @@
         "protein": 0.7,
         "salt": 2.4
       },
-      "displayAmount": 80,
-      "soldOut": true
+      "displayAmount": 80
     },
     {
       "name": "Guacamole (100g)",
@@ -4422,15 +4421,6 @@
             "price": 1
           },
           {
-            "name": "Trüffel Light (Inlead), 80 g",
-            "ingredient": "trueffel_light_inlead",
-            "role": "dip",
-            "amount": 80,
-            "unit": "g",
-            "maxQty": 1,
-            "price": 3
-          },
-          {
             "name": "Siracha Mayo Light (Inlead), 80 g",
             "ingredient": "sriracha_light_inlead",
             "role": "dip",
@@ -4447,6 +4437,17 @@
             "unit": "g",
             "maxQty": 1,
             "price": 3
+          },
+          {
+            "name": "Trüffel Light (Inlead), 80 g",
+            "ingredient": "trueffel_light_inlead",
+            "role": "dip",
+            "amount": 80,
+            "unit": "g",
+            "maxQty": 1,
+            "price": 3,
+            "notListed": true,
+            "notListedSince": "2026-12-07"
           }
         ]
       }
@@ -4458,7 +4459,7 @@
     "itemPrice": 3,
     "cardPrice": 3,
     "preselected": [],
-    "capturedAt": "2026-12-02T08:17:01.316Z",
+    "capturedAt": "2026-12-07T07:39:34.715Z",
     "groups": [
       {
         "id": "dip",
@@ -4470,6 +4471,15 @@
           {
             "name": "Power Peanut (80g)",
             "ingredient": "power_peanut",
+            "role": "dip",
+            "amount": 80,
+            "unit": "g",
+            "maxQty": 5,
+            "price": 2
+          },
+          {
+            "name": "Honey Muscle Mustard (80g)",
+            "ingredient": "honey_muscle_mustard",
             "role": "dip",
             "amount": 80,
             "unit": "g",
@@ -4594,17 +4604,6 @@
             "price": 3
           },
           {
-            "name": "Honey Muscle Mustard (80g)",
-            "ingredient": "honey_muscle_mustard",
-            "role": "dip",
-            "amount": 80,
-            "unit": "g",
-            "maxQty": 5,
-            "price": 2,
-            "notListed": true,
-            "notListedSince": "2026-12-01"
-          },
-          {
             "name": "Trüffel Light (Inlead) (80g)",
             "ingredient": "trueffel_light_inlead",
             "role": "dip",
@@ -4661,15 +4660,6 @@
             "price": 3.5
           },
           {
-            "name": "Protein-Pasta (200g)",
-            "ingredient": "protein_pasta",
-            "role": "base",
-            "amount": 200,
-            "unit": "g",
-            "maxQty": 10,
-            "price": 3.5
-          },
-          {
             "name": "Bunter Bio Quinoa - Halbe Portion (125g)",
             "ingredient": "bunter_bio_quinoa",
             "role": "base",
@@ -4687,16 +4677,6 @@
             "unit": "g",
             "maxQty": 10,
             "price": 1.25,
-            "half": true
-          },
-          {
-            "name": "Protein-Pasta - Halbe Portion (100g)",
-            "ingredient": "protein_pasta",
-            "role": "base",
-            "amount": 100,
-            "unit": "g",
-            "maxQty": 10,
-            "price": 1.75,
             "half": true
           },
           {
@@ -4718,6 +4698,29 @@
             "maxQty": 10,
             "price": 1.75,
             "half": true
+          },
+          {
+            "name": "Protein-Pasta (200g)",
+            "ingredient": "protein_pasta",
+            "role": "base",
+            "amount": 200,
+            "unit": "g",
+            "maxQty": 10,
+            "price": 3.5,
+            "notListed": true,
+            "notListedSince": "2026-12-07"
+          },
+          {
+            "name": "Protein-Pasta - Halbe Portion (100g)",
+            "ingredient": "protein_pasta",
+            "role": "base",
+            "amount": 100,
+            "unit": "g",
+            "maxQty": 10,
+            "price": 1.75,
+            "half": true,
+            "notListed": true,
+            "notListedSince": "2026-12-07"
           }
         ]
       },

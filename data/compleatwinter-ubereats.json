@@ -1,8 +1,8 @@
 {
- "_source": "Uber Eats, Compleat Frankfurt Nordend: Produktseiten „Chili sin Carne“ und „Thai Lemon Curry“ (Kategorie „Cozy Winter Specials“) im Browser geöffnet (ohne Adresse, nichts im Warenkorb), Menüdaten aus dem Script-Tag __REACT_QUERY_STATE__: Artikel (Titel, uuid, Preis in Cent, Beschreibung), je Optionsgruppe Titel, minPermitted, maxPermitted und je Option Titel, Preis in Cent, maxPermitted, defaultQuantity (1 = angehakt), isSoldOut und die kcal-Angabe von Uber Eats („adds N Cal.“). Übertragen mit Prüfsumme sha256 des kanonischen JSON (Schlüssel sortiert; 45db3a3ff1ad654a54ddc94688d2a4995cc15a4b17f17fedf60c9a1f9cd13537, im Browser und lokal verglichen). Quelle für node compleatwinter-crawl.js; nicht von Hand ändern.",
+ "_source": "Uber Eats, Compleat Frankfurt Nordend: Produktseiten „Chili sin Carne“ und „Thai Lemon Curry“ (Kategorie „Cozy Winter Specials“) im Browser geöffnet (ohne Adresse, nichts im Warenkorb), Menüdaten aus dem Script-Tag __REACT_QUERY_STATE__: Artikel (Titel, uuid, Preis in Cent, Beschreibung), je Optionsgruppe Titel, minPermitted, maxPermitted und je Option Titel, Preis in Cent, maxPermitted, defaultQuantity (1 = angehakt), isSoldOut und die kcal-Angabe von Uber Eats („adds N Cal.“). Übertragen mit Prüfsumme sha256 des kanonischen JSON (Schlüssel sortiert; a203799eaabde926a960d7da8562d9debe9c1bf784ed1d04546cfc32b9905495, im Browser und lokal verglichen). Quelle für node compleatwinter-crawl.js; nicht von Hand ändern.",
  "dishes": [
   {
-   "capturedAt": "2026-12-02T10:17:11.001Z",
+   "capturedAt": "2026-12-07T07:40:40.959Z",
    "pageUrl": "https://www.ubereats.com/de-en/store/compleat-frankfurt-nordend/eYMk_k0wVIWdpa9-gxeDhg/aabb7948-0359-5803-84b7-977f85d0c2a4/43b521d0-a77f-5dd2-9577-a8ff8f98ea72/d6f742f0-4aa2-5923-844e-2d80e2cbf094",
    "item": {
     "title": "Chili sin Carne",
@@ -361,6 +361,14 @@
        "subtitle": "adds 294 Cal."
       },
       {
+       "title": "Honey Muscle Mustard (80g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 200 Cal."
+      },
+      {
        "title": "Champion Chili (80g)",
        "price": 250,
        "maxPermitted": 10,
@@ -523,7 +531,7 @@
    ]
   },
   {
-   "capturedAt": "2026-12-02T10:17:31.606Z",
+   "capturedAt": "2026-12-07T07:41:16.472Z",
    "pageUrl": "https://www.ubereats.com/de-en/store/compleat-frankfurt-nordend/eYMk_k0wVIWdpa9-gxeDhg/aabb7948-0359-5803-84b7-977f85d0c2a4/43b521d0-a77f-5dd2-9577-a8ff8f98ea72/3a955352-0b09-53fc-b57f-8821b69c511b",
    "item": {
     "title": "Thai Lemon Curry",
@@ -903,6 +911,14 @@
        "defaultQuantity": 0,
        "isSoldOut": false,
        "subtitle": "adds 294 Cal."
+      },
+      {
+       "title": "Honey Muscle Mustard (80g)",
+       "price": 250,
+       "maxPermitted": 10,
+       "defaultQuantity": 0,
+       "isSoldOut": false,
+       "subtitle": "adds 200 Cal."
       },
       {
        "title": "Champion Chili (80g)",

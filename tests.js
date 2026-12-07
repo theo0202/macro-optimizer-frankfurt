@@ -971,12 +971,14 @@ check("Uber Eats: kcal-Angaben geprüft — Abweichungen nur Granatapfelkerne (1
     capU.groups.find(g => g.title === "Dips").options.find(o => o.title === "Sojasauce (20ml)").subtitle === "adds 4 Cal.";
 })(), true);
 check("Uber Eats: seit der Erfassung vom 10.11.2026 dieselben Mengen wie der Shop (bis 03.11.2026 noch Hühnchen, Vegane Hackbällchen, Rinderhackbällchen, Pulled Salmon je 100 g) — Mengenabweichung nur noch beim Ei (Name „(40g)“ wie im Shop, gerechnet 50 g laut kcal-Angabe), jede Shop-Zutat angeboten", rawC._meta.ubereats.portionDiffs.map(d => d.ubereats + ":" + d.ubereatsAmount + ":" + d.shopPortion).join("|") === "Hart gekochtes Ei (40g):50:40" && rawC._meta.ubereats.notOnUberEats.every(n => rawC.ingredients.some(x => x.shopName === n && UE.groups.some(g => g.options.some(o => o.ing === x.id && o.notListed)))), true);
-check("Uber-Eats-Erfassung (02.12.2026): 67 Optionen inkl. 3 Seasonals-Werbung (maxPermitted 0, ignoriert); Chili Gewürz, Protein Tzatziki, Guacamole und Baby-Grünkohl da (am 25., 15. bzw. 10.11.2026 ausgeblendet); ausgeblendet die im Shop ausverkauften Trüffel Light (markiert seit 30.11.2026) und Honey Muscle Mustard (seit 01.12.2026) — beide bleiben aus dem letzten Lauf im Tab; Gruppen im Fenster Dips → Base → Proteine → Vitamine → Toppings (wie am 30. und 10.11.2026; am 15. und 25.11.2026 Proteine vor Base; der Order Guide bleibt bei Base → … → Dips); Zeitstempel und Produktseite, = raw.json", (() => {
-  const capU = U.readJSON(__dirname + "/data/compleat-ubereats-menu.json"), titles = capU.groups.flatMap(g => g.options.map(o => o.title)), hidden = UE.groups.flatMap(g => g.options).filter(o => o.notListed);
-  return titles.length === 67 && /^2026-12-02T/.test(capU.capturedAt) && ["Chili Gewürz (1g)", "Protein Tzatziki (100g)", "Baby-Grünkohl (20g)", "Guacamole (100g)"].every(n => titles.includes(n) && UE.groups.some(g => g.options.some(o => o.name === n && !o.notListed))) &&
-    !titles.includes("Trüffel Light (Inlead) (80g)") && !titles.includes("Honey Muscle Mustard (80g)") && hidden.map(o => o.name + ":" + o.notListed).sort().join() === "Honey Muscle Mustard (80g):2026-12-01,Trüffel Light (Inlead) (80g):2026-11-30" &&
-    capU.groups.filter(g => g.maxPermitted === 0).length === 1 && capU.groups.find(g => g.maxPermitted === 0).options.length === 3 && capU.groups.filter(g => g.maxPermitted !== 0).map(g => g.title).join("|") === "Dips|Base|Proteine|Vitamine|Toppings" &&
-    ["Protein-Pasta (200g)", "Protein-Pasta - Halbe Portion (100g)", "Ajvar (100g)", "Balsamico Dressing (80g)"].every(n => titles.includes(n)) && /ubereats\.com\/de-en\/store\/compleat-frankfurt-nordend\//.test(capU.pageUrl) && rawC.ubereats.capturedAt === capU.capturedAt && rawC.ubereats.itemPrice === capU.item.price / 100;
+check("Uber-Eats-Erfassung (zuletzt 07.12.2026; was Uber Eats gerade ausblendet, wechselt täglich — am 02.12.2026 Trüffel Light und Honey Muscle Mustard, am 07.12.2026 Protein-Pasta ganz und halb und Trüffel Light): jede gelistete Option des Uber-Eats-Tabs steht in der Erfassung, jede markierte (notListed, Datum bis zur Erfassung) nicht — die markierten bleiben aus dem letzten Lauf im Tab (User 03.11.2026), = _meta.notListed.ubereats; sonst nur „ohne Dip“ und die Werbe-Gruppe „Bock auf unsere Seasonals?“ (maxPermitted 0, ignoriert); die fünf Gruppen Dips, Base, Proteine, Vitamine, Toppings (Reihenfolge im Fenster wechselt, siehe windowOrder); Zeitstempel, Grundpreis und Produktseite = raw.json", (() => {
+  const capU = U.readJSON(__dirname + "/data/compleat-ubereats-menu.json"), titles = capU.groups.flatMap(g => g.options.map(o => o.title)), opts = UE.groups.flatMap(g => g.options);
+  const listed = opts.filter(o => !o.notListed), hidden = opts.filter(o => o.notListed), promo = capU.groups.filter(g => g.maxPermitted === 0), day = capU.capturedAt.slice(0, 10);
+  const metaNL = (rawC._meta.notListed.ubereats || []).map(x => x.name + ":" + x.since).sort().join();
+  return capU.capturedAt >= "2026-12-07" && listed.length > 50 && listed.every(o => titles.includes(o.name)) && hidden.every(o => !titles.includes(o.name) && /^2026-\d\d-\d\d$/.test(o.notListed) && o.notListed <= day) &&
+    hidden.map(o => o.name + ":" + o.notListed).sort().join() === metaNL && titles.length === listed.length + 1 + promo.reduce((a, g) => a + g.options.length, 0) && titles.includes("ohne Dip") &&
+    promo.length === 1 && promo[0].title === "Bock auf unsere Seasonals?" && capU.groups.filter(g => g.maxPermitted !== 0).map(g => g.title).sort().join() === "Base,Dips,Proteine,Toppings,Vitamine" &&
+    /ubereats\.com\/de-en\/store\/compleat-frankfurt-nordend\//.test(capU.pageUrl) && rawC.ubereats.capturedAt === capU.capturedAt && rawC.ubereats.itemPrice === capU.item.price / 100;
 })(), true);
 // Sojasauce mit typischen Werten (User 27.10.2026: „die Nährwerte der Sojasoße bei Compleat scheinen nicht realistisch — nimm lieber die typischen
 // Nährwerte für Sojasauce“): USDA FoodData Central #174277 statt der Shop-Werte; die Shop-Werte bleiben für alle Kontrollen gegen den Shop
@@ -1142,15 +1144,17 @@ check("UE_AMOUNT bricht ab, wenn sich die kcal-Angabe von Uber Eats ändert (Tes
   const src = fs.readFileSync(__dirname + "/compleat-crawl.js", "utf8");
   return /const UE_AMOUNT = \{/.test(src) && src.includes('"Hart gekochtes Ei (40g)": { amount: 50, kcal: 78,') && src.includes("UE_AMOUNT neu prüfen") && src.includes("if (fix) opt.nameAmount = sp.amount;");
 })(), true);
-check("Shop-Anzeige einzeln angeklickt (zuletzt 30.11.2026, 64 Karten direkt; Trüffel Light ist ausverkauft und mit ihrer Ablesung vom 25.11.2026 dabei): alle 65 Karten durchgegangen, 65 Karten / 520 Werte = Shop-API × Anzeige-Menge (heute abgelesen + die heute ausverkauften Karten mit ihrer letzten Ablesung); Quinoa mit den neuen Werten (305 kcal je 250 g); verify-compleat-shop.js grün", (() => {
+check("Shop-Anzeige einzeln angeklickt (zuletzt 07.12.2026: 62 Karten direkt, Protein-Pasta ganz und halb und Trüffel Light ausverkauft — wechselt): alle 65 Karten durchgegangen — wählbare abgelesen (Menge 1), ausverkaufte mit ihrer letzten früheren Ablesung (lastRead, älter als die Ablesung) —, 65 Karten / 520 Werte = Shop-API × Anzeige-Menge; Quinoa mit den neuen Werten (305 kcal je 250 g); verify-compleat-shop.js grün", (() => {
   const ctl = U.readJSON(__dirname + "/data/compleat-shop-anzeige.json"), r = require("./verify-compleat-shop.js").compare(rawC.shopItems, ctl);
   let ok = true; try { require("child_process").execFileSync(process.execPath, [__dirname + "/verify-compleat-shop.js"], { stdio: "pipe" }); } catch (e) { ok = false; }
   const read = ctl.items.filter(x => x.shown), last = ctl.items.filter(x => !x.shown && x.lastRead);
-  const q = ctl.items.find(x => x.name === "Bunter Bio Quinoa (250g)"), qh = ctl.items.find(x => x.name === "Bunter Bio Quinoa - Halbe Portion (125g)");
-  return ok && r.problems.length === 0 && /^2026-11-30T/.test(ctl.readAt) && ctl.items.length === 65 && read.length === 64 && last.map(x => x.name).sort().join() === "Trüffel Light (Inlead) (80g)" && read.length + last.length === 65 && last.every(x => x.soldOut === true && /^2026-11-25T/.test(x.lastRead.readAt)) &&
-    r.checked === read.length + last.length && r.values === 8 * r.checked && r.checked === 65 && r.earlier.length === last.length && r.soldOutNotChecked.length === 0 &&
+  const c = n => { const x = ctl.items.find(y => y.name === n); return x && (x.shown ? x : x.lastRead); };
+  const q = c("Bunter Bio Quinoa (250g)"), qh = c("Bunter Bio Quinoa - Halbe Portion (125g)");
+  return ok && r.problems.length === 0 && ctl.readAt >= "2026-12-07" && ctl.items.length === 65 && read.length + last.length === 65 && read.length >= 55 &&
+    read.every(x => !x.soldOut && x.qty === 1) && last.every(x => x.soldOut === true && x.lastRead.readAt < ctl.readAt) &&
+    r.checked === 65 && r.values === 8 * r.checked && r.earlier.length === last.length && r.soldOutNotChecked.length === 0 &&
     metaC.shopControl.checked === r.checked && metaC.shopControl.values === r.values && metaC.shopControl.earlier.length === last.length && rawC.shopItems.length >= 65 &&
-    !!q.shown && q.shown.kcal === "305" && q.shown.protein === "11.8" && q.shown.carbs === "48.5" && q.shown.fat === "5.0" && !!qh.shown && qh.shown.kcal === "153" && qh.shown.protein === "5.9";
+    !!q && q.shown.kcal === "305" && q.shown.protein === "11.8" && q.shown.carbs === "48.5" && q.shown.fat === "5.0" && !!qh && qh.shown.kcal === "153" && qh.shown.protein === "5.9";
 })(), true);
 check("Shop-Anzeige: Ajvar (105 kcal / 5,3 g F / 11,0 g KH / 1,4 g E), Guacamole (194 kcal), Rotes Pesto (264 kcal / 23,0 g F / 10,2 g KH / 3,7 g E) und Chili Gewürz (ausgewählt zeigt der Shop überall „--“ = 0) einzeln abgelesen (gerade ausverkaufte Karten mit ihrer letzten Ablesung)", (() => {
   const ctl = U.readJSON(__dirname + "/data/compleat-shop-anzeige.json"), c = n => { const x = ctl.items.find(y => y.name === n); return x.shown ? x : x.lastRead; };
@@ -2123,7 +2127,7 @@ sect("Compleat Chili & Curry (Compleat-Shop, Cozy Winter Specials; User 01.12.20
       Math.abs(s0.kcal - a.kcal - 125.4) < 0.01 && Math.abs(s0.fat - a.fat - 10.6) < 0.01 && JSON.stringify(a.crunchParts) === '["schwarzer_sesam"]' && JSON.stringify(s0.crunchParts) === '["erdnuesse","schwarzer_sesam"]' &&
       !!all && !all.crunchParts && Math.abs(all.kcal - 731.5) < 0.01 && Math.abs(all.protein - 61.65) < 0.01 && all.short === "Thai Lemon Curry · Doppelt Hühnchen 200 g (no Rotkohl geraspelt, Erbsen, Erdnüsse, Schwarzer Sesam)";
   })(), true);
-  check("Shop-Anzeige (02.12.2026 im Browser abgelesen, sha256-geprüft): je Gericht der Grundzustand und jede Protein-Option, beim Thai jede abgewählte Zutat, beim Chili jedes Extra (49 wählbar, 2 ausverkauft) = Shop-Rechnung aus den API-Werten (kcal je Option gerundet, kJ = kcal × 4,184, sonst toFixed) — 65 Anzeigen, Preise der Anzeige = Preis des abgelesenen Bundles", (() => {
+  check("Shop-Anzeige (zuletzt 07.12.2026 im Browser abgelesen, sha256-geprüft): je Gericht der Grundzustand und jede Protein-Option, beim Thai jede abgewählte Zutat, beim Chili jedes wählbare Extra (ausverkaufte sind gesperrt — wechselt: am 02.12.2026 Honey Muscle Mustard und Trüffel Light, am 07.12.2026 nur Trüffel Light) = Shop-Rechnung aus den API-Werten (kcal je Option gerundet, kJ = kcal × 4,184, sonst toFixed); alle Extras durchgegangen, Preise der Anzeige = Preis des abgelesenen Bundles", (() => {
     const P = [], shop = id => { const x = rawW.ingredients.find(y => y.id === id); return x.shopPer100 || x.per100; };
     let n = 0;
     for (const [key, name] of [["chili", "Chili sin Carne"], ["thai", "Thai Lemon Curry"]]) {
@@ -2135,7 +2139,9 @@ sect("Compleat Chili & Curry (Compleat-Shop, Cozy Winter Specials; User 01.12.20
     }
     const chili = rawW.dishes.find(x => x.name === "Chili sin Carne"), base = chili.parts.map(q => ({ per100: shop(q.ing), q: q.displayAmount }));
     for (const [en, , shown] of ctlW.chiliExtras.items) { if (!shown) continue; const x = rawW.extras.find(e => e.name === en); crawlW.sameShown(shown, crawlW.shopTotal([...base, { per100: shop(x.ing), q: x.displayAmount }]), en, P); n++; }
-    return P.length === 0 && n === 65 && /^2026-12-02T/.test(ctlW.readAt) && ctlW.chiliExtras.items.filter(x => !x[2]).map(x => x[0]).join() === "Honey Muscle Mustard (80g),Trüffel Light (Inlead) (80g)" && rawW._meta.shopControl.readings === 65;
+    const locked = ctlW.chiliExtras.items.filter(x => !x[2]);
+    return P.length === 0 && ctlW.readAt >= "2026-12-07" && n === rawW._meta.shopControl.readings && n === 2 + ctlW.chili.proteins.length + ctlW.thai.proteins.length + (ctlW.thai.removals || []).length + ctlW.chiliExtras.items.length - locked.length &&
+      ctlW.chiliExtras.items.length === rawW.extras.length && locked.length <= 3 && locked.every(x => rawW.extras.some(e => e.name === x[0]));
   })(), true);
   check("Beispiele laut Shop-Anzeige: Chili sin Carne 455 kcal / 12,1 g E / 85,0 g KH / 6,5 g F · + Doppelt Vegane Hackbällchen 763 kcal / 47,5 g E · Thai Lemon Curry (seit 01.12.2026 mit 250 g Kokos Curry) 649 kcal / 23,3 g E / 90,7 g KH / 20,8 g F / 9,44 g Salz (vorher 605 kcal) · + Doppelt Hühnchen 899 kcal / 69,7 g E / 93,9 g KH / 26,2 g F · ohne Erdnüsse 524 kcal / 17,7 g E / 10,2 g F", (() => {
     const near = (v, k, want) => Math.abs(v[k] - want) <= (k === "kcal" ? 1 : 0.06);
@@ -2353,10 +2359,10 @@ sect("Compleat Chili & Curry (Compleat-Shop, Cozy Winter Specials; User 01.12.20
       !CUR.targetDefaults && T.tabTargetsHint(CUR) === "" && CUR.validate().length === 0 && T.validateRegistry(T.RESTAURANTS).length === 0 &&
       ["friends", "compleat", "compleat-only"].every(v => !keys(v).includes("compleatwinteruber")) && keys("friends").includes("compleatwinter");
   })(), true);
-  check("Uber Eats: Erfassung der beiden Produktseiten (02.12.2026, sha256 des kanonischen JSON im Browser und lokal verglichen) — Chili sin Carne und Thai Lemon Curry je 13,90 €, Abschnitt „Cozy Winter Specials“; die Prüfsumme in _source passt zum Inhalt", (() => {
+  check("Uber Eats: Erfassung der beiden Produktseiten (zuletzt 07.12.2026, sha256 des kanonischen JSON im Browser und lokal verglichen) — Chili sin Carne und Thai Lemon Curry je 13,90 €, Abschnitt „Cozy Winter Specials“; die Prüfsumme in _source passt zum Inhalt; Erfassungs-Tag = Block", (() => {
     const sha = (capWU._source.match(/([0-9a-f]{64})/) || [])[1], got = require("crypto").createHash("sha256").update(capMod.canonical({ dishes: capWU.dishes }), "utf8").digest("hex");
-    return !!sha && sha === got && capWU.dishes.map(d => d.item.title + ":" + d.item.price).join() === "Chili sin Carne:1390,Thai Lemon Curry:1390" && capWU.dishes.every(d => /43b521d0-a77f-5dd2-9577-a8ff8f98ea72/.test(d.pageUrl) && /^2026-12-02T/.test(d.capturedAt)) &&
-      ueRaw.section === "Cozy Winter Specials" && UEB.section === "Cozy Winter Specials" && UEB.capturedAt === "2026-12-02" && capMod.canonical({ b: [1, { d: 2, c: "x" }], a: null }) === '{"a":null,"b":[1,{"c":"x","d":2}]}';
+    return !!sha && sha === got && capWU.dishes.map(d => d.item.title + ":" + d.item.price).join() === "Chili sin Carne:1390,Thai Lemon Curry:1390" && capWU.dishes.every(d => /43b521d0-a77f-5dd2-9577-a8ff8f98ea72/.test(d.pageUrl) && d.capturedAt >= "2026-12-07") &&
+      ueRaw.section === "Cozy Winter Specials" && UEB.section === "Cozy Winter Specials" && UEB.capturedAt === capWU.dishes[0].capturedAt.slice(0, 10) && capMod.canonical({ b: [1, { d: 2, c: "x" }], a: null }) === '{"a":null,"b":[1,{"c":"x","d":2}]}';
   })(), true);
   check("Uber Eats: Block = compleatwinter-update.js(raw).ubereats; Rohdaten aus der Erfassung: Gruppen in Fenster-Reihenfolge (Chili: Proteine → Extras → „Entferne den Haken …“; Thai: Base → Proteine → Extras → „Entferne den Haken …“), „Bock auf unsere Seasonals?“ übersprungen; Protein-Optionen und Aufpreise wie im Shop", (() => {
     const b = updW.build(rawW).ubereats, [c, t] = ueRaw.dishes;
@@ -2380,9 +2386,12 @@ sect("Compleat Chili & Curry (Compleat-Shop, Cozy Winter Specials; User 01.12.20
       UVAR.every(v => Math.abs(v.price - 13.9 - v.proteinPrice) < 1e-9 && [0, 2, 5].includes(v.proteinPrice)) && Math.abs(a.kcal - b.kcal - 330) < 1e-6 &&
       Math.round(b.kcal) === 433 && Math.abs(b.protein - 40.03) < 0.006 && Math.abs(b.carbs - 28.95) < 0.006 && Math.abs(b.fat - 14.7) < 0.006 && b.price === 18.9;
   })(), true);
-  check("Uber Eats: Extras — 49 gelistet mit Uber-Eats-Preisen (= Shop-Preise, keine Abweichung), dazu die zwei im Shop ausverkauften, die Uber Eats ausblendet (Trüffel Light, Honey Muscle Mustard): bleiben mit Shop-Preis und Werten, markiert notListed (02.12.2026, User 03.11.2026); Hart gekochtes Ei mit 50 g laut kcal-Angabe „adds 78 Cal.“ (Name 40 g, nameAmount) — im Shop-Tab 40 g", (() => {
+  check("Uber Eats: Extras — alle 51 Extras des Shops im Tab: was Uber Eats listet, mit Uber-Eats-Preisen (= Shop-Preise, keine Abweichung); was Uber Eats ausblendet (im Shop ausverkauft, wechselt — am 02.12.2026 Trüffel Light und Honey Muscle Mustard, am 07.12.2026 nur Trüffel Light), bleibt mit Shop-Preis und Werten, markiert notListed (Datum bis zur Erfassung, User 03.11.2026); Hart gekochtes Ei mit 50 g laut kcal-Angabe „adds 78 Cal.“ (Name 40 g, nameAmount) — im Shop-Tab 40 g", (() => {
     const o = ing => UEXTRA.find(x => x.ing === ing), sh = ing => EXTRA_ALL.find(x => x.ing === ing);
-    return UEXTRA.length === 51 && UXP.length === 6 && UEXTRA.filter(x => x.notListed).map(x => x.ing).sort().join() === "honey_muscle_mustard,trueffel_light_inlead" && UEXTRA.filter(x => x.notListed).every(x => x.notListed === "2026-12-02") &&
+    const capEx = capWU.dishes.map(d => d.groups.find(g => g.title === "Wähle deine Extras").options.map(x => x.title)), day = capWU.dishes[0].capturedAt.slice(0, 10);
+    const nl = UEXTRA.filter(x => x.notListed), on = UEXTRA.filter(x => !x.notListed);
+    return UEXTRA.length === 51 && UXP.length === 6 && capEx[0].join() === capEx[1].join() && on.length === capEx[0].length && on.every(x => capEx[0].includes(x.name)) &&
+      nl.every(x => !capEx[0].includes(x.name) && /^2026-\d\d-\d\d$/.test(x.notListed) && x.notListed <= day) &&
       ueRaw.priceDiffs.length === 0 && UEXTRA.every(x => Math.abs(x.price - sh(x.ing).price) < 1e-9) && o("hart_gekochtes_ei").amount === 50 && o("hart_gekochtes_ei").nameAmount === 40 && Math.abs(o("hart_gekochtes_ei").kcal - 77.5) < 0.01 &&
       sh("hart_gekochtes_ei").amount === 40 && UEXTRA.filter(x => x.ing !== "hart_gekochtes_ei").every(x => T.KEYS.every(k => x[k] === sh(x.ing)[k])) && !UEXTRA.some(x => x.soldOut);
   })(), true);
@@ -2412,16 +2421,20 @@ sect("Compleat Chili & Curry (Compleat-Shop, Cozy Winter Specials; User 01.12.20
       s0.every(x => !(dishOf(x).removed || []).includes("basmati_reis")) && noBas.every(v => CW_UE_V(v.id).noWith.includes("basmati_reis")) &&
       r.every(x => !((dishOf(x).removed || []).includes("basmati_reis") && x.parts.some(pt => pt.opt.ing === "basmati_reis" && pt.opt.group !== "gericht")));
   })(), true);
-  check("Uber Eats Optimizer: „Exclude unavailable ingredients“ AN (Default) → nie Trüffel Light/Honey Muscle Mustard; AUS (mit Dips) dürfen sie; „Must include“ geht vorbei (Honey Muscle Mustard in jeder Bestellung, das Panel warnt „not available right now — check the Uber Eats order window“)", (() => {
-    const a = goU(tgt(55, 100, 35), null, null, stU2({ sw: { noDip: false }, extra: { maxExtras: 3 } })), b = goU(tgt(55, 100, 35), null, null, stU2({ sw: { noDip: false, noUnavailable: false }, extra: { maxExtras: 3 } }));
-    const c = goU(tgt(65, 85, 20), null, null, null, null, new Set(["honey_muscle_mustard"]));
+  check("Uber Eats Optimizer: nicht gelistete Extras (nachgestellt: Honey Muscle Mustard mit notListed, dazu was Uber Eats gerade ausblendet) — „Exclude unavailable ingredients“ AN (Default) → nie vorgeschlagen; AUS (mit Dips) dürfen sie; „Must include“ geht vorbei (Honey Muscle Mustard in jeder Bestellung, das Panel warnt „not available right now — check the Uber Eats order window“)", (() => {
+    const M2 = JSON.parse(JSON.stringify(UEB.menu));
+    for (const g of M2.groups) for (const x of g.options) if (x.ing === "honey_muscle_mustard") x.notListed = "2026-12-03";
+    const X = T.cwMake({ platform: "Uber Eats", where: "on Uber Eats", category: UEB.section, dishes: UEB.dishes, menu: M2 });
+    const go2 = (t, st, inc) => X.optimize(t, "macros", {}, st, new Set(), CUR, inc || new Set());
+    const a = go2(tgt(55, 100, 35), stU2({ sw: { noDip: false }, extra: { maxExtras: 3 } })), b = go2(tgt(55, 100, 35), stU2({ sw: { noDip: false, noUnavailable: false }, extra: { maxExtras: 3 } }));
+    const c = go2(tgt(65, 85, 20), stU2(), new Set(["honey_muscle_mustard"]));
     global.__h = (type, props, ...children) => ({ type, props: props || {}, children });
-    const panel = CUR.renderPanel(c[0], { R: CUR, inc: new Set(["honey_muscle_mustard"]) });
+    const panel = X.panel(c[0], { R: CUR, inc: new Set(["honey_muscle_mustard"]) });
     global.__h = null;
     const txt = n => { if (n == null || typeof n !== "object") return n == null ? "" : String(n); if (Array.isArray(n)) return n.map(txt).join(" "); return txt(n.children); };
     const off = r => [...r.items, ...(r.dip ? [r.dip] : [])].some(x => x.notListed);
     return a.length > 0 && !a.some(off) && a.some(r => r.dip) && b.length > 0 && c.length > 0 && c.every(r => r.dip && r.dip.ing === "honey_muscle_mustard") &&
-      txt(panel).includes("Honey Muscle Mustard: not available right now — check the Uber Eats order window.");
+      txt(panel).includes("Honey Muscle Mustard: not available right now — check the Uber Eats order window.") && X.validate().length === 0;
   })(), true);
   // gleichwertige Anordnungen (unabhängig nachgerechnet wie im Shop-Tab, mit den Uber-Eats-Daten)
   const redOfU = v => {
@@ -2505,18 +2518,19 @@ sect("Compleat Chili & Curry (Compleat-Shop, Cozy Winter Specials; User 01.12.20
       c1[2].v === "none" && c1[3].v === "leave all ticked (Basmati Reis (250g), Chili sin Carne (200g), Mais (25g)) — they're counted" &&
       c2[3].v === "untick Basmati Reis (250g), Mais (25g) · keep Chili sin Carne (200g) ticked — the values are without the unticked ones";
   })(), true);
-  check("Uber Eats: Karte und Panel wie im Shop-Tab, aber „left out (untick on Uber Eats)“ und Untertitel „Uber Eats · …“; Hinweis der Config-Karte: 13,90 € ohne Happy Hour (Shop 10,90 €), was Uber Eats abwählen lässt (Chili: Basmati Reis, Mais), Ei mit 50 g, nicht gelistet am 02.12.2026: Trüffel Light, Honey Muscle Mustard; Fußzeile mit dem Tag der Erfassung", (() => {
+  check("Uber Eats: Karte und Panel wie im Shop-Tab, aber „left out (untick on Uber Eats)“ und Untertitel „Uber Eats · …“; Hinweis der Config-Karte: 13,90 € ohne Happy Hour (Shop 10,90 €), was Uber Eats abwählen lässt (Chili: Basmati Reis, Mais), Ei mit 50 g, die gerade nicht gelisteten Extras mit dem Tag der Erfassung (wechselt; 07.12.2026: Trüffel Light); Fußzeile mit dem Tag der Erfassung", (() => {
     global.__h = (type, props, ...children) => ({ type, props: props || {}, children });
     const card = CUR.renderCard(rU2[0], { selected: false, onSelect: () => {} }), panel = CUR.renderPanel(rU2[0], { R: CUR, inc: new Set() });
     global.__h = null;
     const txt = n => { if (n == null || typeof n !== "object") return n == null ? "" : String(n); if (Array.isArray(n)) return n.map(txt).join(" "); return txt(n.children); };
-    const n = T.CWU_NOTE;
+    const n = T.CWU_NOTE, nl = UEXTRA.filter(x => x.notListed), day = T.deDate(UEB.capturedAt);
     return card.props.sub === "protein +€5.00 · 2 extras · no dip" && txt(panel).includes("left out (untick on Uber Eats): Rotkohl geraspelt (25g), Erbsen (25g), Erdnüsse (20g)") && !/not available right now/.test(txt(panel)) &&
       CUR.panelSubtitle(rU2[0]) === "Uber Eats · Thai Lemon Curry · €21.90" &&
       /^Cozy Winter Specials on Uber Eats \(Compleat Frankfurt Nordend\): Chili sin Carne and Thai Lemon Curry, €13\.90 each — no Happy Hour \(in the Compleat shop €10\.90, tab “Compleat Chili & Curry \(Shop\)”\)\./.test(n) &&
       /what Uber Eats lets you untick may be left out \(Chili sin Carne: Basmati Reis, Mais; Thai Lemon Curry: Rotkohl geraspelt, Erbsen, Erdnüsse, Schwarzer Sesam/.test(n) && /The chili and the coconut curry always stay/.test(n) &&
-      /Uber Eats labels Hart gekochtes Ei 40 g, but its own calorie figure fits 50 g — the values here use 50 g\./.test(n) && /Not on Uber Eats on 02\.12\.2026: Trüffel Light \(Inlead\), Honey Muscle Mustard — “Exclude unavailable ingredients”/.test(n) &&
-      /menu & prices: Uber Eats, captured 02\.12\.2026$/.test(CUR.footer) && /untick them on Uber Eats/.test(CUR.switches.find(x => x.id === "noCrunch").hint);
+      /Uber Eats labels Hart gekochtes Ei 40 g, but its own calorie figure fits 50 g — the values here use 50 g\./.test(n) &&
+      (nl.length ? n.includes("Not on Uber Eats on " + day + ": " + nl.map(x => x.short).join(", ") + " — “Exclude unavailable ingredients”") : !/Not on Uber Eats/.test(n)) &&
+      CUR.footer.endsWith("menu & prices: Uber Eats, captured " + day) && /untick them on Uber Eats/.test(CUR.switches.find(x => x.id === "noCrunch").hint);
   })(), true);
   check("Uber Eats: Listen wie im Shop-Tab (2 Gerichte + 51 Extras, gemeinsame Liste compleatwinter), Such-Index mit den 10 Varianten wie geliefert unter „Compleat Chili & Curry (Uber Eats)“, „All restaurants“ mit je einem Treffer pro Tab", (() => {
     const inc = T.includablesFor(CUR), all = T.optimizeAll(tgt(65, 85, 20), "macros", {}, 5, false, T.RESTAURANTS);

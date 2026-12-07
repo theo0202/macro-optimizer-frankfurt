@@ -1147,7 +1147,7 @@
       "maxQty": 10,
       "group": "dips",
       "proteinMain": false,
-      "soldOut": true
+      "soldOut": false
     },
     {
       "name": "Pulled Salmon (80g)",
@@ -2460,7 +2460,7 @@
     }
   ],
   "ubereats": {
-    "capturedAt": "2026-12-02T10:17:11.001Z",
+    "capturedAt": "2026-12-07T07:40:40.959Z",
     "section": "Cozy Winter Specials",
     "dishes": [
       {
@@ -2469,7 +2469,7 @@
         "uuid": "d6f742f0-4aa2-5923-844e-2d80e2cbf094",
         "price": 13.9,
         "pageUrl": "https://www.ubereats.com/de-en/store/compleat-frankfurt-nordend/eYMk_k0wVIWdpa9-gxeDhg/aabb7948-0359-5803-84b7-977f85d0c2a4/43b521d0-a77f-5dd2-9577-a8ff8f98ea72/d6f742f0-4aa2-5923-844e-2d80e2cbf094",
-        "capturedAt": "2026-12-02T10:17:11.001Z",
+        "capturedAt": "2026-12-07T07:40:40.959Z",
         "description": "Chili sin Carne: Unser Chili sin Carne vereint ein herzhaft-würziges, veganes Chili mit lockerem Basmati-Reis und knackigem Mais zu einer ausgewogenen, sättigenden Mahlzeit. Die aromatische Würzung sorgt für einen angenehm pikanten Geschmack und macht das Gericht zu einer pflanzlichen Alternative zum klassischen Chili con Carne - nach Belieben kann es mit Rinderhackbällchen für extra Proteine ergänzt werden. Wärmend, vielseitig und voller Geschmack – ideal als Ballaststoffquelle und für alle, die diesen Winter bewusst genießen möchten.\n\nZutaten:\nBase:  🍚 Basmati-Reis – 250g\nProteine: Rinderhackbällchen - 90g oder vegane Hackbällchen - 80g\nVitamine & Greens: Chili sin Carne - 200g 🌽 Mais - 25g",
         "groups": {
           "protein": "Wähle deine Proteine - Unsere Empfehlung: Rinderhackbällchen",
@@ -2561,7 +2561,7 @@
         "uuid": "3a955352-0b09-53fc-b57f-8821b69c511b",
         "price": 13.9,
         "pageUrl": "https://www.ubereats.com/de-en/store/compleat-frankfurt-nordend/eYMk_k0wVIWdpa9-gxeDhg/aabb7948-0359-5803-84b7-977f85d0c2a4/43b521d0-a77f-5dd2-9577-a8ff8f98ea72/3a955352-0b09-53fc-b57f-8821b69c511b",
-        "capturedAt": "2026-12-02T10:17:31.606Z",
+        "capturedAt": "2026-12-07T07:41:16.472Z",
         "description": "Thai Lemon Curry: Unser winterliches Thai-Curry vereint aromatische Kokosnoten mit lockerem Basmati-Reis, knackigen Erbsen und frischem Rotkraut. Geröstete Erdnüsse und Sesam sorgen für einen angenehmen Crunch und runden das asiatisch inspirierte Gericht geschmacklich ab. Die mild-würzige Kombination aus verschiedenen Gemüse- und Pflanzenzutaten bietet eine vegane Basis, die nach Belieben mit extra Protein ergänzt werden kann. Erbsen, Erdnüsse und Sesam liefern pflanzliches Protein, Ballaststoffe sowie überwiegend ungesättigte Fettsäuren. Cremiges Comfort Food, das perfekt zu der kalten Jahreszeit passt.\n\nZutaten:\nBase:  🍚 Basmati-Reis - 200 g  Kokos Curry - 250g\nProteine: 🍗 Hühnchen - 80g oder planted - 80g\nVitamine & Greens: 🟣 Rotkraut - 25g 🫛 Erbsen - 25g\nToppings: 🥜 Erdnüsse - 20g ⚫️ Sesam - 3g",
         "groups": {
           "base": "Base",
@@ -3049,6 +3049,16 @@
         "proteinMain": false
       },
       {
+        "name": "Honey Muscle Mustard (80g)",
+        "ing": "honey_muscle_mustard",
+        "amount": 80,
+        "unit": "g",
+        "price": 2.5,
+        "maxQty": 10,
+        "group": "dips",
+        "proteinMain": false
+      },
+      {
         "name": "Champion Chili (80g)",
         "ing": "champion_chili",
         "amount": 80,
@@ -3180,19 +3190,6 @@
         "notListed": true,
         "notListedSince": "2026-12-02",
         "priceFrom": "shop"
-      },
-      {
-        "name": "Honey Muscle Mustard (80g)",
-        "ing": "honey_muscle_mustard",
-        "amount": 80,
-        "unit": "g",
-        "price": 2.5,
-        "maxQty": 1,
-        "group": "dips",
-        "proteinMain": false,
-        "notListed": true,
-        "notListedSince": "2026-12-02",
-        "priceFrom": "shop"
       }
     ],
     "kcalDiffs": [
@@ -3218,11 +3215,6 @@
         "name": "Trüffel Light (Inlead) (80g)",
         "since": "2026-12-02",
         "soldOutInShop": true
-      },
-      {
-        "name": "Honey Muscle Mustard (80g)",
-        "since": "2026-12-02",
-        "soldOutInShop": true
       }
     ],
     "skippedGroups": [
@@ -3236,10 +3228,10 @@
     }
   },
   "wolt": {
-    "fetchedAt": "2026-12-02",
+    "fetchedAt": "2026-12-07",
     "page": "https://wolt.com/de/deu/frankfurt/restaurant/compleat-nordend",
     "venueId": "6537b03e8fb9ce1db9714e2d",
-    "items": 84,
+    "items": 77,
     "category": "WINTER-MENÜ ❄✨",
     "dishes": [
       {
@@ -3673,12 +3665,12 @@
     ]
   },
   "_meta": {
-    "fetchedAt": "2026-12-02T16:59:13.840Z",
+    "fetchedAt": "2026-12-07T07:48:29.213Z",
     "user": "User 01.12.2026: „Baue bei compleat separat die neuen Chili sin carne und Thai lemon Curry ein (separater Tab, nicht beim normalen compleat Build your order). Schaue auf Website nach alle Daten zu denen“",
     "sources": [
       "Compleat-Onlineshop compleat.vmos.io, Store Frankfurt Nordend, Kategorie „Cozy Winter Specials“ (vmos-API: Bundles, item-types mit Werten je 100 g, Mengen, Preisen, Vorauswahl, Allergenen, Zutaten)",
-      "Shop-Anzeige im Browser abgelesen: data/compleatwinter-shop-anzeige.json (2026-12-02)",
-      "Werte der Zutaten von „Selbst zusammenstellen“: data/compleat-raw.json (Stand 2026-12-02)"
+      "Shop-Anzeige im Browser abgelesen: data/compleatwinter-shop-anzeige.json (2026-12-07)",
+      "Werte der Zutaten von „Selbst zusammenstellen“: data/compleat-raw.json (Stand 2026-12-07)"
     ],
     "calc": "je Gericht: Standard-Zutaten (Werte je 100 g × Menge laut Name) + gewählte Protein-Option + Extras (je 100 g × Menge laut Name); Preis = Grundpreis + Aufpreis der Protein-Option + Extras. Zutaten wie in „Selbst zusammenstellen“ mit den Werten des Trackers (Sojasauce typische Werte, Pulled Salmon ohne Ballaststoffe)",
     "rules": [
@@ -3716,10 +3708,10 @@
     "shellfish": [],
     "platforms": {
       "wolt": {
-        "checkedAt": "2026-12-02",
+        "checkedAt": "2026-12-07",
         "listed": true,
         "since": "2026-12-02",
-        "how": "Wolt-API Compleat Nordend (84 Artikel), Kategorie „WINTER-MENÜ ❄✨“; Bestellfenster am 02.12.2026 im Browser geöffnet (Gruppen, Optionen, Aufpreise, Vorauswahl = API)",
+        "how": "Wolt-API Compleat Nordend (77 Artikel), Kategorie „WINTER-MENÜ ❄✨“; Bestellfenster am 02.12.2026 im Browser geöffnet (Gruppen, Optionen, Aufpreise, Vorauswahl = API)",
         "items": [
           {
             "name": "Chili Sin Carne",
@@ -3744,10 +3736,10 @@
         ]
       },
       "ubereats": {
-        "checkedAt": "2026-12-02",
+        "checkedAt": "2026-12-07",
         "listed": true,
         "since": "2026-12-02",
-        "how": "Browser-Erfassung der Produktseiten: data/compleatwinter-ubereats.json (2026-12-02T10:17:11.001Z)",
+        "how": "Browser-Erfassung der Produktseiten: data/compleatwinter-ubereats.json (2026-12-07T07:40:40.959Z)",
         "items": [
           {
             "name": "Chili sin Carne",
@@ -3768,21 +3760,19 @@
       }
     },
     "shopControl": {
-      "readAt": "2026-12-02",
-      "readings": 65,
-      "values": 594,
+      "readAt": "2026-12-07",
+      "readings": 66,
+      "values": 603,
       "soldOutNotRead": [
-        "Honey Muscle Mustard (80g)",
         "Trüffel Light (Inlead) (80g)"
       ]
     },
-    "previousFetch": "2026-12-02T10:22:38.468Z",
+    "previousFetch": "2026-12-02T16:59:13.840Z",
     "lastChanges": [],
-    "ubereatsChanges": [],
-    "woltChanges": [
-      "Chili Sin Carne: neu bei Wolt (13,90 €)",
-      "Thai Lemon Curry: neu bei Wolt (13,90 €)"
+    "ubereatsChanges": [
+      "Extra „Honey Muscle Mustard (80g)“ wieder gelistet"
     ],
+    "woltChanges": [],
     "changes": [
       {
         "date": "2026-12-02",
@@ -3811,6 +3801,10 @@
       {
         "date": "2026-12-02",
         "change": "Wolt: Thai Lemon Curry: neu bei Wolt (13,90 €)"
+      },
+      {
+        "date": "2026-12-07",
+        "change": "Uber Eats: Extra „Honey Muscle Mustard (80g)“ wieder gelistet"
       }
     ]
   }

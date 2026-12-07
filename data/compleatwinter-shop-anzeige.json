@@ -1,11 +1,12 @@
 {
- "_source": "Compleat-Onlineshop, Store Frankfurt Nordend: Produktseiten von Chili sin Carne und Thai Lemon Curry („Cozy Winter Specials“; je Gericht ein Bundle, uuid unter bundle — die Bundles eines Gerichts sind bis auf den Grundpreis gleich) im Browser geöffnet, Reiter „Nährwerte“, Anzeige „Nutrition facts per serving“ abgelesen — Grundzustand, jede Option von „Wähle deine Proteine …“ einzeln gewählt (Preis vom Knopf „Zur Bestellung hinzufügen“), beim Thai Lemon Curry jede Zutat von „Entferne den Haken …“ einzeln abgewählt und wieder angehakt; beim Chili sin Carne jedes Extra (Unterseite „Wähle deine Extras“) einzeln gewählt (Menge 1) und wieder abgewählt (Kartentext mit Preis und kcal). Werte als angezeigt in der Reihenfolge kcal, kJ, Fett, Kohlenhydrate, gesättigt, Zucker, Eiweiß, Ballaststoffe, Salz; null = Karte ausverkauft (nicht wählbar). Nichts in den Warenkorb gelegt. Übertragen mit Prüfsumme sha256 des kompakten JSON (c4ae775c56045bf7717c27886ad9506e9e32e1a62d10455d006648783e25621a, im Browser und lokal verglichen). Kontrollquelle für node compleatwinter-crawl.js; nicht von Hand ändern.",
- "readAt": "2026-12-02T08:12:46.531Z",
+ "_source": "Compleat-Onlineshop, Store Frankfurt Nordend: Produktseiten von Chili sin Carne und Thai Lemon Curry („Cozy Winter Specials“; je Gericht ein Bundle, uuid unter bundle — die Bundles eines Gerichts sind bis auf den Grundpreis gleich) im Browser geöffnet, Reiter „Nährwerte“, Anzeige „Nutrition facts per serving“ abgelesen — Grundzustand, jede Option von „Wähle deine Proteine …“ einzeln gewählt (Preis vom Knopf „Zur Bestellung hinzufügen“), beim Thai Lemon Curry jede Zutat von „Entferne den Haken …“ einzeln abgewählt und wieder angehakt; beim Chili sin Carne jedes Extra (Unterseite „Wähle deine Extras“) einzeln gewählt (Menge 1) und wieder abgewählt (Kartentext mit Preis und kcal). Werte als angezeigt in der Reihenfolge kcal, kJ, Fett, Kohlenhydrate, gesättigt, Zucker, Eiweiß, Ballaststoffe, Salz; null = Karte ausverkauft (nicht wählbar). Nichts in den Warenkorb gelegt. Übertragen mit Prüfsumme sha256 des kompakten JSON (b1ccfb7ca9f8f43bd4fa81bbd2af3ad8a509128929ddc1f36c6c0df8f99f6040, im Browser und lokal verglichen). Kontrollquelle für node compleatwinter-crawl.js; nicht von Hand ändern.",
+ "readAt": "2026-12-07T07:47:41.704Z",
  "store": "Frankfurt Nordend",
  "category": "Ausgewogen/Balanced",
  "chili": {
   "bundle": "05b7d2a4-c90f-4acb-9aae-1f6026c7d0ce",
-  "at": "2026-12-02T08:11:53.406Z",
+  "category": "a21868d8-840e-40b1-8b4d-28e3064ab23c",
+  "at": "2026-12-07T07:46:24.170Z",
   "base": [
    "455",
    "1904",
@@ -99,7 +100,8 @@
  },
  "thai": {
   "bundle": "86577303-cb04-425c-b5e6-3b4fb970ec74",
-  "at": "2026-12-02T08:11:22.612Z",
+  "category": "a21868d8-840e-40b1-8b4d-28e3064ab23c",
+  "at": "2026-12-07T07:47:33.636Z",
   "base": [
    "649",
    "2715",
@@ -255,7 +257,8 @@
   "afterSame": true
  },
  "chiliExtras": {
-  "at": "2026-12-02T08:12:07.946Z",
+  "at": "2026-12-07T07:46:32.615Z",
+  "bundle": "05b7d2a4-c90f-4acb-9aae-1f6026c7d0ce",
   "base": [
    "455",
    "1904",
@@ -825,8 +828,18 @@
    ],
    [
     "Honey Muscle Mustard (80g)",
-    "Ausverkauft Honey Muscle Mustard (80g) 2,50 € , 200 kcal",
-    null
+    "Honey Muscle Mustard (80g) 2,50 € , 200 kcal",
+    [
+     "655",
+     "2741",
+     "24.9",
+     "93.4",
+     "2.0",
+     "9.4",
+     "12.7",
+     "30.3",
+     "5.80"
+    ]
    ],
    [
     "Champion Chili (80g)",
