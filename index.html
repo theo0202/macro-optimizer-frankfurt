@@ -2171,9 +2171,9 @@ const BURGERMEISTER = {
 // __BURGERMEISTER_DATA_END__
 
 // __BLOCKHOUSE_DATA_START__ (generiert via: node blockhouse-update.js aus data/blockhouse-raw.json — nicht von Hand editieren)
-// Quelle: Block House Nährwerttabelle (PDF vom User, 9 Seiten, Kennung 6202/80; Werte je Portion, bei vier Eissorten je 100 ml) + Block House Speisekarte (PDF vom User, Stand 08/26, Restaurant; Preise in €) · Stand 2026-11-29
+// Quelle: Block House Nährwerttabelle (PDF vom User, 9 Seiten, Kennung 6202/80; Werte je Portion, bei vier Eissorten je 100 ml) + Block House Speisekarte (PDF vom User, Stand 08/26, Restaurant; Preise in €) · Stand 2026-12-08
 const BLOCKHOUSE = {
-  asOf: "2026-11-29", menuEdition: "08/26",
+  asOf: "2026-12-08", menuEdition: "08/26",
   cats: [
     {id:"steak",name:"Steak-Menüs",on:true},
     {id:"klassisch",name:"Klassische Küche",on:true},
@@ -2210,6 +2210,7 @@ const BLOCKHOUSE = {
     {id:"filet_medaillons",name:"Filet-Medaillons",kind:"dish",cat:"klassisch",valuesOnOptions:true},
     {id:"spaghetti_bolognese",name:"Spaghetti Bolognese",kind:"dish",cat:"klassisch",valuesOnOptions:true},
     {id:"norwegischer_fjordlachs",name:"Norwegischer Fjordlachs",kind:"dish",cat:"klassisch",valuesOnOptions:true},
+    {id:"huftsteak",name:"Huftsteak",kind:"dish",cat:"klassisch",valuesOnOptions:true},
     {id:"lammruecken_vom_grill",name:"Lammrücken vom Grill",kind:"dish",cat:"klassisch",valuesOnOptions:true},
     {id:"classic_block_burger",name:"Classic Block Burger",kind:"dish",cat:"bistro",valuesOnOptions:true},
     {id:"fitness_pfanne",name:"Fitness-Pfanne",kind:"dish",cat:"bistro",valuesOnOptions:true},
@@ -2253,6 +2254,7 @@ const BLOCKHOUSE = {
     filet_medaillons: {name:"Filet-Medaillons",price:26,desc:"vom zarten Rind mit frischem Gemüse der Saison, dazu Kartoffel-Gratin und unsere Pfefferrahm-Sauce"},
     spaghetti_bolognese: {name:"Spaghetti Bolognese",price:15,desc:"feine Bandnudeln mit klassischer Bolognese aus feinem Rindfleisch, Tomaten und frischen Kräutern"},
     norwegischer_fjordlachs: {name:"Norwegischer Fjordlachs",price:26,desc:"frisch gebratenes Lachsfilet auf einer feinen Buttersauce, dazu Kartoffel-Gratin und würziger Blattspinat"},
+    huftsteak: {name:"Huftsteak",price:19,desc:"160 g aus dem Herzstück der Rinderhüfte, mit Coleslaw Garnitur, dazu Pommes frites und ofenfrisches BLOCK HOUSE Brot"},
     lammruecken_vom_grill: {name:"Lammrücken vom Grill",price:26,desc:"180 g zartes Lamm gegrillt, mit gratinierten Kartoffeln, feinwürzigem Blattspinat und Kräuterbutter"},
     classic_block_burger: {name:"Classic Block Burger",price:18,desc:"unser Block Burger, 200 g Beef aus unserer eigenen Mecklenburg-Vorpommern Aufzucht mit ofenfrischem BLOCK HOUSE Brot, mit gebratenem Pfannengemüse",variant:"mit gebratenem Pfannengemüse"},
     fitness_pfanne: {name:"Fitness-Pfanne",price:18,desc:"unser knackiges Gemüse aus der Pfanne mit saftigen Rindfleischstreifen und Pfefferrahm-Sauce"},
@@ -2270,10 +2272,12 @@ const BLOCKHOUSE = {
     sour_cream: {name:"Sour Cream",price:1},
   },
   blocked: [
-    {id:"huftsteak",name:"Huftsteak",reason:"988,9 kcal passen weder zu den eigenen 3.756,8 kJ (= 897,9 kcal) noch zu 4·KH + 4·E + 9·F = 879,1 kcal — vermutlich Zahlendreher (898,9)"},
     {id:"new_york_cheese_burger",name:"New York Cheese Burger",reason:"1.178 kcal passen weder zu den eigenen 4.501,4 kJ (= 1.075,9 kcal) noch zu 4·KH + 4·E + 9·F = 1.053,1 kcal"},
     {id:"barbecue_steak_teller",name:"Barbecue Steak Teller",reason:"1.024,2 kcal passen weder zu den eigenen 3.893 kJ (= 930,4 kcal) noch zu 4·KH + 4·E + 9·F = 914,5 kcal"},
     {id:"steak_knoblauchbutter",name:"Steak-Knoblauchbutter",reason:"627 kcal und 68,3 g Fett „je Portion“ wären rund 87 g Butter für 1,00 € — unplausibel als Portion, die Zahlen passen eher zu 100 g"},
+  ],
+  corrections: [
+    {id:"huftsteak",name:"Huftsteak",field:"kcal",table:988.9,value:897.9,kJ:3756.8,note:"Huftsteak counts 897.9 kcal, worked out from its own 3,756.8 kJ — the 988.9 kcal printed in Block House's table fit neither its kJ nor its macros."},
   ],
   shellfish: ["Büsumer Nordseekrabben"],
   steak: { type: "steak", cats: ["steak"], item: "Steak-Menü", basePrice: 0, require: {base:false,protein:true,side:true}, always: ["baked_potato_mit_sour_cream","block_house_brot"],
@@ -2327,6 +2331,7 @@ const BLOCKHOUSE = {
         {id:"d_filet_medaillons",name:"Filet-Medaillons",short:"Filet-Medaillons",group:"gericht",role:"protein",ing:"filet_medaillons",maxQty:1,price:26,kcal:764,fat:47.18,sat:28.98,carbs:36.9,sugars:13.31,fibre:0,protein:41.07,salt:5.73,cat:"klassisch"},
         {id:"d_spaghetti_bolognese",name:"Spaghetti Bolognese",short:"Spaghetti Bolognese",group:"gericht",role:"protein",ing:"spaghetti_bolognese",maxQty:1,price:15,kcal:560,fat:22.4,sat:5.2,carbs:62,sugars:9.4,fibre:0,protein:24.2,salt:3.26,cat:"klassisch"},
         {id:"d_norwegischer_fjordlachs",name:"Norwegischer Fjordlachs",short:"Norwegischer Fjordlachs",group:"gericht",role:"protein",ing:"norwegischer_fjordlachs",maxQty:1,price:26,kcal:1106.1,fat:92.24,sat:34.67,carbs:22.26,sugars:6.38,fibre:0,protein:41.59,salt:4.43,cat:"klassisch"},
+        {id:"d_huftsteak",name:"Huftsteak",short:"Huftsteak",group:"gericht",role:"protein",ing:"huftsteak",maxQty:1,price:19,kcal:897.9,fat:37.3,sat:4.46,carbs:77.72,sugars:6.33,fibre:0,protein:58.13,salt:2.59,cat:"klassisch"},
         {id:"d_lammruecken_vom_grill",name:"Lammrücken vom Grill",short:"Lammrücken vom Grill",group:"gericht",role:"protein",ing:"lammruecken_vom_grill",maxQty:1,price:26,kcal:612.5,fat:39.97,sat:22.71,carbs:20.13,sugars:4.62,fibre:0,protein:41.36,salt:3.26,cat:"klassisch"},
       ] },
       { id:"vorweg",name:"Salat vorweg (+€3.00)",min:0,max:1,none:"no salad", options: [
@@ -5653,8 +5658,10 @@ const CWW_NOTE = "Cozy Winter Specials on Wolt (Compleat Nordend, “" + CWW.cat
 //   American Bistro / Vegetarische Küche = Gericht + auf Wunsch BLOCK HOUSE Salat à la carte (Kartenpreis 5,90 €) + Zum Dazubestellen
 // Dazu „Build my order“ (nur volle App, siehe unten): die Bestellung Teil für Teil selbst zusammenstellen, ohne Optimizer.
 // Kategorie-Chips wählen die Hauptgerichte (eine Pflicht geht an den Chips vorbei), Extras-Chip (Default 2, bis 4), Schalter „No dressing“ und
-// „No sauces“ (beide Default AN). Gesperrt (Datensatz, nicht im Block): Huftsteak, New York Cheese Burger, Barbecue Steak Teller (kcal passen weder zu
-// den eigenen kJ noch zu den Makros), Steak-Knoblauchbutter (627 kcal je Portion unplausibel); Büsumer Nordseekrabben = Schalentier.
+// „No sauces“ (beide Default AN). Gesperrt (Datensatz, nicht im Block): New York Cheese Burger, Barbecue Steak Teller (kcal passen weder zu den
+// eigenen kJ noch zu den Makros; User 08.12.2026: bleiben gesperrt), Steak-Knoblauchbutter (627 kcal je Portion unplausibel); Büsumer Nordseekrabben
+// = Schalentier. Korrigiert (BLOCKHOUSE.corrections, User 08.12.2026): das Huftsteak mit den kcal aus seinen eigenen kJ (897,9 statt der gedruckten
+// 988,9 kcal) → Hinweis in Config-Karte und Baukasten, im Detail-Panel und in der Fußzeile.
 const BLOCKHOUSE_SWITCHES = [
   { id:"noDressing", label:"No dressing", def:true, filter:x=>!x.dressingIng,
     hint:"The salad comes without dressing (ask for it that way). Switch off to allow American, French or Italian dressing." },
@@ -5665,7 +5672,10 @@ const BLOCKHOUSE_EXTRAS = { def: 2, max: 4 };
 const BLOCKHOUSE_KIND = Object.fromEntries(BLOCKHOUSE.ingredients.map(x => [x.id, x.kind]));
 const BLOCKHOUSE_MENUS = [BLOCKHOUSE.steak, BLOCKHOUSE.klassisch, BLOCKHOUSE.andere];
 const BLOCKHOUSE_CAT_NAME = Object.fromEntries(BLOCKHOUSE.cats.map(c => [c.id, c.name]));
-const BLOCKHOUSE_NOTE = "Dine-in menu (Speisekarte " + BLOCKHOUSE.menuEdition + "; prices may differ by restaurant), one main per order. Every steak menu comes with the BLOCK HOUSE Salat, a Baked Potato mit Sour Cream and BLOCK HOUSE Brot — menus are eaten as they come, so all three always count; a starter instead of the salad costs +€3.00. Kräuterbutter (Tenderloin, T-Bone) and Meerrettich (Mastercut) have no values — the order guide says to order the steak without them. Klassische Küche: salad on request +€3.00; with a bistro or vegetarian dish it's €5.90 à la carte. Official Block House values per portion (steaks without sides); fibre is not declared (shows 0). Not suggested: Huftsteak, New York Cheese Burger and Barbecue Steak Teller (their kcal fit neither their own kJ nor their macros), Steak-Knoblauchbutter (627 kcal per portion is implausible), Büsumer Nordseekrabben (shellfish). Desserts and the kids' menu aren't on this menu.";
+const BLOCKHOUSE_FIX_NOTE = BLOCKHOUSE.corrections.map(c => c.note).join(" "); // korrigierte Werte (User 08.12.2026: Huftsteak)
+const BLOCKHOUSE_FIX_FOOTER = BLOCKHOUSE.corrections.length
+  ? " · corrected: " + BLOCKHOUSE.corrections.map(c => c.name + " " + c.value + " kcal from its kJ instead of " + c.table).join(", ") : "";
+const BLOCKHOUSE_NOTE = "Dine-in menu (Speisekarte " + BLOCKHOUSE.menuEdition + "; prices may differ by restaurant), one main per order. Every steak menu comes with the BLOCK HOUSE Salat, a Baked Potato mit Sour Cream and BLOCK HOUSE Brot — menus are eaten as they come, so all three always count; a starter instead of the salad costs +€3.00. Kräuterbutter (Tenderloin, T-Bone) and Meerrettich (Mastercut) have no values — the order guide says to order the steak without them. Klassische Küche: salad on request +€3.00; with a bistro or vegetarian dish it's €5.90 à la carte. Official Block House values per portion (steaks without sides); fibre is not declared (shows 0). " + (BLOCKHOUSE_FIX_NOTE ? BLOCKHOUSE_FIX_NOTE + " " : "") + "Not suggested: New York Cheese Burger and Barbecue Steak Teller (their kcal fit neither their own kJ nor their macros), Steak-Knoblauchbutter (627 kcal per portion is implausible), Büsumer Nordseekrabben (shellfish). Desserts and the kids' menu aren't on this menu.";
 const blockhouseMenuOf = res => (res && res.menu) || BLOCKHOUSE[res && res.type] || BLOCKHOUSE.steak;
 const blockhouseMain = res => { const pt = res.parts.find(x => x.opt.role === "protein"); return pt ? pt.opt : null; };
 // Menüs einer Suche: Kategorie-Chips (st.cats) wählen die Hauptgerichte; ein Pflicht-Hauptgericht geht an den Chips vorbei (nur sein Menü)
@@ -5770,15 +5780,18 @@ function blockhouseNotes(sel) {
   if (soupsWithBread.length) out.push(soupsWithBread.map(pt => pt.opt.short).join(", ") + ": served with BLOCK HOUSE Brot — the table gives one value for the soup and doesn't say whether the bread is in it.");
   return out;
 }
-// Detail-Panel: Aufschlüsselung je Gruppe (bowlPanel; Teile im Menüpreis „incl.“), darunter was auf dem Teller ist und die Hinweise
+// Detail-Panel: Aufschlüsselung je Gruppe (bowlPanel; Teile im Menüpreis „incl.“), darunter was auf dem Teller ist, korrigierte Werte
+// (User 08.12.2026: Huftsteak mit den kcal aus den kJ) und die Hinweise
 function blockhousePanel(sel, ctx) {
   const main = blockhouseMain(sel), info = main ? BLOCKHOUSE.info[main.ing] || {} : {};
   const notes = blockhouseNotes(sel), small = { fontSize: 11, color: "#999", fontFamily: S.mono, lineHeight: 1.4 };
+  const fixes = BLOCKHOUSE.corrections.filter(c => (sel.items || []).some(x => x.ing === c.id));
   const m = blockhouseMenuOf(sel); // Salat à la carte (Bistro/Vegetarisch): nur zeigen, wenn bestellt — sonst stünde bei jedem Gericht „no salad“
   const pm = sel.type === "andere" && !sel.side ? Object.assign({}, m, { groups: m.groups.filter(g => g.id !== "vorweg") }) : m;
   return h("div", null,
     bowlPanel(pm, sel, ctx),
     info.desc && h("div", { style: Object.assign({}, small, { margin: "-8px 0 8px" }) }, (sel.type === "steak" ? "Steak (" + info.weight + " g raw, values without sides): " : "On the plate (values include it): ") + info.desc),
+    ...fixes.map(c => h("div", { key: "f" + c.id, style: Object.assign({}, small, { marginBottom: 6 }) }, c.note)),
     ...notes.map((t, i) => h("div", { key: "n" + i, style: Object.assign({}, small, { color: "#fbbf24", marginBottom: 6 }) }, "⚠ " + t)));
 }
 // Order Guide (im Restaurant bestellen): Steak-Menü → Salat vorweg → Baked Potato / Brot (immer, User 29.11.2026) → Zum Dazubestellen → Hinweise; Klassische Küche
@@ -5880,7 +5893,7 @@ const BLOCKHOUSE_BUILD = (() => {
 })();
 const BLOCKHOUSE_BUILD_MAINS = BLOCKHOUSE.cats.map(c => ({ cat: c, mains: BLOCKHOUSE_MENUS.flatMap(m => m.groups[0].options.filter(o => o.cat === c.id).map(o => ({ type: m.type, opt: o }))) }))
   .filter(x => x.mains.length);
-const BLOCKHOUSE_BUILD_NOTE = "Pick your order item by item, like from the menu card: one main dish (or none — then everything is à la carte), the salad or a starter, and any sides, sauces and soups (up to " + BLOCKHOUSE_BUILD_QTY + " of each). A steak comes as a Steak-Menü: the BLOCK HOUSE Salat (or a starter instead, +€3.00), Baked Potato mit Sour Cream and BLOCK HOUSE Brot are in its price and always part of it — menus are eaten as they come. The steak's own values are without sides (as in Block House's table); the salad, potato and bread count separately. Nothing is added: you get exactly your order with its totals, price (Speisekarte " + BLOCKHOUSE.menuEdition + ", dine-in) and order guide. Not offered: Huftsteak, New York Cheese Burger, Barbecue Steak Teller and Steak-Knoblauchbutter (implausible values), Büsumer Nordseekrabben (shellfish); desserts and the kids' menu aren't on the menu card.";
+const BLOCKHOUSE_BUILD_NOTE = "Pick your order item by item, like from the menu card: one main dish (or none — then everything is à la carte), the salad or a starter, and any sides, sauces and soups (up to " + BLOCKHOUSE_BUILD_QTY + " of each). A steak comes as a Steak-Menü: the BLOCK HOUSE Salat (or a starter instead, +€3.00), Baked Potato mit Sour Cream and BLOCK HOUSE Brot are in its price and always part of it — menus are eaten as they come. The steak's own values are without sides (as in Block House's table); the salad, potato and bread count separately. Nothing is added: you get exactly your order with its totals, price (Speisekarte " + BLOCKHOUSE.menuEdition + ", dine-in) and order guide. " + (BLOCKHOUSE_FIX_NOTE ? BLOCKHOUSE_FIX_NOTE + " " : "") + "Not offered: New York Cheese Burger, Barbecue Steak Teller and Steak-Knoblauchbutter (implausible values), Büsumer Nordseekrabben (shellfish); desserts and the kids' menu aren't on the menu card.";
 const blockhouseBuildMode = st => compleatBuilderOn() && !!(st && st.extra && st.extra.build);
 const blockhouseBuildMenu = type => BLOCKHOUSE_BUILD[type] || BLOCKHOUSE_BUILD.andere;
 const blockhouseBuildMain = (type, picks) => blockhouseBuildMenu(type).groups[0].options.find(o => (picks || {})[o.id] >= 1) || null;
@@ -7667,7 +7680,7 @@ const RESTAURANTS = [
   // → node blockhouse-crawl.js (→ data/blockhouse-raw.json) → node blockhouse-update.js. Steak-Menü, Klassische Küche, Bistro + Vegetarisch als drei Menüs
   { key:"blockhouse", name:"Block House (Restaurant)", kind:"byo", data:BLOCKHOUSE, menu:BLOCKHOUSE.steak, exclusionKey:"blockhouse",
     gradient:["#8c1d18","#1c0907"], label:"BLOCK HOUSE · RESTAURANT", platform:"Restaurant", accurate:true, maxN:5,
-    footer:"Data: Block House nutrition table (official, per portion; 6202/80) · menu & prices: Block House Speisekarte "+BLOCKHOUSE.menuEdition+" (dine-in) · "+deDate(BLOCKHOUSE.asOf),
+    footer:"Data: Block House nutrition table (official, per portion; 6202/80)"+BLOCKHOUSE_FIX_FOOTER+" · menu & prices: Block House Speisekarte "+BLOCKHOUSE.menuEdition+" (dine-in) · "+deDate(BLOCKHOUSE.asOf),
     switches:BLOCKHOUSE_SWITCHES, extras:BLOCKHOUSE_EXTRAS,
     initState:() => Object.assign({ maxExtras:BLOCKHOUSE_EXTRAS.def, build:false }, blockhouseBuildLoad()),
     optimize:blockhouseOptimize,

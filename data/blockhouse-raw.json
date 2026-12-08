@@ -787,7 +787,7 @@
    "basis": "Portion",
    "kJ": 3756.8,
    "values": {
-    "kcal": 988.9,
+    "kcal": 897.9,
     "fat": 37.3,
     "sat": 4.46,
     "carbs": 77.72,
@@ -797,8 +797,24 @@
     "salt": 2.59
    },
    "desc": "160 g aus dem Herzstück der Rinderhüfte, mit Coleslaw Garnitur, dazu Pommes frites und ofenfrisches BLOCK HOUSE Brot",
-   "blocked": true,
-   "blockReason": "988,9 kcal passen weder zu den eigenen 3.756,8 kJ (= 897,9 kcal) noch zu 4·KH + 4·E + 9·F = 879,1 kcal — vermutlich Zahlendreher (898,9)"
+   "tableValues": {
+    "kcal": 988.9,
+    "fat": 37.3,
+    "sat": 4.46,
+    "carbs": 77.72,
+    "sugars": 6.33,
+    "fibre": 0,
+    "protein": 58.13,
+    "salt": 2.59
+   },
+   "correction": {
+    "field": "kcal",
+    "table": 988.9,
+    "value": 897.9,
+    "via": "kJ ÷ 4,184",
+    "why": "988,9 kcal passen weder zu den eigenen 3.756,8 kJ (= 897,9 kcal) noch zu 4·KH + 4·E + 9·F = 879,1 kcal; kJ und Makros passen zusammen (2,1 % Lücke = nicht deklarierte Ballaststoffe) → kcal aus den kJ",
+    "decided": "User 08.12.2026: „Nimm nur das hüftsteak wieder auf“ — mit den kcal aus den kJ; New York Cheese Burger und Barbecue Steak Teller bleiben gesperrt"
+   }
   },
   {
    "id": "lammruecken_vom_grill",
@@ -1533,7 +1549,7 @@
  ],
  "_meta": {
   "source": "Block House Nährwerttabelle (PDF vom User, 9 Seiten, Kennung 6202/80; Werte je Portion, bei vier Eissorten je 100 ml) + Block House Speisekarte (PDF vom User, Stand 08/26, Restaurant; Preise in €)",
-  "asOf": "2026-11-29",
+  "asOf": "2026-12-08",
   "menuEdition": "08/26",
   "tableNotes": [
    {
@@ -1582,10 +1598,6 @@
   ],
   "blocked": [
    {
-    "name": "Huftsteak",
-    "reason": "988,9 kcal passen weder zu den eigenen 3.756,8 kJ (= 897,9 kcal) noch zu 4·KH + 4·E + 9·F = 879,1 kcal — vermutlich Zahlendreher (898,9)"
-   },
-   {
     "name": "New York Cheese Burger",
     "reason": "1.178 kcal passen weder zu den eigenen 4.501,4 kJ (= 1.075,9 kcal) noch zu 4·KH + 4·E + 9·F = 1.053,1 kcal"
    },
@@ -1598,6 +1610,18 @@
     "reason": "627 kcal und 68,3 g Fett „je Portion“ wären rund 87 g Butter für 1,00 € — unplausibel als Portion, die Zahlen passen eher zu 100 g"
    }
   ],
+  "corrections": [
+   {
+    "name": "Huftsteak",
+    "kJ": 3756.8,
+    "field": "kcal",
+    "table": 988.9,
+    "value": 897.9,
+    "via": "kJ ÷ 4,184",
+    "why": "988,9 kcal passen weder zu den eigenen 3.756,8 kJ (= 897,9 kcal) noch zu 4·KH + 4·E + 9·F = 879,1 kcal; kJ und Makros passen zusammen (2,1 % Lücke = nicht deklarierte Ballaststoffe) → kcal aus den kJ",
+    "decided": "User 08.12.2026: „Nimm nur das hüftsteak wieder auf“ — mit den kcal aus den kJ; New York Cheese Burger und Barbecue Steak Teller bleiben gesperrt"
+   }
+  ],
   "anomalies": [
    {
     "name": "Huftsteak",
@@ -1605,7 +1629,7 @@
      "kcal 988.9 ≠ 4·C+4·P+9·F = 879",
      "kcal 988.9 ≠ kJ 3756.8 / 4,184 = 897.9"
     ],
-    "note": "988,9 kcal passen weder zu den eigenen 3.756,8 kJ (= 897,9 kcal) noch zu 4·KH + 4·E + 9·F = 879,1 kcal — vermutlich Zahlendreher (898,9)"
+    "note": "988,9 kcal passen weder zu den eigenen 3.756,8 kJ (= 897,9 kcal) noch zu 4·KH + 4·E + 9·F = 879,1 kcal — im Tracker mit 897,9 kcal aus den kJ (CORRECTED, User 08.12.2026)"
    },
    {
     "name": "New York Cheese Burger",

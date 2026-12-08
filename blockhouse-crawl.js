@@ -3,10 +3,11 @@
 //   py -3.9 -I blockhouse-pdf.py "<Nährwerttabelle.pdf>" "<Speisekarte.pdf>"   (→ data/blockhouse-naehrwerte.txt + data/blockhouse-speisekarte.txt)
 //   node blockhouse-crawl.js                                                     (→ data/blockhouse-raw.json; kein Netz)
 //   node blockhouse-update.js                                                    (→ BLOCKHOUSE-Block in index.html)
-// Kuratiert: MENU (jedes Gericht der Speisekarte mit Seite, Spalte, Preis, Art, Kategorie, Tabellen-Name), BLOCKED (mit Grund), ANOMALIES
-// (bekannte Auffälligkeiten), NOT_ON_MENU (Abschnitte der Tabelle ohne Gericht auf der Karte). Bricht ab, wenn ein Gericht der Karte keine Werte
-// hat, ein Produkt der Tabelle nirgends zugeordnet ist, ein Preis oder eine Grammzahl nicht an der Stelle des Gerichts steht, ein Hinweis der
-// Karte fehlt oder eine neue, nicht dokumentierte Auffälligkeit auftaucht (kcal ≠ Makros bzw. ≠ kJ, Zucker > KH, gesättigte > Fett).
+// Kuratiert: MENU (jedes Gericht der Speisekarte mit Seite, Spalte, Preis, Art, Kategorie, Tabellen-Name), BLOCKED (mit Grund), CORRECTED
+// (korrigierte Werte mit Grund und Entscheidung des Users), ANOMALIES (bekannte Auffälligkeiten), NOT_ON_MENU (Abschnitte der Tabelle ohne Gericht
+// auf der Karte). Bricht ab, wenn ein Gericht der Karte keine Werte hat, ein Produkt der Tabelle nirgends zugeordnet ist, ein Preis oder eine
+// Grammzahl nicht an der Stelle des Gerichts steht, ein Hinweis der Karte fehlt, eine neue, nicht dokumentierte Auffälligkeit auftaucht (kcal ≠ Makros
+// bzw. ≠ kJ, Zucker > KH, gesättigte > Fett) oder die Tabelle bei einem korrigierten Gericht andere Werte nennt als beim Einbau der Korrektur.
 "use strict";
 const fs = require("fs"), path = require("path");
 const U = require("./update-lib.js");
@@ -90,16 +91,28 @@ const MENU_NOTES = {
   edition: "www.block-house.de 08/26",
 };
 
-// Gesperrt (bleiben mit Grund im Datensatz, nicht im Tracker) — Entscheidung des Users steht aus (29.11.2026)
+// Gesperrt (bleiben mit Grund im Datensatz, nicht im Tracker). User 08.12.2026: New York Cheese Burger und Barbecue Steak Teller bleiben gesperrt
+// („Nimm nur das hüftsteak wieder auf“), obwohl bei ihnen wie beim Huftsteak kJ und Makros zusammenpassen und nur die kcal-Zahl rund 12 % darüber liegt
 const BLOCKED = {
-  "Huftsteak": "988,9 kcal passen weder zu den eigenen 3.756,8 kJ (= 897,9 kcal) noch zu 4·KH + 4·E + 9·F = 879,1 kcal — vermutlich Zahlendreher (898,9)",
   "New York Cheese Burger": "1.178 kcal passen weder zu den eigenen 4.501,4 kJ (= 1.075,9 kcal) noch zu 4·KH + 4·E + 9·F = 1.053,1 kcal",
   "Barbecue Steak Teller": "1.024,2 kcal passen weder zu den eigenen 3.893 kJ (= 930,4 kcal) noch zu 4·KH + 4·E + 9·F = 914,5 kcal",
   "Steak-Knoblauchbutter": "627 kcal und 68,3 g Fett „je Portion“ wären rund 87 g Butter für 1,00 € — unplausibel als Portion, die Zahlen passen eher zu 100 g",
 };
-// Bekannte Auffälligkeiten (unverändert übernommen) — eine neue bricht den Lauf ab
+// Korrigiert (User 08.12.2026: „Nimm nur das hüftsteak wieder auf“): die gedruckte kcal-Zahl passt weder zu den eigenen kJ noch zu den Makros, kJ und
+// Makros passen zusammen → kcal = kJ ÷ 4,184 (offizielle Angabe derselben Zeile), alle übrigen Werte wie gedruckt. In der übrigen Tabelle liegt
+// kJ ÷ kcal zwischen 4,12 und 4,26 und die kcal höchstens 7 % neben 4·KH + 4·E + 9·F; beim Huftsteak 3,80 bzw. 12,5 %, seine kJ nur 2,1 % über den Makros
+// (nicht deklarierte Ballaststoffe, wie bei den übrigen Gerichten). table = die gedruckten Werte beim Einbau: nennt die Tabelle (neue Ausgabe) andere,
+// bricht der Lauf ab — dann prüfen, ob die Korrektur noch nötig ist. Die gedruckten Werte bleiben als tableValues am Gericht.
+const CORRECTED = {
+  "Huftsteak": {
+    table: { kJ: 3756.8, kcal: 988.9 },
+    why: "988,9 kcal passen weder zu den eigenen 3.756,8 kJ (= 897,9 kcal) noch zu 4·KH + 4·E + 9·F = 879,1 kcal; kJ und Makros passen zusammen (2,1 % Lücke = nicht deklarierte Ballaststoffe) → kcal aus den kJ",
+    decided: "User 08.12.2026: „Nimm nur das hüftsteak wieder auf“ — mit den kcal aus den kJ; New York Cheese Burger und Barbecue Steak Teller bleiben gesperrt",
+  },
+};
+// Bekannte Auffälligkeiten (unverändert übernommen, geprüft an den gedruckten Werten) — eine neue bricht den Lauf ab
 const ANOMALIES = {
-  "Huftsteak": BLOCKED["Huftsteak"],
+  "Huftsteak": "988,9 kcal passen weder zu den eigenen 3.756,8 kJ (= 897,9 kcal) noch zu 4·KH + 4·E + 9·F = 879,1 kcal — im Tracker mit 897,9 kcal aus den kJ (CORRECTED, User 08.12.2026)",
   "New York Cheese Burger": BLOCKED["New York Cheese Burger"],
   "Barbecue Steak Teller": BLOCKED["Barbecue Steak Teller"],
   "Eis und Heiß": "299 kcal passen zu den Makros (290,6), nicht zu den eigenen 1.802 kJ (= 430,7 kcal); Dessert, nicht auf der Speisekarte",
@@ -221,11 +234,21 @@ for (const e of MENU) {
   if (SHELLFISH_RE.test(e.name + " " + text)) it.shellfish = true;
   if (HERB_RE.test(text)) it.herbs = (text.match(HERB_RE) || [])[0];
   if (BLOCKED[e.name]) { it.blocked = true; it.blockReason = BLOCKED[e.name]; }
+  const fix = CORRECTED[e.name];
+  if (fix) {
+    if (tv.kJ !== fix.table.kJ || tv.values.kcal !== fix.table.kcal)
+      fail("CORRECTED " + e.name + ": die Tabelle nennt jetzt " + tv.kJ + " kJ / " + tv.values.kcal + " kcal (beim Einbau " + fix.table.kJ + " kJ / " + fix.table.kcal + " kcal) — prüfen, ob die Korrektur noch nötig ist");
+    const kcal = U.round(tv.kJ / 4.184, 1);
+    it.tableValues = tv.values; // gedruckt (offiziell)
+    it.values = Object.assign({}, tv.values, { kcal });
+    it.correction = { field: "kcal", table: tv.values.kcal, value: kcal, via: "kJ ÷ 4,184", why: fix.why, decided: fix.decided };
+  }
   if (tv.basis !== "Portion") fail(e.name + ": Werte nicht je Portion (" + tv.basis + ")");
   items.push(it);
 }
 for (const id of new Set(items.map(x => x.id))) if (items.filter(x => x.id === id).length > 1) fail("id doppelt: " + id);
 for (const n of Object.keys(BLOCKED)) if (!items.some(x => x.name === n)) fail("BLOCKED ohne Gericht: " + n);
+for (const n of Object.keys(CORRECTED)) if (!items.some(x => x.name === n)) fail("CORRECTED ohne Gericht: " + n); else if (BLOCKED[n]) fail("CORRECTED und BLOCKED zugleich: " + n);
 
 // Produkte der Tabelle ohne Gericht auf der Karte: nur ganze Abschnitte aus NOT_ON_MENU
 const notOnMenu = [];
@@ -236,16 +259,25 @@ for (const [name, tv] of table) {
 }
 
 // ── Plausibilität: kcal ↔ Makros (checkItem), kcal ↔ kJ (± max(5 kcal, 3 %)), Zucker ≤ KH, gesättigte ≤ Fett ──
+// Geprüft werden die gedruckten Werte (bei korrigierten Gerichten tableValues); die korrigierten Werte müssen danach stimmig sein
+const plausible = (name, kJ, values) => {
+  const issues = U.checkItem(Object.assign({ name }, values));
+  const viaKJ = kJ / 4.184;
+  if (Math.abs(viaKJ - values.kcal) > Math.max(5, 0.03 * values.kcal)) issues.push("kcal " + values.kcal + " ≠ kJ " + kJ + " / 4,184 = " + U.round(viaKJ, 1));
+  return issues;
+};
 const anomalies = [];
 for (const x of [...items, ...notOnMenu]) {
-  const issues = U.checkItem(Object.assign({ name: x.name }, x.values));
-  const viaKJ = x.kJ / 4.184;
-  if (Math.abs(viaKJ - x.values.kcal) > Math.max(5, 0.03 * x.values.kcal)) issues.push("kcal " + x.values.kcal + " ≠ kJ " + x.kJ + " / 4,184 = " + U.round(viaKJ, 1));
+  const issues = plausible(x.name, x.kJ, x.tableValues || x.values);
   if (!issues.length) continue;
   if (!ANOMALIES[x.name]) fail("Neue Auffälligkeit (in ANOMALIES dokumentieren und dem User nennen): " + x.name + " — " + issues.join("; "));
   anomalies.push({ name: x.name, issues, note: ANOMALIES[x.name] || null });
 }
 for (const n of Object.keys(ANOMALIES)) if (!anomalies.some(a => a.name === n)) fail("ANOMALIES-Eintrag ohne Auffälligkeit (veraltet?): " + n);
+for (const x of items.filter(y => y.correction)) {
+  const issues = plausible(x.name, x.kJ, x.values);
+  if (issues.length) fail("Korrektur nicht stimmig: " + x.name + " — " + issues.join("; "));
+}
 
 if (problems.length) {
   console.log("ABBRUCH — data/blockhouse-raw.json NICHT geschrieben:\n  " + problems.join("\n  "));
@@ -286,6 +318,7 @@ const raw = {
       "Preise der Speisekarte (Stand 08/26) — im einzelnen Restaurant können sie abweichen",
     ],
     blocked: Object.entries(BLOCKED).map(([name, reason]) => ({ name, reason })),
+    corrections: items.filter(x => x.correction).map(x => Object.assign({ name: x.name, kJ: x.kJ }, x.correction)),
     anomalies,
     notOnMenu: Object.values(NOT_ON_MENU),
     shellfish: items.filter(x => x.shellfish).map(x => x.name),
@@ -297,4 +330,5 @@ const inTracker = items.filter(x => !x.blocked && !x.shellfish);
 console.log("data/blockhouse-raw.json: " + items.length + " Gerichte der Karte (" + inTracker.length + " im Tracker, gesperrt " + items.filter(x => x.blocked).length +
   ", Schalentier " + raw._meta.shellfish.length + "), " + notOnMenu.length + " Tabellen-Produkte ohne Gericht auf der Karte");
 console.log("Auffälligkeiten: " + anomalies.map(a => a.name).join(", "));
+console.log("Korrigiert: " + (raw._meta.corrections.map(c => c.name + " kcal " + c.table + " → " + c.value + " (" + c.via + ")").join(", ") || "nichts"));
 console.log("Schalentier (raus): " + raw._meta.shellfish.join(", ") + " · Koriander/Minze: " + (raw._meta.dislikes.join(", ") || "keine"));

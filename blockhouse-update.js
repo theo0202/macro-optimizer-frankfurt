@@ -11,7 +11,8 @@
 //               Dressing — die Karte nennt nur für das Steak-Menü „im Preis enthalten“ und für die Klassische Küche „auf Wunsch + 3,00“)
 //               + „Zum Dazubestellen“
 // Salat + Dressing = Summe der beiden offiziellen Werte (eigene Option je Dressing, dressingIng; Schalter „No dressing“). Gesperrte Gerichte
-// und Schalentier fehlen. Ballaststoffe nennt die Tabelle nicht → 0.
+// und Schalentier fehlen. Ballaststoffe nennt die Tabelle nicht → 0. Korrigierte Gerichte (User 08.12.2026: Huftsteak mit den kcal aus den eigenen
+// kJ) rechnen mit den korrigierten Werten; corrections nennt sie mit dem gedruckten Wert und einem Satz für die App (Hinweis, Panel, Fußzeile).
 "use strict";
 const path = require("path");
 const U = require("./update-lib.js");
@@ -32,6 +33,7 @@ function vals(x) {
   return o;
 }
 const sum = (a, b) => { const o = {}; for (const k of U.KEYS) o[k] = U.round(a[k] + b[k], 2); return o; };
+const en = n => n.toLocaleString("en-US", { maximumFractionDigits: 2 }); // Zahlen für die (englische) App: 3,756.8
 
 function buildData(raw) {
   const all = raw.items.filter(x => !x.blocked && !x.shellfish);
@@ -89,6 +91,12 @@ function buildData(raw) {
   const cats = raw.cats.filter(c => [steak, klassisch, andere].some(m => m.groups[0].options.some(o => o.cat === c.id)));
   return { cats, ingredients, info, steak, klassisch, andere,
     blocked: raw.items.filter(x => x.blocked).map(x => ({ id: x.id, name: x.name, reason: x.blockReason })),
+    corrections: all.filter(x => x.correction).map(x => {
+      if (x.correction.field !== "kcal") throw new Error(x.name + ": Korrektur von " + x.correction.field + " — Satz für die App fehlt");
+      return { id: x.id, name: x.name, field: "kcal", table: x.correction.table, value: x.correction.value, kJ: x.kJ,
+        note: x.name + " counts " + en(x.correction.value) + " kcal, worked out from its own " + en(x.kJ) + " kJ — the " + en(x.correction.table) +
+          " kcal printed in Block House's table fit neither its kJ nor its macros." };
+    }),
     shellfish: raw.items.filter(x => x.shellfish).map(x => x.name) };
 }
 
@@ -107,6 +115,8 @@ function blockLines(raw) {
   for (const [id, x] of Object.entries(d.info)) lines.push("    " + id + ": " + lit(x) + ",");
   lines.push("  },", "  blocked: [");
   for (const x of d.blocked) lines.push("    " + lit(x) + ",");
+  lines.push("  ],", "  corrections: [");
+  for (const x of d.corrections) lines.push("    " + lit(x) + ",");
   lines.push("  ],", "  shellfish: " + lit(d.shellfish) + ",");
   for (const key of ["steak", "klassisch", "andere"]) {
     const m = d[key];
@@ -130,5 +140,5 @@ if (require.main === module) {
   const { lines, data } = blockLines(raw);
   U.writeBlock(path.join(__dirname, "index.html"), KEY, lines);
   console.log(KEY + "-Block: " + data.ingredients.length + " Zutaten · Steak-Menü " + data.steak.groups[0].options.length + " Steaks · Klassische Küche " + data.klassisch.groups[0].options.length +
-    " · Bistro + Vegetarisch " + data.andere.groups[0].options.length + " · gesperrt " + data.blocked.length + " · Schalentier " + data.shellfish.length);
+    " · Bistro + Vegetarisch " + data.andere.groups[0].options.length + " · gesperrt " + data.blocked.length + " · korrigiert " + data.corrections.length + " · Schalentier " + data.shellfish.length);
 }
