@@ -114,6 +114,17 @@ const PRODUCTS = [
   ["vegan", "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Fertiggerichte/LIKE-Like-Doener-180-g.html"],
   ["vegan", "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Fertiggerichte/planted-Pulled-BBQ-160-g.html"],
   ["vegan", "/Nahrungsmittel-EDEKA/Fertiggerichte-Beilagen/Fertiggerichte/Alnatura-Bio-Tofu-natur-haltbar-200-g.html"],
+  // User 10.12.2026: weitere vegane Fleischalternativen zum Zusammenwerfen mit Reis und Konserve — nur mit guter Proteinqualität
+  // (alle auf Sojabasis, siehe VEGAN_PROTEIN); Erbsenprotein (planted) grenzwertig → beim User nachgefragt, Weizengluten nicht
+  ["vegan", "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Fertiggerichte/LIKE-Like-Beef-Strips-180-g.html"],
+  ["vegan", "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Fertiggerichte/EDEKA-Herzstuecke-Veganes-Geschnetzeltes-Haehnchen-Art-185-g-EDEKA.html"],
+  ["vegan", "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Fertiggerichte/EDEKA-Herzstuecke-Veganes-Geschnetzeltes-Gyros-Art-185-g.html"],
+  ["vegan", "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Wurst-Fleisch/Ruegenwalder-Muehle-Veganes-Muehlen-Geschnetzeltes-Typ-Haehnchen-180-g.html"],
+  ["vegan", "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Wurst-Fleisch/Ruegenwalder-Muehle-Veganes-Muehlen-Hack-180-g.html"],
+  ["vegan", "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Wurst-Fleisch/Ruegenwalder-Muehle-Vegane-Muehlen-Frikadellen-Minis-165-g.html"],
+  ["vegan", "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Fertiggerichte/EDEKA-Herzstuecke-Vegane-Frikadellen-165-g.html"],
+  ["vegan", "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Wurst-Fleisch/Taifun-Bio-Tofu-Japanische-Bratfilets-160-g.html"],
+  ["vegan", "/Nahrungsmittel-EDEKA/Fertiggerichte-Beilagen/Fertiggerichte/Alnatura-Bio-Raeucher-Tofu-200-g.html"],
   // 5. Skyr / Magerquark
   ["skyr", "/Kuehlprodukte-EDEKA/Eier-Kaese-Molkereiprodukte/Quark-Quarkerzeugnisse/Schwarzwaldmilch-Protein-Quark-Creme-0-2-Fett-250-g.html"],
   ["skyr", "/Kuehlprodukte-EDEKA/Eier-Kaese-Molkereiprodukte/Quark-Quarkerzeugnisse/Andechser-Natur-Bio-Speisequarkzubereitung-0-Fett-250-g.html"],
@@ -310,8 +321,52 @@ const WAITING = new Set([]);
 // Marken (längster Treffer am Namensanfang gewinnt) — für „Marke · Produkt“ in der Einkaufsliste
 const BRANDS = ["Alnatura", "Andechser Natur", "Arla", "Barebells", "Bazar", "Ben's Original", "Bernard Matthews Oldenburg", "Bioasia", "Bonduelle", "Diamond", "FEINKOST DITTMANN",
   "BIOE", "Bürger", "Driscoll's", "EDEKA Bio", "EDEKA Herzstücke", "Eat Happy", "Ehrmann", "ESN", "FRoSTA", "Exquisa", "Krone Fisch", "Krone", "GERVAIS", "G&G", "GUT&GÜNSTIG", "HAK", "Herta Finesse", "ITA-SAN", "LAC",
-  "Like MEAT", "LIKE", "Mestemacher", "MILRAM", "müller", "Müller", "planted", "Poensgen", "Premier Protein", "Rapunzel", "reis-fit", "Saupiquet",
+  "Like MEAT", "LIKE", "Mestemacher", "MILRAM", "müller", "Müller", "planted", "Poensgen", "Premier Protein", "Rapunzel", "reis-fit", "Rügenwalder Mühle", "Saupiquet",
   "Schwarzwaldmilch", "Taifun", "Tilda"];
+
+// Vegane Fleischalternativen nur mit guter Proteinqualität (User 10.12.2026: „nur solche bei denen das Protein eine gute Wertigkeit hat …
+// andere Proteinbasen sind auch erlaubt aber hauptsache gute Wertigkeit. recherchiere also vorher immer wertigkeit / verdauung proteine
+// … für jedes bevor du einbaust“). Maß: DIAAS (FAO 2013 — Aminosäuren und ihre Verdaulichkeit am Ende des Dünndarms), Bezugsmuster
+// ältere Kinder, Jugendliche, Erwachsene; Stufen laut FAO: ≥ 100 „excellent“, 75–99 „good“, < 75 keine Qualitätsangabe.
+// Jedes vegane Produkt braucht hier einen Eintrag (Pfad aus PRODUCTS → Proteinbasis); fehlt er oder nennen die Zutaten die Basis
+// nicht mehr (Rezeptur geändert), bricht der Crawl ab → erst recherchieren, dann eintragen.
+const PROTEIN_BASES = {
+  soja: { name: "Soja (Sojaproteinkonzentrat/-isolat, texturiertes Soja, Tofu)", diaas: "98–107", verdict: "gut",
+    re: /soja ?(protein|eiwei|bohnen|mehl)|texturiert\w* soja/i,
+    evidence: "Sojaproteinisolat 98 und Sojamehl 105 (Mathai et al. 2017, Br J Nutr 117:490, Schwein, Tab. 7), Impossible Burger aus Sojaproteinkonzentrat 107 (Fanelli et al. 2022, Eur J Nutr 61:461, Schwein, Tab. 8); mit dem strengeren Muster für Kinder von 6 Monaten bis 3 Jahren 84 / 89 / 91; Tofu 97 (Reynaud et al. 2021, Food Chem, Minischwein); erste limitierende Aminosäure Methionin + Cystein" },
+  "erbse-soja-sonnenblume": { name: "Mischung aus Erbsen-, Soja- und Sonnenblumenprotein (Anteile nicht angegeben)", diaas: "nicht gemessen",
+    verdict: "seit 26.10.2026 im Tracker (planted. Pulled BBQ); Erbse ist arm an Methionin + Cystein, Sonnenblume reich daran — die Mischung ergänzt sich, gemessen ist sie nicht",
+    re: /erbse.*soja.*sonnenblume/i, evidence: "Erbse siehe NOT_ADDED; Soja siehe oben" },
+};
+const VEGAN_PROTEIN = {
+  "/Taifun-Bio-Raeuchertofu-Mandel-Sesam-200-g.html": "soja",
+  "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Fertiggerichte/LIKE-Like-Grilled-Chicken-180-g.html": "soja",
+  "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Fertiggerichte/LIKE-Like-Hack-180-g.html": "soja",
+  "/Nahrungsmittel-EDEKA/Fertiggerichte-Beilagen/Fertiggerichte/Bioasia-Tofu-200-g.html": "soja",
+  "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Fertiggerichte/Like-MEAT-Like-Chicken-180-g.html": "soja",
+  "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Fertiggerichte/LIKE-Like-Gyros-180-g.html": "soja",
+  "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Fertiggerichte/LIKE-Like-Doener-180-g.html": "soja",
+  "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Fertiggerichte/planted-Pulled-BBQ-160-g.html": "erbse-soja-sonnenblume",
+  "/Nahrungsmittel-EDEKA/Fertiggerichte-Beilagen/Fertiggerichte/Alnatura-Bio-Tofu-natur-haltbar-200-g.html": "soja",
+  "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Fertiggerichte/LIKE-Like-Beef-Strips-180-g.html": "soja",
+  "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Fertiggerichte/EDEKA-Herzstuecke-Veganes-Geschnetzeltes-Haehnchen-Art-185-g-EDEKA.html": "soja",
+  "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Fertiggerichte/EDEKA-Herzstuecke-Veganes-Geschnetzeltes-Gyros-Art-185-g.html": "soja",
+  "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Wurst-Fleisch/Ruegenwalder-Muehle-Veganes-Muehlen-Geschnetzeltes-Typ-Haehnchen-180-g.html": "soja",
+  "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Wurst-Fleisch/Ruegenwalder-Muehle-Veganes-Muehlen-Hack-180-g.html": "soja",
+  "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Wurst-Fleisch/Ruegenwalder-Muehle-Vegane-Muehlen-Frikadellen-Minis-165-g.html": "soja",
+  "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Fertiggerichte/EDEKA-Herzstuecke-Vegane-Frikadellen-165-g.html": "soja",
+  "/Kuehlprodukte-EDEKA/Pflanzliche-Kuehlprodukte/Pflanzliche-Wurst-Fleisch/Taifun-Bio-Tofu-Japanische-Bratfilets-160-g.html": "soja",
+  "/Nahrungsmittel-EDEKA/Fertiggerichte-Beilagen/Fertiggerichte/Alnatura-Bio-Raeucher-Tofu-200-g.html": "soja",
+};
+// Am 10.12.2026 recherchiert und (noch) nicht aufgenommen — mit Grund (dokumentiert in _meta.veganProtein)
+const NOT_ADDED = [
+  "planted. chicken Natur 160 g, planted. chicken Kräuter & Zitrone 160 g, planted. Kebab 160 g — nur Erbsenprotein: DIAAS 73 (Erbsenproteinkonzentrat, Mathai et al. 2017), 83 (Beyond Burger aus Erbsenproteinisolat, Fanelli et al. 2022), 88 (Erbsenproteinisolat, Guillin et al. 2021, Br J Nutr 125:389, Ratte); limitierend Methionin + Cystein; für Kinder von 6 Monaten bis 3 Jahren 62–71 → grenzwertig, beim User nachgefragt (10.12.2026)",
+  "Billie Green Vegane Schinkenwürfel 90 g, Billie Green Veganer Bacon 90 g — Weizengluten (42–43 %): DIAAS 25 (Guillin et al. 2021), Weizen 54 (Mathai et al. 2017); limitierend Lysin → schlechte Proteinqualität",
+  "The Green Mountain Plant-Based Hack 250 g — Erbsen- und Weizenprotein, roh „zum Braten“, nach dem Öffnen binnen 1 Tag verbrauchen → nicht zum Zusammenwerfen",
+  "Alnatura Bio Veganes Hack 100 g — Trockengranulat aus Erbsen- und Ackerbohnenprotein, muss zubereitet werden (Werte „je 100 g zubereitet“)",
+  "Rügenwalder Mühle Vegane Mühlen Frikadellen 180 g — am 10.12.2026 nicht verfügbar, Zutaten und Werte nicht sichtbar → später prüfen",
+  "Paniertes (Nuggets, Schnitzel, Cordon bleu, Burger, LIKE Tender Crunch, Big Crunch, Crispies), Würstchen, Aufschnitt und Brotaufstriche — keine Stücke zum Zusammenwerfen",
+];
 
 // Eat Happy (Sushi-/Bowl-Theke im Markt, User 24.09.2026): Werte je 100 g, Standardgewicht und Grundpreis von eathappy.de.
 // Die Werte umfassen den ganzen Boxinhalt inkl. Saucen (Eat Happy). Das Gewicht schwankt täglich → `variable` (Gramm im Tracker
@@ -395,7 +450,7 @@ const FALLBACK = {
     from: "USDA FoodData Central, SR Legacy #168409 „Cucumber, with peel, raw“ (rohe Gurke mit Schale)",
   },
   // User 24.09.2026 („einfach klassische Nährwerte nehmen“)
-  "BIOE MOEHREN MINI DK II 200G": {   // bis 21.11.2026 „EDEKA Bio Möhren Mini, Bio Klasse II 200g“ (RENAMED)
+  "EDEKA Bio Möhren Mini, Bio Klasse II 200g": {   // vom 22.11. bis 09.12.2026 im Shop „BIOE MOEHREN MINI DK II 200G“, seit 10.12.2026 wieder der ursprüngliche Name
     like: "EDEKA Herzstücke Gemüse Pur Karottenstifte 250 g",
     from: "EDEKA Herzstücke Gemüse Pur Karottenstifte 250 g — dieselbe Ware (Möhren, roh), offizielle Werte des Shops",
   },
@@ -422,7 +477,7 @@ const RENAMED = {
   "EDEKA Herzstücke Snackster, Mini Pflaumen Tomaten Klasse I 250g": "EDEKA Herzstücke Mini Pflaumen Tomaten Klasse I 250g",  // 13.10.2026
   "LIKE Like Chicken 180 g": "Like MEAT Like Chicken 180 g",                                                                  // 13.10.2026 (Marke jetzt „LIKE“)
   "G&G EXPRESSREIS ASIA 250G": "GUT&GÜNSTIG Expressreis Asia 250 g",                                                       // 29.10.2026 (Marke jetzt „G&G“)
-  "BIOE MOEHREN MINI DK II 200G": "EDEKA Bio Möhren Mini, Bio Klasse II 200g",                                             // 22.11.2026 (Marke jetzt „BIOE“ = EDEKA Bio)
+  // „BIOE MOEHREN MINI DK II 200G“ (22.11.2026, Marke „BIOE“ = EDEKA Bio) heißt seit 10.12.2026 wieder „EDEKA Bio Möhren Mini, Bio Klasse II 200g“ → kein Eintrag mehr
 };
 
 // Produkte, die der Markt führt, die aber weder im Onlineshop noch auf edeka.de stehen (User 24.09.2026): Werte aus einer
@@ -757,6 +812,9 @@ async function main() {
           d.noData = null;
           d.fibreDeclared = !!old.fibreDeclared;
           if (old.valuesFrom) d.valuesFrom = old.valuesFrom;
+          // Referenzwerte (FALLBACK) mit Lücken: der Vermerk kommt mit (10.12.2026: sonst fehlten die Mini-Pflaumentomaten in _meta.referenceGaps)
+          const fbGaps = FALLBACK[d.name] && FALLBACK[d.name].gaps;
+          if (fbGaps || old.refGaps) d.refGaps = fbGaps || old.refGaps;
           // die Bezugsgröße („je 100 g (unzubereitet)“) steht in der ausgeblendeten Nährwerttabelle → kommt mit den Werten (29.10.2026)
           if (old.basis) d.basis = old.basis;
           if (old.polyols != null) d.polyols = old.polyols;
@@ -955,6 +1013,21 @@ async function main() {
   }
   console.log("");
 
+  // Proteinqualität der veganen Produkte (User 10.12.2026): jede Basis recherchiert, Zutaten müssen sie weiter nennen
+  const veganProducts = {};
+  for (const d of items.filter(x => x.cat === "vegan")) {
+    const p = d.url ? decodeURIComponent(new URL(d.url).pathname) : null;
+    const base = p && VEGAN_PROTEIN[p];
+    if (!base || !PROTEIN_BASES[base]) { problems.push(d.name + ": Proteinbasis fehlt in VEGAN_PROTEIN — vor dem Einbau die Proteinqualität recherchieren (User 10.12.2026)"); continue; }
+    const ingr = d.ingredients || "";
+    if (!PROTEIN_BASES[base].re.test(ingr)) problems.push(d.name + ": die Zutaten nennen „" + PROTEIN_BASES[base].name + "“ nicht mehr — Rezeptur geändert? Proteinqualität neu prüfen");
+    const wheat = ingr.search(/weizen ?(gluten|protein|eiwei)/i), main = ingr.search(PROTEIN_BASES[base].re);
+    if (wheat >= 0 && (main < 0 || wheat < main)) problems.push(d.name + ": Weizenprotein steht in den Zutaten vor der Proteinbasis — Proteinqualität neu prüfen");
+    d.proteinBase = base;
+    veganProducts[d.name] = base;
+  }
+  for (const p of Object.keys(VEGAN_PROTEIN)) if (!PRODUCTS.some(([, q]) => q === p)) problems.push("VEGAN_PROTEIN: " + p + " steht nicht in PRODUCTS");
+
   const out = {
     _meta: {
       source: "Produktseiten des EDEKA-Graf-Onlineshops " + SHOP + " (" + STORE + "): Name, Preis, Artikelnummer, Nährwerte je 100 g, Abtropfgewicht, Allergene, Zutaten",
@@ -991,6 +1064,7 @@ async function main() {
         "User 29.10.2026: „bitte bei Ben's Original Express-Reis-Mischungen alle 250-g-Versionen raus, im Edeka gibt es nur die 220-g-Versionen (nur auf Marke Ben's bezogen)“ → nicht mehr im Tracker: Ben's Original Express Langkornreis 250 g, Express nach Art Risi Bisi 250 g und Express Reis Mexikanisch 250 g; dieselben Sorten gibt es als 220-g-Beutel. Die 250-g-Beutel von reis-fit, GUT&GÜNSTIG und Tilda bleiben",
         "User 17.11.2026 (Borlotti): „Es gibt neue Bohnen in Konserve bei Edeka … nicht so normale oder weiße, sondern glaube vllt Borlotti oder sowas, so Muster hatten die“ → im Graf-Onlineshop keine Borlotti-, Wachtel- oder Pintobohnen in der Dose (Regale Gemüsekonserven, Hülsenfrüchte, Fertiggerichte, Kühl-Feinkost und rund 40 Produkt-URLs geprüft; gefunden nur Rapunzel Bio Bohnen-Mix 400 g, gerade nicht verfügbar). Dann mit Link auf shop.rapunzel.de: „Baue die hier ein, aber mit Hinweis, dass die ggf. nicht verfügbar sind“ → Rapunzel Bio Borlotti Bohnen 400 g in „Beans, chickpeas & lentils (tins)“ mit allen Werten von der Herstellerseite (Borlotti Bohnen, Wasser, Meersalz; Abtropfgewicht 250 von 400 g, gezählt wie bei allen Konserven), Preis = Einzelpreis im Rapunzel-Shop (2,49 €) als Annahme — die übrigen Rapunzel-Dosen kosten dort wie im Markt 1,99 € —, im Tracker „not in the online shop — may not be available“ (storeOnly). Bezug der Werte auf Rückfrage geklärt (User 17.11.2026: „Recherchiere nochmal genau“): sie gelten für die abgetropften Bohnen — (1) das Etikett überschreibt die Nährwerttabelle mit „Durchschnittliche Nährwerte für … (abgetropft, sgocciolato, égoutté, uitgedropen, po odkapání …)“ (Etikettenfotos bei Open Food Facts von 2020 und 2021, die Zahlen-Spalte ist darauf nicht zu sehen; der Rapunzel-Shop schreibt nur „Unzubereitet pro 100 g“), (2) die 7 übrigen Hülsenfrucht-Dosen des Rapunzel-Shops mit Abtropfgewicht stehen unter derselben Überschrift und beziehen sich nachweislich aufs Abtropfgewicht (bezogen auf den Inhalt samt Aufguss hätten ihre abgetropften Hülsenfrüchte 10,6–12,9 g Eiweiß je 100 g), (3) die Werte je 100 g passen zu frisch gegarten Borlotti (CREA 004115 „Fagioli, Borlotti, freschi, cotti, bolliti“: 78 kcal / 5,7 g Eiweiß; Rapunzel: „frisch vom Feld in die Dose“) und zu abgetropften Dosen-Borlotti (CREA 004130: 102 kcal / 6,7 g), nicht zu den 134 kcal / 9,1 g Eiweiß, die sich bezogen auf den ganzen Inhalt für die abgetropften Bohnen ergäben. Die Eiweiß-Probe gegen getrocknete, gekochte Borlotti (USDA: 9,34 g) trennt hier nicht, weil die Bohnen frisch verarbeitet werden. Für den ganzen Inhalt hätte die Dose 336 statt 210 kcal und 22,8 statt 14,3 g Eiweiß",
         "User 22.11.2026 (Rapunzel Bunte Riesenbohnen + Bohnen-Mix): Links auf shop.rapunzel.de/703550 („Bunte Riesenbohnen in der Dose“) und auf die Graf-Produktseite „Rapunzel Bio Bohnen-Mix 400 g“, „Baue diese bei edeka graf ein“ → Rapunzel Bio Bohnen-Mix 400 g aus dem Onlineshop (am 17.11.2026 noch temporär nicht verfügbar, jetzt mit Preis und Werten; Kidney Bohnen rot, Feuerbohnen, Kichererbsen, Navy Bohnen weiß, Wasser, Salz; Abtropfgewicht 240 von 400 g; die Werte je 100 g sind identisch mit denen des Rapunzel-Shops für „Kichererbsen-Bohnen-Mix in der Dose“) hinter der HAK-Dose; Rapunzel Bio Bunte Riesenbohnen 400 g wie die Borlotti (STORE_ONLY): der Onlineshop listet sie nicht (Markenseite „Gemüsekonserven/_Marke/Rapunzel“ mit 16 verfügbaren Artikeln ohne sie, vier Namensvarianten der Produkt-URL 404) → alle Werte von der Herstellerseite (Bunte Riesenbohnen, Wasser, Salz; alle 14 Hauptallergene nicht enthalten; Abtropfgewicht 240 von 400 g), Preis 2,49 € des Rapunzel-Shops als Annahme, Hinweis „may not be available“. Beide Tabellen gelten fürs Abgetropfte: Etikettenfoto der Riesenbohnen bei Open Food Facts (2021) mit „… po odkapání, lé nélkül, drænet, în stare scursă“ über der Tabelle (wie bei den Borlotti); bezogen auf den Inhalt samt Aufguss hätten die abgetropften Hülsenfrüchte 10,6 (Riesenbohnen) bzw. 10,8 g (Mix) Eiweiß je 100 g, mehr als gekochte Bohnen",
+        "User 10.12.2026 (vegane Fleischalternativen): „baue noch weitere vegane Fleischalternativen ein, die man einfach so mit Reis und Konserve gut zusammenwerfen kann, wie bspw. die Like Chicken, Gyros etc. ABER nur solche, bei denen das Protein eine gute Wertigkeit hat … recherchiere also vorher immer Wertigkeit / Verdauung … für jedes, bevor du einbaust“ → 9 Produkte auf Sojabasis in „Vegan protein & tofu“: LIKE Like Beef Strips 180 g, EDEKA Herzstücke Veganes Geschnetzeltes Hähnchen Art 185 g und Gyros Art 185 g, Rügenwalder Mühle Veganes Mühlen Geschnetzeltes Typ Hähnchen 180 g, Veganes Mühlen Hack 180 g und Vegane Mühlen Frikadellen Minis 165 g, EDEKA Herzstücke Vegane Frikadellen 165 g, Taifun Bio Tofu Japanische Bratfilets 160 g, Alnatura Bio Räucher Tofu 200 g (Soja: DIAAS 98–107 für Erwachsene). Nicht aufgenommen bzw. nachgefragt: siehe _meta.veganProtein.notAdded",
         "User 20.09.2026 (Folge der Allergie-Regel vom 13.09.2026): die verlinkte FRoSTA Paella enthält GARNELEN → nicht im Tracker, stattdessen die FRoSTA Hähnchen Paella ohne Krebs-/Weichtiere",
       ],
       store: STORE,
@@ -1020,6 +1094,9 @@ async function main() {
       tuna,   // Schalter „No tuna“
       shellfish: shellfish.length ? shellfish : "kein Produkt mit Krebs- oder Weichtieren (Lachs = Fisch, erlaubt)",
       coriander: coriander.length ? coriander : "kein Produkt mit Koriander oder Minze in Name, Bezeichnung oder Zutaten",
+      veganProtein: { rule: "User 10.12.2026: vegane Fleischalternativen nur mit guter Proteinqualität — DIAAS (FAO 2013), Bezugsmuster ältere Kinder, Jugendliche, Erwachsene; ≥ 100 „excellent“, 75–99 „good“, < 75 keine Qualitätsangabe",
+        bases: Object.fromEntries(Object.entries(PROTEIN_BASES).map(([k, b]) => [k, { name: b.name, diaas: b.diaas, verdict: b.verdict, evidence: b.evidence }])),
+        products: veganProducts, notAdded: NOT_ADDED },
       anomalies,
       infos,
     },

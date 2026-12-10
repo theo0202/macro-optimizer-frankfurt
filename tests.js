@@ -4483,17 +4483,18 @@ check("Bowl-Zutaten: Werte stimmig, kein Schalentier, weder Koriander noch Minze
     !EDD.items.some(x => /Rote Bete|Geröstete Paprika|Gerösteter Paprika|Paprika geröstet|Paprika in Streifen|Herzstücke Rote Paprika|Maiskölbchen|Chili Mix|Artischock.*(Toscana|Knoblauch|geschnitten|Marinade)|gegrillte Artischocken|Artischocken Herzen 125 g|Minis 800 g|Sonnenmais 3 x|Erbsen.*3 x|Goldmais 600 g/.test(x.name)) &&
     rawED._meta.decisions.some(d => /^User 19[.]10[.]2026 \(Bowl-Zutaten\)/.test(d));
 })(), true);
-check("Im Shop umbenannt (13.10.2026: „Snackster, Minigurken“, „Snackster, Mini Pflaumen Tomaten“, „LIKE Like Chicken“; 29.10.2026: „G&G EXPRESSREIS ASIA 250G“ statt „GUT&GÜNSTIG Expressreis Asia 250 g“; 22.11.2026: „BIOE MOEHREN MINI DK II 200G“ statt „EDEKA Bio Möhren Mini, Bio Klasse II 200g“, weiter mit den Werten der Karottenstifte) — zeigen den neuen Namen, behalten aber ihre id (gespeicherte Picks, Ausschlüsse und meals.json gelten weiter) und ihre Werte", (() => {
+check("Im Shop umbenannt (13.10.2026: „Snackster, Minigurken“, „Snackster, Mini Pflaumen Tomaten“, „LIKE Like Chicken“; 29.10.2026: „G&G EXPRESSREIS ASIA 250G“ statt „GUT&GÜNSTIG Expressreis Asia 250 g“; 22.11.2026: „BIOE MOEHREN MINI DK II 200G“ statt „EDEKA Bio Möhren Mini, Bio Klasse II 200g“ — seit 10.12.2026 wieder unter dem alten Namen, die id blieb ohnehin dieselbe, weiter mit den Werten der Karottenstifte) — zeigen den neuen Namen, behalten aber ihre id (gespeicherte Picks, Ausschlüsse und meals.json gelten weiter) und ihre Werte", (() => {
   const gu = edItem("edeka_herzstuecke_minigurken_klasse_i_230g"), to = edItem("edeka_herzstuecke_mini_pflaumen_tomaten_klasse_i_250g"), li = edItem("like_meat_like_chicken_180_g");
   const mm = edItem("edeka_bio_moehren_mini_bio_klasse_ii_200g"), sticks = edItem(U.slugId("EDEKA Herzstücke Gemüse Pur Karottenstifte 250 g"));
-  if (!(mm && mm.name === "BIOE MOEHREN MINI DK II 200G" && mm.brand === "BIOE" && mm.cat === "fresh_veg" && mm.g === 200 && JSON.stringify(mm.p100) === JSON.stringify(sticks.p100) && /Karottenstifte/.test(mm.ref))) return false;
+  if (!(mm && mm.name === "EDEKA Bio Möhren Mini, Bio Klasse II 200g" && mm.brand === "EDEKA Bio" && mm.cat === "fresh_veg" && mm.g === 200 && JSON.stringify(mm.p100) === JSON.stringify(sticks.p100) && /Karottenstifte/.test(mm.ref) &&
+    !rawED.items.find(x => x.name === mm.name).formerName)) return false;
   const as = edItem(U.slugId("GUT&GÜNSTIG Expressreis Asia 250 g"));
   const mu = require("./meals-update.js").buildData(U.readJSON(__dirname + "/data/meals.json"), rawED), m12 = mu.meals.find(m => m.id === "m12");
   return !!gu && gu.name === "EDEKA Herzstücke Snackster, Minigurken Klasse I 230g" && gu.p100.kcal === 15 && gu.ref === "USDA FoodData Central" &&
     !!to && to.name === "EDEKA Herzstücke Snackster, Mini Pflaumen Tomaten Klasse I 250g" && to.p100.kcal === 27 &&
     !!li && li.name === "LIKE Like Chicken 180 g" && li.brand === "LIKE" && li.p100.protein === 18 &&
     !!as && as.name === "G&G EXPRESSREIS ASIA 250G" && as.brand === "G&G" && as.cat === "carbs" && as.pack === 250 && Math.abs(T.edekaScale(as, as.g).kcal - 410) < 0.05 &&
-    Object.keys(rawED._meta.renamed).length === 5 && rawED.items.filter(x => x.idName).every(x => x.formerName === x.idName && x.name !== x.idName) &&
+    Object.keys(rawED._meta.renamed).length === 4 && rawED.items.filter(x => x.idName).every(x => x.formerName === x.idName && x.name !== x.idName) &&
     new Set(EDD.items.map(x => x.id)).size === EDD.items.length &&
     // meals.json nennt die Minigurken noch mit dem alten Namen → wird über formerName gefunden, id unverändert
     U.readJSON(__dirname + "/data/meals.json").meals.find(m => m.id === "m12").items.includes("EDEKA Herzstücke Minigurken Klasse I 230g") && m12.items.some(x => x.id === gu.id && x.g === 230);
@@ -4511,10 +4512,11 @@ check("Gerade nicht verfügbar ≠ Daten weg: jede Konserve in Aufguss behält i
       (x.valuesFrom && !x.manufacturerUrl ? x.basis === "" && !!rawED._meta.referenceValues[x.name] : (!!x.storage || !!x.ingredients) && /^je 100 g/.test(x.basis))) &&
     rawED._meta.unavailable.length === un.length;
 })(), true);
-const ED_N = 210;   // Produkte des Marktes im Tracker (22.11.2026: + Rapunzel Bohnen-Mix und Bunte Riesenbohnen, diese nur im Laden; 17.11.2026: + Rapunzel Borlotti Bohnen, nur im Laden; 04.11.2026: + HAK Schwarze Bohnen; 03.11.2026: + 3 Rapunzel-Dosen; 30.10.2026: + Weiße Riesenbohnen; bis 12.10.2026: 114; 13.10.2026: + 17 fertige Reis-Mischungen; 19.10.2026: + 9 Bohnen-Konserven und 44 Bowl-Zutaten; 20.10.2026: − 10 Pilze und Kimchi; 26.10.2026: + 10 Express-Reis-Beutel und die 2 Bohnen-Dosen aus WAITING; 29.10.2026: − 3 Ben's-Original-Beutel à 250 g; 30.10.2026: + 20 Proteinriegel)
-check("Alle 210 Produkte im Tracker, 23 Kategorien wie vom User gruppiert (22.11.2026 dazu: Rapunzel Bohnen-Mix und Bunte Riesenbohnen — Beans, chickpeas & lentils 33; 17.11.2026 dazu: Rapunzel Borlotti Bohnen — Beans, chickpeas & lentils 31; 04.11.2026 dazu: HAK Schwarze Bohnen — Beans, chickpeas & lentils 30; 03.11.2026 dazu: 3 Rapunzel-Dosen; 30.10.2026 dazu: Protein bars 20 und die Weißen Riesenbohnen — Beans, chickpeas & lentils 26; 22.09.2026: Fish 5; 24.09.2026: Eat Happy Bowls 5 + Sushi 2, 3 Burritos in „Sandwiches & Wraps“, Berries 2, Fresh vegetables 6; 13.10.2026: Carbs & bases 23, seit 26.10.2026 33, seit 29.10.2026 30; Beans, chickpeas & lentils seit 26.10.2026 25; 19.10.2026: Beans, chickpeas & lentils 23, Edamame, peas & veg 37 und Mushrooms 10 — am 20.10.2026 ohne Pilze und Kimchi: Edamame, peas & veg 36), alle Chips an",
+const ED_N = 219;   // Produkte des Marktes im Tracker (10.12.2026: + 9 vegane Fleischalternativen auf Sojabasis; 22.11.2026: + Rapunzel Bohnen-Mix und Bunte Riesenbohnen, diese nur im Laden; 17.11.2026: + Rapunzel Borlotti Bohnen, nur im Laden; 04.11.2026: + HAK Schwarze Bohnen; 03.11.2026: + 3 Rapunzel-Dosen; 30.10.2026: + Weiße Riesenbohnen; bis 12.10.2026: 114; 13.10.2026: + 17 fertige Reis-Mischungen; 19.10.2026: + 9 Bohnen-Konserven und 44 Bowl-Zutaten; 20.10.2026: − 10 Pilze und Kimchi; 26.10.2026: + 10 Express-Reis-Beutel und die 2 Bohnen-Dosen aus WAITING; 29.10.2026: − 3 Ben's-Original-Beutel à 250 g; 30.10.2026: + 20 Proteinriegel)
+check("Alle 219 Produkte im Tracker, 23 Kategorien wie vom User gruppiert (10.12.2026 dazu: 9 vegane Fleischalternativen auf Sojabasis — Vegan protein & tofu 18; 22.11.2026 dazu: Rapunzel Bohnen-Mix und Bunte Riesenbohnen — Beans, chickpeas & lentils 33; 17.11.2026 dazu: Rapunzel Borlotti Bohnen — Beans, chickpeas & lentils 31; 04.11.2026 dazu: HAK Schwarze Bohnen — Beans, chickpeas & lentils 30; 03.11.2026 dazu: 3 Rapunzel-Dosen; 30.10.2026 dazu: Protein bars 20 und die Weißen Riesenbohnen — Beans, chickpeas & lentils 26; 22.09.2026: Fish 5; 24.09.2026: Eat Happy Bowls 5 + Sushi 2, 3 Burritos in „Sandwiches & Wraps“, Berries 2, Fresh vegetables 6; 13.10.2026: Carbs & bases 23, seit 26.10.2026 33, seit 29.10.2026 30; Beans, chickpeas & lentils seit 26.10.2026 25; 19.10.2026: Beans, chickpeas & lentils 23, Edamame, peas & veg 37 und Mushrooms 10 — am 20.10.2026 ohne Pilze und Kimchi: Edamame, peas & veg 36), alle Chips an",
   rawED.items.length === ED_N && EDD.items.length === ED_N && rawED._meta.noData.length === 0 && EDD.items.filter(x => x.cat === "carbs").length === 30 &&
   EDD.items.filter(x => x.cat === "beans").length === 33 && EDD.items.filter(x => x.cat === "veg_tins").length === 36 &&
+  EDD.items.filter(x => x.cat === "vegan").length === 18 &&
   EDD.cats.length === 23 && EDD.cats.every(c => c.on === true) && EDD.cats[0].id === "carbs" && EDD.cats[22].id === "waffles" &&
   EDD.cats.map(c => c.id).join().indexOf("herbquark,desserts,bars,beans") > 0 && EDD.items.filter(x => x.cat === "bars").length === 20 &&
   EDD.cats.map(c => c.id).join().indexOf("fresh_veg,berries,gyoza,eh_bowls,eh_sushi,maultaschen") > 0 &&
@@ -4523,6 +4525,27 @@ check("Alle 210 Produkte im Tracker, 23 Kategorien wie vom User gruppiert (22.11
   EDD.items.filter(x => x.cat === "desserts").length === 10 && EDD.items.filter(x => x.cat === "maultaschen").length === 2 &&
   EDD.items.filter(x => x.cat === "waffles").length === 4 &&
   T.excludablesFor(ED).length === ED_N && T.includablesFor(ED).length === ED_N, true);
+const VEG_NEW = ["LIKE Like Beef Strips 180 g", "EDEKA Herzstücke Veganes Geschnetzeltes Hähnchen Art 185 g", "EDEKA Herzstücke Veganes Geschnetzeltes Gyros Art 185 g",
+  "Rügenwalder Mühle Veganes Mühlen Geschnetzeltes Typ Hähnchen 180 g", "Rügenwalder Mühle Veganes Mühlen Hack 180 g", "Rügenwalder Mühle Vegane Mühlen Frikadellen Minis 165 g",
+  "EDEKA Herzstücke Vegane Frikadellen 165 g", "Taifun Bio Tofu Japanische Bratfilets 160 g", "Alnatura Bio Räucher Tofu 200 g"];
+check("Vegane Fleischalternativen (User 10.12.2026: „nur solche, bei denen das Protein eine gute Wertigkeit hat … recherchiere vorher“): 9 neue Produkte auf Sojabasis in „Vegan protein & tofu“ (jetzt 18), hinter den bisherigen; Werte = Produktseite × ganze Packung, Preis und Link vom Markt, Marke Rügenwalder Mühle erkannt; jede vegane Zutat mit recherchierter Proteinbasis (Soja: DIAAS 98–107 für Erwachsene; planted. Pulled BBQ: Mischung Erbse/Soja/Sonnenblume), keine mit Weizengluten; Erbsen-Produkte (planted) nachgefragt und Weizengluten (Billie Green) nicht aufgenommen — dokumentiert in _meta.veganProtein", (() => {
+  const veg = EDD.items.filter(x => x.cat === "vegan"), rawVeg = rawED.items.filter(x => x.cat === "vegan");
+  const okItem = n => { const r = rawED.items.find(x => x.name === n), e = r && edItem(U.slugId(r.idName || r.name));
+    return !!r && !!e && e.cat === "vegan" && e.g === r.portionG && r.portionG === r.packG && r.proteinBase === "soja" && JSON.stringify(e.p100) === JSON.stringify(r.per100) &&
+      e.price === r.price && typeof e.price === "number" && /^https:\/\/graf-ffm\.edeka\.shop\//.test(e.url) && U.checkItem({ ...r.per100 }).length === 0; };
+  const order = veg.map(x => x.name), vp = rawED._meta.veganProtein;
+  const rg = rawED.items.find(x => x.name === "Rügenwalder Mühle Veganes Mühlen Geschnetzeltes Typ Hähnchen 180 g"), gy = rawED.items.find(x => x.name === "EDEKA Herzstücke Veganes Geschnetzeltes Gyros Art 185 g");
+  const sc = (r, k) => Math.round(r.per100[k] * r.portionG) / 100;
+  return veg.length === 18 && VEG_NEW.every(okItem) && VEG_NEW.every((n, i) => order.indexOf(n) === 9 + i) &&
+    rawVeg.every(x => (x.proteinBase === "soja" && /soja ?(protein|eiwei|bohnen)/i.test(x.ingredients)) || (x.name === "planted. Pulled BBQ 160 g" && x.proteinBase === "erbse-soja-sonnenblume")) &&
+    rawVeg.every(x => !/weizengluten/i.test(x.ingredients || "")) && rawVeg.find(x => x.name === "Rügenwalder Mühle Veganes Mühlen Hack 180 g").brand === "Rügenwalder Mühle" &&
+    Object.keys(vp.products).length === 18 && vp.bases.soja.diaas === "98–107" && /Mathai/.test(vp.bases.soja.evidence) && /Fanelli/.test(vp.bases.soja.evidence) && /DIAAS/.test(vp.rule) &&
+    vp.notAdded.some(t => /^planted\. chicken Natur/.test(t) && /73/.test(t) && /83/.test(t) && /88/.test(t) && /nachgefragt/.test(t)) &&
+    vp.notAdded.some(t => /^Billie Green/.test(t) && /Weizengluten/.test(t) && /DIAAS 25/.test(t)) &&
+    !EDD.items.some(x => /planted\. (chicken|Kebab)|Billie Green|Green Mountain/.test(x.name)) &&
+    rawED._meta.decisions.some(d => /^User 10\.12\.2026 \(vegane Fleischalternativen\)/.test(d)) &&
+    sc(rg, "kcal") === 230.4 && sc(rg, "protein") === 36 && sc(gy, "kcal") === 318.2 && sc(gy, "protein") === 31.45;
+})(), true);
 check("Gemüse ohne Nährwertangabe bekommt die Werte des jeweiligen Gemüses (User 19.09.2026) — Karottennudeln = Karottenstifte desselben Shops, Zucchini und Gurke aus der USDA-Referenz; Quelle steht am Produkt", (() => {
   const noodleC = edItem(U.slugId("EDEKA Herzstücke Gemüsenudeln Karotte 250 g")), sticks = edItem(U.slugId("EDEKA Herzstücke Gemüse Pur Karottenstifte 250 g"));
   const zuc = edItem(U.slugId("EDEKA Herzstücke Gemüsenudeln Zucchini 250 g")), cuc = edItem(U.slugId("EDEKA Herzstücke Minigurken Klasse I 230g"));
@@ -4798,7 +4821,7 @@ check("validateRegistry prüft slots und visible: unbekannte Kategorie, Kategori
     bad([sl(["carbs"], 1, 1), sl(["carbs", "beans"], 1, 2)]).some(p => /slots muss/.test(p)) && bad([sl(["beans"], 0, 0)]).some(p => /slots muss/.test(p)) &&
     bad([sl(["beans"], 1, 2, -1)]).some(p => /slots muss/.test(p)) && bad([sl(["carbs"], 1, 1)], "yes").some(p => /visible ist keine Funktion/.test(p));
 })(), true);
-check("Laufzeit „Rice + protein + tins“ mit allen Bausteinen (30 Beutel × 11 Proteine × 63 Dosen, Node): unter 1,5 s je Suche", (() => {
+check("Laufzeit „Rice + protein + tins“ mit allen Bausteinen (30 Beutel × 20 Proteine × 66 Dosen seit den veganen Fleischalternativen vom 10.12.2026, Node; Median rund 140 ms): unter 1,5 s je Suche", (() => {
   const t0 = performance.now(); runED(tgt(70, 90, 22), rbSt()); runED(tgt(45, 60, 15), rbSt()); return (performance.now() - t0) / 2 < 1500;
 })(), true);
 check("TK-Fertiggerichte (User 20.09.2026): 6 FRoSTA-Gerichte mit den Werten der verlinkten Herstellerseiten, Preis und Packung vom Markt, alle als Tiefkühl markiert", (() => {
@@ -4884,7 +4907,8 @@ check("Fisch (User 22.09.2026): 5 Produkte, Räucherfisch mit ganzer Packung, Th
     salmon.g === 100 && salmon.p100.kcal === 150 && salmon.p100.protein === 19.4 &&
     // Hersteller: Salz 2,21 statt 2 laut Shop; Kohlenhydrate/Zucker lässt krone-fisch.de leer → Shop-Wert 0
     trout.p100.salt === 2.21 && trout.p100.carbs === 0 && trout.ref === "krone-fisch.de (manufacturer)" &&
-    !!diff && diff.diffs.length === 1 && diff.gaps.length === 2;
+    // die Shop-Werte wechseln (10.12.2026: Shop 161 kcal / 7,7 g Fett, Hersteller 144 / 5,6) — es zählt der Hersteller, das Salz weicht immer ab
+    !!diff && diff.diffs.includes("salt Shop 2 ≠ Hersteller 2.21") && diff.gaps.length === 2 && trout.p100.kcal === 144 && trout.p100.fat === 5.6;
 })(), true);
 check("Schalter „No tuna“ (Default AN) und „No fish“ (Default AUS): Flags aus Allergenangabe und Name; der Lachs-Sandwich zählt als Fisch", (() => {
   const tuna = EDD.items.filter(x => x.tuna).map(x => x.name).sort(), fish = EDD.items.filter(x => x.fish).map(x => x.name);
@@ -4920,12 +4944,12 @@ check("Produktseite gibt es nicht mehr (der Shop leitet auf die Startseite um; 2
       rawED._meta.unavailable.some(n => n.indexOf(x.name + " — nicht mehr im Onlineshop (die Produktseite leitet seit " + x.gone + " auf die Startseite um)") === 0) &&
       !!edItem(U.slugId(x.idName || x.name)) && T.edekaStatus(edItem(U.slugId(x.idName || x.name))) === "unavailable online");
 })(), true);
-check("_meta: Quelle, Rechenbasis (Abtropfgewicht, Bohnen in Soße mit ganzem Inhalt), Entscheidungen vom 19.–26.09., 13., 19. (drei), 20., 26., 29. und 30.10., 03., 04., 17. und 22.11.2026, vier Auffälligkeiten (Zucchini + 3 Proteinriegel mit Polyolen ohne Mengenangabe), kein Schalentier, 6 Tiefkühl-Gerichte, 73 Produkte ohne Ballaststoff-Angabe",
-  /graf-ffm\.edeka\.shop/.test(rawED._meta.source) && /Abtropfgewicht/.test(rawED._meta.basis) && /Soße/.test(rawED._meta.basis) && rawED._meta.decisions.length === 26 &&
-  rawED._meta.decisions.every(d => /^User ((19|20|22|24|26)[.]09|(1[39]|2[069]|30)[.]10|(0[34]|17|22)[.]11)[.]2026/.test(d)) && rawED._meta.anomalies.length === 4 && rawED._meta.anomalies[0].name === "EDEKA Herzstücke Gemüsenudeln Zucchini 250 g" &&
+check("_meta: Quelle, Rechenbasis (Abtropfgewicht, Bohnen in Soße mit ganzem Inhalt), Entscheidungen vom 19.–26.09., 13., 19. (drei), 20., 26., 29. und 30.10., 03., 04., 17. und 22.11. und 10.12.2026, vier Auffälligkeiten (Zucchini + 3 Proteinriegel mit Polyolen ohne Mengenangabe), kein Schalentier, 6 Tiefkühl-Gerichte, 74 Produkte ohne Ballaststoff-Angabe (seit 10.12.2026 mit den Taifun-Bratfilets)",
+  /graf-ffm\.edeka\.shop/.test(rawED._meta.source) && /Abtropfgewicht/.test(rawED._meta.basis) && /Soße/.test(rawED._meta.basis) && rawED._meta.decisions.length === 27 &&
+  rawED._meta.decisions.every(d => /^User ((19|20|22|24|26)[.]09|(1[39]|2[069]|30)[.]10|(0[34]|17|22)[.]11|10[.]12)[.]2026/.test(d)) && rawED._meta.anomalies.length === 4 && rawED._meta.anomalies[0].name === "EDEKA Herzstücke Gemüsenudeln Zucchini 250 g" &&
   rawED._meta.anomalies.slice(1).every(a => BARS.includes(a.name) && /Polyole/.test(a.note)) &&
   typeof rawED._meta.shellfish === "string" && Array.isArray(rawED._meta.coriander) && Array.isArray(rawED._meta.frozen) && rawED._meta.frozen.length === 6 &&
-  rawED._meta.noFibre.length === 73 && EDD.items.filter(x => x.p100.fibre === 0).length >= 73 && EDD.items.length === ED_N, true);
+  rawED._meta.noFibre.length === 74 && EDD.items.filter(x => x.p100.fibre === 0).length >= 74 && EDD.items.length === ED_N, true);
 
 // ── Eat Happy (Sushi-Theke) und Burritos von edeka.de (User 24.09.2026) ──
 const ehId = name => U.slugId("Eat Happy " + name);
