@@ -14,7 +14,7 @@ global.document = { getElementById: () => null };
 const lsStore = new Map();
 global.localStorage = { getItem: k => (lsStore.has(k) ? lsStore.get(k) : null), setItem: (k, v) => lsStore.set(k, String(v)), removeItem: k => lsStore.delete(k) };
 
-(0, eval)(SCRIPT + "\n;globalThis.__t = { LS_PREFIX, LS, lsGet, lsSet, COMPLEAT, DEANDAVID, KEYS, sumN, score, scoreVec, sortResults, parseMacroScreenshot, SHELLFISH_RE, SHELLFISH_NAMES, SHELLFISH_SAFE, isShellfish, comboLabel, acOrderSteps, resultKey, alaCarteCombos, bowlCombos, bowlShareL, bowlShareLB, bowlKcalShareMin, BOWL_MAX_WORK, BOWL_MAX_MS, bowlOverLB, bowlRole, bowlEuro, bowlPreselectNote, bowlSubtitle, compleatEntry, bowlSummary, bowlOrderSteps, bowlSearchEntries, bowlExcludables, bowlIncludables, addInclude, includablesFor, bowlOptimize, bowlEntry, BOWL_LABELS, bowlValidate, switchPass, COMPLEAT_BLOCKED, compleatOptimize, RESERVED_TABS, defaultRestoState, initRestoStates, allState, toggleSwitch, optimizeAC, runOptimize, orderStepsFor, searchEntriesFor, summarizeResult, RESTAURANTS, RESTO_BY_KEY, validateRegistry, optimizeAll, buildSearchIndex, SEARCH_INDEX, foldVariants, searchItems, orderTotal, matchesQuery, excludablesFor, SPECIAL_TABS, DEFAULT_TAB, bowlIndex, BOWL_INDEX_CACHE, BOWL_INDEX_MAX_POINTS, bowlScoreKeys, switchForce, switchForcePass, switchLimit, bowlExtrasChip, COMPLEAT_QUINOA, COMPLEAT_EXTRAS, SUBWAY, SUBWAY_BLOCKED, SUBWAY_SWITCHES, SUBWAY_NOTE, subwayCombos, subwayOptimize, subwaySummary, subwayOrderSteps, subwaySearchEntries, subwayMenu, subwayMenuOf, subwayValidate, bowlSameKey, bowlDedupe, MCDONALDS, CHIDOBA, CHIDOBA_SWITCHES, CHIDOBA_TYPES, CHIDOBA_NOTE, chidobaMenu, chidobaCombos, chidobaOptimize, chidobaSummary, chidobaOrderSteps, chidobaRemovals, chidobaSearchEntries, chidobaListEntries, chidobaValidate, chidobaSnackMenu, chidobaSnackGroup, chidobaItemsMax, CHIDOBA_ITEMS_CAP, chidobaCard, chidobaConfigCard, chidobaStepEntries, chidobaCatOn, subwaySetVeggies, subwayVeggieIngs, LORYS, KAFFEEBOHNE, acVariantKey, acExcluded, STADTSALAT, STADTSALAT_SWITCHES, STADTSALAT_KIND, STADTSALAT_NOTE, stadtsalatMenus, stadtsalatCombos, stadtsalatSameKey, stadtsalatSummary, stadtsalatOrderSteps, stadtsalatSearchEntries, stadtsalatListEntries, stadtsalatValidate, BEETSROOTS, FITKITCHEN, BURGERMEISTER, acAddonPlan, EDEKA, PREPMYMEAL, edekaCats, edekaCatalog, edekaScale, edekaSearch, edekaFixes, edekaSaveFix, edekaClearFix, edekaApplyFix, edekaById, edekaTotal, edekaItemsOf, edekaLoad, edekaSave, edekaMode, edekaOptimize, edekaValidate, edekaListEntries, edekaSearchEntries, edekaExtra, edekaStatus, MEALS, mealProductList, MEALS_ASOF, MEALS_BOXES, mealsConfigCard, mealSearchText, mealsOptimize, mealsValidate, mealItems, mealsOrderSteps, nutritionCopyText, CopyNutrition, SHARE_VIEWS, SHARE_VIEW, shareViewFrom, visibleTabs, VISIBLE_TABS, viewSearchIndex, VIEW_SEARCH_INDEX, viewShows, SHOW_SCREENSHOT_IMPORT, showTabRow, SHOW_TAB_ROW, APP_CODE, appNeedsCode, appUnlock, AppGate, compleatBuilderAvailable, compleatBuildMode, compleatCleanPicks, compleatStaleNote, compleatAmountNote, compleatFixNote, compleatFixFooter, compleatUnavailable, compleatUnavailableNote, compleatSoldOutNote, compleatPickList, compleatCanAdd, compleatPickStep, bowlAssemble, bowlRequireHint, compleatManualResult, compleatCompletionMenu, compleatComplete, compleatBuildLoad, compleatBuildSave, compleatConfigCard, compleatBuilder, OrderGuide, MacroBars, bowlPanel, bowlCard, bowlConfigParts, EDEKA_FIX_CODE, edekaFixToggle, edekaFixUnlock, edekaConfigCard, EDEKA_ALL, edekaCard, edekaPanel, edekaSetMode, EDEKA_AI_MODEL, EDEKA_AI_EFFORT, EDEKA_AI_SDK_URL, EDEKA_AI_KEYS, EDEKA_AI_TOP, edekaAiAvailable, edekaAiKey, edekaAiSetKey, edekaAiMaskKey, edekaAiClean, edekaAiLoad, edekaAiCatalog, edekaAiSystem, edekaAiSchema, edekaAiInfo, edekaAiUserText, edekaAiParams, edekaAiErrorText, edekaAiParse, edekaAiSanitize, edekaAiAsk, edekaAiRanges, edekaAiScore, edekaAiScoreV, edekaAiChecks, edekaAiSlotItems, edekaAiPool, edekaAiCombos, edekaAiSubmit, edekaAiCard, edekaSlotCombos, edekaSlotOptimize, EDEKA_SLOTS, TAB_TARGET_FIELDS, initTabTargets, tabTargetValue, buildTargets, advSummary, tabTargetsHint, BLOCKHOUSE, BLOCKHOUSE_SWITCHES, BLOCKHOUSE_EXTRAS, BLOCKHOUSE_FIX_NOTE, BLOCKHOUSE_FIX_FOOTER, BLOCKHOUSE_KIND, BLOCKHOUSE_MENUS, BLOCKHOUSE_NOTE, blockhouseMenus, blockhouseCombos, blockhouseOptimize, blockhouseSummary, blockhouseCard, blockhouseNotes, blockhousePanel, blockhouseOrderSteps, blockhouseSearchEntries, blockhouseListEntries, blockhouseConfigCard, blockhouseValidate, blockhouseSub, BLOCKHOUSE_BUILD, BLOCKHOUSE_BUILD_QTY, BLOCKHOUSE_BUILD_MAINS, BLOCKHOUSE_BUILD_NOTE, BLOCKHOUSE_STEAK_SET, blockhouseBuildMode, blockhouseBuildMenu, blockhouseBuildMain, blockhouseBuildPick, blockhouseBuildLoad, blockhouseBuildSave, blockhouseBuildSet, blockhouseBuildResult, blockhouseBuilder, blockhouseMain, blockhouseBuildStep, blockhouseBuildFix, blockhouseBuildLocked, bowlRequireHint, COMPLEATWINTER, CW_NOTE, CW_SWITCHES, CW_EXTRAS, compleatWinterMenus, compleatWinterOptimize, compleatWinterSameKey, compleatWinterListEntries, compleatWinterValidate, compleatWinterKeep, CW_VARIANTS, variantMenuCombos, CW_UE, CWU_NOTE, CWU_SWITCHES, cwMake, CW_WOLT, CWW_NOTE, CWW_SWITCHES, MCDONALDS_ALL, deDate, MCD_WOLT_NOTE, MCD_WOLT_FOOTER, mcdAllNote, MCD_ALL_FOOTER, MCD_BUILD_QTY, MCD_BUILD_NOTE, mcdBuildMode, mcdBuildItems, mcdBuildClean, mcdBuildStep, mcdCanAdd, mcdBuildLoad, mcdBuildSet, mcdBuildResult, mcdConfigTop, mcdBuilder, ResultCard, KNUSPR, KNUSPR_ITEMS, KN_BY_ID, KN_CAT, KN_SLOTS, KN_LAMBDA, KN_VEG_G, KN_VEG_DEF, KN_EGG_G, KN_FAT_LO, KN_FAT_HI, KN_WHOLE_RE, knItem, knTargetKcal, knLo, knBounds, knPoolOk, knSlotItems, knTerms, knFit, knExact3, knGreedy, knVertex, knSimplexFit, knObjective, knScale, knDish, knCand, knDishes, KNUSPR_SWITCHES, knusprMode, knClean, knusprLoad, knusprSave, knPool, knusprOptimize, knusprConfigCard, knusprSummary, knusprCard, knusprPanel, knusprOrderSteps, knusprSearchEntries, knusprListEntries, knusprIncludables, knusprValidate, knSearch, knBrowse, knDefaultG, knFitPicks, knusprBuilder, knCost, knPackCount, knAmountText, knLink, KNUSPR_NOTE };");
+(0, eval)(SCRIPT + "\n;globalThis.__t = { LS_PREFIX, LS, lsGet, lsSet, COMPLEAT, DEANDAVID, KEYS, sumN, score, scoreVec, sortResults, parseMacroScreenshot, SHELLFISH_RE, SHELLFISH_NAMES, SHELLFISH_SAFE, isShellfish, comboLabel, acOrderSteps, resultKey, alaCarteCombos, bowlCombos, bowlShareL, bowlShareLB, bowlKcalShareMin, BOWL_MAX_WORK, BOWL_MAX_MS, bowlOverLB, bowlRole, bowlEuro, bowlPreselectNote, bowlSubtitle, compleatEntry, bowlSummary, bowlOrderSteps, bowlSearchEntries, bowlExcludables, bowlIncludables, addInclude, includablesFor, bowlOptimize, bowlEntry, BOWL_LABELS, bowlValidate, switchPass, COMPLEAT_BLOCKED, compleatOptimize, RESERVED_TABS, defaultRestoState, initRestoStates, allState, toggleSwitch, optimizeAC, runOptimize, orderStepsFor, searchEntriesFor, summarizeResult, RESTAURANTS, RESTO_BY_KEY, validateRegistry, optimizeAll, buildSearchIndex, SEARCH_INDEX, foldVariants, searchItems, orderTotal, matchesQuery, excludablesFor, SPECIAL_TABS, DEFAULT_TAB, bowlIndex, BOWL_INDEX_CACHE, BOWL_INDEX_MAX_POINTS, bowlScoreKeys, switchForce, switchForcePass, switchLimit, bowlExtrasChip, COMPLEAT_QUINOA, COMPLEAT_EXTRAS, SUBWAY, SUBWAY_BLOCKED, SUBWAY_SWITCHES, SUBWAY_NOTE, subwayCombos, subwayOptimize, subwaySummary, subwayOrderSteps, subwaySearchEntries, subwayMenu, subwayMenuOf, subwayValidate, bowlSameKey, bowlDedupe, MCDONALDS, CHIDOBA, CHIDOBA_SWITCHES, CHIDOBA_TYPES, CHIDOBA_NOTE, chidobaMenu, chidobaCombos, chidobaOptimize, chidobaSummary, chidobaOrderSteps, chidobaRemovals, chidobaSearchEntries, chidobaListEntries, chidobaValidate, chidobaSnackMenu, chidobaSnackGroup, chidobaItemsMax, CHIDOBA_ITEMS_CAP, chidobaCard, chidobaConfigCard, chidobaStepEntries, chidobaCatOn, subwaySetVeggies, subwayVeggieIngs, LORYS, KAFFEEBOHNE, acVariantKey, acExcluded, STADTSALAT, STADTSALAT_SWITCHES, STADTSALAT_KIND, STADTSALAT_NOTE, stadtsalatMenus, stadtsalatCombos, stadtsalatSameKey, stadtsalatSummary, stadtsalatOrderSteps, stadtsalatSearchEntries, stadtsalatListEntries, stadtsalatValidate, BEETSROOTS, FITKITCHEN, BURGERMEISTER, acAddonPlan, EDEKA, PREPMYMEAL, edekaCats, edekaCatalog, edekaScale, edekaSearch, edekaFixes, edekaSaveFix, edekaClearFix, edekaApplyFix, edekaById, edekaTotal, edekaItemsOf, edekaLoad, edekaSave, edekaMode, edekaOptimize, edekaValidate, edekaListEntries, edekaSearchEntries, edekaExtra, edekaStatus, MEALS, mealProductList, MEALS_ASOF, MEALS_BOXES, mealsConfigCard, mealSearchText, mealsOptimize, mealsValidate, mealItems, mealsOrderSteps, nutritionCopyText, CopyNutrition, SHARE_VIEWS, SHARE_VIEW, shareViewFrom, visibleTabs, VISIBLE_TABS, viewSearchIndex, VIEW_SEARCH_INDEX, viewShows, SHOW_SCREENSHOT_IMPORT, showTabRow, SHOW_TAB_ROW, APP_CODE, appNeedsCode, appUnlock, AppGate, compleatBuilderAvailable, compleatBuildMode, compleatCleanPicks, compleatStaleNote, compleatAmountNote, compleatFixNote, compleatFixFooter, compleatUnavailable, compleatUnavailableNote, compleatSoldOutNote, compleatPickList, compleatCanAdd, compleatPickStep, bowlAssemble, bowlRequireHint, compleatManualResult, compleatCompletionMenu, compleatComplete, compleatBuildLoad, compleatBuildSave, compleatConfigCard, compleatBuilder, OrderGuide, MacroBars, bowlPanel, bowlCard, bowlConfigParts, EDEKA_FIX_CODE, edekaFixToggle, edekaFixUnlock, edekaConfigCard, EDEKA_ALL, edekaCard, edekaPanel, edekaSetMode, EDEKA_AI_MODEL, EDEKA_AI_EFFORT, EDEKA_AI_SDK_URL, EDEKA_AI_KEYS, EDEKA_AI_TOP, edekaAiAvailable, edekaAiKey, edekaAiSetKey, edekaAiMaskKey, edekaAiClean, edekaAiLoad, edekaAiCatalog, edekaAiSystem, edekaAiSchema, edekaAiInfo, edekaAiUserText, edekaAiParams, edekaAiErrorText, edekaAiParse, edekaAiSanitize, edekaAiAsk, edekaAiRanges, edekaAiScore, edekaAiScoreV, edekaAiChecks, edekaAiSlotItems, edekaAiPool, edekaAiCombos, edekaAiSubmit, edekaAiCard, edekaSlotCombos, edekaSlotOptimize, EDEKA_SLOTS, TAB_TARGET_FIELDS, initTabTargets, tabTargetValue, buildTargets, advSummary, tabTargetsHint, BLOCKHOUSE, BLOCKHOUSE_SWITCHES, BLOCKHOUSE_EXTRAS, BLOCKHOUSE_FIX_NOTE, BLOCKHOUSE_FIX_FOOTER, BLOCKHOUSE_KIND, BLOCKHOUSE_MENUS, BLOCKHOUSE_NOTE, blockhouseMenus, blockhouseCombos, blockhouseOptimize, blockhouseSummary, blockhouseCard, blockhouseNotes, blockhousePanel, blockhouseOrderSteps, blockhouseSearchEntries, blockhouseListEntries, blockhouseConfigCard, blockhouseValidate, blockhouseSub, BLOCKHOUSE_BUILD, BLOCKHOUSE_BUILD_QTY, BLOCKHOUSE_BUILD_MAINS, BLOCKHOUSE_BUILD_NOTE, BLOCKHOUSE_STEAK_SET, blockhouseBuildMode, blockhouseBuildMenu, blockhouseBuildMain, blockhouseBuildPick, blockhouseBuildLoad, blockhouseBuildSave, blockhouseBuildSet, blockhouseBuildResult, blockhouseBuilder, blockhouseMain, blockhouseBuildStep, blockhouseBuildFix, blockhouseBuildLocked, bowlRequireHint, COMPLEATWINTER, CW_NOTE, CW_SWITCHES, CW_EXTRAS, compleatWinterMenus, compleatWinterOptimize, compleatWinterSameKey, compleatWinterListEntries, compleatWinterValidate, compleatWinterKeep, CW_VARIANTS, variantMenuCombos, CW_UE, CWU_NOTE, CWU_SWITCHES, cwMake, CW_WOLT, CWW_NOTE, CWW_SWITCHES, MCDONALDS_ALL, deDate, MCD_WOLT_NOTE, MCD_WOLT_FOOTER, mcdAllNote, MCD_ALL_FOOTER, MCD_BUILD_QTY, MCD_BUILD_NOTE, mcdBuildMode, mcdBuildItems, mcdBuildClean, mcdBuildStep, mcdCanAdd, mcdBuildLoad, mcdBuildSet, mcdBuildResult, mcdConfigTop, mcdBuilder, ResultCard, KNUSPR, KNUSPR_ITEMS, KN_BY_ID, KN_CAT, KN_SLOTS, KN_LAMBDA, KN_VEG_G, KN_VEG_DEF, KN_EGG_G, KN_FAT_LO, KN_FAT_HI, KN_WHOLE_RE, knItem, knTargetKcal, knLo, knBounds, knPoolOk, knSlotItems, knTerms, knFit, knExact3, knGreedy, knVertex, knSimplexFit, knObjective, knScale, knDish, knCand, knDishes, KNUSPR_SWITCHES, knusprMode, knClean, knusprLoad, knusprSave, knPool, knusprOptimize, knusprConfigCard, knusprSummary, knusprCard, knusprPanel, knusprOrderSteps, knusprSearchEntries, knusprListEntries, knusprValidate, knSearch, knBrowse, knDefaultG, knFitPicks, knusprBuilder, knCost, knPackCount, knAmountText, knLink, KNUSPR_NOTE, KN_SAVED_NOTE, KN_COMPLETE_NOTE, KN_NAME_MAX, KN_SAVE_MAX, KN_SAVE_ERR, knCleanName, knNameKey, knToday, knSnap, knSnapOk, knSnapItem, knItemOf, knNewId, knSavedClean, knSavedAdd, knSavedRename, knSavedDelete, knSavedDish, knSavedResults, knDoSave, knLoadSaved, knRenameSaved, KnSaveForm, KnSavedActions };");
 const T = globalThis.__t;
 const U = require("./update-lib.js");
 
@@ -1320,10 +1320,10 @@ check("Code-Abfrage der ganzen App: falscher Code speichert nichts, 1303 merkt s
     texts(tree).includes("Enter the code") && /render\(h\(Root\)\)/.test(SCRIPT) && !/render\(h\(App\)\)/.test(SCRIPT) &&
     /appNeedsCode\(SHARE_VIEW, lsGet\(LS\.unlocked, null\)\)/.test(SCRIPT) && /locked \? h\(AppGate, \{ onUnlock:/.test(SCRIPT);
 })(), true);
-check("Freunde-Version (User 11.10.2026): ?view=friends zeigt die ganze App ohne „Accurate restaurants“ und ohne die Uber-Eats-Tabs von Compleat (Compleat (Uber Eats), seit 02.12.2026 auch Compleat Chili & Curry (Uber Eats)); Pre-selected meals heißen dort „Edeka Graf Pre-selected meals“ (in der vollen App unverändert)", (() => {
-  const fv = T.SHARE_VIEWS.friends, v = T.visibleTabs(fv), out = ["compleatuber", "compleatwinteruber"];
+check("Freunde-Version (User 11.10.2026): ?view=friends zeigt die ganze App ohne „Accurate restaurants“ und ohne die Uber-Eats-Tabs von Compleat (Compleat (Uber Eats), seit 02.12.2026 auch Compleat Chili & Curry (Uber Eats)) und — seit 10.12.2026 abends — ohne Knuspr (Delivery); Pre-selected meals heißen dort „Edeka Graf Pre-selected meals“ (in der vollen App unverändert)", (() => {
+  const fv = T.SHARE_VIEWS.friends, v = T.visibleTabs(fv), out = ["compleatuber", "compleatwinteruber", "knuspr"];
   return T.shareViewFrom("?view=friends") === fv && v.special.map(s => s.key).join() === "search,all" &&
-    v.restos.map(r => r.key).join() === T.RESTAURANTS.filter(r => !out.includes(r.key)).map(r => r.key).join() && v.restos.length === T.RESTAURANTS.length - 2 && JSON.stringify(fv.without) === JSON.stringify(out) &&
+    v.restos.map(r => r.key).join() === T.RESTAURANTS.filter(r => !out.includes(r.key)).map(r => r.key).join() && v.restos.length === T.RESTAURANTS.length - 3 && JSON.stringify(fv.without) === JSON.stringify(out) &&
     v.restos.find(r => r.key === "meals").name === "Edeka Graf Pre-selected meals" && T.RESTO_BY_KEY.meals.name === "Pre-selected meals" &&
     v.restos.filter(r => r.key !== "meals").every(r => r === T.RESTO_BY_KEY[r.key]) && T.showTabRow(v) === true &&
     T.visibleTabs(null).restos.find(r => r.key === "meals").name === "Pre-selected meals";
@@ -5760,16 +5760,19 @@ sect("Knuspr (Lieferdienst, Frankfurt)");
   // reproduzierbarer Zufall (mulberry32)
   const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
-  check("Registry: Knuspr als letzter Tab (nach den Pre-selected meals) — Build-Your-Own, Plattform „Knuspr“, offizielle Daten, nicht in All/Accurate, Einkaufsliste; Schalter „No tuna“ (AN) und „No fish“ (AUS) wie im Edeka-Tab; Speicher fra_knuspr; keine eigenen Startwerte", (() => {
+  check("Registry: Knuspr als letzter Tab (nach den Pre-selected meals) — Build-Your-Own, Plattform „Knuspr“, offizielle Daten, nicht in All/Accurate, Einkaufsliste; Schalter „No tuna“ (AN) und „No fish“ (AUS) wie im Edeka-Tab; Speicher fra_knuspr (Baukasten) und fra_knuspr_saved (gespeicherte Gerichte); keine eigenen Startwerte, keine „Must include“-Liste (seit 10.12.2026, abends)", (() => {
     const i = T.RESTAURANTS.indexOf(KR);
     return !!KR && i === T.RESTAURANTS.length - 1 && T.RESTAURANTS[i - 1].key === "meals" && KR.kind === "byo" && KR.platform === "Knuspr" && KR.accurate === true && KR.skipAll === true &&
-      KR.guideLabel === "🛒 Shopping list (Knuspr)" && JSON.stringify(T.defaultRestoState(KR).sw) === '{"noTuna":true,"noFish":false}' && T.LS.knuspr === "knuspr" &&
+      KR.guideLabel === "🛒 Shopping list (Knuspr)" && JSON.stringify(T.defaultRestoState(KR).sw) === '{"noTuna":true,"noFish":false}' && T.LS.knuspr === "knuspr" && T.LS.knusprSaved === "knuspr_saved" &&
+      !KR.includables && T.includablesFor(KR).length === 0 && typeof KR.showAll === "function" && typeof KR.resultsLabel === "function" && typeof KR.optimizeKey === "function" &&
       !KR.targetDefaults && KR.validate().length === 0 && T.validateRegistry(T.RESTAURANTS).length === 0 &&
       /grams used/.test(KR.priceHint) && T.RESTAURANTS.filter(r => r.priceHint).length === 1 && /R&&R\.priceHint/.test(SCRIPT);
   })(), true);
-  check("Freunde-Version (?view=friends) zeigt Knuspr (neue Tabs kommen von selbst dazu), die Compleat-Links nicht; „Build my order“ nur in der vollen App", (() => {
-    const keys = v => T.visibleTabs(T.SHARE_VIEWS[v]).restos.map(r => r.key);
-    return keys("friends").includes("knuspr") && !keys("compleat").includes("knuspr") && !keys("compleat-only").includes("knuspr") && T.compleatBuilderAvailable(null) === true && T.compleatBuilderAvailable("friends") === false;
+  check("Freunde-Version: Knuspr in keinem Freundes-Link (User 10.12.2026, abends: „Aus allen Freunde-Version bitte Knuspr raus“) — auch nicht im Such-Index von „Add own order“; die übrigen Tabs der Freunde-Version bleiben; „Build my order“ nur in der vollen App", (() => {
+    const keys = v => T.visibleTabs(T.SHARE_VIEWS[v]).restos.map(r => r.key), views = Object.keys(T.SHARE_VIEWS);
+    return views.length === 3 && views.every(v => !keys(v).includes("knuspr")) && !T.viewSearchIndex(T.SHARE_VIEWS.friends).some(e => e.resto === KR.name) && T.SEARCH_INDEX.some(e => e.resto === KR.name) &&
+      JSON.stringify(T.SHARE_VIEWS.friends.without) === '["compleatuber","compleatwinteruber","knuspr"]' && keys("friends").length === T.RESTAURANTS.length - 3 && keys("friends").includes("meals") && keys("friends").includes("blockhouse") &&
+      T.compleatBuilderAvailable(null) === true && T.compleatBuilderAvailable("friends") === false;
   })(), true);
 
   // ── Daten ──
@@ -5974,10 +5977,12 @@ sect("Knuspr (Lieferdienst, Frankfurt)");
       Math.abs(T.knBounds(FF[0], "fat", 800)[1] - 0.35 * 800 / 9) < 1e-9 && T.knBounds(FF[0], "fat", 5000)[1] === 40 && T.knLo(FB[2], "base") === 100 && T.knLo(FF[1], "fat") === 10;
   })(), true);
 
-  // ── Echte Daten ──
-  const KRES = knRun(tm2(65, 85, 20));
+  // ── Echte Daten: der Generator hinter „✨ Complete to my macros“ (leerer Baukasten = ganze Gerichte; bis 10.12.2026 abends „Suggest dishes“) ──
+  const genSt = patch => knSt(Object.assign({}, patch || {}, { extra: Object.assign({ mode: "build", complete: true, picks: [] }, (patch && patch.extra) || {}) }));
+  const knGen = (t, md, pp, st, ex) => knRun(t, md, pp, st || genSt(), ex);
+  const KRES = knGen(tm2(65, 85, 20));
   const itemOf = x => T.KN_BY_ID[x.id];
-  check("Standardziele C85/P65/F20: 20 Gerichte aus Protein + Basis + Gemüse (200 g) + Fett/Sauce, jedes Protein höchstens einmal; was die Abwechslung auswählt, ist höchstens 0,25 schlechter als das beste (schwächere füllen nur auf) — die ersten 8 treffen das Ziel auf ± 1 g je Makro", (() => {
+  check("Standardziele C85/P65/F20 (Complete to my macros, leerer Baukasten): 20 Gerichte aus Protein + Basis + Gemüse (200 g) + Fett/Sauce, jedes Protein höchstens einmal; was die Abwechslung auswählt, ist höchstens 0,25 schlechter als das beste (schwächere füllen nur auf) — die ersten 8 treffen das Ziel auf ± 1 g je Makro", (() => {
     const fams = KRES.map(d => itemOf(d.items.find(x => x.slot === "protein")).fam), best = Math.min(...KRES.map(d => d.score));
     return KRES.length === 20 && !KRES.approx && KRES.every(d => d.items.filter(x => x.slot === "protein").length === 1 && d.items.filter(x => x.slot === "veg").every(x => x.g === 200)) && new Set(fams).size === 20 &&
       KRES[0].score === best && KRES.slice(0, 8).every(d => Math.abs(d.nutrition.protein - 65) <= 1 && Math.abs(d.nutrition.carbs - 85) <= 1 && Math.abs(d.nutrition.fat - 20) <= 1 && d.score <= best + 0.25 + 1e-9);
@@ -5988,44 +5993,41 @@ sect("Knuspr (Lieferdienst, Frankfurt)");
     return cnt(d => d.items.filter(x => x.slot === "protein").map(x => x.cat)) <= 3 && cnt(fam("base")) <= 3 && cnt(fam("veg")) <= 3 && cnt(fam("fat")) <= 4;
   })(), true);
   check("Was nie ins Gericht kommt: Thunfisch (Schalter „No tuna“ AN), Weizengluten- und reine Erbsenprotein-Alternativen, ganze Tiere/Fische (Brathähnchen, Suppenhuhn, „im Ganzen“, Haxe), Würzgemüse als Gemüse, Koriander/Minze im Namen; je Produkt höchstens 3 g Salz", (() => {
-    const all = [...KRES, ...knRun(kcalT2(450), "calories", { hp: true, lf: true }), ...knRun(tm2(40, 100, 25))];
+    const all = [...KRES, ...knGen(kcalT2(450), "calories", { hp: true, lf: true }), ...knGen(tm2(40, 100, 25))];
     return all.every(d => d.items.every(x => {
       const it = itemOf(x);
       return !it.tuna && !it.dislike && x.salt <= 3.05 && (x.slot !== "protein" || (!it.gluten && !it.pea && !T.KN_WHOLE_RE.test(it.name))) && (x.slot !== "veg" || !it.aromatic);
     }));
   })(), true);
   check("Kalorien-Modus 450 kcal mit High Protein + Low Fat: alle Gerichte 450 ± 15 kcal; die ersten 8 mit Eiweiß ≥ 60 % und Fett ≤ 15 % der kcal", (() => {
-    const res = knRun(kcalT2(450), "calories", { hp: true, lf: true });
+    const res = knGen(kcalT2(450), "calories", { hp: true, lf: true });
     return res.length === 20 && res.every(d => Math.abs(d.nutrition.kcal - 450) <= 15) && res.slice(0, 8).every(d => d.nutrition.protein * 4 >= 0.6 * d.nutrition.kcal && d.nutrition.fat * 9 <= 0.15 * d.nutrition.kcal);
   })(), true);
   check("Schalter: „No tuna“ AUS lässt Thunfisch zu (nur Fisch-Dosen an), „No fish“ AN nimmt allen Fisch heraus; Kategorie-Chips: alle Fett/Sauce-Kategorien aus = Gerichte ohne Fett/Sauce, Gemüse „none“ = ohne Gemüse", (() => {
     const only = ids => Object.fromEntries(KB.cats.map(c => [c.id, c.slot !== "protein" ? T.defaultRestoState(KR).cats[c.id] : ids.includes(c.id)]));
-    const tuna = knRun(tm2(65, 85, 20), "macros", {}, knSt({ cats: only(["fish_tins"]), sw: { noTuna: false } }));
-    const noFish = knRun(tm2(65, 85, 20), "macros", {}, knSt({ sw: { noFish: true } }));
-    const noFat = knRun(tm2(65, 85, 20), "macros", {}, knSt({ cats: { oils: false, cheese: false, nuts: false, sauces: false, cream: false } }));
-    const noVeg = knRun(tm2(65, 85, 20), "macros", {}, knSt({ extra: { vegG: 0 } }));
+    const tuna = knGen(tm2(65, 85, 20), "macros", {}, genSt({ cats: only(["fish_tins"]), sw: { noTuna: false } }));
+    const noFish = knGen(tm2(65, 85, 20), "macros", {}, genSt({ sw: { noFish: true } }));
+    const noFat = knGen(tm2(65, 85, 20), "macros", {}, genSt({ cats: { oils: false, cheese: false, nuts: false, sauces: false, cream: false } }));
+    const noVeg = knGen(tm2(65, 85, 20), "macros", {}, genSt({ extra: { vegG: 0 } }));
     return tuna.some(d => d.items.some(x => itemOf(x).tuna)) && noFish.every(d => d.items.every(x => !itemOf(x).fish)) && noFat.length > 0 && noFat.every(d => !d.items.some(x => x.slot === "fat")) &&
       noVeg.length > 0 && noVeg.every(d => !d.items.some(x => x.slot === "veg"));
   })(), true);
-  check("Must include / Exclude: ein Pflicht-Protein steckt in jedem Gericht (★, Gramm frei), ein Pflicht-Gemüse mit der Gemüse-Menge, ein Pflicht-Produkt ohne Platz (Gewürz) als Extra; ausgeschlossene Produkte nie; unbekanntes → „missing“", (() => {
-    const prot = T.knSlotItems("protein").find(x => x.cat === "poultry" && !x.ref), veg = T.knSlotItems("veg").find(x => x.cat === "veg_fresh"), spice = T.KNUSPR_ITEMS.find(x => x.cat === "spices" && x.p100.kcal > 50);
-    const r1 = knRun(tm2(65, 85, 20), "macros", {}, null, null, new Set([prot.id]));
-    const r2 = knRun(tm2(65, 85, 20), "macros", {}, null, null, new Set([veg.id, spice.id]));
+  check("Beim Ergänzen gilt „Exclude items“ (ausgeschlossene Produkte nie), eigene Produkte bleiben — ein Gewürz ohne Platz als Extra mit freien Gramm (5 g bis 50 % des Ziels), ein Gemüse mit seinen Gramm; eine „Must include“-Liste gibt es nicht mehr (seit 10.12.2026, abends)", (() => {
+    const veg = T.knSlotItems("veg").find(x => x.cat === "veg_fresh"), spice = T.KNUSPR_ITEMS.find(x => x.cat === "spices" && x.p100.kcal > 50);
+    const r2 = knGen(tm2(65, 85, 20), "macros", {}, genSt({ extra: { picks: [{ id: veg.id, g: 180 }, { id: spice.id, g: 10 }] } }));
     const banned = KRES[0].items.find(x => x.slot === "protein").id;
-    const r3 = knRun(tm2(65, 85, 20), "macros", {}, null, new Set([banned]));
-    const r4 = knRun(tm2(65, 85, 20), "macros", {}, null, null, new Set(["kn999999999"]));
-    return r1.length > 0 && r1.every(d => d.items.filter(x => x.slot === "protein").length === 1 && d.items.some(x => x.id === prot.id && x.must)) &&
-      r2.length > 0 && r2.every(d => d.items.some(x => x.id === veg.id && x.g === 200 && x.must) && d.items.some(x => x.id === spice.id && x.slot === "extra" && x.g >= 5 && x.g <= 300)) &&
-      r3.every(d => d.items.every(x => x.id !== banned)) && Array.isArray(r4.missing) && r4.missing[0] === "kn999999999";
+    const r3 = knGen(tm2(65, 85, 20), "macros", {}, null, new Set([banned]));
+    return r2.length > 0 && r2.every(d => d.items.some(x => x.id === veg.id && x.g === 180) && d.items.some(x => x.id === spice.id && x.slot === "extra" && x.g >= 5 && x.g <= 300)) &&
+      r3.length > 0 && r3.every(d => d.items.every(x => x.id !== banned)) && !KR.includables && T.includablesFor(KR).length === 0;
   })(), true);
   check("Preislimit als Grenze im Mengen-Löser (nicht nur ein Filter am Ende): mit 1,50 € (das beste Gericht ohne Limit kostet 1,68 €) trotzdem 20 Gerichte, alle bis 1,50 €, das beste mit ≥ 60 g Eiweiß; im Kalorien-Modus mit 1 € ebenso; 3 € ändert das beste Gericht nicht; ohne Protein-Kategorie → Hinweis statt leerer Liste", (() => {
-    const lim = knRun(tm2(65, 85, 20, { maxPrice: 1.5 })), lim3 = knRun(tm2(65, 85, 20, { maxPrice: 3 })), limK = knRun(kcalT2(450, { maxPrice: 1 }), "calories", { hp: true, lf: true });
+    const lim = knGen(tm2(65, 85, 20, { maxPrice: 1.5 })), lim3 = knGen(tm2(65, 85, 20, { maxPrice: 3 })), limK = knGen(kcalT2(450, { maxPrice: 1 }), "calories", { hp: true, lf: true });
     if (!(lim.length === 20 && lim[0].nutrition.protein >= 60 && lim3[0].key === KRES[0].key && limK.length === 20 && limK.every(d => d.price <= 1 + 1e-9 && Math.abs(d.nutrition.kcal - 450) <= 15))) return false;
-    const none = knRun(tm2(65, 85, 20), "macros", {}, knSt({ cats: Object.fromEntries(KB.cats.filter(c => c.slot === "protein").map(c => [c.id, false])) }));
+    const none = knGen(tm2(65, 85, 20), "macros", {}, genSt({ cats: Object.fromEntries(KB.cats.filter(c => c.slot === "protein").map(c => [c.id, false])) }));
     return lim.every(d => d.price <= 1.5 + 1e-9) && none.length === 0 && /protein/i.test(none.empty || "");
   })(), true);
   check("Laufzeit (Node): Standardziele, Kalorien-Modus und große Ziele je unter 1,5 s, ohne Abbruch", (() => {
-    const t0 = Date.now(), a = knRun(tm2(65, 85, 20)), t1 = Date.now(), b = knRun(kcalT2(450), "calories", { hp: true, lf: true }), t2 = Date.now(), c = knRun(tm2(150, 200, 60)), t3 = Date.now();
+    const t0 = Date.now(), a = knGen(tm2(65, 85, 20)), t1 = Date.now(), b = knGen(kcalT2(450), "calories", { hp: true, lf: true }), t2 = Date.now(), c = knGen(tm2(150, 200, 60)), t3 = Date.now();
     console.log("    Knuspr-Laufzeit: " + (t1 - t0) + " / " + (t2 - t1) + " / " + (t3 - t2) + " ms");
     return t1 - t0 < 1500 && t2 - t1 < 1500 && t3 - t2 < 1500 && !a.approx && !b.approx && !c.approx;
   })(), true);
@@ -6039,12 +6041,12 @@ sect("Knuspr (Lieferdienst, Frankfurt)");
       steps[0].v.includes("use 250 g · buy 1× 500 g") && steps[1].v.includes("buy 2× 500 g (" + T.bowlEuro(2 * it.price) + ")") && T.knLink(it) === "https://www.knuspr.de/" + it.kid &&
       T.knAmountText({ unit: "g", pack: 1500 }) === "1.5 kg" && T.knAmountText({ unit: "ml", pack: 330 }) === "330 ml" && T.knAmountText({ unit: "pc", pack: 6 }) === "6 pcs";
   })(), true);
-  check("Such-Index von „Add own order“: jedes Knuspr-Produkt je 100 g bzw. 100 ml; Ausschluss- und Pflicht-Liste: alle Produkte außer Koriander/Minze im Namen", (() => {
+  check("Such-Index von „Add own order“ (volle App): jedes Knuspr-Produkt je 100 g bzw. 100 ml; „Exclude items“: alle Produkte außer Koriander/Minze im Namen", (() => {
     const se = T.knusprSearchEntries(), le = T.knusprListEntries();
     const x0 = T.KNUSPR_ITEMS.find(x => !x.ml);
     const e0 = se.find(e => e.id === x0.id);
     return se.length === T.KNUSPR_ITEMS.length && e0.name === x0.name + " (100 g)" && T.KEYS.every(k => e0[k] === x0.p100[k]) && T.SEARCH_INDEX.some(e => e.resto === KR.name && e.name === x0.name + " (100 g)") &&
-      le.length === T.KNUSPR_ITEMS.filter(x => !x.dislike).length && T.knusprIncludables().every(x => x.role === "item");
+      le.length === T.KNUSPR_ITEMS.filter(x => !x.dislike).length && T.excludablesFor(KR).length === le.length;
   })(), true);
   check("Suche im Baukasten umlaut-tolerant („hahnchen“ = „Hähnchen“), kürzeste Namen zuerst; Stöbern je Kategorie", (() => {
     const a = T.knSearch("hahnchen brust", 10), b = T.knSearch("hähnchen brust", 10), br = T.knBrowse("rice", 5);
@@ -6053,12 +6055,12 @@ sect("Knuspr (Lieferdienst, Frankfurt)");
   })(), true);
 
   // ── „Build my order“ ──
-  check("Baukasten: Auswahl bereinigt (unbekannte raus, Gramm gerundet), gespeichert in fra_knuspr (Auswahl + Ergänzen, nicht der Modus)", (() => {
+  check("Baukasten: Auswahl bereinigt (unbekannte raus, Gramm gerundet), gespeichert in fra_knuspr (Auswahl + Ergänzen, nicht der Modus — die App startet mit „📋 Saved dishes“)", (() => {
     const it = T.KNUSPR_ITEMS[0];
     const cl = T.knClean([{ id: it.id, g: 123.6, lock: 1 }, { id: "kn0", g: 5 }, { id: it.id, g: -3 }, null]);
     T.knusprSave({ mode: "build", picks: [{ id: it.id, g: 80, lock: false }], complete: true });
     const back = T.knusprLoad();
-    return cl.length === 1 && cl[0].g === 124 && cl[0].lock === true && lsStore.has("fra_knuspr") && back.picks.length === 1 && back.picks[0].g === 80 && back.complete === true && back.mode === "suggest";
+    return cl.length === 1 && cl[0].g === 124 && cl[0].lock === true && lsStore.has("fra_knuspr") && back.picks.length === 1 && back.picks[0].g === 80 && back.complete === true && back.mode === "saved";
   })(), true);
   check("Baukasten: „⚖️ Fit grams“ passt Protein, Basis und Fett/Sauce ans Ziel (Gemüse und 🔒 bleiben); nichts frei → null", (() => {
     const T0 = 780, p = T.knSlotItems("protein").find(x => x.cat === "poultry"), b = T.knSlotItems("base").find(x => x.cat === "rice"), v = T.knSlotItems("veg")[0], f = T.knSlotItems("fat").find(x => x.cat === "oils");
@@ -6068,7 +6070,7 @@ sect("Knuspr (Lieferdienst, Frankfurt)");
     return fit[2].g === 200 && Math.abs(n.protein - 65) <= 2 && Math.abs(n.carbs - 85) <= 2 && Math.abs(n.fat - 20) <= 2 && locked[0].g === 100 &&
       T.knFitPicks([{ id: v.id, g: 200 }], tm2(65, 85, 20), "macros", {}) === null && fit.every((e, i) => e.id === picks[i].id) && T0 === T.knTargetKcal(tm2(65, 85, 20), "macros");
   })(), true);
-  check("Build my order: ohne „Complete to my macros“ keine Ergebnisliste, keine Schalter und Listen; mit Ergänzen behält jede Vorschlag die eigene Auswahl (🔒 mit Gramm) und füllt die fehlenden Plätze; „Must include“ ruht", (() => {
+  check("Build my order: ohne „Complete to my macros“ keine Ergebnisliste, keine Schalter und Listen; mit Ergänzen behält jede Vorschlag die eigene Auswahl (🔒 mit Gramm) und füllt die fehlenden Plätze; Schalter und „Exclude items“ nur dann", (() => {
     const p = T.knSlotItems("protein").find(x => x.cat === "beef");
     const stB = knSt({ extra: { mode: "build", picks: [{ id: p.id, g: 160, lock: true }], complete: false } }), stC = knSt({ extra: { mode: "build", picks: [{ id: p.id, g: 160, lock: true }], complete: true } });
     const res = knRun(tm2(65, 85, 20), "macros", {}, stC);
@@ -6077,27 +6079,145 @@ sect("Knuspr (Lieferdienst, Frankfurt)");
     const res2 = knRun(tm2(65, 85, 20), "macros", {}, knSt({ extra: { mode: "build", picks: [{ id: p.id, g: 160 }, { id: veg.id, g: 200 }], complete: true } }));
     if (!(res2.length === 20 && res2.every(d => d.items.some(x => x.id === veg.id && x.g === 200)) && new Set(res2.map(d => (d.items.find(x => x.slot === "base") || {}).id)).size >= 3)) return false;
     return T.knusprMode(stB) === "build" && KR.hideResults(stB) === true && KR.hideResults(stC) === false && JSON.stringify(KR.controls(stB)) === '{"switches":false,"include":false,"exclude":false}' &&
-      JSON.stringify(KR.controls(stC)) === '{"include":false}' && KR.controls(knSt()) === null && res.length > 0 &&
+      JSON.stringify(KR.controls(stC)) === '{"include":false}' && JSON.stringify(KR.controls(knSt({ extra: { mode: "saved" } }))) === '{"switches":false,"include":false,"exclude":false}' && res.length > 0 &&
       res.every(d => d.items.some(x => x.id === p.id && x.g === 160 && x.lock) && d.items.filter(x => x.slot === "protein").length === 1 && d.items.some(x => x.slot === "base" || x.slot === "veg"));
   })(), true);
 
-  // ── Darstellung ──
-  check("Darstellung: Config-Karte (Modi, Plätze mit Kategorie-Chips, Gemüse-Menge, Hinweis), Karte (Produkte mit Gramm, Preis), Panel (Zutaten mit Quelle und Link, Kosten), Baukasten (Kopier-Text, Einkaufsliste)", (() => {
+  // ── „📋 Saved dishes“ (User 10.12.2026, abends: „Suggest dishes bitte löschen. Ersetzen durch "Saved dishes", wo ich durch ein Anklicken eines Knopfes bei Build my Order Gerichte speichern kann mit Namen, den ich vergeben kann“) ──
+  const savedBefore = lsStore.get("fra_knuspr_saved"), buildBefore = lsStore.get("fra_knuspr");
+  lsStore.delete("fra_knuspr_saved");
+  const P1 = T.knSlotItems("protein").find(x => x.cat === "poultry" && !x.ref), B1 = T.knSlotItems("base").find(x => x.cat === "rice"), V1 = T.knSlotItems("veg").find(x => x.cat === "veg_frozen"), F1 = T.knSlotItems("fat").find(x => x.cat === "oils");
+  const picks1 = [{ id: P1.id, g: 150, lock: true }, { id: B1.id, g: 80 }, { id: V1.id, g: 200 }, { id: F1.id, g: 10 }];
+  const GONE = { id: "kn999999999", g: 50, name: "Verschwundener Tofu", cat: "vegan_protein", pack: 200, unit: "g", price: 2.49, v: [120, 7, 1, 2, 1, 1, 13, 0.5] };
+  const txtK = n => { if (n == null || n === false || n === true) return ""; if (typeof n !== "object") return String(n); if (Array.isArray(n)) return n.map(txtK).join(" "); return txtK(n.children); };
+  const findK = (n, pred, out = []) => { if (n == null || typeof n !== "object") return out; if (Array.isArray(n)) { n.forEach(x => findK(x, pred, out)); return out; } if (pred(n)) out.push(n); findK(n.children, pred, out); return out; };
+  check("Speichern (knSavedAdd): Name getrimmt (Leerzeichen zusammengefasst) und auf 60 Zeichen gekürzt, Produkte mit Gramm und 🔒 als Schnappschuss (Name, Kategorie, Packung, Preis, Werte je 100 g wie in den Daten); ohne Namen oder ohne Produkte nicht; gleicher Name (ohne Groß-/Kleinschreibung) nur nach Rückfrage — dann an derselben Stelle mit derselben id; neue ids d1, d2 …; höchstens 300 Gerichte", (() => {
+    const a = T.knSavedAdd([], "  Hähnchen   Reis  ", picks1, "2026-12-10"), s0 = a.dish.items[0];
+    const long = T.knSavedAdd([], "x".repeat(80), picks1, "2026-12-10");
+    const b = T.knSavedAdd(a.list, "Lachs Bowl", picks1.slice(1), "2026-12-11");
+    const dup = T.knSavedAdd(b.list, "hähnchen reis", picks1.slice(0, 2), "2026-12-12");
+    const rep = T.knSavedAdd(b.list, "hähnchen reis", picks1.slice(0, 2), "2026-12-12", true);
+    const full = Array.from({ length: 300 }, (_, i) => ({ id: "d" + (i + 1), name: "n" + i, savedAt: null, items: a.dish.items }));
+    return !a.error && a.dish.name === "Hähnchen Reis" && a.dish.id === "d1" && a.dish.savedAt === "2026-12-10" && a.list.length === 1 && a.replaced === false &&
+      a.dish.items.length === 4 && s0.id === P1.id && s0.g === 150 && s0.lock === true && s0.name === P1.name && s0.cat === P1.cat && s0.pack === P1.pack && s0.unit === P1.unit && s0.price === P1.price &&
+      JSON.stringify(s0.v) === JSON.stringify(T.KEYS.map(k => P1.p100[k])) && a.dish.items[1].lock === undefined && T.knSnapOk(s0) &&
+      long.dish.name.length === 60 && T.knSavedAdd([], "   ", picks1, "x").error === "name" && T.knSavedAdd([], "Leer", [], "x").error === "empty" && T.knSavedAdd([], "Unbekannt", [{ id: "kn0", g: 100 }], "x").error === "empty" &&
+      b.dish.id === "d2" && b.list.length === 2 && dup.error === "exists" && dup.dish === a.dish &&
+      !rep.error && rep.replaced === true && rep.list.length === 2 && rep.list[0].id === "d1" && rep.list[0].name === "hähnchen reis" && rep.list[0].items.length === 2 && rep.list[1] === b.dish &&
+      T.knSavedAdd(full, "Neu", picks1, "x").error === "full" && T.knSavedAdd(full, "n5", picks1, "x", true).list.length === 300 && T.knNewId(full) === "d301";
+  })(), true);
+  check("Umbenennen und Löschen: neuer Name nicht leer und nicht schon vergeben (ohne Groß-/Kleinschreibung; derselbe Name in anderer Schreibweise geht), id bleibt; Löschen nimmt genau das Gericht raus", (() => {
+    const a = T.knSavedAdd([], "Hähnchen Reis", picks1, "2026-12-10"), b = T.knSavedAdd(a.list, "Lachs Bowl", picks1.slice(1), "2026-12-10");
+    const r1 = T.knSavedRename(b.list, "d1", "  Mittag  1 "), r2 = T.knSavedRename(b.list, "d1", "LACHS bowl"), r3 = T.knSavedRename(b.list, "d1", " "), r4 = T.knSavedRename(b.list, "d9", "X"), r5 = T.knSavedRename(b.list, "d2", "lachs BOWL");
+    const del = T.knSavedDelete(b.list, "d1");
+    return r1.dish.name === "Mittag 1" && r1.dish.id === "d1" && r1.list[0] === r1.dish && r1.list[1] === b.dish && r2.error === "exists" && r3.error === "name" && r4.error === "missing" &&
+      r5.dish.name === "lachs BOWL" && del.length === 1 && del[0].id === "d2" && b.list.length === 2;
+  })(), true);
+  check("Laden (knSavedClean): kaputte Einträge raus (ohne Namen, ohne Produkte, doppelte Namen), Gramm gerundet (1–5000), kaputte Schnappschüsse aus den aktuellen Daten neu, Schnappschüsse von Produkten, die es nicht mehr gibt, bleiben; fehlende oder doppelte ids neu; nur bekannte Felder", (() => {
+    const a = T.knSavedAdd([], "A", picks1, "2026-12-10").dish;
+    const raw = [a, { id: "d1", name: "a", items: a.items }, { name: "", items: a.items }, { id: "d7", name: "Leer", items: [] },
+      { id: "dx", name: "B", savedAt: "gestern", junk: 1, items: [{ id: P1.id, g: 123.4 }, GONE, { id: "kn0", g: 5 }, { ...GONE, v: [1, 2] }, { id: B1.id, g: 99999, name: "x" }] }, null, "kaputt"];
+    const out = T.knSavedClean(raw), b = out[1];
+    return out.length === 2 && out[0].id === "d1" && out[0].name === "A" && JSON.stringify(out[0].items) === JSON.stringify(a.items) &&
+      b.name === "B" && b.id === "d2" && b.savedAt === null && !("junk" in b) && b.items.length === 3 && b.items[0].g === 123 && b.items[0].name === P1.name && JSON.stringify(b.items[1]) === JSON.stringify(GONE) &&
+      b.items[2].id === B1.id && b.items[2].g === 5000 && b.items[2].name === B1.name && T.knSavedClean("kaputt").length === 0 && T.knSavedClean(null).length === 0 &&
+      T.knSnapItem({ ...GONE, cat: "weg" }).slot === null && T.knSnapItem({ ...GONE, cat: "weg" }).cat === "weg" && T.knSnapItem(GONE).slot === "protein";
+  })(), true);
+  check("Gespeichertes Gericht als Ergebnis: Werte = Summe der Produkte mit ihren Gramm (wie im Baukasten), Kosten und Packungen aus den aktuellen Daten, score = Passung zum Ziel; ein Produkt, das es nicht mehr gibt, zählt mit seinem Schnappschuss (gone); 🔒 nur im gespeicherten Gericht, nicht in Anzeige und Einkaufsliste", (() => {
+    const d = T.knSavedAdd([], "A", picks1, "2026-12-10").dish;
+    const r = T.knSavedDish(d, tm2(65, 85, 20), "macros", {}), want = T.sumN(picks1.map(e => T.knScale(T.KN_BY_ID[e.id], e.g)), 1);
+    const r2 = T.knSavedDish(Object.assign({}, d, { items: d.items.concat([GONE]) }), tm2(65, 85, 20), "macros", {}), g = r2.items[4];
+    return r.key === "knsaved:d1" && r.saved === d && T.KEYS.every(k => Math.abs(r.nutrition[k] - want[k]) < 1e-9) && Math.abs(r.score - T.score(r.nutrition, tm2(65, 85, 20), "macros", {})) < 1e-12 &&
+      Math.abs(r.price - Math.round(picks1.reduce((s, e) => s + T.knCost(T.KN_BY_ID[e.id], e.g), 0) * 100) / 100) < 1e-9 &&
+      Math.abs(r.packPrice - Math.round(picks1.reduce((s, e) => s + T.knPackCount(T.KN_BY_ID[e.id], e.g) * T.KN_BY_ID[e.id].price, 0) * 100) / 100) < 1e-9 &&
+      r.items.every(x => !x.lock && !x.gone) && r.items.map(x => x.id).join() === picks1.map(e => e.id).join() &&
+      g.gone === true && g.name === "Verschwundener Tofu" && g.kcal === 60 && g.protein === 6.5 && g.price === Math.round(2.49 / 200 * 50 * 100) / 100 && T.knItemOf(g) === g.snap && g.slot === "protein" &&
+      T.knItemOf(r.items[0]) === T.KN_BY_ID[P1.id] && Math.abs(r2.nutrition.kcal - (r.nutrition.kcal + 60)) < 0.11;
+  })(), true);
+  check("Liste „Saved dishes“: alle gespeicherten Gerichte, beste Passung zum Ziel zuerst (wechselt mit dem Ziel); ohne Gericht ein Hinweis statt leerer Liste", (() => {
+    const a = T.knSavedAdd([], "Viel Eiweiß", [{ id: P1.id, g: 300 }], "2026-12-10"), b = T.knSavedAdd(a.list, "Viel Reis", [{ id: B1.id, g: 250 }], "2026-12-10");
+    const hp = T.knSavedResults(b.list, tm2(80, 10, 10), "macros", {}), hc = T.knSavedResults(b.list, tm2(10, 150, 5), "macros", {}), none = T.knSavedResults([], tm2(65, 85, 20), "macros", {});
+    return hp.length === 2 && hp[0].saved.name === "Viel Eiweiß" && hc[0].saved.name === "Viel Reis" && hp[0].score <= hp[1].score && none.length === 0 && /Build my order/.test(none.empty) && /Save dish/.test(none.empty);
+  })(), true);
+  check("Tab im Modus „📋 Saved dishes“ (Start): runOptimize liefert die gespeicherten Gerichte (alle sichtbar, Überschrift „Saved dishes“), keine Schalter, Kategorien und Listen; optimizeKey ändert sich mit Auswahl, Ergänzen, Gemüse-Menge und gespeicherten Gerichten, nicht mit Suchfeld, Stöbern und Meldungen", (() => {
+    const list = T.knSavedAdd(T.knSavedAdd([], "A", picks1, "2026-12-10").list, "B", picks1.slice(0, 2), "2026-12-10").list;
+    const st = knSt({ extra: { saved: list } }), stB = knSt({ extra: { mode: "build", saved: list } });
+    const res = knRun(tm2(65, 85, 20), "macros", {}, st);
+    const k = s => KR.optimizeKey(knSt({ extra: s }));
+    const base = { mode: "build", picks: picks1, complete: true, vegG: 200, saved: list };
+    return T.knusprMode(knSt()) === "saved" && T.knusprLoad().mode === "saved" && res.length === 2 && res.every(r => r.saved) && res[0].score <= res[1].score &&
+      KR.showAll(st) === true && KR.showAll(stB) === false && KR.resultsLabel(st) === "Saved dishes" && KR.resultsLabel(stB) === null && KR.hideResults(st) === false &&
+      JSON.stringify(KR.controls(st)) === '{"switches":false,"include":false,"exclude":false}' && KR.inputHint(st) === "Knuspr: your saved dishes" &&
+      k(base) === k({ ...base, q: "lachs", more: 30, bcat: "rice", fitMsg: "x", msg: "y", editName: "A" }) && k(base) !== k({ ...base, picks: picks1.slice(1) }) && k(base) !== k({ ...base, complete: false }) &&
+      k(base) !== k({ ...base, vegG: 150 }) && k({ mode: "saved", saved: list }) !== k({ mode: "saved", saved: list.slice(1) }) && k({ mode: "saved", saved: list }) === k({ mode: "saved", saved: list, q: "x" }) &&
+      /R && st && R\.optimizeKey \? R\.optimizeKey\(st\) : st && st\.extra/.test(SCRIPT) && /typeof R\.showAll==="function"\?R\.showAll\(st\):R\.showAll/.test(SCRIPT) && /R\.resultsLabel&&R\.resultsLabel\(st\)\)\|\|"Top results"/.test(SCRIPT);
+  })(), true);
+  check("Im App-Ablauf: „💾 Save dish“ (knDoSave) schreibt Zustand und fra_knuspr_saved, gleicher Name → Rückfrage, „Replace“ ersetzt; Laden (knLoadSaved) setzt die Auswahl (mit 🔒), Modus „build“, Ergänzen aus, den Namen fürs erneute Speichern und eine Meldung (verschwundene Produkte genannt und weggelassen), schließt das Panel; Umbenennen aktualisiert Liste, Speicher und das offene Gericht; nach einem Neustart sind die Gerichte wieder da", (() => {
+    const box = { st: knSt({ extra: { saved: [] } }) };
+    const ctx = { get st() { return box.st; }, update: fn => { box.st = Object.assign({}, box.st, fn(box.st)); } };
+    const r1 = T.knDoSave(ctx, picks1, "Mittag", false), r2 = T.knDoSave(ctx, picks1.slice(0, 2), "mittag", false), r3 = T.knDoSave(ctx, picks1.slice(0, 2), "mittag", true);
+    const afterSave = box.st.extra.saved, stored = JSON.parse(lsStore.get("fra_knuspr_saved"));
+    box.st = Object.assign({}, box.st, { sel: { key: "x" } });
+    T.knLoadSaved(ctx, Object.assign({}, afterSave[0], { items: afterSave[0].items.concat([GONE]) }));
+    const loaded = box.st.extra, selAfterLoad = box.st.sel, storedPicks = JSON.parse(lsStore.get("fra_knuspr")).picks;
+    box.st = Object.assign({}, box.st, { extra: Object.assign({}, box.st.extra, { mode: "saved" }), sel: T.knSavedDish(afterSave[0], tm2(65, 85, 20), "macros", {}) });
+    const rn = T.knRenameSaved(ctx, afterSave[0].id, "Abendessen"), rnBad = T.knRenameSaved(ctx, afterSave[0].id, "  ");
+    const reload = T.knusprLoad();
+    return !r1.error && r2.error === "exists" && r3.replaced === true && afterSave.length === 1 && afterSave[0].name === "mittag" && afterSave[0].items.length === 2 && afterSave[0].items[0].lock === true &&
+      stored.length === 1 && stored[0].name === "mittag" && loaded.mode === "build" && loaded.complete === false && loaded.editName === "mittag" && selAfterLoad === null &&
+      JSON.stringify(loaded.picks) === JSON.stringify(T.knClean(afterSave[0].items)) && loaded.picks[0].lock === true && JSON.stringify(storedPicks) === JSON.stringify(loaded.picks) &&
+      /Loaded “mittag”/.test(loaded.msg) && /left out: Verschwundener Tofu/.test(loaded.msg) &&
+      !rn.error && box.st.sel.saved.name === "Abendessen" && box.st.extra.saved[0].name === "Abendessen" && rnBad.error === "name" &&
+      reload.saved.length === 1 && reload.saved[0].name === "Abendessen" && reload.saved[0].id === afterSave[0].id && T.LS.knusprSaved === "knuspr_saved";
+  })(), true);
+  check("Darstellung „Saved dishes“: Modus-Knöpfe „📋 Saved dishes (n)“ und „🛠 Build my order“, Hinweis; Karte mit dem Namen (⚠ bei verschwundenem Produkt), Panel mit Zutaten, Kosten und der Leiste „Edit in Build my order · Rename · Delete“ (Löschen schließt das Panel); im Baukasten „💾 Save dish“ (nach dem Laden mit dem Namen) und im Panel eines ergänzten Vorschlags „Save this dish“ — beide speichern; Einkaufsliste nennt verschwundene Produkte, ohne 🔒", (() => {
     global.__h = (type, props, ...children) => ({ type, props: props || {}, children });
-    const txt = n => { if (n == null || n === false || n === true) return ""; if (typeof n !== "object") return String(n); if (Array.isArray(n)) return n.map(txt).join(" "); return txt(n.children); };
-    const find = (n, pred, out = []) => { if (n == null || typeof n !== "object") return out; if (Array.isArray(n)) { n.forEach(x => find(x, pred, out)); return out; } if (pred(n)) out.push(n); find(n.children, pred, out); return out; };
+    const list = T.knSavedAdd([], "Mittag", picks1, "2026-12-10").list, d2 = Object.assign({}, list[0], { items: list[0].items.concat([GONE]) });
+    let st2 = knSt({ extra: { saved: [d2] } });
+    const ctx = st => ({ R: KR, st, tg: { kcal: 780, carbs: 85, protein: 65, fat: 20, fibre: 0, salt: 0 }, targets: tm2(65, 85, 20), mode: "macros", prefs: {}, update: fn => { st2 = Object.assign({}, st2, fn(st2)); }, selected: false, onSelect: () => {} });
+    const stS = st2, res = T.knSavedDish(d2, tm2(65, 85, 20), "macros", {});
+    const cfg = T.knusprConfigCard(ctx(stS)), card = T.knusprCard(res, ctx(stS)), panel = T.knusprPanel(res, ctx(stS));
+    const act = findK(panel, x => x.type === T.KnSavedActions)[0];
+    act.props.onDelete();
+    const deleted = st2.extra.saved.length === 0 && st2.sel === null;
+    const steps = T.knusprOrderSteps(res);
+    st2 = knSt({ extra: { mode: "build", picks: picks1, editName: "Mittag", saved: [] } });
+    const build = T.knusprBuilder(ctx(st2)), form = findK(build, x => x.type === T.KnSaveForm);
+    const savedB = form[0].props.onSave("Aus dem Baukasten", false), afterB = st2.extra.saved;
+    const stC = knSt({ extra: { mode: "build", complete: true, picks: picks1.slice(0, 1), saved: [] } });
+    st2 = stC;
+    const sug = knRun(tm2(65, 85, 20), "macros", {}, stC)[0], panelC = T.knusprPanel(sug, ctx(stC)), formC = findK(panelC, x => x.type === T.KnSaveForm);
+    const savedC = formC[0].props.onSave("Vorschlag", false), afterC = st2.extra.saved;
+    const formTree = T.KnSaveForm({ label: "💾 Save dish", onSave: () => ({ error: "name" }) });
+    const actTree = T.KnSavedActions({ dish: list[0], hasPicks: false, canBuild: true, onLoad: () => {}, onRename: () => ({}), onDelete: () => {} });
+    global.__h = null;
+    const tc = txtK(cfg);
+    return /Saved dishes \(1\)/.test(tc) && /Build my order/.test(tc) && /Saved on this device only/.test(tc) && /BLS 4\.0/.test(tc) && !/Vegetables per dish/.test(tc) && !/Suggest dishes/.test(tc) &&
+      card.type === T.ResultCard && card.props.title === "Mittag" && /⚠ 1 product no longer at Knuspr/.test(card.props.sub) && card.props.price === res.price &&
+      /Ingredients/.test(txtK(panel)) && /not in the Knuspr data of/.test(txtK(panel)) && /values as saved on 10\.12\.2026/.test(txtK(panel)) && act.props.dish === d2 && act.props.canBuild === true && deleted &&
+      /no longer in the Knuspr data/.test(steps[4].v) && !/🔒/.test(steps.map(s => s.v).join()) && T.knusprSummary(res) === "Mittag" && /saved 10\.12\.2026/.test(KR.panelSubtitle(res)) &&
+      form.length === 1 && form[0].props.initial === "Mittag" && form[0].props.label === "💾 Save dish" && !savedB.error && afterB.length === 1 && afterB[0].name === "Aus dem Baukasten" && afterB[0].items.length === 4 &&
+      formC.length === 1 && /Save/.test(formC[0].props.label) && !savedC.error && afterC[0].name === "Vorschlag" && JSON.stringify(afterC[0].items.map(x => [x.id, x.g])) === JSON.stringify(sug.items.map(x => [x.id, x.g])) &&
+      findK(formTree, x => x.type === "input").length === 1 && /💾 Save dish/.test(txtK(formTree)) && /Edit in Build my order/.test(txtK(actTree)) && /Rename/.test(txtK(actTree)) && /Delete/.test(txtK(actTree));
+  })(), true);
+  if (savedBefore == null) lsStore.delete("fra_knuspr_saved"); else lsStore.set("fra_knuspr_saved", savedBefore);
+  if (buildBefore == null) lsStore.delete("fra_knuspr"); else lsStore.set("fra_knuspr", buildBefore);
+
+  // ── Darstellung ──
+  check("Darstellung beim Ergänzen: Config-Karte (Modi, Plätze mit Kategorie-Chips, Gemüse-Menge, Hinweis), Karte (Produkte mit Gramm, Preis), Panel (Zutaten mit Quelle und Link, Kosten), Baukasten (Kopier-Text, Einkaufsliste, „💾 Save dish“)", (() => {
+    global.__h = (type, props, ...children) => ({ type, props: props || {}, children });
     const ctx = st => ({ R: KR, st, tg: { kcal: 780, carbs: 85, protein: 65, fat: 20, fibre: 0, salt: 0 }, targets: tm2(65, 85, 20), mode: "macros", prefs: {}, update: () => {}, selected: false, onSelect: () => {} });
-    const cfg = T.knusprConfigCard(ctx(knSt())), card = T.knusprCard(KRES[0], ctx(knSt())), panel = T.knusprPanel(KRES[0], ctx(knSt()));
+    const cfg = T.knusprConfigCard(ctx(genSt())), card = T.knusprCard(KRES[0], ctx(genSt())), panel = T.knusprPanel(KRES[0], ctx(genSt()));
     const ref = KRES.flatMap(d => d.items).find(x => T.KN_BY_ID[x.id].ref);
-    const panelRef = ref ? txt(T.knusprPanel({ items: [ref], price: 1, packPrice: 2 }, ctx(knSt()))) : "values: BLS 4.0";
+    const panelRef = ref ? txtK(T.knusprPanel({ items: [ref], price: 1, packPrice: 2 }, ctx(genSt()))) : "values: BLS 4.0";
     const p = T.knSlotItems("protein")[0];
     const build = T.knusprBuilder(ctx(knSt({ extra: { mode: "build", picks: [{ id: p.id, g: 150 }] } })));
     global.__h = null;
-    const tc = txt(cfg);
-    return /Suggest dishes/.test(tc) && /Build my order/.test(tc) && /Protein/.test(tc) && /Vegetables per dish/.test(tc) && /Fat or sauce/.test(tc) && /BLS 4\.0/.test(tc) &&
+    const tc = txtK(cfg);
+    return /Saved dishes/.test(tc) && /Build my order/.test(tc) && /Protein/.test(tc) && /Vegetables per dish/.test(tc) && /Fat or sauce/.test(tc) && /BLS 4\.0/.test(tc) && /wheat gluten or pea protein/.test(tc) &&
       card.type === T.ResultCard && card.props.title === T.knusprSummary(KRES[0]) && card.props.price === KRES[0].price && /\(\d+ (g|ml)\)/.test(card.props.title) &&
-      /Ingredients/.test(txt(panel)) && /Dish cost/.test(txt(panel)) && /values: BLS 4\.0/.test(panelRef) &&
-      find(build, x => x.type === T.CopyNutrition).length === 1 && find(build, x => x.type === T.OrderGuide).length === 1 && /Fit grams/.test(txt(build));
+      /Ingredients/.test(txtK(panel)) && /Dish cost/.test(txtK(panel)) && /values: BLS 4\.0/.test(panelRef) && findK(panel, x => x.type === T.KnSaveForm).length === 1 &&
+      findK(build, x => x.type === T.CopyNutrition).length === 1 && findK(build, x => x.type === T.OrderGuide).length === 1 && findK(build, x => x.type === T.KnSaveForm).length === 1 && /Fit grams/.test(txtK(build));
   })(), true);
   check("Edeka-Fußzeile mit dem Stand des letzten Abrufs (EDEKA.asOf aus edeka-update.js, seit 10.12.2026; vorher stand ein festes Datum im Code)", T.EDEKA.asOf === rawED._meta.fetchedAt.slice(0, 10) && T.RESTO_BY_KEY.edeka.footer.endsWith(T.deDate(T.EDEKA.asOf)), true);
 }

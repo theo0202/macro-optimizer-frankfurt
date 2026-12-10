@@ -31,7 +31,7 @@ const { useState, useMemo, useEffect, createElement: h } = React;
 // London- und Frankfurt-Tool laufen auf DERSELBEN Origin (theo0202.github.io) → gleichnamige Keys würden sich gegenseitig
 // überschreiben. Deshalb läuft JEDER Zugriff über lsGet/lsSet, die das Präfix "fra_" voranstellen (tests.js prüft das statisch).
 const LS_PREFIX = "fra_";
-const LS = { ownOrder: "own_order", excluded: "excluded", included: "included", edeka: "edeka", edekaFix: "edeka_fix", unlocked: "unlocked", compleatBuild: "compleat_build", aiKey: "ai_key", edekaAi: "edeka_ai", blockhouseBuild: "blockhouse_build", mcdonaldsBuild: "mcdonalds_build", knuspr: "knuspr" }; // → "fra_own_order", "fra_excluded", "fra_included", "fra_edeka", "fra_edeka_fix", "fra_unlocked", "fra_compleat_build", "fra_ai_key", "fra_edeka_ai", "fra_blockhouse_build", "fra_mcdonalds_build", "fra_knuspr"
+const LS = { ownOrder: "own_order", excluded: "excluded", included: "included", edeka: "edeka", edekaFix: "edeka_fix", unlocked: "unlocked", compleatBuild: "compleat_build", aiKey: "ai_key", edekaAi: "edeka_ai", blockhouseBuild: "blockhouse_build", mcdonaldsBuild: "mcdonalds_build", knuspr: "knuspr", knusprSaved: "knuspr_saved" }; // → "fra_own_order", "fra_excluded", "fra_included", "fra_edeka", "fra_edeka_fix", "fra_unlocked", "fra_compleat_build", "fra_ai_key", "fra_edeka_ai", "fra_blockhouse_build", "fra_mcdonalds_build", "fra_knuspr", "fra_knuspr_saved"
 function lsGet(key, fallback) {
   try { const raw = localStorage.getItem(LS_PREFIX + key); return raw == null ? fallback : JSON.parse(raw); }
   catch (e) { return fallback; }
@@ -15427,7 +15427,9 @@ function summarizeResult(r, res) { return (r.kind === "byo" && r.summary) ? r.su
 //   optional: summary(res), panelSubtitle(sel), inputHint(st), initState() → st.extra, excludables() → [{id, name, group}],
 //   renderExtra(ctx) = eigener Block über der Ergebnisliste (Supermarkt: Picks bzw. Warenkorb; Compleat: „Build my order“), hideResults(st) = Ergebnisliste + Panel aus,
 //   controls(st) = { switches, include, exclude } — false blendet die Schalter-Zeile bzw. „Must include“ / „Exclude items“ aus (null = alles zeigen),
-//   skipAll = nicht in All/Accurate, guideLabel = eigener Titel statt „Order guide (<platform>)“, showAll = alle Ergebnisse zeigen (statt der besten 8),
+//   skipAll = nicht in All/Accurate, guideLabel = eigener Titel statt „Order guide (<platform>)“, showAll = alle Ergebnisse zeigen (statt der besten 8;
+//   true oder Funktion des States), resultsLabel(st) = Überschrift der Ergebnisliste statt „Top results“ (null = Standard), optimizeKey(st) = Schlüssel
+//   (Text) für das Neurechnen statt des ganzen st.extra — Eingaben, die das Ergebnis nicht ändern (Suchfeld des Baukastens), rechnen dann nicht neu (Knuspr),
 //   validate() → Liste von Datenproblemen (von validateRegistry geprüft), menu = Bowl-Menü (bowlCombos)
 // ═══ EDEKA Graf (In-Store): Supermarkt-Tab mit „Build order“ und „Track basket“ (User 19.09.2026) ═══
 // Muster: der Waitrose-Tab des London-Tools. Jedes Produkt trägt seine Werte je 100 g und eine Menge in Gramm
@@ -16556,9 +16558,11 @@ function mealsValidate() {
 // Gemüse + Fett/Sauce, die Grammzahlen rechnet der Tracker), alle Lebensmittel (ohne Drogerie, Haushalt, Tier, Baby, Apotheke, Alkohol),
 // Produkte ohne Nährwerte: „Referenzwerte offizielle bitte von sehr seriösen Quellen“ → BLS 4.0 (Bundeslebensmittelschlüssel, Max Rubner-Institut).
 // Daten: node knuspr-crawl.js (Schnittstelle der Website, Lager „Frankfurt und Umgebung“) → node knuspr-update.js (KNUSPR-Block).
-// Zwei Modi: „🍳 Suggest dishes“ — welche Produkte, entscheidet eine Suche über das Sortiment (Kurzlisten je Platz, dann je Protein alle Paare aus
-// Basis und Fett/Sauce und für die besten Paare jedes Gemüse), wie viel Gramm, ein lineares Programm (exakt für die gewählten Produkte);
-// „🛠 Build my order“ (nur volle App) — eigene Produkte mit Gramm, auf Knopfdruck passend zum Ziel, auf Wunsch um fehlende Teile ergänzt.
+// Zwei Modi (User 10.12.2026, abends: „Suggest dishes bitte löschen. Ersetzen durch "Saved dishes", wo ich durch ein Anklicken eines Knopfes bei
+// Build my Order Gerichte speichern kann mit Namen, den ich vergeben kann“): „📋 Saved dishes“ — die gespeicherten Gerichte, nach Passung zum Ziel
+// sortiert; „🛠 Build my order“ (nur volle App) — eigene Produkte mit Gramm, auf Knopfdruck passend zum Ziel, auf Wunsch um fehlende Teile ergänzt
+// („✨ Complete to my macros“: welche Produkte, entscheidet eine Suche über das Sortiment — Kurzlisten je Platz, dann je Protein alle Paare aus
+// Basis und Fett/Sauce und für die besten Paare jedes Gemüse —, wie viel Gramm, ein lineares Programm), „💾 Save dish“ speichert unter einem Namen.
 const KN_CAT = Object.fromEntries(KNUSPR.cats.map(c => [c.id, c]));
 const KN_SLOTS = ["protein", "base", "veg", "fat"];
 const KN_SLOT_ORDER = ["protein", "base", "veg", "fat", "extra"];
@@ -16982,18 +16986,137 @@ const KNUSPR_SWITCHES = [
     hint:"Leaves out everything with fish — fresh, frozen and tinned (fish as an allergen or in a fish category)." },
 ];
 const knusprBuilderOn = () => compleatBuilderOn();      // „Build my order“ nur in der vollen App (wie Compleat, Block House, McDonald's)
-const knusprMode = st => (knusprBuilderOn() && ((st && st.extra) || {}).mode === "build" ? "build" : "suggest");
+// Modus: „saved“ (Start, „📋 Saved dishes“) oder „build“ (nur in der vollen App)
+const knusprMode = st => (knusprBuilderOn() && ((st && st.extra) || {}).mode === "build" ? "build" : "saved");
 function knClean(list) {
   return (Array.isArray(list) ? list : []).filter(e => e && KN_BY_ID[e.id] && typeof e.g === "number" && e.g > 0)
     .map(e => ({ id:e.id, g:Math.max(1, Math.round(Math.min(5000, e.g))), lock:!!e.lock }));
 }
+
+// ── „📋 Saved dishes“ (User 10.12.2026): Gerichte aus „Build my order“ unter einem eigenen Namen speichern ──
+// Gespeichert in fra_knuspr_saved (nur auf diesem Gerät): [{ id:"d1", name, savedAt:"JJJJ-MM-TT", items:[{ id, g, lock?, name, cat, pack, unit,
+// price, v:[8 Werte je 100 g bzw. ml in KEYS-Reihenfolge], ml? }] }]. Je Produkt ein Schnappschuss: gibt es das Produkt nach einem neuen Abruf
+// nicht mehr in den Knuspr-Daten, rechnet das Gericht mit den Werten vom Speichern weiter und sagt es; sonst gelten die aktuellen Daten
+// (Werte und Preise wie im Baukasten). Namen sind eindeutig (ohne Groß-/Kleinschreibung): derselbe Name ersetzt nur nach Rückfrage.
+const KN_NAME_MAX = 60, KN_SAVE_MAX = 300;
+const knCleanName = s => String(s == null ? "" : s).replace(/\s+/g, " ").trim().slice(0, KN_NAME_MAX).trim();
+const knNameKey = s => knCleanName(s).toLowerCase();
+// heutiges Datum (Ortszeit) als JJJJ-MM-TT
+function knToday() { const d = new Date(), p = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
+// Schnappschuss eines Produkts mit Gramm (nur aktuelle Produkte)
+function knSnap(e) {
+  const x = knById(e.id);
+  if (!x || !(e.g > 0)) return null;
+  const o = { id:x.id, g:e.g, name:x.name, cat:x.cat, pack:x.pack, unit:x.unit, price:x.price, v:KEYS.map(k => x.p100[k]) };
+  if (e.lock) o.lock = true;
+  if (x.ml) o.ml = true;
+  return o;
+}
+const knSnapOk = s => !!s && typeof s.id === "string" && /^kn\w+$/.test(s.id) && typeof s.name === "string" && !!s.name.trim() && typeof s.cat === "string" &&
+  typeof s.pack === "number" && s.pack > 0 && ["g", "ml", "pc"].includes(s.unit) && typeof s.price === "number" && isFinite(s.price) && s.price >= 0 &&
+  Array.isArray(s.v) && s.v.length === KEYS.length && s.v.every(n => typeof n === "number" && isFinite(n) && n >= 0);
+// Produkt aus einem Schnappschuss (für Produkte, die es nicht mehr gibt) — dieselben Felder wie knItem
+function knSnapItem(s) {
+  const ci = KNUSPR.cats.findIndex(c => c.id === s.cat);
+  const o = knItem([s.id.replace(/^kn/, ""), s.name, ci >= 0 ? ci : 0, s.pack, s.unit, s.price, s.v, s.ml ? "m" : ""]);
+  if (ci < 0) Object.assign(o, { cat:s.cat, slot:null });
+  return o;
+}
+// Produkt hinter einem Teil eines Gerichts: aktuelle Daten oder der Schnappschuss
+const knItemOf = x => knById(x.id) || x.snap || null;
+const knNewId = list => "d" + (Math.max(0, ...list.map(d => parseInt(String(d.id).slice(1), 10) || 0)) + 1);
+// Gespeicherte Liste beim Laden bereinigen: Gerichte ohne Namen oder Produkte raus, doppelte Namen raus, Gramm gerundet (1–5000), kaputte
+// Schnappschüsse aus den aktuellen Daten neu (sonst raus), fehlende oder doppelte ids neu, höchstens KN_SAVE_MAX Gerichte
+function knSavedClean(list) {
+  const out = [], names = new Set(), ids = new Set();
+  for (const d of Array.isArray(list) ? list : []) {
+    if (!d || typeof d !== "object") continue;
+    const name = knCleanName(d.name);
+    if (!name || names.has(name.toLowerCase())) continue;
+    const items = (Array.isArray(d.items) ? d.items : []).map(s => {
+      if (!s || typeof s !== "object" || typeof s.g !== "number" || !isFinite(s.g) || !(s.g > 0)) return null;
+      const g = Math.max(1, Math.round(Math.min(5000, s.g)));
+      if (!knSnapOk(s)) return knSnap({ id:s.id, g, lock:!!s.lock });
+      const o = { id:s.id, g, name:s.name, cat:s.cat, pack:s.pack, unit:s.unit, price:s.price, v:s.v.slice() };
+      if (s.lock) o.lock = true;
+      if (s.ml) o.ml = true;
+      return o;
+    }).filter(Boolean);
+    if (!items.length) continue;
+    names.add(name.toLowerCase());
+    const id = typeof d.id === "string" && /^d\d+$/.test(d.id) && !ids.has(d.id) ? d.id : null;
+    if (id) ids.add(id);
+    out.push({ id, name, savedAt:typeof d.savedAt === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.savedAt) ? d.savedAt : null, items });
+    if (out.length >= KN_SAVE_MAX) break;
+  }
+  for (const d of out) if (!d.id) { d.id = knNewId(out.filter(x => x.id)); }
+  return out;
+}
+// Speichern: Name (getrimmt, höchstens 60 Zeichen) + Produkte mit Gramm → hinten anhängen; gleicher Name nur mit replace (gleiche Stelle, gleiche id).
+// → { list, dish, replaced } oder { error:"name" | "empty" | "exists" (mit dish) | "full" }
+function knSavedAdd(list, name, picks, date, replace) {
+  const cur = Array.isArray(list) ? list : [], nm = knCleanName(name);
+  if (!nm) return { error:"name" };
+  const items = knClean(picks).map(knSnap).filter(Boolean);
+  if (!items.length) return { error:"empty" };
+  const i = cur.findIndex(d => knNameKey(d.name) === nm.toLowerCase());
+  if (i >= 0 && !replace) return { error:"exists", dish:cur[i] };
+  if (i < 0 && cur.length >= KN_SAVE_MAX) return { error:"full" };
+  const dish = { id:i >= 0 ? cur[i].id : knNewId(cur), name:nm, savedAt:date || null, items };
+  return { list:i >= 0 ? cur.map((d, j) => (j === i ? dish : d)) : cur.concat([dish]), dish, replaced:i >= 0 };
+}
+// Umbenennen (der neue Name darf kein anderes Gericht treffen) → { list, dish } oder { error:"name" | "exists" | "missing" }
+function knSavedRename(list, id, name) {
+  const cur = Array.isArray(list) ? list : [], nm = knCleanName(name), i = cur.findIndex(d => d.id === id);
+  if (i < 0) return { error:"missing" };
+  if (!nm) return { error:"name" };
+  if (cur.some(d => d.id !== id && knNameKey(d.name) === nm.toLowerCase())) return { error:"exists" };
+  const dish = Object.assign({}, cur[i], { name:nm });
+  return { list:cur.map((d, j) => (j === i ? dish : d)), dish };
+}
+const knSavedDelete = (list, id) => (Array.isArray(list) ? list : []).filter(d => d.id !== id);
+// Ein gespeichertes Gericht als Ergebnis: Werte und Kosten aus den aktuellen Daten (fehlt ein Produkt: aus dem Schnappschuss, gone), Teile in der
+// gespeicherten Reihenfolge; score = Passung zum Ziel wie überall (ohne Kosten-Anteil)
+function knSavedDish(d, t, mode, p) {
+  const ps = d.items.map(s => { const cur = knById(s.id); return { s, cur, it:cur || knSnapItem(s) }; });
+  // 🔒 gehört zum Baukasten (bleibt im gespeicherten Gericht fürs Laden), nicht in Anzeige und Einkaufsliste
+  const items = ps.map(q => knScale(q.it, q.s.g, Object.assign({ slot:knSlotOf(q.it) }, q.cur ? {} : { gone:true, snap:q.it })));
+  const nutrition = sumN(items, 1);
+  const price = Math.round(ps.reduce((a, q) => a + knCost(q.it, q.s.g), 0) * 100) / 100;
+  const packPrice = Math.round(ps.reduce((a, q) => a + knPackCount(q.it, q.s.g) * q.it.price, 0) * 100) / 100;
+  return { key:"knsaved:" + d.id, saved:d, items, nutrition, score:score(nutrition, t, mode, p), price, packPrice };
+}
+// Alle gespeicherten Gerichte, beste Passung zuerst (bei Gleichstand das günstigere, dann nach Namen)
+function knSavedResults(list, t, mode, p) {
+  const out = (Array.isArray(list) ? list : []).map(d => knSavedDish(d, t, mode, p));
+  out.sort((a, b) => a.score - b.score || a.price - b.price || (a.saved.name < b.saved.name ? -1 : a.saved.name > b.saved.name ? 1 : 0));
+  if (!out.length) out.empty = "No saved dishes yet — build a dish in “🛠 Build my order” and tap “💾 Save dish”.";
+  return out;
+}
 function knusprLoad() {
   const o = lsGet(LS.knuspr, null) || {};
-  return { mode:"suggest", vegG:KN_VEG_DEF, q:"", bcat:null, more:0, picks:knClean(o.picks), complete:!!o.complete, fitMsg:null };
+  return { mode:"saved", vegG:KN_VEG_DEF, q:"", bcat:null, more:0, picks:knClean(o.picks), complete:!!o.complete, fitMsg:null, msg:null, editName:"",
+    saved:knSavedClean(lsGet(LS.knusprSaved, [])) };
 }
-function knusprSave(ext) { lsSet(LS.knuspr, { picks:knClean(ext.picks), complete:!!ext.complete }); }
+// Speichert Baukasten (Auswahl + Ergänzen) und — nur wenn sie sich geändert hat — die Liste der gespeicherten Gerichte
+function knusprSave(ext, patch) {
+  lsSet(LS.knuspr, { picks:knClean(ext.picks), complete:!!ext.complete });
+  if (patch && Object.prototype.hasOwnProperty.call(patch, "saved")) lsSet(LS.knusprSaved, knSavedClean(ext.saved));
+}
 function knSetExt(ctx, patch, closePanel) {
-  ctx.update(s => { const ext = Object.assign({}, s.extra, patch); knusprSave(ext); return Object.assign({ extra:ext }, closePanel ? { sel:null } : {}); });
+  ctx.update(s => { const ext = Object.assign({}, s.extra, patch); knusprSave(ext, patch); return Object.assign({ extra:ext }, closePanel ? { sel:null } : {}); });
+}
+// Speichern aus dem Baukasten bzw. aus einem ergänzten Vorschlag (picks = [{ id, g, lock? }]) → Ergebnis von knSavedAdd
+function knDoSave(ctx, picks, name, replace) {
+  const r = knSavedAdd(((ctx.st && ctx.st.extra) || {}).saved, name, picks, knToday(), replace);
+  if (!r.error) knSetExt(ctx, { saved:r.list });
+  return r;
+}
+// Gespeichertes Gericht zum Bearbeiten in den Baukasten laden (ersetzt die Auswahl; Produkte, die es nicht mehr gibt, fallen weg und werden genannt)
+function knLoadSaved(ctx, d) {
+  const gone = d.items.filter(s => !knById(s.id)).map(s => s.name);
+  knSetExt(ctx, { mode:"build", picks:knClean(d.items.map(s => ({ id:s.id, g:s.g, lock:!!s.lock }))), complete:false, q:"", bcat:null, more:0, fitMsg:null, editName:d.name,
+    msg:"Loaded “" + d.name + "”" + (gone.length ? " — not in today's Knuspr data, so left out: " + gone.join(", ") : "") + ". Change it and save it under the same name to replace it." }, true);
 }
 // Produkte eines Platzes für die Suche: eingeschaltete Kategorie, taugt für den Platz, nicht ausgeschlossen, Schalter
 const KN_SLOT_OK = new Map();
@@ -17002,21 +17125,15 @@ function knPool(slot, st, ex, sw, skip) {
   const cats = st.cats || {}, active = KNUSPR_SWITCHES.filter(s => sw[s.id]);
   return knSlotItems(slot).filter(x => cats[x.cat] && !ex.has(x.id) && !(skip && skip.has(x.id)) && active.every(s => s.filter(x)));
 }
-function knusprOptimize(t, mode, p, st, ex, r, inc) {
-  const ext = st.extra || {}, sw = st.sw || {}, build = knusprMode(st) === "build";
+// „📋 Saved dishes“: die gespeicherten Gerichte nach Passung; „🛠 Build my order“ mit „✨ Complete to my macros“: die eigene Auswahl ist gesetzt
+// (🔒 und Gemüse mit ihren Gramm, der Rest frei), gesucht werden nur fehlende Plätze (ohne Auswahl: ganze Gerichte). Ohne Ergänzen läuft nichts
+// (hideResults). Keine „Must include“-Liste mehr (seit 10.12.2026, abends; vorher Pflicht-Produkte in „Suggest dishes“)
+function knusprOptimize(t, mode, p, st, ex) {
+  const ext = st.extra || {}, sw = st.sw || {};
+  if (knusprMode(st) !== "build") return knSavedResults(ext.saved, t, mode, p);
   const vegG = KN_VEG_G.includes(ext.vegG) ? ext.vegG : KN_VEG_DEF;
-  const forced = [], missing = [];
-  if (build) {
-    // „✨ Complete to my macros“: die eigene Auswahl ist gesetzt (🔒 und Gemüse mit ihren Gramm, der Rest frei), gesucht werden nur fehlende Plätze
-    for (const e of knClean(ext.picks)) { const it = knById(e.id); forced.push(e.lock || knSlotOf(it) === "veg" ? { it, g:e.g, lock:e.lock } : { it }); }
-  } else {
-    for (const id of inc || []) {
-      const it = knById(id);
-      if (!it || ex.has(id) || isShellfish(it)) { missing.push(id); continue; }
-      forced.push(knSlotOf(it) === "veg" ? { it, g:vegG || 150, must:true } : { it, must:true });
-    }
-  }
-  if (missing.length) return Object.assign([], { missing });
+  const forced = [];
+  for (const e of knClean(ext.picks)) { const it = knById(e.id); forced.push(e.lock || knSlotOf(it) === "veg" ? { it, g:e.g, lock:e.lock } : { it }); }
   const skip = new Set(forced.map(f => f.it.id));
   const pools = Object.fromEntries(KN_SLOTS.map(s => [s, knPool(s, st, ex, sw, skip)]));
   const maxPrice = t && t.maxPrice != null && t.maxPrice !== "" && isFinite(Number(t.maxPrice)) ? Number(t.maxPrice) : null;
@@ -17027,36 +17144,45 @@ function knusprOptimize(t, mode, p, st, ex, r, inc) {
 const KN_BTN = on => EDEKA_BTN(on);                   // dieselben Modus-Knöpfe wie im Edeka-Tab
 const knSlotCats = s => KNUSPR.cats.filter(c => c.slot === s);
 const knCatName = id => (KN_CAT[id] || {}).name || id;
-const KNUSPR_NOTE = "Dishes from the Knuspr range in the Frankfurt delivery area: one protein, a base, vegetables and a fat or sauce. The optimizer picks the products and works out the grams for your target — grams as sold: rice and pasta dry, meat and fish raw. When several dishes match equally well, the cheaper one comes first (cost of the grams used, regular prices without offers). Values per 100 g from the Knuspr product pages; fresh fruit, vegetables, meat and fish without published values use the official German food database BLS 4.0 (Max Rubner-Institut) — each product says where its values come from. Products whose official values don't add up are left out — also dry rice, pasta and flakes that Knuspr lists with the values of the cooked product (e.g. Ben's Original boil-in-bag rice with 157 kcal per 100 g; dry rice has about 350) —, and so are vegan alternatives made from wheat gluten or pea protein only (protein quality). Missing fibre counts as 0.";
+// Hinweise der Config-Karte: Daten (beide Modi), gespeicherte Gerichte, Ergänzen
+const KNUSPR_NOTE = "Values per 100 g from the Knuspr product pages; fresh fruit, vegetables, meat and fish without published values use the official German food database BLS 4.0 (Max Rubner-Institut) — each product says where its values come from. Grams as sold: rice and pasta dry, meat and fish raw. Cost = what the grams used cost at regular prices (no offers, no delivery fee); the packs you buy cost more. Products whose official values don't add up are left out (" + KNUSPR.blocked + ") — also dry rice, pasta and flakes that Knuspr lists with the values of the cooked product (e.g. Ben's Original boil-in-bag rice with 157 kcal per 100 g; dry rice has about 350). Missing fibre counts as 0.";
+const KN_SAVED_NOTE = "Your saved dishes, best fit to your target first. Save one in “🛠 Build my order” with “💾 Save dish”; tap a dish to see it, load it into Build my order to change it, rename or delete it. Saved on this device only.";
+const KN_COMPLETE_NOTE = " The suggestions take one protein, a base, vegetables and a fat or sauce from the categories you switch on (switch off every category of a place to leave it out); when several fit equally well, the cheaper one comes first. Vegan alternatives made from wheat gluten or pea protein only are not used (protein quality).";
 function knusprConfigCard(ctx) {
-  const { st } = ctx, ext = st.extra || {}, build = knusprMode(st) === "build";
+  const { st } = ctx, ext = st.extra || {}, build = knusprMode(st) === "build", nSaved = (ext.saved || []).length;
   const vegG = KN_VEG_G.includes(ext.vegG) ? ext.vegG : KN_VEG_DEF;
   const slotRow = (s, label) => h("div", { key:"slot_" + s, style:{ marginBottom:10 } },
     h("div", { style:{ ...LBL, marginBottom:6 } }, label),
     h("div", { style:{ display:"flex", flexWrap:"wrap", gap:5 } },
       ...knSlotCats(s).map(c => h(Chip, { key:c.id, label:c.name, small:true, active:!!st.cats[c.id], onClick:() => ctx.update(x => ({ cats:{ ...x.cats, [c.id]:!x.cats[c.id] } })) }))));
-  const search = !build || ext.complete;
+  const search = build && !!ext.complete;   // Kategorien und Gemüse-Menge nur fürs Ergänzen
   return h("div", { style:CARD },
     knusprBuilderOn() ? h("div", { style:{ display:"flex", gap:8, marginBottom:12 } },
-      h("button", { onClick:() => knSetExt(ctx, { mode:"suggest" }, true), style:KN_BTN(!build) }, "🍳 Suggest dishes"),
-      h("button", { onClick:() => knSetExt(ctx, { mode:"build" }, true), style:KN_BTN(build) }, "🛠 Build my order")) : null,
+      h("button", { onClick:() => knSetExt(ctx, { mode:"saved", msg:null }, true), style:KN_BTN(!build) }, "📋 Saved dishes" + (nSaved ? " (" + nSaved + ")" : "")),
+      h("button", { onClick:() => knSetExt(ctx, { mode:"build", msg:null }, true), style:KN_BTN(build) }, "🛠 Build my order")) : null,
+    !build ? h("div", { style:{ fontSize:11, color:"#888", lineHeight:1.5, marginBottom:10 } }, KN_SAVED_NOTE) : null,
     build ? h("div", { style:{ marginBottom:12 } },
       h(Chip, { label:"✨ Complete to my macros", active:!!ext.complete, onClick:() => knSetExt(ctx, { complete:!ext.complete }, true) }),
       h("div", { style:{ fontSize:10, color:"#666", lineHeight:1.4, marginTop:6 } }, ext.complete
-        ? "On: the suggestions below keep your products (🔒 and vegetables with their grams, the rest is resized) and add what is missing — a protein, a base, vegetables, a fat or sauce — from the categories below."
-        : "Off: exactly your products. “⚖️ Fit grams” below sets the grams of the protein, base and fat or sauce to your target.")) : null,
+        ? "On: the suggestions below keep your products (🔒 and vegetables with their grams, the rest is resized) and add what is missing — a protein, a base, vegetables, a fat or sauce — from the categories below. Tap a suggestion to save it."
+        : "Off: exactly your products. “⚖️ Fit grams” below sets the grams of the protein, base and fat or sauce to your target; “💾 Save dish” keeps the dish under a name.")) : null,
     search ? [slotRow("protein", "Protein"), slotRow("base", "Base"), slotRow("veg", "Vegetables"),
       h("div", { key:"vegG", style:{ display:"flex", alignItems:"center", gap:5, flexWrap:"wrap", margin:"-4px 0 10px" } },
         h("span", { style:{ fontSize:9, color:"#555", fontFamily:S.mono, textTransform:"uppercase", letterSpacing:1, marginRight:4 } }, "Vegetables per dish"),
         ...KN_VEG_G.map(g => h(Chip, { key:g, label:g ? g + " g" : "none", small:true, active:vegG === g, onClick:() => knSetExt(ctx, { vegG:g }) }))),
       slotRow("fat", "Fat or sauce")] : null,
-    h("div", { style:{ fontSize:10, color:"#666", lineHeight:1.4 } }, KNUSPR_NOTE,
-      " Switch off every category of a place to leave it out (no base, no fat or sauce)." + (KNUSPR.blocked ? " Left out because the official values don't add up: " + KNUSPR.blocked + " products." : ""))
+    h("div", { style:{ fontSize:10, color:"#666", lineHeight:1.4 } }, KNUSPR_NOTE + (search ? KN_COMPLETE_NOTE : ""))
   );
 }
 const knShortName = x => x.name + " (" + x.g + " " + x.unit + ")";
-const knusprSummary = res => (res.items || []).map(knShortName).join(" + ");
+// Titel: der Name eines gespeicherten Gerichts, sonst die Produkte mit Gramm
+const knusprSummary = res => (res.saved ? res.saved.name : (res.items || []).map(knShortName).join(" + "));
 function knusprCard(res, ctx) {
+  if (res.saved) {
+    const gone = (res.items || []).filter(x => x.gone).length;
+    return h(ResultCard, { title:res.saved.name, sub:(gone ? "⚠ " + gone + (gone === 1 ? " product" : " products") + " no longer at Knuspr · " : "") + (res.items || []).map(knShortName).join(" + ") + " · packs " + bowlEuro(res.packPrice),
+      n:res.nutrition, price:res.price, selected:ctx.selected, onClick:ctx.onSelect });
+  }
   const slots = [...new Set((res.items || []).map(x => KN_SLOT_NAME[x.slot] || x.slot))].join(" · ").toLowerCase();
   return h(ResultCard, { title:knusprSummary(res), sub:slots + " · packs " + bowlEuro(res.packPrice), n:res.nutrition, price:res.price, selected:ctx.selected, onClick:ctx.onSelect });
 }
@@ -17067,30 +17193,103 @@ function knNotes(x) {
 }
 const knNoteLine = (x, extra) => h("div", { style:{ fontSize:10, color:"#666", fontFamily:S.mono, marginTop:1, display:"flex", gap:8, flexWrap:"wrap" } },
   ...(extra || []).concat(knNotes(x)).map((t2, j) => h("span", { key:j }, t2)), edekaLink(knLink(x)));
+// Knöpfe und Eingabefeld der Speichern- und Bearbeiten-Leisten
+// erst beim Rendern bauen: S (Stil-Konstanten) entsteht weiter unten im Skript
+const knInputStyle = () => ({ flex:1, minWidth:0, boxSizing:"border-box", background:"#151515", border:"1px solid #2a2a2a", borderRadius:9, padding:"9px 12px", color:"#fff", fontSize:14, fontFamily:S.font, outline:"none" });
+const knSmallBtn = (label, onClick, kind) => h("button", { onClick, style:{ background:kind === "go" ? S.green : kind === "bad" ? "#2a1414" : "#1f1f1f",
+  border:"1px solid " + (kind === "go" ? S.green : kind === "bad" ? "#5a2a2a" : "#333"), color:kind === "bad" ? "#fca5a5" : "#fff", borderRadius:8, padding:"7px 12px",
+  fontSize:12, fontWeight:700, cursor:"pointer", fontFamily:S.font, whiteSpace:"nowrap" } }, label);
+const KN_SAVE_ERR = { name:"Give the dish a name first.", empty:"Add at least one product first.", full:"You can keep up to " + KN_SAVE_MAX + " saved dishes — delete some first." };
+// „💾 Save dish“: Name eintippen (bleibt in dieser Komponente — rechnet nichts neu), Speichern; gleicher Name → Rückfrage „Replace“
+function KnSaveForm({ label, title, placeholder, initial, onSave }) {
+  const [name, setName] = useState(initial || "");
+  const [ask, setAsk] = useState(null);     // Name des Gerichts, das ersetzt würde
+  const [msg, setMsg] = useState(null);     // { ok, text }
+  const save = replace => {
+    const r = onSave(name, !!replace);
+    if (r.error === "exists") { setAsk(r.dish.name); setMsg(null); return; }
+    setAsk(null);
+    if (r.error) { setMsg({ ok:false, text:KN_SAVE_ERR[r.error] || "Couldn't save the dish." }); return; }
+    setMsg({ ok:true, text:(r.replaced ? "✓ Replaced “" : "✓ Saved as “") + r.dish.name + "” — find it under “📋 Saved dishes”." });
+    setName("");
+  };
+  return h("div", { style:{ background:"#0f1a13", border:"1px solid #1f4a2e", borderRadius:10, padding:12, margin:"4px 0 12px" } },
+    title ? h("div", { style:{ ...LBL, marginBottom:8 } }, title) : null,
+    h("div", { style:{ display:"flex", gap:8, alignItems:"center" } },
+      h("input", { type:"text", value:name, maxLength:KN_NAME_MAX, placeholder:placeholder || "Name of the dish",
+        onChange:e => { setName(e.target.value); setAsk(null); setMsg(null); }, onKeyDown:e => { if (e.key === "Enter") save(false); }, style:knInputStyle() }),
+      knSmallBtn(label, () => save(false), "go")),
+    ask ? h("div", { style:{ display:"flex", alignItems:"center", gap:8, flexWrap:"wrap", marginTop:8, fontSize:12, color:"#e5c07b" } },
+      h("span", null, "“" + ask + "” is already saved — replace it?"), knSmallBtn("Replace", () => save(true), "go"), knSmallBtn("Cancel", () => setAsk(null))) : null,
+    msg ? h("div", { style:{ marginTop:8, fontSize:12, lineHeight:1.4, color:msg.ok ? "#4ade80" : "#f87171" } }, msg.text) : null
+  );
+}
+// Leiste unter einem gespeicherten Gericht: in den Baukasten laden (ersetzt eine vorhandene Auswahl erst nach Rückfrage), umbenennen, löschen (mit Rückfrage)
+function KnSavedActions({ dish, hasPicks, canBuild, onLoad, onRename, onDelete }) {
+  const [mode, setMode] = useState(null);   // null | "load" | "rename" | "delete"
+  const [text, setText] = useState(dish.name);
+  const [err, setErr] = useState(null);
+  const open = m => { setMode(mode === m ? null : m); setErr(null); setText(dish.name); };
+  const rename = () => {
+    const r = onRename(text);
+    if (r.error) { setErr(r.error === "exists" ? "There is already a dish called “" + knCleanName(text) + "”." : "Give the dish a name first."); return; }
+    setMode(null); setErr(null);
+  };
+  const row = (...kids) => h("div", { style:{ display:"flex", alignItems:"center", gap:8, flexWrap:"wrap", marginTop:10, fontSize:12, color:"#ccc" } }, ...kids);
+  return h("div", { style:{ marginTop:12, paddingTop:12, borderTop:"1px solid #1f1f1f" } },
+    h("div", { style:{ display:"flex", gap:8, flexWrap:"wrap" } },
+      canBuild ? knSmallBtn("✎ Edit in Build my order", () => (hasPicks ? open("load") : onLoad())) : null,
+      knSmallBtn("Rename", () => open("rename")),
+      knSmallBtn("🗑 Delete", () => open("delete"), "bad")),
+    mode === "load" ? row(h("span", null, "This replaces the products you have in “🛠 Build my order”."), knSmallBtn("Load it", onLoad, "go"), knSmallBtn("Cancel", () => setMode(null))) : null,
+    mode === "rename" ? h("div", null,
+      row(h("input", { type:"text", value:text, maxLength:KN_NAME_MAX, onChange:e => { setText(e.target.value); setErr(null); }, onKeyDown:e => { if (e.key === "Enter") rename(); }, style:knInputStyle() }),
+        knSmallBtn("Save name", rename, "go"), knSmallBtn("Cancel", () => setMode(null))),
+      err ? h("div", { style:{ marginTop:6, fontSize:12, color:"#f87171" } }, err) : null) : null,
+    mode === "delete" ? row(h("span", { style:{ color:"#fca5a5" } }, "Delete “" + dish.name + "”? This can't be undone."), knSmallBtn("Delete", onDelete, "bad"), knSmallBtn("Cancel", () => setMode(null))) : null
+  );
+}
+// Umbenennen im Detail-Panel: Liste speichern und das offene Gericht mit dem neuen Namen zeigen
+function knRenameSaved(ctx, id, name) {
+  const r = knSavedRename(((ctx.st && ctx.st.extra) || {}).saved, id, name);
+  if (!r.error) ctx.update(s => {
+    const ext = Object.assign({}, s.extra, { saved:r.list });
+    knusprSave(ext, { saved:r.list });
+    return { extra:ext, sel:s.sel && s.sel.saved && s.sel.saved.id === id ? Object.assign({}, s.sel, { saved:r.dish }) : s.sel };
+  });
+  return r;
+}
 function knusprPanel(sel, ctx) {
-  const items = sel.items || [];
+  const items = sel.items || [], st = ctx.st || {}, ext = st.extra || {}, d = sel.saved || null;
+  const goneNote = "⚠ not in the Knuspr data of " + deDate(KNUSPR.asOf) + " — values as saved" + (d && d.savedAt ? " on " + deDate(d.savedAt) : "");
   return h("div", { style:{ marginBottom:16 } },
     h("div", { style:{ ...LBL, marginBottom:6 } }, "Ingredients"),
-    ...items.map((x, i) => { const it = knById(x.id); return h("div", { key:i, style:{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", gap:8, fontSize:12, padding:"5px 0", borderBottom:i < items.length - 1 ? "1px solid #1f1f1f" : "none" } },
+    ...items.map((x, i) => { const it = knItemOf(x); return h("div", { key:i, style:{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", gap:8, fontSize:12, padding:"5px 0", borderBottom:i < items.length - 1 ? "1px solid #1f1f1f" : "none" } },
       h("div", { style:{ minWidth:0, flex:1 } },
         h("div", { style:{ color:"#e0e0e0" } }, (x.lock ? "🔒 " : x.must ? "★ " : "") + x.name),
-        knNoteLine(it, [KN_SLOT_NAME[x.slot] || "Extra"])),
+        knNoteLine(it, [KN_SLOT_NAME[x.slot] || "Extra"].concat(x.gone ? [goneNote] : []))),
       h("span", { style:{ color:"#999", fontFamily:S.mono, whiteSpace:"nowrap", textAlign:"right" } }, x.g + " " + x.unit, h("br"), x.kcal + " kcal · P " + x.protein + "g · " + bowlEuro(x.price))); }),
     h("div", { style:{ display:"flex", justifyContent:"space-between", gap:8, fontSize:12, padding:"6px 0 0", marginTop:4, borderTop:"1px solid #1f1f1f" } },
       h("span", { style:{ color:"#e0e0e0", fontWeight:600 } }, "Dish cost", h("span", { style:{ color:"#777", fontWeight:400, fontSize:10 } }, "  the grams used · packs to buy " + bowlEuro(sel.packPrice))),
-      h("span", { style:{ color:"#fff", fontFamily:S.mono, fontWeight:600, whiteSpace:"nowrap" } }, bowlEuro(sel.price)))
+      h("span", { style:{ color:"#fff", fontFamily:S.mono, fontWeight:600, whiteSpace:"nowrap" } }, bowlEuro(sel.price))),
+    // gespeichertes Gericht: laden, umbenennen, löschen · ergänzter Vorschlag im Baukasten: unter einem Namen speichern
+    d ? h(KnSavedActions, { key:"act_" + d.id, dish:d, hasPicks:knClean(ext.picks).length > 0, canBuild:knusprBuilderOn(),
+        onLoad:() => knLoadSaved(ctx, d), onRename:name => knRenameSaved(ctx, d.id, name), onDelete:() => knSetExt(ctx, { saved:knSavedDelete(ext.saved, d.id) }, true) })
+      : knusprMode(st) === "build" ? h(KnSaveForm, { key:"save_" + sel.key, title:"Save this dish", label:"💾 Save", placeholder:"Name, e.g. Chicken rice bowl",
+        onSave:(name, replace) => knDoSave(ctx, items.map(x => ({ id:x.id, g:x.g, lock:!!x.lock })), name, replace) }) : null
   );
 }
 function knusprOrderSteps(sel) {
   return (sel.items || []).map(x => {
-    const it = knById(x.id), n = knPackCount(it, x.g);
-    return { l:KN_SLOT_NAME[x.slot] || "Extra", v:(x.lock ? "🔒 " : x.must ? "★ " : "") + it.name + " — use " + x.g + " " + x.unit + " · buy " + n + "× " + knAmountText(it) + " (" + bowlEuro(n * it.price) + ")" + (it.out ? " — out of stock on " + deDate(KNUSPR.asOf) : "") };
+    const it = knItemOf(x), n = knPackCount(it, x.g);
+    return { l:KN_SLOT_NAME[x.slot] || "Extra", v:(x.lock ? "🔒 " : x.must ? "★ " : "") + it.name + " — use " + x.g + " " + x.unit + " · buy " + n + "× " + knAmountText(it) + " (" + bowlEuro(n * it.price) + ")" +
+      (x.gone ? " — no longer in the Knuspr data, check the shop" : it.out ? " — out of stock on " + deDate(KNUSPR.asOf) : "") };
   });
 }
 // Such-Index von „Add own order“: jedes Produkt je 100 g bzw. 100 ml
 const knusprSearchEntries = () => KNUSPR_ITEMS.map(x => Object.assign({ id:x.id, cat:x.cat, name:x.name + " (100 " + knUnit(x) + ")" }, x.p100));
+// „Exclude items“ (wirkt beim Ergänzen): alle Produkte außer Koriander/Minze im Namen; eine „Must include“-Liste gibt es nicht mehr
 const knusprListEntries = () => KNUSPR_ITEMS.filter(x => !x.dislike).map(x => ({ id:x.id, name:x.name, group:knCatName(x.cat) }));
-const knusprIncludables = () => knusprListEntries().map(x => Object.assign({ role:"item" }, x));
 function knusprValidate() {
   const P = [], ids = new Set(), refs = new Set();
   for (const x of KNUSPR_ITEMS) {
@@ -17148,7 +17347,7 @@ function knusprBuilder(ctx) {
   const vegG = KN_VEG_G.includes(ext.vegG) ? ext.vegG : KN_VEG_DEF;
   const q = (ext.q || "").trim(), lim = 30 + (ext.more || 0);
   const res = q ? knSearch(q, lim) : ext.bcat ? knBrowse(ext.bcat, lim) : { list:[], total:0 };
-  const setPicks = (fn, more) => knSetExt(ctx, Object.assign({ picks:fn(picks), fitMsg:null }, more || {}));
+  const setPicks = (fn, more) => knSetExt(ctx, Object.assign({ picks:fn(picks), fitMsg:null, msg:null }, more || {}));
   const linkBtn = { background:"none", border:"none", color:"#777", fontSize:11, cursor:"pointer", fontFamily:S.mono, textDecoration:"underline", padding:0 };
   const items = knPicksItems(picks), total = sumN(items, 1);
   const cost = Math.round(picks.reduce((s, e) => s + knCost(knById(e.id), e.g), 0) * 100) / 100;
@@ -17167,7 +17366,8 @@ function knusprBuilder(ctx) {
   return h("div", { key:"knuspr_build", style:{ marginBottom:20 } },
     h("div", { style:{ ...LBL, marginBottom:6 } }, "Build my order"),
     h("div", { style:{ fontSize:11, color:"#777", marginBottom:10, lineHeight:1.5 } },
-      "Search the Knuspr range or browse a category, add products and type in the grams — or tap “⚖️ Fit grams” to size the protein, base and fat or sauce to your target. Grams as sold (rice and pasta dry, meat raw). Saved on this device."),
+      "Search the Knuspr range or browse a category, add products and type in the grams — or tap “⚖️ Fit grams” to size the protein, base and fat or sauce to your target. Grams as sold (rice and pasta dry, meat raw). Your dish stays on this device; “💾 Save dish” keeps it under a name in “📋 Saved dishes”."),
+    ext.msg ? h("div", { style:{ background:"rgba(96,165,250,0.08)", border:"1px solid #1e3a5f", borderRadius:9, padding:"8px 11px", marginBottom:10, fontSize:11, color:"#93c5fd", lineHeight:1.45 } }, ext.msg) : null,
     h("input", { type:"text", value:ext.q || "", onChange:e => knSetExt(ctx, { q:e.target.value, more:0 }), placeholder:"Search Knuspr products (e.g. hähnchen, basmati, brokkoli)…",
       style:{ width:"100%", boxSizing:"border-box", background:"#151515", border:"1px solid #2a2a2a", borderRadius:10, padding:"11px 14px", color:"#fff", fontSize:14, fontFamily:S.font, outline:"none", marginBottom:8 } }),
     !q && h("div", { style:{ display:"flex", flexWrap:"wrap", gap:4, marginBottom:10 } },
@@ -17181,7 +17381,7 @@ function knusprBuilder(ctx) {
       res.total > res.list.length && h("button", { onClick:() => knSetExt(ctx, { more:(ext.more || 0) + 30 }), style:{ ...linkBtn, textAlign:"left" } }, "Show more (" + (res.total - res.list.length) + " left)")),
     h("div", { style:{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:8 } },
       h("div", { style:LBL }, "Your dish" + (picks.length ? " · " + picks.length + (picks.length === 1 ? " product" : " products") : "")),
-      picks.length > 0 && h("button", { onClick:() => setPicks(() => []), style:linkBtn }, "Clear")),
+      picks.length > 0 && h("button", { onClick:() => setPicks(() => [], { editName:"" }), style:linkBtn }, "Clear")),
     picks.length === 0 ? h("div", { style:{ fontSize:12, color:"#666", marginBottom:12 } }, "Nothing added yet — search above.")
       : h("div", null,
         h("div", { style:{ display:"flex", flexDirection:"column", gap:6, marginBottom:10 } }, ...picks.map((e, i) => {
@@ -17200,6 +17400,10 @@ function knusprBuilder(ctx) {
           h("div", { style:{ ...LBL, marginBottom:10 } }, "Your dish · " + bowlEuro(cost) + " for these grams · packs " + bowlEuro(packs)),
           h(MacroBars, { n:total, tg, mb:0 }),
           h(CopyNutrition, { n:total, mt:12, mb:0 })),
+        // „💾 Save dish“ (User 10.12.2026): das Gericht so, wie es hier steht, unter einem Namen in „📋 Saved dishes“; nach dem Laden eines
+        // gespeicherten Gerichts steht dessen Name schon drin (gleicher Name → Rückfrage „Replace“)
+        h(KnSaveForm, { key:"save_build_" + (ext.editName || ""), label:"💾 Save dish", initial:ext.editName || "", placeholder:"Name, e.g. Chicken rice bowl",
+          onSave:(name, replace) => knDoSave(ctx, picks, name, replace) }),
         h(OrderGuide, { platform:"Knuspr", title:"🛒 Shopping list (Knuspr)", steps:knusprOrderSteps({ items }) }))
   );
 }
@@ -17472,19 +17676,23 @@ const RESTAURANTS = [
     validate:mealsValidate,
     footer:"Pre-selected meals from the EDEKA Graf tab — at most four different products each, values as of "+MEALS_ASOF+" (refresh: node meals-update.js --refresh)" },
   // Knuspr (Lieferdienst, Frankfurt; User 10.12.2026). Daten: node knuspr-crawl.js (Schnittstelle der Website + BLS 4.0 für Frisches ohne Werte
-  // → data/knuspr-raw.json) → node knuspr-update.js. Supermarkt mit Mengen in Gramm: Gerichte vorschlagen oder selbst bauen (siehe Knuspr-Sektion).
-  // skipAll = nicht in All/Accurate (dort werden Restaurant-Bestellungen verglichen), guideLabel = Einkaufsliste statt Order Guide
+  // → data/knuspr-raw.json) → node knuspr-update.js. Supermarkt mit Mengen in Gramm: gespeicherte Gerichte oder selbst bauen (siehe Knuspr-Sektion).
+  // skipAll = nicht in All/Accurate (dort werden Restaurant-Bestellungen verglichen), guideLabel = Einkaufsliste statt Order Guide. Seit 10.12.2026
+  // (abends) in keinem Freundes-Link (SHARE_VIEWS: friends without knuspr) und ohne „Must include“
   { key:"knuspr", name:"Knuspr (Delivery)", kind:"byo", data:KNUSPR, gradient:["#d9480f","#4a1606"], label:"KNUSPR · FRANKFURT · DELIVERY", platform:"Knuspr", accurate:true, maxN:5,
     skipAll:true, guideLabel:"🛒 Shopping list (Knuspr)", switches:KNUSPR_SWITCHES,
-  priceHint:"Per dish: what the grams used cost (regular prices, no delivery fee) — the packs you buy cost more",
+    priceHint:"Per dish: what the grams used cost (regular prices, no delivery fee) — the packs you buy cost more",
     initState:knusprLoad, hideResults:st => knusprMode(st) === "build" && !((st && st.extra) || {}).complete,
-    // Build my order: ohne Ergänzen keine Schalter und Listen; mit Ergänzen gelten Schalter und „Exclude items“, „Must include“ ruht (die eigene Auswahl ist gesetzt)
-    controls:st => (knusprMode(st) === "build" ? (((st && st.extra) || {}).complete ? { include:false } : { switches:false, include:false, exclude:false }) : null),
+    // Saved dishes: alle zeigen, eigene Überschrift; Schalter und „Exclude items“ nur beim Ergänzen im Baukasten
+    showAll:st => knusprMode(st) !== "build", resultsLabel:st => (knusprMode(st) === "build" ? null : "Saved dishes"),
+    controls:st => (knusprMode(st) === "build" && ((st && st.extra) || {}).complete ? { include:false } : { switches:false, include:false, exclude:false }),
+    // neu rechnen nur, wenn sich etwas Rechenrelevantes ändert — nicht beim Tippen im Suchfeld des Baukastens oder bei Meldungen
+    optimizeKey:st => { const e = (st && st.extra) || {}; return knusprMode(st) === "build" ? "build|" + (e.complete ? 1 : 0) + "|" + e.vegG + "|" + JSON.stringify(knClean(e.picks)) : "saved|" + JSON.stringify(e.saved || []); },
     optimize:knusprOptimize, renderConfig:knusprConfigCard, renderExtra:ctx => (knusprMode(ctx.st) === "build" ? knusprBuilder(ctx) : null),
     renderCard:knusprCard, renderPanel:knusprPanel, orderSteps:knusprOrderSteps, searchEntries:knusprSearchEntries,
-    excludables:knusprListEntries, includables:knusprIncludables, summary:knusprSummary,
-    panelSubtitle:sel => "Knuspr · " + (sel.items || []).length + " products · grams as sold (rice and pasta dry, meat and fish raw)",
-    inputHint:st => (knusprMode(st) === "build" ? "Knuspr: your dish" : "Knuspr: cook a dish"),
+    excludables:knusprListEntries, summary:knusprSummary,
+    panelSubtitle:sel => "Knuspr · " + (sel.saved && sel.saved.savedAt ? "saved " + deDate(sel.saved.savedAt) + " · " : "") + (sel.items || []).length + " products · grams as sold (rice and pasta dry, meat and fish raw)",
+    inputHint:st => (knusprMode(st) === "build" ? "Knuspr: your dish" : "Knuspr: your saved dishes"),
     validate:knusprValidate,
     footer:"Data: knuspr.de product pages (values per 100 g or 100 ml; delivery area Frankfurt) · fresh produce, meat and fish without values: BLS 4.0, Max Rubner-Institut (per 100 g edible portion) · prices as of " + deDate(KNUSPR.asOf) },
 ];
@@ -17697,13 +17905,14 @@ const SPECIAL_TABS = [
 // ganze App; Registry, Daten und Speicher (fra_…, je Gerät) bleiben dieselben.
 // „?view=friends“ (User 11.10.2026) = die Freunde-Version der ganzen App: alle Restaurants außer Compleat (Uber Eats) — auch nicht in „All
 // restaurants“ und im Such-Index —, die Spezial-Tabs ohne „Accurate restaurants“, Pre-selected meals als „Edeka Graf Pre-selected meals“.
+// Knuspr (Delivery) in keiner Ansicht (User 10.12.2026, abends: „Aus allen Freunde-Version bitte Knuspr raus“; Compleat-Links hatten es nie).
 // Aufbau einer Ansicht: keys = nur diese Registry-Einträge ODER without = alle außer diesen (neue Restaurants kommen dann von selbst dazu),
 // special = sichtbare Spezial-Tabs (Default keine), hide (siehe oben), names = anderer Tab-Name je Eintrag.
 // Links: https://theo0202.github.io/macro-optimizer-frankfurt/?view=compleat · …/?view=compleat-only · …/?view=friends
 const SHARE_VIEWS = {
   compleat: { keys: ["compleat", "edeka"], hide: ["copy", "screenshot"] },
   "compleat-only": { keys: ["compleat"], hide: ["copy", "screenshot"] },
-  friends: { without: ["compleatuber", "compleatwinteruber"], special: ["search", "all"], hide: ["copy", "screenshot"], names: { meals: "Edeka Graf Pre-selected meals" } },
+  friends: { without: ["compleatuber", "compleatwinteruber", "knuspr"], special: ["search", "all"], hide: ["copy", "screenshot"], names: { meals: "Edeka Graf Pre-selected meals" } },
 };
 function shareViewFrom(search) {
   const v = new URLSearchParams(search || "").get("view");
@@ -18114,7 +18323,8 @@ function App() {
   // Nur das aktive Restaurant rechnen; sel ist bewusst KEINE Abhängigkeit (Auswahl ändert die Ergebnisse nicht)
   const hideRes = !!(R && st && R.hideResults && R.hideResults(st)); // Supermarkt im Track-Modus: kein Optimizer, nur der Warenkorb
   const results = useMemo(() => (R && st && !(R.hideResults && R.hideResults(st))) ? runOptimize(R, targets, mode, prefs, st, exSet, inSet) : [],
-    [R, targets, mode, prefs, st && st.cats, st && st.maxN, st && st.sw, st && st.extra, exSet, inSet]);
+    // optimizeKey: ein Eintrag sagt selbst, welche Teile von st.extra das Ergebnis ändern (Knuspr: nicht das Suchfeld des Baukastens)
+    [R, targets, mode, prefs, st && st.cats, st && st.maxN, st && st.sw, R && st && R.optimizeKey ? R.optimizeKey(st) : st && st.extra, exSet, inSet]);
   const resultsCross = useMemo(() => isCross ? optimizeAll(targets, mode, prefs, maxAll, tab === "accurate", VISIBLE_TABS.restos, excl, incl) : [],
     [tab, targets, mode, prefs, maxAll, excl, incl]);
   const activeResults = isCross ? resultsCross : results;
@@ -18337,7 +18547,7 @@ function App() {
 
       // Ergebnisse: Header + Sort by (Accuracy-Sortierung)
       tab!=="search"&&!crossEmpty&&!hideRes&&(isCross||R)&&h("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:8,marginBottom:10}},
-        h("div",{style:{fontSize:10,color:"#555",fontFamily:S.mono,textTransform:"uppercase",letterSpacing:2}},"Top results"),
+        h("div",{style:{fontSize:10,color:"#555",fontFamily:S.mono,textTransform:"uppercase",letterSpacing:2}},(!isCross&&R&&R.resultsLabel&&R.resultsLabel(st))||"Top results"),
         h("div",{style:{display:"flex",alignItems:"center",gap:5,flexWrap:"wrap"}},
           h("span",{style:{fontSize:9,color:"#555",fontFamily:S.mono,textTransform:"uppercase",letterSpacing:1}},"Sort by"),
           h(Chip,{label:"Score",small:true,active:sortBy==="score",onClick:()=>setSortBy("score")}),
@@ -18355,7 +18565,7 @@ function App() {
         "Search stopped early: these settings allow too many combinations to check every bowl in time. The bowls below are good, but maybe not the exact best. For an exact result, lower “Max. portions” or “Max. extras”, or turn on “No dip”."),
       // Ergebnisliste: 20 berechnet, 8 angezeigt
       tab!=="search"&&!crossEmpty&&!hideRes&&(isCross||R)&&h("div",{style:{display:"flex",flexDirection:"column",gap:8,marginBottom:20}},
-        ...sortResults(activeResults,effSort,sortTgts).slice(0,(R&&R.showAll)?999:8).map((r,i)=>{
+        ...sortResults(activeResults,effSort,sortTgts).slice(0,(!isCross&&R&&(typeof R.showAll==="function"?R.showAll(st):R.showAll))?999:8).map((r,i)=>{
           if(isCross){
             const rr=RESTO_BY_KEY[r._resto];
             return h(ResultCard,{key:i,badge:VISIBLE_NAME[r._resto]||(rr?rr.name:r._resto),title:rr?summarizeResult(rr,r):"",n:r.nutrition,price:r.price,onClick:()=>selectAcross(r),hint:"tap → details"});
