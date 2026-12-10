@@ -14,7 +14,7 @@ global.document = { getElementById: () => null };
 const lsStore = new Map();
 global.localStorage = { getItem: k => (lsStore.has(k) ? lsStore.get(k) : null), setItem: (k, v) => lsStore.set(k, String(v)), removeItem: k => lsStore.delete(k) };
 
-(0, eval)(SCRIPT + "\n;globalThis.__t = { LS_PREFIX, LS, lsGet, lsSet, COMPLEAT, DEANDAVID, KEYS, sumN, score, scoreVec, sortResults, parseMacroScreenshot, SHELLFISH_RE, SHELLFISH_NAMES, SHELLFISH_SAFE, isShellfish, comboLabel, acOrderSteps, resultKey, alaCarteCombos, bowlCombos, bowlShareL, bowlShareLB, bowlKcalShareMin, BOWL_MAX_WORK, BOWL_MAX_MS, bowlOverLB, bowlRole, bowlEuro, bowlPreselectNote, bowlSubtitle, compleatEntry, bowlSummary, bowlOrderSteps, bowlSearchEntries, bowlExcludables, bowlIncludables, addInclude, includablesFor, bowlOptimize, bowlEntry, BOWL_LABELS, bowlValidate, switchPass, COMPLEAT_BLOCKED, compleatOptimize, RESERVED_TABS, defaultRestoState, initRestoStates, allState, toggleSwitch, optimizeAC, runOptimize, orderStepsFor, searchEntriesFor, summarizeResult, RESTAURANTS, RESTO_BY_KEY, validateRegistry, optimizeAll, buildSearchIndex, SEARCH_INDEX, foldVariants, searchItems, orderTotal, matchesQuery, excludablesFor, SPECIAL_TABS, DEFAULT_TAB, bowlIndex, BOWL_INDEX_CACHE, BOWL_INDEX_MAX_POINTS, bowlScoreKeys, switchForce, switchForcePass, switchLimit, bowlExtrasChip, COMPLEAT_QUINOA, COMPLEAT_EXTRAS, SUBWAY, SUBWAY_BLOCKED, SUBWAY_SWITCHES, SUBWAY_NOTE, subwayCombos, subwayOptimize, subwaySummary, subwayOrderSteps, subwaySearchEntries, subwayMenu, subwayMenuOf, subwayValidate, bowlSameKey, bowlDedupe, MCDONALDS, CHIDOBA, CHIDOBA_SWITCHES, CHIDOBA_TYPES, CHIDOBA_NOTE, chidobaMenu, chidobaCombos, chidobaOptimize, chidobaSummary, chidobaOrderSteps, chidobaRemovals, chidobaSearchEntries, chidobaListEntries, chidobaValidate, chidobaSnackMenu, chidobaSnackGroup, chidobaItemsMax, CHIDOBA_ITEMS_CAP, chidobaCard, chidobaConfigCard, chidobaStepEntries, chidobaCatOn, subwaySetVeggies, subwayVeggieIngs, LORYS, KAFFEEBOHNE, acVariantKey, acExcluded, STADTSALAT, STADTSALAT_SWITCHES, STADTSALAT_KIND, STADTSALAT_NOTE, stadtsalatMenus, stadtsalatCombos, stadtsalatSameKey, stadtsalatSummary, stadtsalatOrderSteps, stadtsalatSearchEntries, stadtsalatListEntries, stadtsalatValidate, BEETSROOTS, FITKITCHEN, BURGERMEISTER, acAddonPlan, EDEKA, PREPMYMEAL, edekaCats, edekaCatalog, edekaScale, edekaSearch, edekaFixes, edekaSaveFix, edekaClearFix, edekaApplyFix, edekaById, edekaTotal, edekaItemsOf, edekaLoad, edekaSave, edekaMode, edekaOptimize, edekaValidate, edekaListEntries, edekaSearchEntries, edekaExtra, edekaStatus, MEALS, mealProductList, MEALS_ASOF, MEALS_BOXES, mealsConfigCard, mealSearchText, mealsOptimize, mealsValidate, mealItems, mealsOrderSteps, nutritionCopyText, CopyNutrition, SHARE_VIEWS, SHARE_VIEW, shareViewFrom, visibleTabs, VISIBLE_TABS, viewSearchIndex, VIEW_SEARCH_INDEX, viewShows, SHOW_SCREENSHOT_IMPORT, showTabRow, SHOW_TAB_ROW, APP_CODE, appNeedsCode, appUnlock, AppGate, compleatBuilderAvailable, compleatBuildMode, compleatCleanPicks, compleatStaleNote, compleatAmountNote, compleatFixNote, compleatFixFooter, compleatUnavailable, compleatUnavailableNote, compleatSoldOutNote, compleatPickList, compleatCanAdd, compleatPickStep, bowlAssemble, bowlRequireHint, compleatManualResult, compleatCompletionMenu, compleatComplete, compleatBuildLoad, compleatBuildSave, compleatConfigCard, compleatBuilder, OrderGuide, MacroBars, bowlPanel, bowlCard, bowlConfigParts, EDEKA_FIX_CODE, edekaFixToggle, edekaFixUnlock, edekaConfigCard, EDEKA_ALL, edekaCard, edekaPanel, edekaSetMode, EDEKA_AI_MODEL, EDEKA_AI_EFFORT, EDEKA_AI_SDK_URL, EDEKA_AI_KEYS, EDEKA_AI_TOP, edekaAiAvailable, edekaAiKey, edekaAiSetKey, edekaAiMaskKey, edekaAiClean, edekaAiLoad, edekaAiCatalog, edekaAiSystem, edekaAiSchema, edekaAiInfo, edekaAiUserText, edekaAiParams, edekaAiErrorText, edekaAiParse, edekaAiSanitize, edekaAiAsk, edekaAiRanges, edekaAiScore, edekaAiScoreV, edekaAiChecks, edekaAiSlotItems, edekaAiPool, edekaAiCombos, edekaAiSubmit, edekaAiCard, edekaSlotCombos, edekaSlotOptimize, EDEKA_SLOTS, TAB_TARGET_FIELDS, initTabTargets, tabTargetValue, buildTargets, advSummary, tabTargetsHint, BLOCKHOUSE, BLOCKHOUSE_SWITCHES, BLOCKHOUSE_EXTRAS, BLOCKHOUSE_FIX_NOTE, BLOCKHOUSE_FIX_FOOTER, BLOCKHOUSE_KIND, BLOCKHOUSE_MENUS, BLOCKHOUSE_NOTE, blockhouseMenus, blockhouseCombos, blockhouseOptimize, blockhouseSummary, blockhouseCard, blockhouseNotes, blockhousePanel, blockhouseOrderSteps, blockhouseSearchEntries, blockhouseListEntries, blockhouseConfigCard, blockhouseValidate, blockhouseSub, BLOCKHOUSE_BUILD, BLOCKHOUSE_BUILD_QTY, BLOCKHOUSE_BUILD_MAINS, BLOCKHOUSE_BUILD_NOTE, BLOCKHOUSE_STEAK_SET, blockhouseBuildMode, blockhouseBuildMenu, blockhouseBuildMain, blockhouseBuildPick, blockhouseBuildLoad, blockhouseBuildSave, blockhouseBuildSet, blockhouseBuildResult, blockhouseBuilder, blockhouseMain, blockhouseBuildStep, blockhouseBuildFix, blockhouseBuildLocked, bowlRequireHint, COMPLEATWINTER, CW_NOTE, CW_SWITCHES, CW_EXTRAS, compleatWinterMenus, compleatWinterOptimize, compleatWinterSameKey, compleatWinterListEntries, compleatWinterValidate, compleatWinterKeep, CW_VARIANTS, variantMenuCombos, CW_UE, CWU_NOTE, CWU_SWITCHES, cwMake, CW_WOLT, CWW_NOTE, CWW_SWITCHES, MCDONALDS_ALL, deDate, MCD_WOLT_NOTE, MCD_WOLT_FOOTER, mcdAllNote, MCD_ALL_FOOTER, MCD_BUILD_QTY, MCD_BUILD_NOTE, mcdBuildMode, mcdBuildItems, mcdBuildClean, mcdBuildStep, mcdCanAdd, mcdBuildLoad, mcdBuildSet, mcdBuildResult, mcdConfigTop, mcdBuilder };");
+(0, eval)(SCRIPT + "\n;globalThis.__t = { LS_PREFIX, LS, lsGet, lsSet, COMPLEAT, DEANDAVID, KEYS, sumN, score, scoreVec, sortResults, parseMacroScreenshot, SHELLFISH_RE, SHELLFISH_NAMES, SHELLFISH_SAFE, isShellfish, comboLabel, acOrderSteps, resultKey, alaCarteCombos, bowlCombos, bowlShareL, bowlShareLB, bowlKcalShareMin, BOWL_MAX_WORK, BOWL_MAX_MS, bowlOverLB, bowlRole, bowlEuro, bowlPreselectNote, bowlSubtitle, compleatEntry, bowlSummary, bowlOrderSteps, bowlSearchEntries, bowlExcludables, bowlIncludables, addInclude, includablesFor, bowlOptimize, bowlEntry, BOWL_LABELS, bowlValidate, switchPass, COMPLEAT_BLOCKED, compleatOptimize, RESERVED_TABS, defaultRestoState, initRestoStates, allState, toggleSwitch, optimizeAC, runOptimize, orderStepsFor, searchEntriesFor, summarizeResult, RESTAURANTS, RESTO_BY_KEY, validateRegistry, optimizeAll, buildSearchIndex, SEARCH_INDEX, foldVariants, searchItems, orderTotal, matchesQuery, excludablesFor, SPECIAL_TABS, DEFAULT_TAB, bowlIndex, BOWL_INDEX_CACHE, BOWL_INDEX_MAX_POINTS, bowlScoreKeys, switchForce, switchForcePass, switchLimit, bowlExtrasChip, COMPLEAT_QUINOA, COMPLEAT_EXTRAS, SUBWAY, SUBWAY_BLOCKED, SUBWAY_SWITCHES, SUBWAY_NOTE, subwayCombos, subwayOptimize, subwaySummary, subwayOrderSteps, subwaySearchEntries, subwayMenu, subwayMenuOf, subwayValidate, bowlSameKey, bowlDedupe, MCDONALDS, CHIDOBA, CHIDOBA_SWITCHES, CHIDOBA_TYPES, CHIDOBA_NOTE, chidobaMenu, chidobaCombos, chidobaOptimize, chidobaSummary, chidobaOrderSteps, chidobaRemovals, chidobaSearchEntries, chidobaListEntries, chidobaValidate, chidobaSnackMenu, chidobaSnackGroup, chidobaItemsMax, CHIDOBA_ITEMS_CAP, chidobaCard, chidobaConfigCard, chidobaStepEntries, chidobaCatOn, subwaySetVeggies, subwayVeggieIngs, LORYS, KAFFEEBOHNE, acVariantKey, acExcluded, STADTSALAT, STADTSALAT_SWITCHES, STADTSALAT_KIND, STADTSALAT_NOTE, stadtsalatMenus, stadtsalatCombos, stadtsalatSameKey, stadtsalatSummary, stadtsalatOrderSteps, stadtsalatSearchEntries, stadtsalatListEntries, stadtsalatValidate, BEETSROOTS, FITKITCHEN, BURGERMEISTER, acAddonPlan, EDEKA, PREPMYMEAL, edekaCats, edekaCatalog, edekaScale, edekaSearch, edekaFixes, edekaSaveFix, edekaClearFix, edekaApplyFix, edekaById, edekaTotal, edekaItemsOf, edekaLoad, edekaSave, edekaMode, edekaOptimize, edekaValidate, edekaListEntries, edekaSearchEntries, edekaExtra, edekaStatus, MEALS, mealProductList, MEALS_ASOF, MEALS_BOXES, mealsConfigCard, mealSearchText, mealsOptimize, mealsValidate, mealItems, mealsOrderSteps, nutritionCopyText, CopyNutrition, SHARE_VIEWS, SHARE_VIEW, shareViewFrom, visibleTabs, VISIBLE_TABS, viewSearchIndex, VIEW_SEARCH_INDEX, viewShows, SHOW_SCREENSHOT_IMPORT, showTabRow, SHOW_TAB_ROW, APP_CODE, appNeedsCode, appUnlock, AppGate, compleatBuilderAvailable, compleatBuildMode, compleatCleanPicks, compleatStaleNote, compleatAmountNote, compleatFixNote, compleatFixFooter, compleatUnavailable, compleatUnavailableNote, compleatSoldOutNote, compleatPickList, compleatCanAdd, compleatPickStep, bowlAssemble, bowlRequireHint, compleatManualResult, compleatCompletionMenu, compleatComplete, compleatBuildLoad, compleatBuildSave, compleatConfigCard, compleatBuilder, OrderGuide, MacroBars, bowlPanel, bowlCard, bowlConfigParts, EDEKA_FIX_CODE, edekaFixToggle, edekaFixUnlock, edekaConfigCard, EDEKA_ALL, edekaCard, edekaPanel, edekaSetMode, EDEKA_AI_MODEL, EDEKA_AI_EFFORT, EDEKA_AI_SDK_URL, EDEKA_AI_KEYS, EDEKA_AI_TOP, edekaAiAvailable, edekaAiKey, edekaAiSetKey, edekaAiMaskKey, edekaAiClean, edekaAiLoad, edekaAiCatalog, edekaAiSystem, edekaAiSchema, edekaAiInfo, edekaAiUserText, edekaAiParams, edekaAiErrorText, edekaAiParse, edekaAiSanitize, edekaAiAsk, edekaAiRanges, edekaAiScore, edekaAiScoreV, edekaAiChecks, edekaAiSlotItems, edekaAiPool, edekaAiCombos, edekaAiSubmit, edekaAiCard, edekaSlotCombos, edekaSlotOptimize, EDEKA_SLOTS, TAB_TARGET_FIELDS, initTabTargets, tabTargetValue, buildTargets, advSummary, tabTargetsHint, BLOCKHOUSE, BLOCKHOUSE_SWITCHES, BLOCKHOUSE_EXTRAS, BLOCKHOUSE_FIX_NOTE, BLOCKHOUSE_FIX_FOOTER, BLOCKHOUSE_KIND, BLOCKHOUSE_MENUS, BLOCKHOUSE_NOTE, blockhouseMenus, blockhouseCombos, blockhouseOptimize, blockhouseSummary, blockhouseCard, blockhouseNotes, blockhousePanel, blockhouseOrderSteps, blockhouseSearchEntries, blockhouseListEntries, blockhouseConfigCard, blockhouseValidate, blockhouseSub, BLOCKHOUSE_BUILD, BLOCKHOUSE_BUILD_QTY, BLOCKHOUSE_BUILD_MAINS, BLOCKHOUSE_BUILD_NOTE, BLOCKHOUSE_STEAK_SET, blockhouseBuildMode, blockhouseBuildMenu, blockhouseBuildMain, blockhouseBuildPick, blockhouseBuildLoad, blockhouseBuildSave, blockhouseBuildSet, blockhouseBuildResult, blockhouseBuilder, blockhouseMain, blockhouseBuildStep, blockhouseBuildFix, blockhouseBuildLocked, bowlRequireHint, COMPLEATWINTER, CW_NOTE, CW_SWITCHES, CW_EXTRAS, compleatWinterMenus, compleatWinterOptimize, compleatWinterSameKey, compleatWinterListEntries, compleatWinterValidate, compleatWinterKeep, CW_VARIANTS, variantMenuCombos, CW_UE, CWU_NOTE, CWU_SWITCHES, cwMake, CW_WOLT, CWW_NOTE, CWW_SWITCHES, MCDONALDS_ALL, deDate, MCD_WOLT_NOTE, MCD_WOLT_FOOTER, mcdAllNote, MCD_ALL_FOOTER, MCD_BUILD_QTY, MCD_BUILD_NOTE, mcdBuildMode, mcdBuildItems, mcdBuildClean, mcdBuildStep, mcdCanAdd, mcdBuildLoad, mcdBuildSet, mcdBuildResult, mcdConfigTop, mcdBuilder, ResultCard, KNUSPR, KNUSPR_ITEMS, KN_BY_ID, KN_CAT, KN_SLOTS, KN_LAMBDA, KN_VEG_G, KN_VEG_DEF, KN_EGG_G, KN_FAT_LO, KN_FAT_HI, KN_WHOLE_RE, knItem, knTargetKcal, knLo, knBounds, knPoolOk, knSlotItems, knTerms, knFit, knExact3, knGreedy, knVertex, knSimplexFit, knObjective, knScale, knDish, knCand, knDishes, KNUSPR_SWITCHES, knusprMode, knClean, knusprLoad, knusprSave, knPool, knusprOptimize, knusprConfigCard, knusprSummary, knusprCard, knusprPanel, knusprOrderSteps, knusprSearchEntries, knusprListEntries, knusprIncludables, knusprValidate, knSearch, knBrowse, knDefaultG, knFitPicks, knusprBuilder, knCost, knPackCount, knAmountText, knLink, KNUSPR_NOTE };");
 const T = globalThis.__t;
 const U = require("./update-lib.js");
 
@@ -244,7 +244,7 @@ if (regProblems.length) console.log(regProblems.join("\n"));
 check("validateRegistry(RESTAURANTS) ohne Probleme", regProblems.length, 0);
 check("keys eindeutig", new Set(T.RESTAURANTS.map(r => r.key)).size === T.RESTAURANTS.length, true);
 check("RESTO_BY_KEY deckt alle ab", T.RESTAURANTS.every(r => T.RESTO_BY_KEY[r.key] === r), true);
-check("Plattform je Eintrag: Lieferando / Wolt / Uber Eats — oder In-Store (Supermarkt) bzw. Restaurant (vor Ort bestellt, Block House seit 29.11.2026) bzw. Compleat shop (Abholung, Compleat Chili & Curry seit 01.12.2026)", T.RESTAURANTS.every(r => ["Lieferando", "Wolt", "Uber Eats", "In-Store", "Restaurant", "Compleat shop"].includes(r.platform)), true);
+check("Plattform je Eintrag: Lieferando / Wolt / Uber Eats — oder In-Store (Supermarkt) bzw. Restaurant (vor Ort bestellt, Block House seit 29.11.2026) bzw. Compleat shop (Abholung, Compleat Chili & Curry seit 01.12.2026) bzw. Knuspr (Lieferdienst mit Supermarkt-Sortiment, seit 10.12.2026)", T.RESTAURANTS.every(r => ["Lieferando", "Wolt", "Uber Eats", "In-Store", "Restaurant", "Compleat shop", "Knuspr"].includes(r.platform)), true);
 const goodAC = () => ({ key: "testac", name: "Test AC", kind: "ac", gradient: ["#000", "#111"], label: "TEST", platform: "Wolt", accurate: true, maxN: 5,
   data: { cats: [{ id: "k1", name: "K1", on: true }], items: [it("i1", "k1", 10, 10, 1)] }, switches: [] });
 check("validateRegistry: gültiger Test-Eintrag ok", T.validateRegistry([goodAC()]).length, 0);
@@ -417,7 +417,7 @@ check("Accurate: nur accurate:true", rAccT.length === 1 && rAccT[0]._resto === "
 const inAll = T.RESTAURANTS.filter(r => !r.skipAll);
 const accReal = inAll.filter(r => r.accurate).map(r => r.key).sort().join(",");
 check("Accurate (echte Registry): genau die accurate-Restaurants ohne skipAll", T.optimizeAll(tgt(65, 85, 20), "macros", {}, 5, true).map(r => r._resto).sort().join(",") === accReal, true);
-check("All (echte Registry): 1 Treffer je Restaurant; skipAll (Supermarkt + Pre-selected meals) bleibt draußen", T.optimizeAll(tgt(65, 85, 20), "macros", {}, 5, false).length === inAll.length && inAll.length === T.RESTAURANTS.length - 2 && !T.optimizeAll(tgt(65, 85, 20), "macros", {}, 5, false).some(r => r._resto === "edeka" || r._resto === "meals"), true);
+check("All (echte Registry): 1 Treffer je Restaurant; skipAll (Supermarkt, Pre-selected meals, Knuspr) bleibt draußen", T.optimizeAll(tgt(65, 85, 20), "macros", {}, 5, false).length === inAll.length && inAll.length === T.RESTAURANTS.length - 3 && !T.optimizeAll(tgt(65, 85, 20), "macros", {}, 5, false).some(r => r._resto === "edeka" || r._resto === "meals" || r._resto === "knuspr"), true);
 
 // ── SEARCH_INDEX / searchItems / matchesQuery ──
 sect("SEARCH_INDEX / searchItems / matchesQuery");
@@ -5646,7 +5646,7 @@ check("Ein Pre-selected meal als Kopier-Text: die Werte der Bestellung, gerundet
   const r = mealRes().find(x => x.key === "m27");
   return T.nutritionCopyText(r.nutrition) === "Genaue Daten der Mahlzeit, bitte exakt so übernehmen:\nKalorien 878.7\nProtein 58.0g\nKohlenhydrate 107.1g\nFett 22.2g";
 })(), true);
-check("Textfeld + „📋 Copy“: schreibgeschützt, enthält genau den Kopier-Text; steht unter jeder Bestellung (Detail-Panel aller Tabs), unter „Order total“ (Add own order), unter Warenkorb/Picks im Edeka-Tab und unter der eigenen Bestellung in „Build my order“ (Compleat, seit 29.11.2026 auch Block House, seit 06.12.2026 McDonald's (all products))", (() => {
+check("Textfeld + „📋 Copy“: schreibgeschützt, enthält genau den Kopier-Text; steht unter jeder Bestellung (Detail-Panel aller Tabs), unter „Order total“ (Add own order), unter Warenkorb/Picks im Edeka-Tab und unter der eigenen Bestellung in „Build my order“ (Compleat, seit 29.11.2026 auch Block House, seit 06.12.2026 McDonald's (all products), seit 10.12.2026 Knuspr)", (() => {
   global.__h = (type, props, ...children) => ({ type, props: props || {}, children });
   const find = (n, pred, out = []) => { if (n == null || typeof n !== "object") return out; if (Array.isArray(n)) { n.forEach(x => find(x, pred, out)); return out; } if (pred(n)) out.push(n); find(n.children, pred, out); return out; };
   const texts = n => { const out = []; const walk = x => { if (x == null || x === false || x === true) return; if (Array.isArray(x)) return x.forEach(walk); if (typeof x !== "object") return out.push(String(x)); walk(x.children); }; walk(n); return out; };
@@ -5664,7 +5664,7 @@ check("Textfeld + „📋 Copy“: schreibgeschützt, enthält genau den Kopier-
     copyInBasket.length === 1 && Math.abs(copyInBasket[0].props.n.kcal - 460) < 0.05 && copyInPicks.length === 1 && Math.abs(copyInPicks[0].props.n.kcal - 230) < 0.05 &&
     find(empty, x => x.type === T.CopyNutrition).length === 0 &&
     // Platzierung im App-Code: Detail-Panel (nach den MacroBars der Bestellung), Order total, Edeka-Summe
-    (SCRIPT.match(/h\(CopyNutrition,/g) || []).length === 6 && (SCRIPT.match(/h\(MacroBars, \{ n, tg: ctx\.tg \}\),\s*h\(CopyNutrition, \{ n \}\)/g) || []).length === 3 && /h\(MacroBars,\{n:sel\.nutrition,tg\}\),\s*h\(CopyNutrition,\{n:sel\.nutrition\}\)/.test(SCRIPT) &&
+    (SCRIPT.match(/h\(CopyNutrition,/g) || []).length === 7 && (SCRIPT.match(/h\(MacroBars, \{ n, tg: ctx\.tg \}\),\s*h\(CopyNutrition, \{ n \}\)/g) || []).length === 3 && /h\(MacroBars,\{n:sel\.nutrition,tg\}\),\s*h\(CopyNutrition,\{n:sel\.nutrition\}\)/.test(SCRIPT) &&
     /h\(MacroBars,\{n:moTotal,tg,mb:0\}\),\s*h\(CopyNutrition,\{n:moTotal/.test(SCRIPT) && /h\(MacroBars, \{ n:total, tg, mb:0 \}\),\s*h\(CopyNutrition, \{ n:total/.test(SCRIPT);
 })(), true);
 
@@ -5746,6 +5746,361 @@ check("replaceBlock: '$&' im Inhalt bleibt wörtlich", U.replaceBlock(htmlLF, "T
 const dl = U.acDataLines("X", [{ id: "k", name: "K", on: true }, { id: "d", name: "D", on: true, drink: true }], [{ id: "i", name: "I", cat: "k", kcal: 1, fat: 0, sat: 0, carbs: 0, sugars: 0, fibre: 0, protein: 0, salt: 0, sauce: true }], ["sauce"]);
 check("acDataLines: drink- und Flag-Felder im Block", dl.some(l => l.includes("drink:true")) && dl.some(l => l.includes("sauce:true")), true);
 check("buildAcItems: unbekannte Kategorie → Fehler", throws(() => U.buildAcItems([{ name: "X", cat: "nope", kcal: 1, fat: 0, sat: 0, carbs: 0, sugars: 0, fibre: 0, protein: 0, salt: 0 }], [{ id: "k" }])), true);
+
+// ── Knuspr (Lieferdienst, Frankfurt; User 10.12.2026) ──
+sect("Knuspr (Lieferdienst, Frankfurt)");
+{
+  const KR = T.RESTO_BY_KEY.knuspr, KB = T.KNUSPR;
+  const rawKN = U.readJSON(__dirname + "/data/knuspr-raw.json");
+  const knUpd = require("./knuspr-update.js"), knRef = require("./knuspr-ref.js"), knCrawl = require("./knuspr-crawl.js");
+  const knSt = patch => { const s = T.defaultRestoState(KR); return Object.assign(s, patch || {}, { extra: Object.assign({}, s.extra, (patch && patch.extra) || {}), sw: Object.assign({}, s.sw, (patch && patch.sw) || {}), cats: Object.assign({}, s.cats, (patch && patch.cats) || {}) }); };
+  const knRun = (t, md, pp, st, ex, inc) => T.runOptimize(KR, t, md || "macros", pp || {}, st || knSt(), ex || new Set(), inc || new Set());
+  const kcalT2 = (kcal, more) => T.buildTargets("calories", 0, 0, 0, kcal, more || {});
+  const tm2 = (P, C, F, more) => T.buildTargets("macros", P, C, F, 0, more || {});
+  // reproduzierbarer Zufall (mulberry32)
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  check("Registry: Knuspr als letzter Tab (nach den Pre-selected meals) — Build-Your-Own, Plattform „Knuspr“, offizielle Daten, nicht in All/Accurate, Einkaufsliste; Schalter „No tuna“ (AN) und „No fish“ (AUS) wie im Edeka-Tab; Speicher fra_knuspr; keine eigenen Startwerte", (() => {
+    const i = T.RESTAURANTS.indexOf(KR);
+    return !!KR && i === T.RESTAURANTS.length - 1 && T.RESTAURANTS[i - 1].key === "meals" && KR.kind === "byo" && KR.platform === "Knuspr" && KR.accurate === true && KR.skipAll === true &&
+      KR.guideLabel === "🛒 Shopping list (Knuspr)" && JSON.stringify(T.defaultRestoState(KR).sw) === '{"noTuna":true,"noFish":false}' && T.LS.knuspr === "knuspr" &&
+      !KR.targetDefaults && KR.validate().length === 0 && T.validateRegistry(T.RESTAURANTS).length === 0 &&
+      /grams used/.test(KR.priceHint) && T.RESTAURANTS.filter(r => r.priceHint).length === 1 && /R&&R\.priceHint/.test(SCRIPT);
+  })(), true);
+  check("Freunde-Version (?view=friends) zeigt Knuspr (neue Tabs kommen von selbst dazu), die Compleat-Links nicht; „Build my order“ nur in der vollen App", (() => {
+    const keys = v => T.visibleTabs(T.SHARE_VIEWS[v]).restos.map(r => r.key);
+    return keys("friends").includes("knuspr") && !keys("compleat").includes("knuspr") && !keys("compleat-only").includes("knuspr") && T.compleatBuilderAvailable(null) === true && T.compleatBuilderAvailable("friends") === false;
+  })(), true);
+
+  // ── Daten ──
+  check("KNUSPR-Block = knuspr-update.js(data/knuspr-raw.json): Produkte, Kategorien, BLS-Referenzen, Stand", (() => {
+    const b = knUpd.build(rawKN);
+    return JSON.stringify(b.rows) === JSON.stringify(KB.items) && JSON.stringify(b.cats) === JSON.stringify(KB.cats) && JSON.stringify(b.refs) === JSON.stringify(KB.refs) &&
+      KB.asOf === rawKN._meta.fetchedAt.slice(0, 10) && KB.blocked === rawKN._meta.blocked.length && KB.noData === rawKN._meta.noData.length;
+  })(), true);
+  check("Jedes Produkt in der App = Rohdaten: Name, Kategorie, Werte je 100 g bzw. 100 ml, Packung, Preis, Merkmale (nicht vorrätig, Fisch, Thunfisch, Würzgemüse, Weizengluten/Erbsenprotein, Koriander/Minze, kcal aus kJ, nicht angegebene Werte)", (() => {
+    const byId = new Map(rawKN.items.map(d => [d.id, d]));
+    return T.KNUSPR_ITEMS.length === rawKN.items.length && rawKN.items.length > 8000 && T.KNUSPR_ITEMS.every(x => {
+      const d = byId.get(x.kid);
+      return d && x.id === "kn" + d.id && x.name === d.name && x.cat === d.cat && T.KEYS.every(k => Math.abs(x.p100[k] - d.per100[k]) <= 5e-4) && x.price === d.price && Math.abs(x.pack - d.pack) < 1e-6 &&
+        x.unit === (d.packUnit === "piece" ? "pc" : d.packUnit) && !!x.out === !d.inStock && !!x.fish === !!d.fish && !!x.tuna === !!d.tuna && !!x.aromatic === !!d.aromatic &&
+        !!x.gluten === !!d.wheatGluten && !!x.pea === !!d.pea && !!x.dislike === !!d.dislike && !!x.herbs === !!d.herbs && !!x.fromKJ === !!d.kcalFromKJ && !!x.ml === (d.basis === "ml") &&
+        x.nd.slice().sort().join() === (d.notDeclared || []).slice().sort().join() && x.slot === (T.KN_CAT[d.cat].slot || null);
+    });
+  })(), true);
+  check("Sortiment (User 10.12.2026: „Alle Lebensmittel“): 44 Kategorien; Plätze Protein/Basis/Gemüse/Fett-Sauce; Getränke, Süßes, Brot, Hülsenfrüchte, Quark, Aufschnitt, Innereien, Fischstäbchen und Obst starten aus; ohne Alkohol, Wasser, Kaffee/Tee, Baby, Drogerie, Tier, Haushalt", (() => {
+    const c = id => KB.cats.find(x => x.id === id), ex = rawKN._meta.excluded;
+    return KB.cats.length === 44 && ["poultry", "beef", "pork", "mince", "lamb", "meat_ready", "fish", "fish_tins", "eggs", "vegan_protein"].every(id => c(id).slot === "protein" && c(id).on) &&
+      ["offal", "fish_breaded", "legumes", "dairy_protein", "coldcuts"].every(id => c(id).slot === "protein" && !c(id).on) &&
+      ["rice", "pasta", "potatoes", "grains"].every(id => c(id).slot === "base" && c(id).on) && ["bread", "oats"].every(id => c(id).slot === "base" && !c(id).on) &&
+      ["veg_fresh", "salad", "veg_frozen", "veg_tins"].every(id => c(id).slot === "veg" && c(id).on) && c("fruit").slot === "veg" && !c("fruit").on &&
+      ["oils", "cheese", "nuts", "sauces", "cream"].every(id => c(id).slot === "fat" && c(id).on) && ["drinks", "sweets", "snacks", "spices", "herbs", "ready"].every(id => !c(id).slot) &&
+      ex.alcohol.count > 0 && ex.water.count > 0 && ex["coffee/tea"].count > 0 && !T.KNUSPR_ITEMS.some(x => /\b(bier|wein|wodka|whisky|rum|gin|sekt|prosecco)\b/i.test(x.name) && !/alkoholfrei|0,0/i.test(x.name) && x.cat === "drinks");
+  })(), true);
+  check("Schalentier (User 13.09.2026): keins im Block — Name, Zutaten oder Allergenliste „enthält“ (auch unplausible Angaben der Liste bleiben sicherheitshalber draußen, mit Grund in _meta.shellfish)", (() => {
+    const sh = rawKN._meta.shellfish, names = new Set(sh.map(s => s.name));
+    return T.KNUSPR_ITEMS.every(x => !T.isShellfish(x) && !names.has(x.name)) && sh.length > 0 && sh.every(s => s.name && s.by) && sh.some(s => s.by.startsWith("Allergenliste")) && sh.some(s => s.by === "Name/Zutaten");
+  })(), true);
+  check("Spurenhinweise zählen nicht (User 13.09.2026) — auch mit Tippfehler „Kanns Spuren“, langen Listen „Kann GERSTE, KREBSTIERE … enthalten“ und „könnte … Spuren“; eine echte Zutat vor dem Hinweis bleibt", (() => {
+    const sh = s => knCrawl.SHELLFISH_RE.test(knCrawl.stripTraces(s));
+    return !sh("Lachsfilet, Salz, Zucker, Rauch Kanns Spuren von Krebstieren, Senf, Sulfiten und Weichtieren enthalten.") &&
+      !sh("Zwiebeln. Kann GERSTE, KREBSTIERE, EIER, ERDNÜSSE, MILCH, SELLERIE, SENF, SESAM und SOJA enthalten.") &&
+      !sh("Kurkuma. Daher könnte dieses Gericht Spuren von Gerste, Krebstieren, Fisch und Weichtieren enthalten.") &&
+      sh("Zutaten: Garnelen (Krustentiere), Salz. Kann Spuren von Sellerie enthalten.") && sh("Zutaten: Weizen, getrocknete GARNELEN, Salz, kann Spuren von Sellerie enthalten");
+  })(), true);
+  check("Unstimmige offizielle Werte (kcal ≠ 4·KH + 4·E + 9·F, gesättigte > Fett, Zucker > KH) gesperrt — mit Grund in _meta.blocked, nicht im Block; Polyole erklären zu niedrige kcal (dann nur Auffälligkeit)", (() => {
+    const bl = rawKN._meta.blocked;
+    return bl.length > 0 && bl.every(b => b.issues.length && !T.KN_BY_ID["kn" + b.id]) && T.KNUSPR_ITEMS.filter(x => !x.ref).every(x => {
+      const issues = U.checkItem(Object.assign({ name: x.name }, x.p100));
+      return !issues.length || rawKN._meta.anomalies.some(a => a.name === x.name && /Polyole/.test(a.note));
+    });
+  })(), true);
+  check("Trockenware mit den Werten der zubereiteten Ware gesperrt (Knuspr zeigt „pro 100 g“, übernimmt aber bei manchen trocken verkauften Produkten die Spalte „zubereitet“): alle Ben's-Original-Kochbeutel und 10-Minuten-Reise, Kölln Hafer-Porridge, Clusters, M&S Eiernudeln, PPURA Lasagne aus Mais & Reis; verzehrfertig Verkauftes bleibt (Express-Reis, Gnocchi, Spätzle, Udon, frische Ramen); im Tracker kein Reis, keine Nudeln, kein Getreide und keine Flocken unter 250 kcal je 100 g außer verzehrfertiger Ware", (() => {
+    const dry = rawKN._meta.blocked.filter(b => b.issues.some(i => i.startsWith("dry")));
+    const names = dry.map(b => b.name).join(" | ");
+    const kept = n => T.KNUSPR_ITEMS.some(x => x.name === n);
+    return dry.length >= 13 && dry.every(b => knCrawl.DRY_CATS.includes(b.cat)) && dry.filter(b => /^Ben's Original/.test(b.name) && /Kochbeutel|10-? ?Min/.test(b.name)).length >= 8 &&
+      /Kölln Hafer-Porridge feine Basis/.test(names) && /Clusters Mandel Cerealien/.test(names) && /Mittelbreite Eiernudeln/.test(names) && /PPURA BIO Lasagne aus Mais & Reis/.test(names) &&
+      !T.KNUSPR_ITEMS.some(x => /^Ben's Original/.test(x.name) && /Kochbeutel/.test(x.name)) &&
+      kept("Ben's Original Express Basmati-Reis") && kept("Kitchin Gnocchi") && kept("Just Taste Bio Udon Nudeln") && kept("Miyako Japan Ramen Nudeln japanisch") && kept("Henglein Eierspätzle pfannenfertig") &&
+      kept("Kitchin Langkorn Reis Kochbeutel") && T.KNUSPR_ITEMS.find(x => x.name === "Kitchin Langkorn Reis Kochbeutel").p100.kcal > 300 &&
+      T.KNUSPR_ITEMS.filter(x => knCrawl.DRY_CATS.includes(x.cat) && !x.ref && x.p100.kcal < knCrawl.DRY_MIN_KCAL).every(x => knCrawl.READY_RE.test(x.name) || !knCrawl.dryIssue({ valuesFrom: "knuspr", cat: x.cat, per100: x.p100, name: x.name }, "Wasser")) &&
+      knCrawl.dryIssue({ valuesFrom: "knuspr", cat: "rice", name: "Test Kochbeutel", per100: { kcal: 150 } }, "Basmatireis") !== null &&
+      knCrawl.dryIssue({ valuesFrom: "knuspr", cat: "pasta", name: "Test Nudeln", per100: { kcal: 150 } }, "Weizenmehl, Trinkwasser, Ei") === null &&
+      knCrawl.dryIssue({ valuesFrom: "knuspr", cat: "rice", name: "Test Express Reis", per100: { kcal: 150 } }, "Reis") === null &&
+      knCrawl.dryIssue({ valuesFrom: "knuspr", cat: "rice", name: "Test Reis", per100: { kcal: 350 } }, "Reis") === null;
+  })(), true);
+  check("Produkte ohne Nährwerte: Referenzwerte aus dem BLS 4.0 (Max Rubner-Institut; User 10.12.2026: „offizielle … von sehr seriösen Quellen“) — je Produkt Code, Name, foodId und Werte = abgerufene BLS-Werte; nur für Produkte ohne eigene Werte", (() => {
+    const foods = rawKN._meta.references.foods, refs = T.KNUSPR_ITEMS.filter(x => x.ref);
+    return refs.length === rawKN._meta.counts.bls && refs.length > 300 && refs.every(x => {
+      const f = foods[x.ref[1]], d = rawKN.items.find(y => y.id === x.kid);
+      return f && /^[A-Z][0-9A-Z]{6}$/.test(x.ref[0]) && f.code === x.ref[0] && f.foodId === x.ref[2] && d.valuesFrom.startsWith("BLS 4.0") && T.KEYS.every(k => Math.abs(f.per100[k] - x.p100[k]) < 1e-6);
+    });
+  })(), true);
+  check("BLS-Regeln (knuspr-ref.js) treffen das Richtige: Granatapfel ≠ Apfel, Knoblauch ≠ Lauch, frische Ananas/Pfirsiche ja, aus der Dose nein, Kochbanane eigener Eintrag, Johannisbeeren nur mit Farbe, kein Trüffel, kein Saibling, keine Mischungen, Käse nur mit Fettstufe, kein Iberico", (() => {
+    const m = (name, cat) => (knRef.match({ name, cat }) || {}).bls || null;
+    return m("Granatapfel, 1 Stk.", "fruit") === "Granatapfel roh" && m("Apfel Kanzi, 1 Stk.", "fruit") === "Apfel roh" && m("BIO Knoblauch, Netz", "veg_fresh") === "Knoblauch roh" &&
+      m("Reinheimer`s Lauch, Bund", "veg_fresh") === "Porree/Lauch, roh" && m("Karotten, 2kg Beutel", "veg_fresh") === "Karotte/Möhre, roh" &&
+      m("Reinheimer's Karotten ganz, geschält & gegart", "veg_fresh") === "Karotte/Möhre, gekocht" && m("Plantain - Kochbanane, 1 Stk.", "fruit") === "Kochbanane roh" &&
+      m("SanLucar Ananas, 1 Stk.", "fruit") === "Ananas roh" && m("Fairtrade Original Ananasstücke in eigenem Saft", "fruit") === null && m("Libby's Pfirsiche natursüß", "fruit") === null &&
+      m("SanLucar Pfirsiche gelb, 1 Stk.", "fruit") === "Pfirsich roh" && m("Johannisbeeren, Schale", "fruit") === null && m("Weißer Alba Trüffel", "veg_fresh") === null &&
+      m("Fischzucht Rameil Hessisches BIO Saiblingsfilet", "fish") === null && m("Paprika Mix, 1 Beutel", "veg_fresh") === null && m("Miil Gouda 48%", "cheese") === "Gouda 48 % Fett i. Tr." &&
+      m("Miil Emmentaler in Scheiben", "cheese") === null && m("Thüringer Duroc Schweine-Karree", "pork") === "Schwein Kotelett (Rücken/caudal) roh" &&
+      m("Spanisches Iberico Schwein Filet im Ganzen", "pork") === null && m("Trauben Mix hell/dunkel, kernlos, Schale", "fruit") === "Weintraube roh";
+  })(), true);
+  check("BLS-Werte stimmig nach den LMIV-Faktoren des BLS: Zitronen (6 g organische Säuren, 3 kcal/g) im Tracker; Kochbanane (gesättigte > Fett im BLS) gesperrt", (() => {
+    const lem = T.KNUSPR_ITEMS.filter(x => /Zitronen, Netz$/.test(x.name));
+    return lem.length >= 2 && lem.every(x => x.ref && x.ref[1] === "Zitrone roh") && rawKN._meta.blocked.some(b => /Kochbanane/.test(b.name) && /sat/.test(b.issues.join()));
+  })(), true);
+
+  // ── Mengen-Löser: exakt (gegen alle Ecken des LPs) ──
+  const knBrute = (free, fix, terms) => {
+    const n = free.length, lines = [];
+    for (const tmx of terms.L1) lines.push([free.map(f => f.v[tmx.k]), tmx.target - fix[tmx.k]]);
+    for (const o of terms.one) lines.push([free.map(f => f.v[o.k]), o.bound - fix[o.k]]);
+    for (let j = 0; j < n; j++) { const e = new Array(n).fill(0); e[j] = 1; lines.push([e, free[j].lo]); lines.push([e.slice(), free[j].hi]); }
+    const solve = (A, b) => {
+      const M = A.map((r, i) => r.concat([b[i]]));
+      for (let c = 0; c < n; c++) {
+        let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+        if (Math.abs(M[p][c]) < 1e-12) return null;
+        [M[c], M[p]] = [M[p], M[c]];
+        for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c] / M[c][c]; for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; }
+      }
+      return M.map((r, i) => r[n] / r[i]);
+    };
+    let best = Infinity;
+    const rec = (start, chosen) => {
+      if (chosen.length === n) {
+        const x = solve(chosen.map(i => lines[i][0].slice()), chosen.map(i => lines[i][1]));
+        if (!x || x.some((v, j) => !(v >= free[j].lo - 1e-7 && v <= free[j].hi + 1e-7))) return;
+        best = Math.min(best, T.knObjective(free, x.map((v, j) => Math.min(free[j].hi, Math.max(free[j].lo, v))), fix, terms));
+        return;
+      }
+      for (let i = start; i < lines.length; i++) { chosen.push(i); rec(i + 1, chosen); chosen.pop(); }
+    };
+    rec(0, []);
+    return best;
+  };
+  const randProblem = (r, n, mode) => {
+    const free = [];
+    for (let j = 0; j < n; j++) {
+      const P = r() * 30, C = r() * 80, F = r() * 30, fib = r() * 8, salt = r() * 2;
+      const v = new Float64Array([(4 * P + 4 * C + 9 * F + 2 * fib) / 100, F / 100, F / 300, C / 100, C / 400, fib / 100, P / 100, salt / 100, r() * 0.03]);
+      const lo = r() < 0.3 ? 0 : 5 + r() * 60, hi = lo + 20 + r() * 400;
+      free.push({ v, lo, hi, c: r() < 0.2 ? r() * 0.05 : r() * 0.0005 });
+    }
+    const fix = new Float64Array(9); if (r() < 0.6) { const g = 100 + r() * 200; fix[0] = 0.4 * g; fix[1] = 0.003 * g; fix[3] = 0.06 * g; fix[5] = 0.025 * g; fix[6] = 0.025 * g; fix[7] = 0.0005 * g; fix[8] = 0.004 * g; }
+    const more = {};
+    if (r() < 0.35) more.fibMin = 5 + r() * 20;
+    if (r() < 0.2) more.sMax = 0.5 + r() * 3;
+    const t = mode === "macros" ? tm2(Math.round(20 + r() * 90), Math.round(r() < 0.15 ? 0 : 20 + r() * 150), Math.round(5 + r() * 50), more) : kcalT2(Math.round(300 + r() * 900), more);
+    const p = mode === "macros" ? {} : { hp: r() < 0.5, lf: r() < 0.4, lc: r() < 0.2 };
+    if (p.hp && r() < 0.3) { p.hp = false; p.lp = true; }
+    // Preislimit (Stelle 8: € je g) in einem Drittel der Fälle, irgendwo zwischen den Kosten bei lo und bei hi
+    let budget;
+    if (r() < 0.35) { const at = side => fix[8] + free.reduce((s2, f2) => s2 + f2.v[8] * f2[side], 0); budget = at("lo") + r() * (at("hi") - at("lo")); }
+    return { free, fix, terms: T.knTerms(t, mode, p, budget) };
+  };
+  check("Mengen-Löser knFit exakt: 600 Zufallsfälle (1–4 freie Produkte; Makro- und Kalorien-Modus mit Präferenzen; Fibre-/Salt-Grenzen; Kosten; Preislimit als einseitige Grenze auf die Kosten) — Zielwert = Minimum über alle Ecken des linearen Programms", (() => {
+    const r = rng(20261210); let ok = 0, bad = [];
+    for (let i = 0; i < 600; i++) {
+      const pr = randProblem(r, 1 + Math.floor(r() * 4), r() < 0.6 ? "macros" : "calories");
+      const x = T.knFit(pr.free, pr.fix, pr.terms), got = T.knObjective(pr.free, x, pr.fix, pr.terms), want = knBrute(pr.free, pr.fix, pr.terms);
+      const inBox = Array.from(x).every((v, j) => v >= pr.free[j].lo - 1e-9 && v <= pr.free[j].hi + 1e-9);
+      if (inBox && Math.abs(got - want) <= 1e-7 * (1 + Math.abs(want))) ok++; else if (bad.length < 3) bad.push(i + ": " + got + " vs " + want);
+    }
+    if (bad.length) console.log("    " + bad.join(" | "));
+    return ok === 600;
+  })(), true);
+  check("Schnelle Wege des Lösers: Makro-Modus mit 3 Produkten trifft das Ziel exakt (Gleichungen + Dualwerte), Kalorien-Modus ohne Grenzen per Greedy — beide = Simplex", (() => {
+    const r = rng(7); let n = 0, ok = 0;
+    for (let i = 0; i < 300; i++) {
+      const pr = randProblem(r, 3, i % 2 ? "macros" : "calories"); pr.terms.one = [];
+      const cl = new Float64Array(3); for (let j = 0; j < 3; j++) { cl[j] = pr.free[j].c; for (let k = 0; k < 8; k++) cl[j] += pr.terms.lin[k] * pr.free[j].v[k]; }
+      const fast = pr.terms.L1.length === 3 ? T.knExact3(pr.free, pr.fix, pr.terms, cl) : pr.terms.L1.length <= 1 ? T.knGreedy(pr.free, pr.fix, pr.terms.L1[0] || null, cl) : null;
+      if (!fast) continue;
+      n++;
+      const slow = T.knSimplexFit(pr.free, pr.fix, pr.terms, cl);
+      if (Math.abs(T.knObjective(pr.free, fast, pr.fix, pr.terms) - T.knObjective(pr.free, slow, pr.fix, pr.terms)) <= 1e-7) ok++;
+    }
+    return n > 100 && ok === n;
+  })(), true);
+
+  // ── Gerichte: Generator ──
+  const fake = (id, cat, P, C, F, price, more) => {
+    const fib = (more && more.fibre) || 0, p100 = { kcal: 4 * P + 4 * C + 9 * F + 2 * fib, fat: F, sat: F / 3, carbs: C, sugars: C / 5, fibre: fib, protein: P, salt: (more && more.salt) || 0.2 };
+    return Object.assign({ id: "kn" + id, kid: id, name: "Test " + id, cat, slot: T.KN_CAT[cat].slot || null, pack: 500, unit: "g", price, p100, nd: [], packG: 500, cpg: price / 500,
+      v: Float64Array.from(T.KEYS, k => p100[k] / 100), fam: "t" + id }, more || {});
+  };
+  const FP = [fake(1, "poultry", 23, 0, 2, 6), fake(2, "beef", 21, 0, 9, 9), fake(3, "eggs", 13, 1, 10, 3, { pack: 10, unit: "pc", packG: 600, cpg: 3 / 600 }), fake(4, "vegan_protein", 15, 3, 8, 2.5)];
+  const FB = [fake(11, "rice", 7, 78, 1, 2), fake(12, "pasta", 13, 70, 2, 1.5), fake(13, "potatoes", 2, 15, 0.1, 2.5, { fibre: 2 })];
+  const FV = [fake(21, "veg_fresh", 3, 4, 0.4, 2, { fibre: 3 }), fake(22, "veg_tins", 3, 12, 1, 1.2, { fibre: 4 })];
+  const FF = [fake(31, "oils", 0, 0, 100, 5), fake(32, "cheese", 25, 0, 30, 12), fake(33, "sauces", 2, 10, 4, 3)];
+  const knBruteDish = (t, mode, p, pools, vegG) => {
+    const T0 = T.knTargetKcal(t, mode), terms = T.knTerms(t, mode, p);
+    let best = Infinity;
+    for (const pc of pools.protein) for (const bc of [null, ...pools.base]) for (const fc of [null, ...pools.fat]) for (const vc of (pools.veg.length ? pools.veg : [null])) {
+      const free = [[pc, "protein"], [bc, "base"], [fc, "fat"]].filter(([it]) => it).map(([it, s]) => { const [lo, hi] = T.knBounds(it, s, T0); return T.knCand(it, s, lo, hi); });
+      const fix = new Float64Array(8); if (vc) for (let k = 0; k < 8; k++) fix[k] = vc.v[k] * vegG;
+      const x = T.knFit(free, fix, terms);
+      const parts = free.map((f, j) => ({ it: f.it, slot: f.slot, g: Math.min(Math.floor(f.hi), Math.max(Math.ceil(f.lo), Math.round(x[j]))) }));
+      if (vc) parts.push({ it: vc, slot: "veg", g: vegG });
+      best = Math.min(best, T.knDish(parts, t, mode, p).score);
+    }
+    return best;
+  };
+  check("Generator exakt (Suche ohne Strahl-Grenze): bestes Gericht = vollständige Durchrechnung aller Kombinationen (Protein × Basis oder keine × Fett/Sauce oder keins × Gemüse) — Makro- und Kalorien-Modus, mit Fibre-Grenze, 12 Fälle", (() => {
+    const pools = { protein: FP, base: FB, veg: FV, fat: FF }, cases = [[tm2(65, 85, 20), "macros", {}], [tm2(40, 100, 25), "macros", {}], [tm2(50, 40, 15), "macros", {}], [tm2(90, 120, 30), "macros", {}],
+      [tm2(65, 85, 20, { fibMin: 15 }), "macros", {}], [tm2(30, 0, 10), "macros", {}], [kcalT2(450), "calories", { hp: true, lf: true }], [kcalT2(800), "calories", {}], [kcalT2(600), "calories", { lc: true }],
+      [kcalT2(700, { sMax: 1 }), "calories", { hp: true }], [tm2(65, 85, 20), "macros", {}, 0], [tm2(65, 85, 20), "macros", {}, 300]];
+    return cases.every(([t, md, pp, vg]) => {
+      const vegG = vg == null ? 200 : vg, res = T.knDishes(t, md, pp, { pools: vg === 0 ? { ...pools, veg: [] } : pools, vegG, beam: Infinity, maxMs: Infinity });
+      return res.length > 0 && Math.abs(res[0].score - knBruteDish(t, md, pp, vg === 0 ? { ...pools, veg: [] } : pools, vegG)) < 1e-9;
+    });
+  })(), true);
+  check("Generator: Mengen auf ganze Gramm in den Grenzen ihres Platzes (Protein ab 50 g, Fett/Sauce je Kategorie, Eier höchstens 5 Stück), Gemüse mit der gewählten Menge; Preis = Gramm × Grundpreis, Stück-Packungen ohne Grammzahl mit dem Packungspreis", (() => {
+    const T0 = T.knTargetKcal(tm2(65, 85, 20), "macros");
+    const res = T.knDishes(tm2(65, 85, 20), "macros", {}, { pools: { protein: FP, base: FB, veg: FV, fat: FF }, vegG: 150, beam: Infinity, maxMs: Infinity });
+    return res.length >= 4 && res.every(d => d.items.every(x => {
+      const it = [...FP, ...FB, ...FV, ...FF].find(y => y.id === x.id), [lo, hi] = x.slot === "veg" ? [150, 150] : T.knBounds(it, x.slot, T0);
+      return Number.isInteger(x.g) && x.g >= Math.ceil(lo) && x.g <= Math.floor(hi) && (x.slot !== "veg" || x.g === 150);
+    }) && Math.abs(d.price - Math.round(d.items.reduce((s, x) => s + T.knCost([...FP, ...FB, ...FV, ...FF].find(y => y.id === x.id), x.g), 0) * 100) / 100) < 1e-9) &&
+      T.knBounds(FP[2], "protein", 5000)[1] === 300 && T.knBounds(FF[0], "fat", 5000)[1] === 40 && T.knBounds(FF[1], "fat", 5000)[1] === 60 && T.knBounds(FF[2], "fat", 5000)[1] === 150;
+  })(), true);
+  check("Höchstens 3 g Salz je Produkt im Gericht (ohne Salz-Ziel bestraft der Score Salz nicht — sonst würde Fischsauce zur Eiweißquelle): Obergrenze 300 / Salz je 100 g; bringt schon die Mindestmenge mehr, taugt das Produkt nicht für den Platz", (() => {
+    const fishSauce = fake(41, "sauces", 10, 5, 0, 3, { salt: 26 }), soy = fake(42, "sauces", 8, 5, 0, 3, { salt: 10 });
+    return T.knPoolOk(fishSauce, "fat") === false && T.knPoolOk(soy, "fat") === true && Math.abs(T.knBounds(soy, "fat", 800)[1] - 30) < 1e-9 && T.knBounds(soy, "fat", 800)[0] === 15 &&
+      Math.abs(T.knBounds(FF[0], "fat", 800)[1] - 0.35 * 800 / 9) < 1e-9 && T.knBounds(FF[0], "fat", 5000)[1] === 40 && T.knLo(FB[2], "base") === 100 && T.knLo(FF[1], "fat") === 10;
+  })(), true);
+
+  // ── Echte Daten ──
+  const KRES = knRun(tm2(65, 85, 20));
+  const itemOf = x => T.KN_BY_ID[x.id];
+  check("Standardziele C85/P65/F20: 20 Gerichte aus Protein + Basis + Gemüse (200 g) + Fett/Sauce, jedes Protein höchstens einmal; was die Abwechslung auswählt, ist höchstens 0,25 schlechter als das beste (schwächere füllen nur auf) — die ersten 8 treffen das Ziel auf ± 1 g je Makro", (() => {
+    const fams = KRES.map(d => itemOf(d.items.find(x => x.slot === "protein")).fam), best = Math.min(...KRES.map(d => d.score));
+    return KRES.length === 20 && !KRES.approx && KRES.every(d => d.items.filter(x => x.slot === "protein").length === 1 && d.items.filter(x => x.slot === "veg").every(x => x.g === 200)) && new Set(fams).size === 20 &&
+      KRES[0].score === best && KRES.slice(0, 8).every(d => Math.abs(d.nutrition.protein - 65) <= 1 && Math.abs(d.nutrition.carbs - 85) <= 1 && Math.abs(d.nutrition.fat - 20) <= 1 && d.score <= best + 0.25 + 1e-9);
+  })(), true);
+  check("Abwechslung: unter den ersten 8 je Protein-Kategorie höchstens 3, je Basis und Gemüse höchstens 3, je Fett/Sauce höchstens 4 (wertgleiche Produkte zählen zusammen)", (() => {
+    const top = KRES.slice(0, 8), cnt = f => { const m = {}; for (const d of top) for (const k of f(d)) m[k] = (m[k] || 0) + 1; return Math.max(0, ...Object.values(m)); };
+    const fam = slot => d => d.items.filter(x => x.slot === slot).map(x => itemOf(x).fam);
+    return cnt(d => d.items.filter(x => x.slot === "protein").map(x => x.cat)) <= 3 && cnt(fam("base")) <= 3 && cnt(fam("veg")) <= 3 && cnt(fam("fat")) <= 4;
+  })(), true);
+  check("Was nie ins Gericht kommt: Thunfisch (Schalter „No tuna“ AN), Weizengluten- und reine Erbsenprotein-Alternativen, ganze Tiere/Fische (Brathähnchen, Suppenhuhn, „im Ganzen“, Haxe), Würzgemüse als Gemüse, Koriander/Minze im Namen; je Produkt höchstens 3 g Salz", (() => {
+    const all = [...KRES, ...knRun(kcalT2(450), "calories", { hp: true, lf: true }), ...knRun(tm2(40, 100, 25))];
+    return all.every(d => d.items.every(x => {
+      const it = itemOf(x);
+      return !it.tuna && !it.dislike && x.salt <= 3.05 && (x.slot !== "protein" || (!it.gluten && !it.pea && !T.KN_WHOLE_RE.test(it.name))) && (x.slot !== "veg" || !it.aromatic);
+    }));
+  })(), true);
+  check("Kalorien-Modus 450 kcal mit High Protein + Low Fat: alle Gerichte 450 ± 15 kcal; die ersten 8 mit Eiweiß ≥ 60 % und Fett ≤ 15 % der kcal", (() => {
+    const res = knRun(kcalT2(450), "calories", { hp: true, lf: true });
+    return res.length === 20 && res.every(d => Math.abs(d.nutrition.kcal - 450) <= 15) && res.slice(0, 8).every(d => d.nutrition.protein * 4 >= 0.6 * d.nutrition.kcal && d.nutrition.fat * 9 <= 0.15 * d.nutrition.kcal);
+  })(), true);
+  check("Schalter: „No tuna“ AUS lässt Thunfisch zu (nur Fisch-Dosen an), „No fish“ AN nimmt allen Fisch heraus; Kategorie-Chips: alle Fett/Sauce-Kategorien aus = Gerichte ohne Fett/Sauce, Gemüse „none“ = ohne Gemüse", (() => {
+    const only = ids => Object.fromEntries(KB.cats.map(c => [c.id, c.slot !== "protein" ? T.defaultRestoState(KR).cats[c.id] : ids.includes(c.id)]));
+    const tuna = knRun(tm2(65, 85, 20), "macros", {}, knSt({ cats: only(["fish_tins"]), sw: { noTuna: false } }));
+    const noFish = knRun(tm2(65, 85, 20), "macros", {}, knSt({ sw: { noFish: true } }));
+    const noFat = knRun(tm2(65, 85, 20), "macros", {}, knSt({ cats: { oils: false, cheese: false, nuts: false, sauces: false, cream: false } }));
+    const noVeg = knRun(tm2(65, 85, 20), "macros", {}, knSt({ extra: { vegG: 0 } }));
+    return tuna.some(d => d.items.some(x => itemOf(x).tuna)) && noFish.every(d => d.items.every(x => !itemOf(x).fish)) && noFat.length > 0 && noFat.every(d => !d.items.some(x => x.slot === "fat")) &&
+      noVeg.length > 0 && noVeg.every(d => !d.items.some(x => x.slot === "veg"));
+  })(), true);
+  check("Must include / Exclude: ein Pflicht-Protein steckt in jedem Gericht (★, Gramm frei), ein Pflicht-Gemüse mit der Gemüse-Menge, ein Pflicht-Produkt ohne Platz (Gewürz) als Extra; ausgeschlossene Produkte nie; unbekanntes → „missing“", (() => {
+    const prot = T.knSlotItems("protein").find(x => x.cat === "poultry" && !x.ref), veg = T.knSlotItems("veg").find(x => x.cat === "veg_fresh"), spice = T.KNUSPR_ITEMS.find(x => x.cat === "spices" && x.p100.kcal > 50);
+    const r1 = knRun(tm2(65, 85, 20), "macros", {}, null, null, new Set([prot.id]));
+    const r2 = knRun(tm2(65, 85, 20), "macros", {}, null, null, new Set([veg.id, spice.id]));
+    const banned = KRES[0].items.find(x => x.slot === "protein").id;
+    const r3 = knRun(tm2(65, 85, 20), "macros", {}, null, new Set([banned]));
+    const r4 = knRun(tm2(65, 85, 20), "macros", {}, null, null, new Set(["kn999999999"]));
+    return r1.length > 0 && r1.every(d => d.items.filter(x => x.slot === "protein").length === 1 && d.items.some(x => x.id === prot.id && x.must)) &&
+      r2.length > 0 && r2.every(d => d.items.some(x => x.id === veg.id && x.g === 200 && x.must) && d.items.some(x => x.id === spice.id && x.slot === "extra" && x.g >= 5 && x.g <= 300)) &&
+      r3.every(d => d.items.every(x => x.id !== banned)) && Array.isArray(r4.missing) && r4.missing[0] === "kn999999999";
+  })(), true);
+  check("Preislimit als Grenze im Mengen-Löser (nicht nur ein Filter am Ende): mit 1,50 € (das beste Gericht ohne Limit kostet 1,68 €) trotzdem 20 Gerichte, alle bis 1,50 €, das beste mit ≥ 60 g Eiweiß; im Kalorien-Modus mit 1 € ebenso; 3 € ändert das beste Gericht nicht; ohne Protein-Kategorie → Hinweis statt leerer Liste", (() => {
+    const lim = knRun(tm2(65, 85, 20, { maxPrice: 1.5 })), lim3 = knRun(tm2(65, 85, 20, { maxPrice: 3 })), limK = knRun(kcalT2(450, { maxPrice: 1 }), "calories", { hp: true, lf: true });
+    if (!(lim.length === 20 && lim[0].nutrition.protein >= 60 && lim3[0].key === KRES[0].key && limK.length === 20 && limK.every(d => d.price <= 1 + 1e-9 && Math.abs(d.nutrition.kcal - 450) <= 15))) return false;
+    const none = knRun(tm2(65, 85, 20), "macros", {}, knSt({ cats: Object.fromEntries(KB.cats.filter(c => c.slot === "protein").map(c => [c.id, false])) }));
+    return lim.every(d => d.price <= 1.5 + 1e-9) && none.length === 0 && /protein/i.test(none.empty || "");
+  })(), true);
+  check("Laufzeit (Node): Standardziele, Kalorien-Modus und große Ziele je unter 1,5 s, ohne Abbruch", (() => {
+    const t0 = Date.now(), a = knRun(tm2(65, 85, 20)), t1 = Date.now(), b = knRun(kcalT2(450), "calories", { hp: true, lf: true }), t2 = Date.now(), c = knRun(tm2(150, 200, 60)), t3 = Date.now();
+    console.log("    Knuspr-Laufzeit: " + (t1 - t0) + " / " + (t2 - t1) + " / " + (t3 - t2) + " ms");
+    return t1 - t0 < 1500 && t2 - t1 < 1500 && t3 - t2 < 1500 && !a.approx && !b.approx && !c.approx;
+  })(), true);
+
+  // ── Bestellung, Einkaufsliste, Suche ──
+  check("Einkaufsliste: je Produkt „use X g · buy n× Packung (Preis)“ — 250 g aus 500 g = 1×, 600 g = 2×, Stück-Packungen 1×, Eier über 60 g je Ei; Link knuspr.de/<id>", (() => {
+    const it = T.KNUSPR_ITEMS.find(x => x.unit === "g" && x.pack === 500 && !x.weighted), egg = T.KNUSPR_ITEMS.find(x => x.cat === "eggs" && x.unit === "pc" && x.pack === 10);
+    const pc = T.KNUSPR_ITEMS.find(x => x.unit === "pc" && x.cat !== "eggs");
+    const steps = T.knusprOrderSteps({ items: [T.knScale(it, 250, { slot: "base" }), T.knScale(it, 600, { slot: "base" })] });
+    return T.knPackCount(it, 250) === 1 && T.knPackCount(it, 600) === 2 && T.knPackCount(pc, 900) === 1 && egg.packG === 600 && T.knPackCount(egg, 120) === 1 && T.knPackCount(egg, 700) === 2 &&
+      steps[0].v.includes("use 250 g · buy 1× 500 g") && steps[1].v.includes("buy 2× 500 g (" + T.bowlEuro(2 * it.price) + ")") && T.knLink(it) === "https://www.knuspr.de/" + it.kid &&
+      T.knAmountText({ unit: "g", pack: 1500 }) === "1.5 kg" && T.knAmountText({ unit: "ml", pack: 330 }) === "330 ml" && T.knAmountText({ unit: "pc", pack: 6 }) === "6 pcs";
+  })(), true);
+  check("Such-Index von „Add own order“: jedes Knuspr-Produkt je 100 g bzw. 100 ml; Ausschluss- und Pflicht-Liste: alle Produkte außer Koriander/Minze im Namen", (() => {
+    const se = T.knusprSearchEntries(), le = T.knusprListEntries();
+    const x0 = T.KNUSPR_ITEMS.find(x => !x.ml);
+    const e0 = se.find(e => e.id === x0.id);
+    return se.length === T.KNUSPR_ITEMS.length && e0.name === x0.name + " (100 g)" && T.KEYS.every(k => e0[k] === x0.p100[k]) && T.SEARCH_INDEX.some(e => e.resto === KR.name && e.name === x0.name + " (100 g)") &&
+      le.length === T.KNUSPR_ITEMS.filter(x => !x.dislike).length && T.knusprIncludables().every(x => x.role === "item");
+  })(), true);
+  check("Suche im Baukasten umlaut-tolerant („hahnchen“ = „Hähnchen“), kürzeste Namen zuerst; Stöbern je Kategorie", (() => {
+    const a = T.knSearch("hahnchen brust", 10), b = T.knSearch("hähnchen brust", 10), br = T.knBrowse("rice", 5);
+    return a.total > 0 && a.total === b.total && a.list.every(x => /hähnchen/i.test(x.name + " " + T.KN_CAT[x.cat].name) || /hahnchen/i.test(x.name)) && a.list[0].name.length <= a.list[a.list.length - 1].name.length &&
+      br.list.length === 5 && br.list.every(x => x.cat === "rice") && br.total === T.KNUSPR_ITEMS.filter(x => x.cat === "rice").length;
+  })(), true);
+
+  // ── „Build my order“ ──
+  check("Baukasten: Auswahl bereinigt (unbekannte raus, Gramm gerundet), gespeichert in fra_knuspr (Auswahl + Ergänzen, nicht der Modus)", (() => {
+    const it = T.KNUSPR_ITEMS[0];
+    const cl = T.knClean([{ id: it.id, g: 123.6, lock: 1 }, { id: "kn0", g: 5 }, { id: it.id, g: -3 }, null]);
+    T.knusprSave({ mode: "build", picks: [{ id: it.id, g: 80, lock: false }], complete: true });
+    const back = T.knusprLoad();
+    return cl.length === 1 && cl[0].g === 124 && cl[0].lock === true && lsStore.has("fra_knuspr") && back.picks.length === 1 && back.picks[0].g === 80 && back.complete === true && back.mode === "suggest";
+  })(), true);
+  check("Baukasten: „⚖️ Fit grams“ passt Protein, Basis und Fett/Sauce ans Ziel (Gemüse und 🔒 bleiben); nichts frei → null", (() => {
+    const T0 = 780, p = T.knSlotItems("protein").find(x => x.cat === "poultry"), b = T.knSlotItems("base").find(x => x.cat === "rice"), v = T.knSlotItems("veg")[0], f = T.knSlotItems("fat").find(x => x.cat === "oils");
+    const picks = [{ id: p.id, g: 100 }, { id: b.id, g: 50 }, { id: v.id, g: 200 }, { id: f.id, g: 5 }];
+    const fit = T.knFitPicks(picks, tm2(65, 85, 20), "macros", {}), n = T.sumN(fit.map(e => T.knScale(T.KN_BY_ID[e.id], e.g)), 1);
+    const locked = T.knFitPicks(picks.map((e, i) => i === 0 ? { ...e, lock: true } : e), tm2(65, 85, 20), "macros", {});
+    return fit[2].g === 200 && Math.abs(n.protein - 65) <= 2 && Math.abs(n.carbs - 85) <= 2 && Math.abs(n.fat - 20) <= 2 && locked[0].g === 100 &&
+      T.knFitPicks([{ id: v.id, g: 200 }], tm2(65, 85, 20), "macros", {}) === null && fit.every((e, i) => e.id === picks[i].id) && T0 === T.knTargetKcal(tm2(65, 85, 20), "macros");
+  })(), true);
+  check("Build my order: ohne „Complete to my macros“ keine Ergebnisliste, keine Schalter und Listen; mit Ergänzen behält jede Vorschlag die eigene Auswahl (🔒 mit Gramm) und füllt die fehlenden Plätze; „Must include“ ruht", (() => {
+    const p = T.knSlotItems("protein").find(x => x.cat === "beef");
+    const stB = knSt({ extra: { mode: "build", picks: [{ id: p.id, g: 160, lock: true }], complete: false } }), stC = knSt({ extra: { mode: "build", picks: [{ id: p.id, g: 160, lock: true }], complete: true } });
+    const res = knRun(tm2(65, 85, 20), "macros", {}, stC);
+    // mit eigenem Gemüse (fester Platz) trotzdem 20 Vorschläge: die Abwechslungs-Grenze je Gemüse zählt das vorgegebene Gemüse nicht
+    const veg = T.knSlotItems("veg").find(x => x.cat === "veg_frozen");
+    const res2 = knRun(tm2(65, 85, 20), "macros", {}, knSt({ extra: { mode: "build", picks: [{ id: p.id, g: 160 }, { id: veg.id, g: 200 }], complete: true } }));
+    if (!(res2.length === 20 && res2.every(d => d.items.some(x => x.id === veg.id && x.g === 200)) && new Set(res2.map(d => (d.items.find(x => x.slot === "base") || {}).id)).size >= 3)) return false;
+    return T.knusprMode(stB) === "build" && KR.hideResults(stB) === true && KR.hideResults(stC) === false && JSON.stringify(KR.controls(stB)) === '{"switches":false,"include":false,"exclude":false}' &&
+      JSON.stringify(KR.controls(stC)) === '{"include":false}' && KR.controls(knSt()) === null && res.length > 0 &&
+      res.every(d => d.items.some(x => x.id === p.id && x.g === 160 && x.lock) && d.items.filter(x => x.slot === "protein").length === 1 && d.items.some(x => x.slot === "base" || x.slot === "veg"));
+  })(), true);
+
+  // ── Darstellung ──
+  check("Darstellung: Config-Karte (Modi, Plätze mit Kategorie-Chips, Gemüse-Menge, Hinweis), Karte (Produkte mit Gramm, Preis), Panel (Zutaten mit Quelle und Link, Kosten), Baukasten (Kopier-Text, Einkaufsliste)", (() => {
+    global.__h = (type, props, ...children) => ({ type, props: props || {}, children });
+    const txt = n => { if (n == null || n === false || n === true) return ""; if (typeof n !== "object") return String(n); if (Array.isArray(n)) return n.map(txt).join(" "); return txt(n.children); };
+    const find = (n, pred, out = []) => { if (n == null || typeof n !== "object") return out; if (Array.isArray(n)) { n.forEach(x => find(x, pred, out)); return out; } if (pred(n)) out.push(n); find(n.children, pred, out); return out; };
+    const ctx = st => ({ R: KR, st, tg: { kcal: 780, carbs: 85, protein: 65, fat: 20, fibre: 0, salt: 0 }, targets: tm2(65, 85, 20), mode: "macros", prefs: {}, update: () => {}, selected: false, onSelect: () => {} });
+    const cfg = T.knusprConfigCard(ctx(knSt())), card = T.knusprCard(KRES[0], ctx(knSt())), panel = T.knusprPanel(KRES[0], ctx(knSt()));
+    const ref = KRES.flatMap(d => d.items).find(x => T.KN_BY_ID[x.id].ref);
+    const panelRef = ref ? txt(T.knusprPanel({ items: [ref], price: 1, packPrice: 2 }, ctx(knSt()))) : "values: BLS 4.0";
+    const p = T.knSlotItems("protein")[0];
+    const build = T.knusprBuilder(ctx(knSt({ extra: { mode: "build", picks: [{ id: p.id, g: 150 }] } })));
+    global.__h = null;
+    const tc = txt(cfg);
+    return /Suggest dishes/.test(tc) && /Build my order/.test(tc) && /Protein/.test(tc) && /Vegetables per dish/.test(tc) && /Fat or sauce/.test(tc) && /BLS 4\.0/.test(tc) &&
+      card.type === T.ResultCard && card.props.title === T.knusprSummary(KRES[0]) && card.props.price === KRES[0].price && /\(\d+ (g|ml)\)/.test(card.props.title) &&
+      /Ingredients/.test(txt(panel)) && /Dish cost/.test(txt(panel)) && /values: BLS 4\.0/.test(panelRef) &&
+      find(build, x => x.type === T.CopyNutrition).length === 1 && find(build, x => x.type === T.OrderGuide).length === 1 && /Fit grams/.test(txt(build));
+  })(), true);
+  check("Edeka-Fußzeile mit dem Stand des letzten Abrufs (EDEKA.asOf aus edeka-update.js, seit 10.12.2026; vorher stand ein festes Datum im Code)", T.EDEKA.asOf === rawED._meta.fetchedAt.slice(0, 10) && T.RESTO_BY_KEY.edeka.footer.endsWith(T.deDate(T.EDEKA.asOf)), true);
+}
 
 asyncChain.then(() => {
   console.log(`\n${passes} bestanden, ${failures} fehlgeschlagen`);

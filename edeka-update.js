@@ -50,6 +50,7 @@ function blockLines(raw) {
   const lines = [
     "// Quelle: Produktseiten des EDEKA-Graf-Onlineshops (" + raw._meta.shop + ", " + raw._meta.store + ") · Werte je 100 g, Menge = Abtropfgewicht bzw. Packung · Stand " + raw._meta.fetchedAt.slice(0, 10),
     "const " + KEY + " = {",
+    "  asOf: " + JSON.stringify(raw._meta.fetchedAt.slice(0, 10)) + ",   // Stand des Abrufs → Fußzeile des Tabs (seit 10.12.2026; vorher stand das Datum fest im Code)",
     "  cats: [",
   ];
   for (const c of data.cats) lines.push("    " + lit(c) + ",");
