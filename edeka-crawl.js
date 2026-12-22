@@ -17,7 +17,8 @@ const OUT = path.join(__dirname, "data", "edeka-raw.json");
 const SHOP = "https://graf-ffm.edeka.shop";
 const STORE = "EDEKA Graf, Frankfurt am Main";
 
-// Kategorien des Users (Reihenfolge = Reihenfolge der Chips; alle Default an)
+// Kategorien des Users (Reihenfolge = Reihenfolge der Chips; alle Default an). Eat Happy hat seit 22.12.2026 einen eigenen Datensatz mit eigenen
+// Kategorien (eathappy-crawl.js → data/eathappy-raw.json, User: „nicht mehr nur auf Edeka Graf Filiale bezogen, allgemein“)
 const CATS = [
   { id: "carbs", name: "Carbs & bases" },
   { id: "chicken", name: "Cooked chicken & meat" },
@@ -33,8 +34,6 @@ const CATS = [
   { id: "fresh_veg", name: "Fresh vegetables" },
   { id: "berries", name: "Berries" },     // „Beeren“ (User 24.09.2026)
   { id: "gyoza", name: "Gyoza" },
-  { id: "eh_bowls", name: "Bowls" },      // Eat Happy (User 24.09.2026)
-  { id: "eh_sushi", name: "Sushi" },      // Eat Happy (User 24.09.2026)
   { id: "maultaschen", name: "Maultaschen" },
   { id: "tkmeals", name: "Frozen ready meals" },
   { id: "salads", name: "Fresh salads" },
@@ -320,7 +319,7 @@ const WAITING = new Set([]);
 
 // Marken (längster Treffer am Namensanfang gewinnt) — für „Marke · Produkt“ in der Einkaufsliste
 const BRANDS = ["Alnatura", "Andechser Natur", "Arla", "Barebells", "Bazar", "Ben's Original", "Bernard Matthews Oldenburg", "Bioasia", "Bonduelle", "Diamond", "FEINKOST DITTMANN",
-  "BIOE", "Bürger", "Driscoll's", "EDEKA Bio", "EDEKA Herzstücke", "Eat Happy", "Ehrmann", "ESN", "FRoSTA", "Exquisa", "Krone Fisch", "Krone", "GERVAIS", "G&G", "GUT&GÜNSTIG", "HAK", "Herta Finesse", "ITA-SAN", "LAC",
+  "BIOE", "Bürger", "Driscoll's", "EDEKA Bio", "EDEKA Herzstücke", "Ehrmann", "ESN", "FRoSTA", "Exquisa", "Krone Fisch", "Krone", "GERVAIS", "G&G", "GUT&GÜNSTIG", "HAK", "Herta Finesse", "ITA-SAN", "LAC",
   "Like MEAT", "LIKE", "Mestemacher", "MILRAM", "müller", "Müller", "planted", "Poensgen", "Premier Protein", "Rapunzel", "reis-fit", "Rügenwalder Mühle", "Saupiquet",
   "Schwarzwaldmilch", "Taifun", "Tilda"];
 
@@ -366,19 +365,6 @@ const NOT_ADDED = [
   "Alnatura Bio Veganes Hack 100 g — Trockengranulat aus Erbsen- und Ackerbohnenprotein, muss zubereitet werden (Werte „je 100 g zubereitet“)",
   "Rügenwalder Mühle Vegane Mühlen Frikadellen 180 g — am 10.12.2026 nicht verfügbar, Zutaten und Werte nicht sichtbar → später prüfen",
   "Paniertes (Nuggets, Schnitzel, Cordon bleu, Burger, LIKE Tender Crunch, Big Crunch, Crispies), Würstchen, Aufschnitt und Brotaufstriche — keine Stücke zum Zusammenwerfen",
-];
-
-// Eat Happy (Sushi-/Bowl-Theke im Markt, User 24.09.2026): Werte je 100 g, Standardgewicht und Grundpreis von eathappy.de.
-// Die Werte umfassen den ganzen Boxinhalt inkl. Saucen (Eat Happy). Das Gewicht schwankt täglich → `variable` (Gramm im Tracker
-// änderbar, der Boxpreis bleibt). Preis = Grundpreis je kg × Standardgewicht = der Boxpreis (8,99 €, 9,49 € …; je Abholort ggf. anders)
-const EAT_HAPPY = [
-  { cat: "eh_bowls", url: "https://www.eathappy.de/produkte/chicken-karaage-donburi/" },
-  { cat: "eh_bowls", url: "https://www.eathappy.de/produkte/donburi-lachs-avocado/" },
-  { cat: "eh_bowls", url: "https://www.eathappy.de/produkte/chicken-katsu-donburi/" },
-  { cat: "eh_bowls", url: "https://www.eathappy.de/produkte/poke-bowl-lachs/" },
-  { cat: "eh_bowls", url: "https://www.eathappy.de/produkte/poke-bowl-vegan/" },
-  { cat: "eh_sushi", url: "https://www.eathappy.de/produkte/lachs-avocado-trio/" },
-  { cat: "eh_sushi", url: "https://www.eathappy.de/produkte/futo-nigiri-box/" },
 ];
 
 // Produkte aus dem EDEKA-Sortiment (edeka.de), die der Graf-Onlineshop nicht führt (User 24.09.2026: gibt es im Markt).
@@ -596,29 +582,6 @@ function parseManufacturer(html, url, problems) {
 
 // „Kann Spuren enthalten …“-Sätze zählen laut Regel nicht als enthalten → vor jedem Schalentier-/Fisch-Test entfernen
 const stripTraces = s => String(s || "").replace(/kann (?:folgende )?spuren[^.]*(?:\.|$)/gi, " ");
-
-// eathappy.de: Name (h1), Beschreibung, Gewicht, Grundpreis je kg, Werte je 100 g (inkl. Saucen), Eigenschaften, Allergene, Spuren
-function parseEatHappy(html, url, problems) {
-  const name = strip((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "");
-  if (!name) { problems.push(url + ": kein Produktname"); return null; }
-  const lines = html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, "\n")
-    .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").split("\n").map(x => x.replace(/\s+/g, " ").trim()).filter(Boolean);
-  const flat = lines.join(" ");
-  const gram = flat.match(/Gewicht:\s*([\d.,]+)\s*g\b/), perKg = flat.match(/Grundpreis:\s*([\d.,]+)\s*€\s*\/\s*kg/);
-  if (!gram) problems.push(name + ": kein Gewicht auf eathappy.de");
-  if (!perKg) problems.push(name + ": kein Grundpreis auf eathappy.de");
-  const nut = parseManufacturer(html, url, problems);
-  if (!nut || !gram || !perKg) return null;
-  const packG = U.parseNum(gram[1], name + " Gewicht"), pricePerKg = U.parseNum(perKg[1], name + " Grundpreis");
-  const pi = lines.indexOf("PRODUKTINFORMATIONEN");
-  return {
-    name, url, packG, pricePerKg, price: U.round(pricePerKg * packG / 1000, 2), per100: nut.per100,
-    description: pi >= 0 ? lines.slice(pi + 1).join(" ").split(/\s*Gewicht:/)[0].trim() : null,
-    properties: (flat.match(/Eigenschaften:\s*(.*?)\s*Allergene und Zusatzstoffe:/) || [])[1] || null,
-    allergens: (flat.match(/Allergene und Zusatzstoffe:\s*(.*?)\s*Spurenhinweise:/) || [])[1] || null,
-    traces: (flat.match(/Kann Spuren enthalten von:\s*(.*?)\s*(?:Zu beachten:|$)/) || [])[1] || null,
-  };
-}
 
 // edeka.de/sortiment/<GTIN>: schema.org-Product (Name, Marke, GTIN, Werte je 100 g), „Inhalt: 300 g“, Zutaten, Allergene (ohne Spuren)
 function parseEdekaDe(html, url, problems) {
@@ -939,7 +902,7 @@ async function main() {
     process.stdout.write(".");
   }
 
-  // Weitere Quellen ohne Graf-Shopseite (User 24.09.2026): Eat Happy (Theke im Markt) und EDEKA-Sortiment von edeka.de.
+  // Weitere Quelle ohne Graf-Shopseite (User 24.09.2026): EDEKA-Sortiment von edeka.de (Eat Happy seit 22.12.2026: eathappy-crawl.js).
   // Dieselben Prüfungen wie bei den Shop-Produkten; „Kann Spuren enthalten“ zählt nicht (stripTraces)
   const addExtra = d => {
     for (const k of U.KEYS) if (k !== "fibre" && d.per100[k] == null) problems.push(d.name + ": " + k + " fehlt");
@@ -956,20 +919,6 @@ async function main() {
     items.push(d);
     process.stdout.write(".");
   };
-  for (const e of EAT_HAPPY) {
-    if (!CATS.some(c => c.id === e.cat)) { problems.push("Unbekannte Kategorie „" + e.cat + "“ (" + e.url + ")"); continue; }
-    let html;
-    try { html = await get(e.url); } catch (err) { problems.push(e.url + ": " + err.message); continue; }
-    const p = parseEatHappy(html, e.url, problems);
-    if (!p) continue;
-    const fibreDeclared = p.per100.fibre != null;
-    addExtra({ name: "Eat Happy " + p.name, url: e.url, sku: null, price: p.price, pricePerKg: p.pricePerKg,
-      per100: { ...p.per100, fibre: fibreDeclared ? p.per100.fibre : 0 }, basis: "je 100 g laut eathappy.de (ganzer Boxinhalt inkl. Saucen)",
-      noData: null, packG: p.packG, drainedG: null, portionG: p.packG, portionNote: "Standardgewicht laut eathappy.de — schwankt täglich",
-      fibreDeclared, description: p.description, properties: p.properties, allergens: p.allergens, traces: p.traces,
-      ingredients: null, legal: null, storage: "bei max. 7 °C (eathappy.de)", cat: e.cat, brand: "Eat Happy",
-      valuesFrom: "offizielle Herstellerseite " + e.url, manufacturerUrl: e.url, eathappy: true, variable: true });
-  }
   for (const e of EDEKA_DE) {
     if (!CATS.some(c => c.id === e.cat)) { problems.push("Unbekannte Kategorie „" + e.cat + "“ (" + e.gtin + ")"); continue; }
     const url = "https://www.edeka.de/sortiment/" + e.gtin + "/";
@@ -1046,7 +995,6 @@ async function main() {
         "User 19.09.2026: Gemüse ohne Nährwertangabe bekommt die Werte des jeweiligen Gemüses (gleiches Shop-Produkt bzw. USDA-Referenz), Quelle je Produkt dokumentiert",
         "User 19.09.2026: jedes Produkt verlinkt seine Produktseite (Bild + Wiederfinden im Laden)",
         "User 20.09.2026: TK-Fertiggerichte von FRoSTA als eigene Kategorie; Nährwerte von den verlinkten Herstellerseiten (frosta.de), Preis und Packung vom Markt",
-        "User 24.09.2026: Eat Happy (Sushi-/Bowl-Theke im Markt) mit Kategorien Bowls und Sushi, Schalter „No Eat Happy“ (Default AN); Standardgewicht von eathappy.de, im Tracker änderbar (das Gewicht schwankt täglich, wie Sushi Daily im London-Tool)",
         "User 24.09.2026: drei EDEKA-Burritos (edeka.de) in „Sandwiches & Wraps“ (vorher „Sandwiches“); der Graf-Onlineshop führt sie nicht → kein Preis",
         "User 24.09.2026: neue Kategorie „Beeren“ (UI „Berries“) mit Kulturheidelbeeren 125 g (weder im Onlineshop noch auf edeka.de → USDA-Werte, kein Preis, kein Link) und Driscoll's Himbeeren 125 g (Seite ohne Nährwerte → Werte der reinen EDEKA-Himbeeren (TK) desselben Shops); frisches Gemüse dazu: EDEKA Bio Möhren Mini 200 g (Werte der Karottenstifte) und EDEKA Herzstücke Mini Pflaumen Tomaten 250 g (USDA „Tomatoes, grape, raw“)",
         "User 26.09.2026: Driscoll's Himbeeren mit allgemeinen Himbeer-Werten (USDA FoodData Central #167755) statt der Werte der tiefgefrorenen EDEKA-Himbeeren",
@@ -1077,8 +1025,6 @@ async function main() {
       // im Markt gesehen, im Onlineshop nicht gelistet (STORE_ONLY): Werte und Preis von der Herstellerseite, Hinweis „may not be available“
       storeOnly: Object.fromEntries(items.filter(x => x.storeOnly).map(x => [x.name, (x.seenNote || "am " + x.seenInStore + " im Markt gesehen") + ", im Onlineshop nicht gelistet — " + x.priceNote + "; Allergene: " + (x.allergenInfo || "?")])),
       notInTracker: NOT_IN_TRACKER,
-      eatHappy: { source: "eathappy.de (Produktseiten)", note: "Nährwerte je 100 g für den ganzen Boxinhalt inkl. Saucen (Eat Happy); Standardgewicht schwankt täglich → im Tracker änderbar; Preis = Grundpreis je kg × Standardgewicht = Boxpreis, je Abholort ggf. anders",
-        products: items.filter(x => x.eathappy).map(x => x.name + " — " + x.packG + " g, " + x.pricePerKg.toFixed(2) + " €/kg → " + x.price.toFixed(2) + " €") },
       noOnlinePrice: items.filter(x => x.noOnlinePrice).map(x => x.name),
       offline: items.filter(x => x.offline).map(x => x.name + " — weder im Onlineshop noch auf edeka.de; Werte: " + x.valuesFrom),
       referenceGaps: Object.fromEntries(items.filter(x => x.refGaps).map(x => [x.name, x.refGaps.join(", ") + " nennt die Referenz nicht → 0"])),

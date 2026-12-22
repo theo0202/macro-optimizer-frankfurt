@@ -1,4 +1,4 @@
-// Generiert den MEALS-Block in index.html aus data/meals.json + data/edeka-raw.json: node meals-update.js [--refresh]
+// Generiert den MEALS-Block in index.html aus data/meals.json + data/edeka-raw.json + data/eathappy-raw.json: node meals-update.js [--refresh]
 // „Pre-selected meals“ (User 19.09.2026, Muster: der gleichnamige Tab im London-Tool): feste Kombinationen aus höchstens
 // vier verschiedenen Edeka-Produkten (bis 25.09.2026 drei), kein Optimizer. Seit 24.09.2026 darf ein Produkt mehrfach stehen
 // (2× Sandwich, 2× Gyoza): in meals.json steht der Name dann zweimal, im Block steht jede Packung als eigene Zeile.
@@ -22,6 +22,7 @@ const U = require("./update-lib.js");
 const KEY = "MEALS";
 const RAW = path.join(__dirname, "data", "meals.json");
 const EDEKA_RAW = path.join(__dirname, "data", "edeka-raw.json");
+const EATHAPPY_RAW = path.join(__dirname, "data", "eathappy-raw.json");   // seit 22.12.2026 eigener Datensatz (das ganze Eat-Happy-Sortiment)
 const INDEX = path.join(__dirname, "index.html");
 const lit = o => JSON.stringify(o).replace(/"([A-Za-z_][A-Za-z0-9_]*)":/g, "$1:");
 const CATS = [{ id: "warm", name: "Warm" }, { id: "cold", name: "Cold" }];
@@ -45,6 +46,7 @@ function itemOf(p, grams) {
   if (p.drainedG != null) o.drained = true;
   if (p.eathappy) o.eathappy = true;   // Schalter „Must include Eat Happy“ (User 26.09.2026)
   if (p.variable) o.variable = true;   // Gewicht schwankt: die Werte gelten fürs Standardgewicht
+  if (p.noShellfish) o.noShellfish = true;   // Eat Happy: Allergenliste geprüft („California …“ im Namen ist dann kein Schalentier)
   if (p.offline) o.offline = true;     // weder im Onlineshop noch auf edeka.de (Kulturheidelbeeren): kein Link, kein Preis
   // Quelle der Werte wie im Supermarkt-Tab (edeka-update.js): Herstellerseite als Domain, sonst die benannte Referenz
   if (p.manufacturerUrl) o.ref = (p.manufacturerUrl.match(/^https?:\/\/(?:www\.)?([^/]+)/) || [])[1] + " (manufacturer)";
@@ -65,7 +67,10 @@ function containerOf(items) {
 
 const itemsKey = items => items.map(x => x.id + "@" + x.g).join("|");
 
-// old = bisheriger Block ({ updated, meals }) oder null; refresh = true (alle Gerichte neu aus den Edeka-Daten) oder
+// Produkte des Edeka-Tabs aus beiden Datensätzen: Markt (Schalentier fehlt dort ohnehin) + Eat Happy ohne die Boxen mit Krebstieren
+const catalogOf = (edeka, eathappy) => ({ items: edeka.items.concat(((eathappy && eathappy.items) || []).filter(x => !x.shellfish)) });
+
+// edeka = Produkte des Edeka-Tabs ({ items }, siehe catalogOf); old = bisheriger Block ({ updated, meals }) oder null; refresh = true (alle Gerichte neu aus den Edeka-Daten) oder
 // eine Liste von Gericht-ids (nur diese neu)
 function buildData(raw, edeka, opts) {
   const o = opts || {};
@@ -103,7 +108,7 @@ function blockLines(raw, edeka, opts) {
   const data = buildData(raw, edeka, opts);
   const dates = [...new Set(data.meals.map(m => m.asOf))].sort();
   const lines = [
-    "// Quelle: data/meals.json (vom User bestätigte Kombinationen) × data/edeka-raw.json — Schnappschuss der Werte (Stand je Gericht: asOf, " + dates.join(" / ") + "),",
+    "// Quelle: data/meals.json (vom User bestätigte Kombinationen) × data/edeka-raw.json + data/eathappy-raw.json — Schnappschuss der Werte (Stand je Gericht: asOf, " + dates.join(" / ") + "),",
     "// damit die Gerichte unabhängig vom Onlineshop bleiben. Neue Gerichte: node meals-update.js · alle erneuern: node meals-update.js --refresh",
     "const " + KEY + " = {",
     "  updated: " + JSON.stringify(data.updated) + ",",
@@ -118,7 +123,7 @@ function blockLines(raw, edeka, opts) {
     lines.push("    ] },");
   }
   lines.push("  ],", "};");
-  return { lines: U.wrapBlock(KEY, "node meals-update.js aus data/meals.json + data/edeka-raw.json", lines), data };
+  return { lines: U.wrapBlock(KEY, "node meals-update.js aus data/meals.json + data/edeka-raw.json + data/eathappy-raw.json", lines), data };
 }
 
 // Bisherigen Block aus index.html lesen (für den Schnappschuss und die Änderungsmeldung)
@@ -131,14 +136,14 @@ function readOldBlock(html) {
 const sumOf = m => m.items.reduce((a, x) => { for (const k of U.KEYS) a[k] += x[k]; a.price += x.price || 0; if (x.price == null) a.unknown = true; return a; },
   Object.assign(Object.fromEntries(U.KEYS.map(k => [k, 0])), { price: 0, unknown: false }));
 
-module.exports = { buildData, blockLines, sumOf, itemOf, containerOf, readOldBlock };
+module.exports = { buildData, blockLines, sumOf, itemOf, containerOf, readOldBlock, catalogOf };
 
 if (require.main === module) {
   const fs = require("fs");
   // --refresh = alle Gerichte erneuern · --refresh=m18,m19 = nur diese
   const arg = process.argv.find(a => a === "--refresh" || a.indexOf("--refresh=") === 0);
   const refresh = !arg ? false : arg === "--refresh" ? true : arg.slice(10).split(",").map(x => x.trim()).filter(Boolean);
-  const raw = U.readJSON(RAW), edeka = U.readJSON(EDEKA_RAW);
+  const raw = U.readJSON(RAW), edeka = catalogOf(U.readJSON(EDEKA_RAW), U.readJSON(EATHAPPY_RAW));
   const html = fs.readFileSync(INDEX, "utf8");
   const old = readOldBlock(html);
   const oldById = new Map(((old && old.meals) || []).map(m => [m.id, m]));

@@ -3,7 +3,7 @@
 // · jedes Produkt trägt seine Werte **je 100 g** (`p100`) und seine Menge `g` (Abtropfgewicht bei Konserven, sonst Packung bzw. kuratierte Portion)
 // · `price` = Packungspreis des Onlineshops, `url` = Produktseite (im Tracker anklickbar), `brand` = Marke für die Einkaufsliste
 // · Produkte ohne veröffentlichte Nährwerte (_meta.noData) fehlen im Block; Kategorien ohne Produkt ebenfalls
-// · Eat Happy (Sushi-Theke): `eathappy` + `variable` (Standardgewicht von eathappy.de, schwankt täglich) · Produkte ohne Online-Preis: price null
+// · Produkte ohne Online-Preis: price null · das Eat-Happy-Sortiment hat seit 22.12.2026 einen eigenen Block (eathappy-update.js), beide stehen im selben Tab
 "use strict";
 const path = require("path");
 const U = require("./update-lib.js");
@@ -26,8 +26,6 @@ function buildData(raw) {
     if (p.fish) o.fish = true;           // Schalter „No fish“ (User 22.09.2026)
     if (p.tuna) o.tuna = true;           // Schalter „No tuna“ (User 22.09.2026)
     if (p.unavailable) o.unavailable = true;   // im Onlineshop gerade nicht verfügbar (letzter bekannter Preis)
-    if (p.eathappy) o.eathappy = true;         // Schalter „No Eat Happy“ (User 24.09.2026)
-    if (p.variable) o.variable = true;         // Gewicht schwankt täglich: g = Standardgewicht, im Tracker änderbar (wie Sushi Daily in London)
     if (p.offline) o.offline = true;           // weder im Onlineshop noch auf edeka.de (Kulturheidelbeeren): kein Link, kein Preis
     if (p.storeOnly) o.storeOnly = true;       // im Markt gesehen, im Onlineshop nicht gelistet (Rapunzel Borlotti, User 17.11.2026): „may not be available“
     if (p.drainedG != null) o.drained = true;
