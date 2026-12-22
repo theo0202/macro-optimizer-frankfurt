@@ -1,6 +1,7 @@
 // Holt das ganze Eat-Happy-Sortiment (eathappy.de/produkte) → data/eathappy-raw.json: node eathappy-crawl.js
 // User 22.12.2026: „Baue bei Eat Happy jetzt alle Produkte ein, die es auf der Website gibt. Wirklich alle. Nur die nicht, die konkret Garnelen enthalten
 // („Spuren von“ ist okay) … Nicht mehr nur auf Edeka Graf Filiale bezogen. Allgemein.“ (bis dahin: die 7 Boxen, die der User am 24.09.2026 verlinkt hatte).
+// Am selben Tag, auf die Rückfrage zu den Boxen, deren Krebstiere vom Surimi kommen: „Surimi ist okay, ist ja Weißfisch“ → drin, mit Hinweis.
 // Quellen, alle maschinenlesbar auf eathappy.de:
 //   · Produktliste = genau das, was der Knopf „Mehr Produkte laden“ holt: POST /wp-admin/admin-ajax.php (action=ajax_filter_products, current_page) — je Karte
 //     Name, Link, Kategorien und Eigenschaften (Klassen product_cat-…/product_tag-…), ausverkauft (outofstock), „nur erhältlich bis TT.MM.JJJJ“ und
@@ -67,11 +68,15 @@ const SUSPECT = {
 const SIDE_ONLY = new Set(["Ingwer"]);
 
 // Schalentiere (Allergie des Users, 13.09.2026): die Allergenliste sagt „Krebstiere“/„Weichtiere“ oder Name, Beschreibung bzw. Einzelstücke sagen es.
-// „Kann Spuren enthalten“ zählt nicht. Der Grund steht je Produkt in `shellfishWhy`
+// „Kann Spuren enthalten“ zählt nicht. Der Grund steht je Produkt in `shellfishWhy`.
+// Ausnahme Surimi (User 22.12.2026: „Surimi ist okay, ist ja Weißfisch“): kommen die Krebstiere der Allergenliste vom Surimi, ist das Produkt im Tracker und
+// trägt `surimi` → Hinweis in der App. Surimi ist Fischeiweiß, bekommt aber oft Krebsextrakt für Geschmack oder Farbe (UA-BW, Laborinfo „Surimi – nur ein
+// Imitat?“) — wohl deshalb nennt Eat Happy bei jedem Produkt mit Surimi „Krebstiere“ als enthalten (deutsche und englische Seite). Mit Garnele, einem anderen
+// Schalentier oder Weichtieren daneben bleibt ein Produkt draußen
 const SHELLFISH_ALLERGEN_RE = /krebstier|weichtier/i;
 const SHRIMP_RE = /garnele|\bebi\b|shrimp|prawn|scampi|gambas/i;
-const SURIMI_RE = /surimi/i;
-const SHELLFISH_RE = /garnele|\bebi\b|shrimp|scampi|gambas|prawn|krabbe|\bcrab|krebs|hummer|lobster|langust|muschel|mussel|auster(?!npilz|nseitling)|oyster(?! mushroom)|scallop|tintenfisch|calamar|squid|sepia|oktopus|octopus|pulpo|meeresfr|surimi/i;
+const SURIMI_RE = /surimi|krebs(?:fleisch)?-?imitat/i;
+const SHELLFISH_RE = /garnele|\bebi\b|shrimp|scampi|gambas|prawn|krabbe|\bcrab|krebs(?!(?:fleisch)?-?imitat)|hummer|lobster|langust|muschel|mussel|auster(?!npilz|nseitling)|oyster(?! mushroom)|scallop|tintenfisch|calamar|squid|sepia|oktopus|octopus|pulpo|meeresfr/i;
 const FISH_ALLERGEN_RE = /\bFische?\b/i;
 const FISH_TEXT_RE = /lachs|salmon|thunfisch|\btuna\b|masago|capelin/i;
 const TUNA_RE = /thunfisch|\btuna\b/i;
@@ -181,12 +186,16 @@ function parseProduct(html, url, problems) {
     allergens, additives: cut < 0 ? null : block.slice(cut).trim() || null, traces: inf.slice(si + "Spurenhinweise:".length, zi).trim() || null, enUrl: en ? en[1] : null };
 }
 
-// Schalentier-Befund: null oder der Grund. shrimp = nennt Garnele/Ebi · surimi = Surimi, laut Allergenliste mit Krebstieren · allergen = nur die Allergenliste
+// Schalentier-Befund: null (keins) oder der Grund. shrimp = nennt Garnele/Ebi · surimi = nur das Surimi erklärt die „Krebstiere“ der Allergenliste (im Tracker
+// mit Hinweis) · allergen = Krebstiere ohne erkennbare Quelle, Weichtiere oder ein anderes Schalentier. Surimi ohne „Krebstiere“ in der Liste ist einfach Fisch
 function shellfishOf(p) {
-  const t = [p.name, p.description || "", ...(p.pieces || [])].join(" "), listed = SHELLFISH_ALLERGEN_RE.test(p.allergens || "");
-  if (!listed && !SHELLFISH_RE.test(t)) return null;
-  return SHRIMP_RE.test(t) ? "shrimp" : SURIMI_RE.test(t) ? "surimi" : "allergen";
+  const t = [p.name, p.description || "", ...(p.pieces || [])].join(" "), list = p.allergens || "";
+  if (SHRIMP_RE.test(t)) return "shrimp";
+  if (SHELLFISH_RE.test(t) || /weichtier/i.test(list)) return "allergen";
+  return !SHELLFISH_ALLERGEN_RE.test(list) ? null : SURIMI_RE.test(t) ? "surimi" : "allergen";
 }
+// derselbe Befund als Satz für den Änderungsbericht
+const shellfishText = x => (x.shellfish ? "Schalentier (" + x.shellfishWhy + "), nicht im Tracker" : x.surimi ? "Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis" : "ohne Krebs-/Weichtiere");
 
 // Änderungsbericht gegenüber dem letzten Lauf (Zuordnung über die Produktseite)
 function changeReport(prev, items) {
@@ -201,7 +210,7 @@ function changeReport(prev, items) {
     if (o.packG !== x.packG) out.push(x.siteName + ": Gewicht " + o.packG + " → " + x.packG + " g");
     const d = U.KEYS.filter(k => o.per100[k] !== x.per100[k]).map(k => k + " " + o.per100[k] + " → " + x.per100[k]);
     if (d.length) out.push(x.siteName + ": Werte je 100 g geändert — " + d.join(", "));
-    if (!!o.shellfish !== !!x.shellfish) out.push(x.siteName + ": Schalentier jetzt " + (x.shellfish ? "ja (" + x.shellfishWhy + ")" : "nein"));
+    if (shellfishText(o) !== shellfishText(x)) out.push(x.siteName + ": " + shellfishText(o) + " → " + shellfishText(x));
     if ((o.limitedUntil || null) !== (x.limitedUntil || null)) out.push(x.siteName + ": erhältlich bis " + (x.limitedUntil || "unbegrenzt"));
     if (!!o.unavailable !== !!x.unavailable) out.push(x.siteName + ": " + (x.unavailable ? "ausverkauft" : "wieder verfügbar"));
   }
@@ -266,7 +275,8 @@ async function main() {
     if (c.outOfStock) d.unavailable = true;
 
     const words = [d.siteName, d.description || "", ...d.pieces].join(" "), sf = shellfishOf(p);
-    if (sf) { d.shellfish = true; d.shellfishWhy = sf; if (!SHELLFISH_ALLERGEN_RE.test(d.allergens || "")) infos.push(d.siteName + ": Schalentier laut Text, die Allergenliste nennt keins"); }
+    if (sf === "surimi") d.surimi = true;   // User 22.12.2026: im Tracker, die App nennt Surimi und „Krebstiere“
+    else if (sf) { d.shellfish = true; d.shellfishWhy = sf; if (!SHELLFISH_ALLERGEN_RE.test(d.allergens || "")) infos.push(d.siteName + ": Schalentier laut Text, die Allergenliste nennt keins"); }
     else d.noShellfish = true;   // Allergenliste gelesen: keine Krebs-/Weichtiere → in der App zählt „California“ im Namen nicht als Schalentier-Hinweis
     // Fisch laut Allergenliste; Thunfisch nur, wenn auch Fisch drin ist („vegane Thunfischfüllung“ zählt nicht)
     if (FISH_ALLERGEN_RE.test(d.allergens || "")) d.fish = true;
@@ -321,16 +331,18 @@ async function main() {
       rules: [
         "alle Produkte der Website, unabhängig davon, was eine einzelne Theke führt; Namen exakt wie auf eathappy.de mit „Eat Happy“ davor",
         "Preis = Shop-Preis der Produktliste ohne gewählten Standort (laut Eat Happy je Abholort ggf. anders); der Grundpreis der Produktseite hängt teils hinterher (priceDiffs)",
-        "nicht im Tracker: was laut Allergenliste Krebs- oder Weichtiere enthält (Allergie des Users) — „Kann Spuren enthalten“ zählt nicht",
+        "nicht im Tracker: was laut Allergenliste Krebs- oder Weichtiere enthält (Allergie des Users) — „Kann Spuren enthalten“ zählt nicht; Ausnahme: kommen die Krebstiere nur vom Surimi, ist das Produkt mit Hinweis drin (User 22.12.2026)",
       ],
       decisions: [
         "User 24.09.2026: Eat Happy (Sushi-/Bowl-Theke im Markt) mit Schalter „No Eat Happy“ (Default AN); Standardgewicht von eathappy.de, im Tracker änderbar (das Gewicht schwankt täglich, wie Sushi Daily im London-Tool) — zuerst die 7 verlinkten Boxen",
         "User 22.12.2026: „Baue bei eat happy jetzt alle Produkte ein die es auf der Website gibt. Wirklich alle. Nur die nicht die konkret Garnelen enthalten („Spuren von“ ist okay) … Nicht mehr nur auf Edeka Graf Filiale … bezogen. allgemein.“ → das ganze Sortiment im Edeka-Tab, eigener Datensatz (bis dahin Teil von data/edeka-raw.json)",
+        "User 22.12.2026 (auf die Rückfrage zu den Produkten, die „Krebstiere“, aber keine Garnele nennen): „Surimi ist okay, ist ja Weißfisch“ → die Produkte mit Surimi sind im Tracker, jedes mit dem Hinweis auf die Krebstiere seiner Allergenliste (dem User genannt: Surimi enthält oft Krebsextrakt). Garnele bleibt draußen, ebenso Krebstiere ohne erkennbare Quelle (Feel Good Box Lachs)",
       ],
       cats: CATS,
       listing: { products: items.length, pages, inTracker: inTracker.length, control: "Produktliste = product-sitemap.xml (" + smDe.length + " deutsche Produktseiten)" },
-      shellfish: { rule: "User 13.09.2026: Krebs- und Weichtiere nie (Allergie), Spuren zählen nicht; User 22.12.2026: „nur die nicht, die konkret Garnelen enthalten“ — die Boxen mit Surimi nennen „Krebstiere“ in der Allergenliste (enthalten, nicht nur Spuren) und bleiben deshalb ebenfalls draußen, dem User genannt",
-        shrimp: left("shrimp"), surimi: left("surimi"), allergenListOnly: left("allergen") },
+      shellfish: { rule: "User 13.09.2026: Krebs- und Weichtiere nie (Allergie), Spuren zählen nicht; User 22.12.2026: „nur die nicht, die konkret Garnelen enthalten“ und „Surimi ist okay, ist ja Weißfisch“ — Produkte, deren „Krebstiere“ (enthalten, nicht nur Spuren) vom Surimi kommen, sind im Tracker mit Hinweis (surimi)",
+        shrimp: left("shrimp"), allergenListOnly: left("allergen") },
+      surimi: { note: "im Tracker (User 22.12.2026), Allergenliste „Krebstiere“ — Surimi ist Fischeiweiß, oft mit Krebsextrakt für Geschmack oder Farbe; in jedem dieser Produkte nennen die Einzelstücke keine Garnele", items: inTracker.filter(x => x.surimi).map(x => x.siteName) },
       fish: items.filter(x => x.fish && !x.shellfish).map(x => x.siteName),
       tuna: items.filter(x => x.tuna && !x.shellfish).map(x => x.siteName),
       coriander: Object.fromEntries(inTracker.filter(x => x.herbs).map(x => [x.siteName, x.herbs === "mint" ? "Minze" : "Koriander"])),
@@ -352,7 +364,8 @@ async function main() {
   console.log(items.length + " Produkte auf der Website (" + pages + " Listen-Seiten = Sitemap), " + inTracker.length + " im Tracker → " + path.relative(__dirname, OUT));
   for (const c of CATS) console.log("  " + c.name + " (" + inTracker.filter(x => x.cat === c.id).length + "): " + inTracker.filter(x => x.cat === c.id).map(x => x.siteName + " " + x.packG + " g · " + Math.round(x.per100.kcal * x.packG / 100) + " kcal · " + x.price.toFixed(2) + " €").join(" · "));
   const M = out._meta;
-  console.log("Schalentier (" + (items.length - inTracker.length) + "): Garnele " + M.shellfish.shrimp.length + " — " + M.shellfish.shrimp.join(", ") + " | Surimi " + M.shellfish.surimi.length + " — " + M.shellfish.surimi.join(", ") + " | nur Allergenliste " + M.shellfish.allergenListOnly.length + " — " + M.shellfish.allergenListOnly.join(", "));
+  console.log("Schalentier, nicht im Tracker (" + (items.length - inTracker.length) + "): Garnele " + M.shellfish.shrimp.length + " — " + M.shellfish.shrimp.join(", ") + " | ohne erkennbare Quelle bzw. anderes " + M.shellfish.allergenListOnly.length + " — " + M.shellfish.allergenListOnly.join(", "));
+  console.log("Surimi mit „Krebstiere“ in der Allergenliste, im Tracker mit Hinweis (" + M.surimi.items.length + "): " + M.surimi.items.join(", "));
   console.log("Thunfisch: " + M.tuna.length + " · Fisch: " + M.fish.length + " · Koriander/Minze: " + Object.entries(M.coriander).map(([k, v]) => k + " (" + v + ")").join(", "));
   console.log("Befristet: " + (Object.entries(M.limited).map(([k, v]) => k + " — " + v).join(", ") || "keine") + " · nur ausgewählte Standorte: " + (M.selectedStores.join(", ") || "keine") + " · ausverkauft: " + (M.unavailable.join(", ") || "keine"));
   console.log("Grundpreis ≠ Shop-Preis (" + priceDiffs.length + "):\n  " + priceDiffs.join("\n  "));

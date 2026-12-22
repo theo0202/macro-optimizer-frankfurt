@@ -1,16 +1,17 @@
 {
   "_meta": {
     "source": "eathappy.de: Produktliste „Alle Produkte“ (https://www.eathappy.de/produkte/) und die Produktseite jedes Produkts",
-    "fetchedAt": "2026-12-22T11:16:51.978Z",
+    "fetchedAt": "2026-12-22T13:33:59.641Z",
     "basis": "Offizielle Werte **je 100 g** für den ganzen Boxinhalt inkl. Saucen (Eat Happy) × Standardgewicht der Produktseite. Das Gewicht schwankt täglich → im Tracker änderbar (Gramm vom Etikett), der Boxpreis bleibt. Ballaststoffe nennt Eat Happy nicht → 0",
     "rules": [
       "alle Produkte der Website, unabhängig davon, was eine einzelne Theke führt; Namen exakt wie auf eathappy.de mit „Eat Happy“ davor",
       "Preis = Shop-Preis der Produktliste ohne gewählten Standort (laut Eat Happy je Abholort ggf. anders); der Grundpreis der Produktseite hängt teils hinterher (priceDiffs)",
-      "nicht im Tracker: was laut Allergenliste Krebs- oder Weichtiere enthält (Allergie des Users) — „Kann Spuren enthalten“ zählt nicht"
+      "nicht im Tracker: was laut Allergenliste Krebs- oder Weichtiere enthält (Allergie des Users) — „Kann Spuren enthalten“ zählt nicht; Ausnahme: kommen die Krebstiere nur vom Surimi, ist das Produkt mit Hinweis drin (User 22.12.2026)"
     ],
     "decisions": [
       "User 24.09.2026: Eat Happy (Sushi-/Bowl-Theke im Markt) mit Schalter „No Eat Happy“ (Default AN); Standardgewicht von eathappy.de, im Tracker änderbar (das Gewicht schwankt täglich, wie Sushi Daily im London-Tool) — zuerst die 7 verlinkten Boxen",
-      "User 22.12.2026: „Baue bei eat happy jetzt alle Produkte ein die es auf der Website gibt. Wirklich alle. Nur die nicht die konkret Garnelen enthalten („Spuren von“ ist okay) … Nicht mehr nur auf Edeka Graf Filiale … bezogen. allgemein.“ → das ganze Sortiment im Edeka-Tab, eigener Datensatz (bis dahin Teil von data/edeka-raw.json)"
+      "User 22.12.2026: „Baue bei eat happy jetzt alle Produkte ein die es auf der Website gibt. Wirklich alle. Nur die nicht die konkret Garnelen enthalten („Spuren von“ ist okay) … Nicht mehr nur auf Edeka Graf Filiale … bezogen. allgemein.“ → das ganze Sortiment im Edeka-Tab, eigener Datensatz (bis dahin Teil von data/edeka-raw.json)",
+      "User 22.12.2026 (auf die Rückfrage zu den Produkten, die „Krebstiere“, aber keine Garnele nennen): „Surimi ist okay, ist ja Weißfisch“ → die Produkte mit Surimi sind im Tracker, jedes mit dem Hinweis auf die Krebstiere seiner Allergenliste (dem User genannt: Surimi enthält oft Krebsextrakt). Garnele bleibt draußen, ebenso Krebstiere ohne erkennbare Quelle (Feel Good Box Lachs)"
     ],
     "cats": [
       {
@@ -52,11 +53,11 @@
     "listing": {
       "products": 121,
       "pages": 6,
-      "inTracker": 102,
+      "inTracker": 112,
       "control": "Produktliste = product-sitemap.xml (121 deutsche Produktseiten)"
     },
     "shellfish": {
-      "rule": "User 13.09.2026: Krebs- und Weichtiere nie (Allergie), Spuren zählen nicht; User 22.12.2026: „nur die nicht, die konkret Garnelen enthalten“ — die Boxen mit Surimi nennen „Krebstiere“ in der Allergenliste (enthalten, nicht nur Spuren) und bleiben deshalb ebenfalls draußen, dem User genannt",
+      "rule": "User 13.09.2026: Krebs- und Weichtiere nie (Allergie), Spuren zählen nicht; User 22.12.2026: „nur die nicht, die konkret Garnelen enthalten“ und „Surimi ist okay, ist ja Weißfisch“ — Produkte, deren „Krebstiere“ (enthalten, nicht nur Spuren) vom Surimi kommen, sind im Tracker mit Hinweis (surimi)",
       "shrimp": [
         "Big Happy Box",
         "Happy Mix",
@@ -67,7 +68,13 @@
         "Best Deal Box",
         "California Dreamer"
       ],
-      "surimi": [
+      "allergenListOnly": [
+        "Feel Good Box Lachs"
+      ]
+    },
+    "surimi": {
+      "note": "im Tracker (User 22.12.2026), Allergenliste „Krebstiere“ — Surimi ist Fischeiweiß, oft mit Krebsextrakt für Geschmack oder Farbe; in jedem dieser Produkte nennen die Einzelstücke keine Garnele",
+      "items": [
         "CaliFuto Lachs",
         "Klassik Box für Zwei",
         "Lachsbox",
@@ -78,9 +85,6 @@
         "Family Platte Mini",
         "Forever Young",
         "Sunshine Box"
-      ],
-      "allergenListOnly": [
-        "Feel Good Box Lachs"
       ]
     },
     "fish": [
@@ -88,20 +92,26 @@
       "Poké Bowl Lachs",
       "Poké Bowl Premium",
       "California Maki Mix",
+      "CaliFuto Lachs",
       "Futo Nigiri Box",
       "Gunkan Premium Mix",
       "Happy Day Mix",
+      "Klassik Box für Zwei",
       "Lachs Avocado Trio",
       "Lachs Tuna Mix",
+      "Lachsbox",
       "Maki Nigiri Premium Mix",
       "Sake Avocado Box",
       "Sake Box",
       "Sake Mix",
+      "Sake Supreme",
+      "Spicy Salmon Mix",
       "Sunset Box",
       "Taste Box",
       "California Alaska",
       "California Crunchy Cooked Salmon",
       "California Crunchy Cooked Tuna",
+      "California Klassik Masago",
       "California Lachs Avocado",
       "California Lachs Gurke",
       "California Lachs Gurke Schnittlauch",
@@ -116,6 +126,7 @@
       "Happy California Mix",
       "Happy California Teriyaki Mix",
       "Rainbow Avocado",
+      "Rainbow Lachs",
       "Rainbow Mango",
       "Maki Lachs",
       "Maki Mix Lachs Avocado Groß",
@@ -129,8 +140,11 @@
       "Onigiri Cooked Tuna",
       "Sommerrolle Lachs Avocado",
       "Tuna Wakame Wrap",
+      "Family Platte Mini",
+      "Forever Young",
       "Magic Sushi Love",
       "Magic Sushi Love Mini",
+      "Sunshine Box",
       "Weihnachtsbox"
     ],
     "tuna": [
@@ -138,6 +152,7 @@
       "California Maki Mix",
       "Gunkan Premium Mix",
       "Happy Day Mix",
+      "Klassik Box für Zwei",
       "Lachs Tuna Mix",
       "Maki Nigiri Premium Mix",
       "Taste Box",
@@ -152,8 +167,10 @@
       "Sashimi Thunfisch",
       "Onigiri Cooked Tuna",
       "Tuna Wakame Wrap",
+      "Forever Young",
       "Magic Sushi Love",
       "Magic Sushi Love Mini",
+      "Sunshine Box",
       "Weihnachtsbox"
     ],
     "coriander": {
@@ -246,8 +263,30 @@
     },
     "englishCheck": "22.12.2026: die 116 Produkte mit englischer Seite einmal verglichen — Gewicht, kJ, kcal und alle Werte je 100 g sind auf beiden Seiten gleich",
     "infos": [],
-    "lastChanges": [],
-    "changes": []
+    "lastChanges": [
+      "CaliFuto Lachs: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis",
+      "Klassik Box für Zwei: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis",
+      "Lachsbox: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis",
+      "Sake Supreme: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis",
+      "Spicy Salmon Mix: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis",
+      "California Klassik Masago: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis",
+      "Rainbow Lachs: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis",
+      "Family Platte Mini: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis",
+      "Forever Young: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis",
+      "Sunshine Box: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis"
+    ],
+    "changes": [
+      "2026-12-22 — CaliFuto Lachs: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis",
+      "2026-12-22 — Klassik Box für Zwei: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis",
+      "2026-12-22 — Lachsbox: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis",
+      "2026-12-22 — Sake Supreme: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis",
+      "2026-12-22 — Spicy Salmon Mix: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis",
+      "2026-12-22 — California Klassik Masago: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis",
+      "2026-12-22 — Rainbow Lachs: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis",
+      "2026-12-22 — Family Platte Mini: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis",
+      "2026-12-22 — Forever Young: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis",
+      "2026-12-22 — Sunshine Box: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis"
+    ]
   },
   "cats": [
     {
@@ -841,8 +880,8 @@
       "cat": "eh_bowls",
       "siteCats": [
         "bowls",
-        "streetfood-offers",
-        "street-food"
+        "street-food",
+        "streetfood-offers"
       ],
       "tags": [
         "laktosefrei"
@@ -1078,8 +1117,7 @@
       "traces": "Kann Spuren enthalten von: Senf, Milch, Schalenfrüchte, Sesamsamen, Sellerie",
       "eathappy": true,
       "variable": true,
-      "shellfish": true,
-      "shellfishWhy": "surimi",
+      "surimi": true,
       "fish": true
     },
     {
@@ -1454,8 +1492,7 @@
       "traces": "Kann Spuren enthalten von: Schalenfrüchten, Milch, Sellerie",
       "eathappy": true,
       "variable": true,
-      "shellfish": true,
-      "shellfishWhy": "surimi",
+      "surimi": true,
       "fish": true,
       "tuna": true
     },
@@ -1665,8 +1702,7 @@
       "traces": "Kann Spuren enthalten von: Schalenfrüchten, Sojabohnen, Milch, Sesamsamen, Sellerie",
       "eathappy": true,
       "variable": true,
-      "shellfish": true,
-      "shellfishWhy": "surimi",
+      "surimi": true,
       "fish": true
     },
     {
@@ -1916,8 +1952,7 @@
       "traces": "Kann Spuren enthalten von: Schalenfrüchten, Milch, Senf, Sesamsamen, Sellerie",
       "eathappy": true,
       "variable": true,
-      "shellfish": true,
-      "shellfishWhy": "surimi",
+      "surimi": true,
       "fish": true
     },
     {
@@ -1967,8 +2002,7 @@
       "traces": "Kann Spuren enthalten von: Schalenfrüchten, Milch, Senf, Sellerie",
       "eathappy": true,
       "variable": true,
-      "shellfish": true,
-      "shellfishWhy": "surimi",
+      "surimi": true,
       "fish": true
     },
     {
@@ -2690,8 +2724,7 @@
       "traces": "Kann Spuren enthalten von: Schalenfrüchten, Milch, Sesamsamen, Sellerie",
       "eathappy": true,
       "variable": true,
-      "shellfish": true,
-      "shellfishWhy": "surimi",
+      "surimi": true,
       "fish": true
     },
     {
@@ -3779,8 +3812,7 @@
       "traces": "Kann Spuren enthalten von: Schalenfrüchten, Milch, Senf, Sesamsamen, Sellerie",
       "eathappy": true,
       "variable": true,
-      "shellfish": true,
-      "shellfishWhy": "surimi",
+      "surimi": true,
       "fish": true
     },
     {
@@ -4533,8 +4565,8 @@
       "siteCats": [
         "matchday-food",
         "movie-night-essentials",
-        "street-food",
         "streetfood-offers",
+        "street-food",
         "wraps"
       ],
       "tags": [
@@ -5843,8 +5875,7 @@
       "traces": "Kann Spuren enthalten von: Senf, Sesamsamen, Schalenfrüchte, Sellerie",
       "eathappy": true,
       "variable": true,
-      "shellfish": true,
-      "shellfishWhy": "surimi",
+      "surimi": true,
       "fish": true
     },
     {
@@ -5898,8 +5929,7 @@
       "traces": "Kann Spuren enthalten von: Schalenfrüchte, Sellerie",
       "eathappy": true,
       "variable": true,
-      "shellfish": true,
-      "shellfishWhy": "surimi",
+      "surimi": true,
       "fish": true,
       "tuna": true
     },
@@ -5966,8 +5996,8 @@
       "brand": "Eat Happy",
       "cat": "eh_platters",
       "siteCats": [
-        "sushi-platten",
-        "sushi-platten-offers"
+        "sushi-platten-offers",
+        "sushi-platten"
       ],
       "tags": [
         "laktosefrei"
@@ -6066,8 +6096,7 @@
       "traces": "Kann Spuren enthalten von: Senf, Schalenfrüchte, Sellerie",
       "eathappy": true,
       "variable": true,
-      "shellfish": true,
-      "shellfishWhy": "surimi",
+      "surimi": true,
       "fish": true,
       "tuna": true
     },
@@ -6187,8 +6216,8 @@
       "siteCats": [
         "mixed-boxen",
         "sushi",
-        "sushi-platten",
-        "sushi-platten-offers"
+        "sushi-platten-offers",
+        "sushi-platten"
       ],
       "tags": [],
       "url": "https://www.eathappy.de/produkte/weihnachtsbox/",
