@@ -1,7 +1,8 @@
 // Holt das ganze Eat-Happy-Sortiment (eathappy.de/produkte) → data/eathappy-raw.json: node eathappy-crawl.js
 // User 22.12.2026: „Baue bei Eat Happy jetzt alle Produkte ein, die es auf der Website gibt. Wirklich alle. Nur die nicht, die konkret Garnelen enthalten
 // („Spuren von“ ist okay) … Nicht mehr nur auf Edeka Graf Filiale bezogen. Allgemein.“ (bis dahin: die 7 Boxen, die der User am 24.09.2026 verlinkt hatte).
-// Am selben Tag, auf die Rückfrage zu den Boxen, deren Krebstiere vom Surimi kommen: „Surimi ist okay, ist ja Weißfisch“ → drin, mit Hinweis.
+// Am selben Tag, auf die Rückfrage zu den Boxen, deren Krebstiere vom Surimi kommen: „Surimi ist okay, ist ja Weißfisch“ → drin, mit Hinweis; und
+// „ich will wie für alle anderen Restaurants einen eigenen Reiter für Eat Happy, hat nichts mehr mit Edeka Graf zu tun!“ → eigener Tab.
 // Quellen, alle maschinenlesbar auf eathappy.de:
 //   · Produktliste = genau das, was der Knopf „Mehr Produkte laden“ holt: POST /wp-admin/admin-ajax.php (action=ajax_filter_products, current_page) — je Karte
 //     Name, Link, Kategorien und Eigenschaften (Klassen product_cat-…/product_tag-…), ausverkauft (outofstock), „nur erhältlich bis TT.MM.JJJJ“ und
@@ -24,15 +25,16 @@ const AJAX = SITE + "/wp-admin/admin-ajax.php";
 const SITEMAP = SITE + "/product-sitemap.xml";
 const DELAY_MS = 1000;
 
-// Kategorien im Tracker (Reihenfolge = Reihenfolge der Chips). short = Name auf dem Chip — die Chips stehen unter der Überschrift „Eat Happy“
+// Kategorien im Tracker (Reihenfolge = Reihenfolge der Chips, on = Startwert). Desserts starten aus wie bei McDonald's (die übrigen Restaurants mit
+// Desserts blenden sie über „No desserts“ aus)
 const CATS = [
-  { id: "eh_bowls", name: "Eat Happy bowls", short: "Bowls" },
-  { id: "eh_boxes", name: "Eat Happy mixed boxes", short: "Mixed boxes" },
-  { id: "eh_california", name: "Eat Happy California & futo rolls", short: "California & futo rolls" },
-  { id: "eh_maki", name: "Eat Happy maki, nigiri & sashimi", short: "Maki, nigiri & sashimi" },
-  { id: "eh_snacks", name: "Eat Happy wraps & snacks", short: "Wraps & snacks" },
-  { id: "eh_desserts", name: "Eat Happy desserts", short: "Desserts" },
-  { id: "eh_platters", name: "Eat Happy platters", short: "Platters" },
+  { id: "eh_bowls", name: "Bowls", on: true },
+  { id: "eh_boxes", name: "Mixed boxes", on: true },
+  { id: "eh_california", name: "California & futo rolls", on: true },
+  { id: "eh_maki", name: "Maki, nigiri & sashimi", on: true },
+  { id: "eh_snacks", name: "Wraps & snacks", on: true },
+  { id: "eh_desserts", name: "Desserts", on: false },
+  { id: "eh_platters", name: "Platters", on: true },
 ];
 // Kategorien der Website → Tracker. Ein Produkt steht auf der Website in mehreren Kategorien; die erste passende Zeile gilt: Platten vor allem anderen,
 // „Maki Mix …“ und „Happy California … Mix“ stehen bei ihren Rollen, nur gemischte Boxen bei „Mixed boxes“. Reine Sammel-Kategorien (Lunchsnacks,
@@ -66,6 +68,19 @@ const SUSPECT = {
 // Reine Würz-Beilage: zählt wie jedes Produkt, der Optimizer schlägt sie aber nie von selbst vor (100 g eingelegter Ingwer mit 6 kcal wären sonst ein
 // beliebter Lückenfüller) — wie das Würzgemüse im Knuspr-Tab
 const SIDE_ONLY = new Set(["Ingwer"]);
+
+// Regeln und Entscheidungen des Users (landen in _meta)
+const RULES = [
+  "alle Produkte der Website, unabhängig davon, was eine einzelne Theke führt; Namen exakt wie auf eathappy.de (siteName; name = mit „Eat Happy“ davor — daraus entsteht die id, und so heißen die Boxen in den Pre-selected meals)",
+  "Preis = Shop-Preis der Produktliste ohne gewählten Standort (laut Eat Happy je Abholort ggf. anders); der Grundpreis der Produktseite hängt teils hinterher (priceDiffs)",
+  "nicht im Tracker: was laut Allergenliste Krebs- oder Weichtiere enthält (Allergie des Users) — „Kann Spuren enthalten“ zählt nicht; Ausnahme: kommen die Krebstiere nur vom Surimi, ist das Produkt mit Hinweis drin (User 22.12.2026)",
+];
+const DECISIONS = [
+  "User 24.09.2026: Eat Happy (Sushi-/Bowl-Theke im Markt) mit Schalter „No Eat Happy“ (Default AN) im Edeka-Tab; Standardgewicht von eathappy.de, im Tracker änderbar (das Gewicht schwankt täglich, wie Sushi Daily im London-Tool) — zuerst die 7 verlinkten Boxen",
+  "User 22.12.2026: „Baue bei eat happy jetzt alle Produkte ein die es auf der Website gibt. Wirklich alle. Nur die nicht die konkret Garnelen enthalten („Spuren von“ ist okay) … Nicht mehr nur auf Edeka Graf Filiale … bezogen. allgemein.“ → das ganze Sortiment, eigener Datensatz (bis dahin Teil von data/edeka-raw.json); „die gramm zahl sollte wie immer anpassbar sein“",
+  "User 22.12.2026 (auf die Rückfrage zu den Produkten, die „Krebstiere“, aber keine Garnele nennen): „Surimi ist okay, ist ja Weißfisch“ → die Produkte mit Surimi sind im Tracker, jedes mit dem Hinweis auf die Krebstiere seiner Allergenliste (dem User genannt: Surimi enthält oft Krebsextrakt). Garnele bleibt draußen, ebenso Krebstiere ohne erkennbare Quelle (Feel Good Box Lachs)",
+  "User 22.12.2026 (das Sortiment stand bis dahin als eigene Gruppe im Edeka-Tab): „Nein ich will wie für alle anderen Restaurants einen eigenen Reiter für Eat Happy, hat nichts mehr mit Edeka Graf zu tun!“ → eigener Tab „Eat Happy (In-Store)“; aus dem Edeka-Tab ganz raus (Kategorien, Schalter „No Eat Happy“, Suche, Warenkorb, Ask Claude)",
+];
 
 // Schalentiere (Allergie des Users, 13.09.2026): die Allergenliste sagt „Krebstiere“/„Weichtiere“ oder Name, Beschreibung bzw. Einzelstücke sagen es.
 // „Kann Spuren enthalten“ zählt nicht. Der Grund steht je Produkt in `shellfishWhy`.
@@ -328,16 +343,8 @@ async function main() {
       source: "eathappy.de: Produktliste „Alle Produkte“ (" + LIST + ") und die Produktseite jedes Produkts",
       fetchedAt,
       basis: "Offizielle Werte **je 100 g** für den ganzen Boxinhalt inkl. Saucen (Eat Happy) × Standardgewicht der Produktseite. Das Gewicht schwankt täglich → im Tracker änderbar (Gramm vom Etikett), der Boxpreis bleibt. Ballaststoffe nennt Eat Happy nicht → 0",
-      rules: [
-        "alle Produkte der Website, unabhängig davon, was eine einzelne Theke führt; Namen exakt wie auf eathappy.de mit „Eat Happy“ davor",
-        "Preis = Shop-Preis der Produktliste ohne gewählten Standort (laut Eat Happy je Abholort ggf. anders); der Grundpreis der Produktseite hängt teils hinterher (priceDiffs)",
-        "nicht im Tracker: was laut Allergenliste Krebs- oder Weichtiere enthält (Allergie des Users) — „Kann Spuren enthalten“ zählt nicht; Ausnahme: kommen die Krebstiere nur vom Surimi, ist das Produkt mit Hinweis drin (User 22.12.2026)",
-      ],
-      decisions: [
-        "User 24.09.2026: Eat Happy (Sushi-/Bowl-Theke im Markt) mit Schalter „No Eat Happy“ (Default AN); Standardgewicht von eathappy.de, im Tracker änderbar (das Gewicht schwankt täglich, wie Sushi Daily im London-Tool) — zuerst die 7 verlinkten Boxen",
-        "User 22.12.2026: „Baue bei eat happy jetzt alle Produkte ein die es auf der Website gibt. Wirklich alle. Nur die nicht die konkret Garnelen enthalten („Spuren von“ ist okay) … Nicht mehr nur auf Edeka Graf Filiale … bezogen. allgemein.“ → das ganze Sortiment im Edeka-Tab, eigener Datensatz (bis dahin Teil von data/edeka-raw.json)",
-        "User 22.12.2026 (auf die Rückfrage zu den Produkten, die „Krebstiere“, aber keine Garnele nennen): „Surimi ist okay, ist ja Weißfisch“ → die Produkte mit Surimi sind im Tracker, jedes mit dem Hinweis auf die Krebstiere seiner Allergenliste (dem User genannt: Surimi enthält oft Krebsextrakt). Garnele bleibt draußen, ebenso Krebstiere ohne erkennbare Quelle (Feel Good Box Lachs)",
-      ],
+      rules: RULES,
+      decisions: DECISIONS,
       cats: CATS,
       listing: { products: items.length, pages, inTracker: inTracker.length, control: "Produktliste = product-sitemap.xml (" + smDe.length + " deutsche Produktseiten)" },
       shellfish: { rule: "User 13.09.2026: Krebs- und Weichtiere nie (Allergie), Spuren zählen nicht; User 22.12.2026: „nur die nicht, die konkret Garnelen enthalten“ und „Surimi ist okay, ist ja Weißfisch“ — Produkte, deren „Krebstiere“ (enthalten, nicht nur Spuren) vom Surimi kommen, sind im Tracker mit Hinweis (surimi)",
@@ -375,6 +382,6 @@ async function main() {
   if (infos.length) console.log("Hinweise:\n  " + infos.join("\n  "));
 }
 
-module.exports = { parseList, parseProduct, shellfishOf, changeReport, CATS, CAT_ORDER };
+module.exports = { parseList, parseProduct, shellfishOf, changeReport, CATS, CAT_ORDER, RULES, DECISIONS };
 
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });

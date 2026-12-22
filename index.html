@@ -31,7 +31,7 @@ const { useState, useMemo, useEffect, createElement: h } = React;
 // London- und Frankfurt-Tool laufen auf DERSELBEN Origin (theo0202.github.io) → gleichnamige Keys würden sich gegenseitig
 // überschreiben. Deshalb läuft JEDER Zugriff über lsGet/lsSet, die das Präfix "fra_" voranstellen (tests.js prüft das statisch).
 const LS_PREFIX = "fra_";
-const LS = { ownOrder: "own_order", excluded: "excluded", included: "included", edeka: "edeka", edekaFix: "edeka_fix", unlocked: "unlocked", compleatBuild: "compleat_build", aiKey: "ai_key", edekaAi: "edeka_ai", blockhouseBuild: "blockhouse_build", mcdonaldsBuild: "mcdonalds_build", knuspr: "knuspr", knusprSaved: "knuspr_saved" }; // → "fra_own_order", "fra_excluded", "fra_included", "fra_edeka", "fra_edeka_fix", "fra_unlocked", "fra_compleat_build", "fra_ai_key", "fra_edeka_ai", "fra_blockhouse_build", "fra_mcdonalds_build", "fra_knuspr", "fra_knuspr_saved"
+const LS = { ownOrder: "own_order", excluded: "excluded", included: "included", edeka: "edeka", edekaFix: "edeka_fix", unlocked: "unlocked", compleatBuild: "compleat_build", aiKey: "ai_key", edekaAi: "edeka_ai", blockhouseBuild: "blockhouse_build", mcdonaldsBuild: "mcdonalds_build", knuspr: "knuspr", knusprSaved: "knuspr_saved", eathappyBuild: "eathappy_build" }; // → "fra_own_order", "fra_excluded", "fra_included", "fra_edeka", "fra_edeka_fix", "fra_unlocked", "fra_compleat_build", "fra_ai_key", "fra_edeka_ai", "fra_blockhouse_build", "fra_mcdonalds_build", "fra_knuspr", "fra_knuspr_saved", "fra_eathappy_build"
 function lsGet(key, fallback) {
   try { const raw = localStorage.getItem(LS_PREFIX + key); return raw == null ? fallback : JSON.parse(raw); }
   catch (e) { return fallback; }
@@ -2657,127 +2657,127 @@ const EATHAPPY = {
   asOf: "2026-12-22", listed: 121,   // Produkte auf der Website; davon nicht im Tracker (Schalentier):
   leftOut: {shrimp:["Best Deal Box","Big Happy Box","California Dreamer","California Ebi Gurke","Happy California Lachs Mix","Happy Mix","Klassik Mix","Sommerrolle Ebi"],allergen:["Feel Good Box Lachs"]},
   cats: [
-    {id:"eh_bowls",name:"Eat Happy bowls",short:"Bowls",group:"eathappy",on:true},
-    {id:"eh_boxes",name:"Eat Happy mixed boxes",short:"Mixed boxes",group:"eathappy",on:true},
-    {id:"eh_california",name:"Eat Happy California & futo rolls",short:"California & futo rolls",group:"eathappy",on:true},
-    {id:"eh_maki",name:"Eat Happy maki, nigiri & sashimi",short:"Maki, nigiri & sashimi",group:"eathappy",on:true},
-    {id:"eh_snacks",name:"Eat Happy wraps & snacks",short:"Wraps & snacks",group:"eathappy",on:true},
-    {id:"eh_desserts",name:"Eat Happy desserts",short:"Desserts",group:"eathappy",on:true},
-    {id:"eh_platters",name:"Eat Happy platters",short:"Platters",group:"eathappy",on:true},
+    {id:"eh_bowls",name:"Bowls",on:true},
+    {id:"eh_boxes",name:"Mixed boxes",on:true},
+    {id:"eh_california",name:"California & futo rolls",on:true},
+    {id:"eh_maki",name:"Maki, nigiri & sashimi",on:true},
+    {id:"eh_snacks",name:"Wraps & snacks",on:true},
+    {id:"eh_desserts",name:"Desserts",on:false},
+    {id:"eh_platters",name:"Platters",on:true},
   ],
   items: [
-    {id:"eat_happy_chicken_glasnudelsalat_vietnamese_style",name:"Eat Happy Chicken Glasnudelsalat Vietnamese Style",brand:"Eat Happy",cat:"eh_bowls",g:360,pack:360,p100:{kcal:100,fat:2,sat:0.35,carbs:17,sugars:5.1,fibre:0,protein:3.8,salt:0.78},price:8.99,url:"https://www.eathappy.de/produkte/chicken-glasnudelsalat-vietnamese-style/",eathappy:true,variable:true,noShellfish:true,herbs:"coriander",ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_chicken_karaage_donburi",name:"Eat Happy Chicken Karaage Donburi",brand:"Eat Happy",cat:"eh_bowls",g:341,pack:341,p100:{kcal:171,fat:3.7,sat:0.6,carbs:28,sugars:4.4,fibre:0,protein:5.7,salt:1.5},price:8.99,url:"https://www.eathappy.de/produkte/chicken-karaage-donburi/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_chicken_katsu_donburi",name:"Eat Happy Chicken Katsu Donburi",brand:"Eat Happy",cat:"eh_bowls",g:366,pack:366,p100:{kcal:180,fat:3,sat:0.5,carbs:33,sugars:7.4,fibre:0,protein:4.8,salt:2.1},price:8.99,url:"https://www.eathappy.de/produkte/chicken-katsu-donburi/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_donburi_lachs_avocado",name:"Eat Happy Donburi Lachs Avocado",brand:"Eat Happy",cat:"eh_bowls",g:362,pack:362,p100:{kcal:163,fat:4.1,sat:0.9,carbs:25,sugars:3.7,fibre:0,protein:5.9,salt:1.1},price:9.49,url:"https://www.eathappy.de/produkte/donburi-lachs-avocado/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_donburi_yakitori_huehnchen",name:"Eat Happy Donburi Yakitori Hühnchen",brand:"Eat Happy",cat:"eh_bowls",g:398,pack:398,p100:{kcal:163,fat:3.4,sat:0.7,carbs:27,sugars:7.8,fibre:0,protein:5.9,salt:4.6},price:9.49,url:"https://www.eathappy.de/produkte/donburi-yakitori-huhnchen/",eathappy:true,variable:true,noShellfish:true,warn:"the salt figure on eathappy.de (4.6 g per 100 g) looks far too high",ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_poke_bowl_huehnchen_karotte",name:"Eat Happy Poké Bowl Hühnchen Karotte",brand:"Eat Happy",cat:"eh_bowls",g:441,pack:441,p100:{kcal:157,fat:3.9,sat:1,carbs:25,sugars:6.7,fibre:0,protein:5.7,salt:1.5},price:9.99,url:"https://www.eathappy.de/produkte/poke-bowl-huehnchen/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_poke_bowl_lachs",name:"Eat Happy Poké Bowl Lachs",brand:"Eat Happy",cat:"eh_bowls",g:403,pack:403,p100:{kcal:165,fat:5.7,sat:0.9,carbs:23,sugars:5.4,fibre:0,protein:5,salt:1.1},price:9.99,url:"https://www.eathappy.de/produkte/poke-bowl-lachs/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_poke_bowl_premium",name:"Eat Happy Poké Bowl Premium",brand:"Eat Happy",cat:"eh_bowls",g:441,pack:441,p100:{kcal:162,fat:6.2,sat:1.1,carbs:20,sugars:5.1,fibre:0,protein:6,salt:1.1},price:11.99,url:"https://www.eathappy.de/produkte/poke-bowl-premium/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_poke_bowl_vegan",name:"Eat Happy Poké Bowl Vegan",brand:"Eat Happy",cat:"eh_bowls",g:419,pack:419,p100:{kcal:165,fat:5.6,sat:0.7,carbs:25,sugars:6.1,fibre:0,protein:3.6,salt:1.2},price:9.49,url:"https://www.eathappy.de/produkte/poke-bowl-vegan/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_udon_kimchi_chicken_katsu",name:"Eat Happy Udon Kimchi Chicken Katsu",brand:"Eat Happy",cat:"eh_bowls",g:371,pack:371,p100:{kcal:153,fat:5.5,sat:1,carbs:20,sugars:3,fibre:0,protein:5.1,salt:1},price:9.49,url:"https://www.eathappy.de/produkte/udon-kimchi-chicken-katsu/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_udon_kimchi_veggie",name:"Eat Happy Udon Kimchi Veggie",brand:"Eat Happy",cat:"eh_bowls",g:330,pack:330,p100:{kcal:135,fat:4.4,sat:0.8,carbs:20,sugars:3.6,fibre:0,protein:3.4,salt:0.88},price:8.49,url:"https://www.eathappy.de/produkte/udon-kimchi-veggie/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_veganer_glasnudelsalat_vietnamese_style",name:"Eat Happy Veganer Glasnudelsalat Vietnamese Style",brand:"Eat Happy",cat:"eh_bowls",g:335,pack:335,p100:{kcal:128,fat:4.9,sat:0.8,carbs:19,sugars:5.6,fibre:0,protein:1.9,salt:0.62},price:7.99,url:"https://www.eathappy.de/produkte/veganer-glasnudelsalat-vietnamese-style/",eathappy:true,variable:true,noShellfish:true,herbs:"coriander",ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_yakisoba_style_chicken_bowl",name:"Eat Happy Yakisoba-Style Chicken Bowl",brand:"Eat Happy",cat:"eh_bowls",g:421,pack:421,p100:{kcal:152,fat:4,sat:0.6,carbs:22,sugars:8,fibre:0,protein:6.2,salt:1.7},price:8.49,url:"https://www.eathappy.de/produkte/yakisoba-style-chicken-bowl/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_yakisoba_style_veggie_bowl",name:"Eat Happy Yakisoba-Style Veggie Bowl",brand:"Eat Happy",cat:"eh_bowls",g:376,pack:376,p100:{kcal:148,fat:3.8,sat:0.4,carbs:23,sugars:8.1,fibre:0,protein:3.8,salt:1.7},price:7.99,url:"https://www.eathappy.de/produkte/yakisoba-style-veggie-bowl/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_maki_mix",name:"Eat Happy California Maki Mix",brand:"Eat Happy",cat:"eh_boxes",g:217,pack:217,p100:{kcal:173,fat:5.6,sat:1.1,carbs:25,sugars:5,fibre:0,protein:4.8,salt:1.47},price:8.49,url:"https://www.eathappy.de/produkte/california-maki-mix/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_califuto_lachs",name:"Eat Happy CaliFuto Lachs",brand:"Eat Happy",cat:"eh_boxes",g:250,pack:250,p100:{kcal:162,fat:4.3,sat:0.9,carbs:24,sugars:4.2,fibre:0,protein:6.2,salt:1.2},price:9.49,url:"https://www.eathappy.de/produkte/califuto-lachs/",eathappy:true,variable:true,fish:true,surimi:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_feel_good_box_vegan",name:"Eat Happy Feel Good Box Vegan",brand:"Eat Happy",cat:"eh_boxes",g:409,pack:409,p100:{kcal:140,fat:2.6,sat:0.4,carbs:26,sugars:5.7,fibre:0,protein:2.6,salt:1.2},price:13.99,url:"https://www.eathappy.de/produkte/feel-good-box-vegan/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_futo_nigiri_box",name:"Eat Happy Futo Nigiri Box",brand:"Eat Happy",cat:"eh_boxes",g:349,pack:349,p100:{kcal:165,fat:4.2,sat:0.9,carbs:25,sugars:3.7,fibre:0,protein:6.5,salt:1.1},price:12.99,url:"https://www.eathappy.de/produkte/futo-nigiri-box/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_gunkan_premium_mix",name:"Eat Happy Gunkan Premium Mix",brand:"Eat Happy",cat:"eh_boxes",g:472,pack:472,p100:{kcal:162,fat:5.4,sat:1,carbs:22,sugars:3.6,fibre:0,protein:6.2,salt:1.1},price:16.99,url:"https://www.eathappy.de/produkte/gunkan-premium-mix/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_happy_day_mix",name:"Eat Happy Happy Day Mix",brand:"Eat Happy",cat:"eh_boxes",g:449,pack:449,p100:{kcal:165,fat:4.8,sat:0.9,carbs:25,sugars:4.5,fibre:0,protein:5.2,salt:1.36},price:14.99,url:"https://www.eathappy.de/produkte/happy-day-mix/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_klassik_box_fuer_zwei",name:"Eat Happy Klassik Box für Zwei",brand:"Eat Happy",cat:"eh_boxes",g:584,pack:584,p100:{kcal:166,fat:4.4,sat:0.8,carbs:25,sugars:3.9,fibre:0,protein:6.4,salt:1.2},price:19.99,url:"https://www.eathappy.de/produkte/klassik-box-fuer-zwei/",eathappy:true,variable:true,fish:true,tuna:true,surimi:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_lachs_avocado_trio",name:"Eat Happy Lachs Avocado Trio",brand:"Eat Happy",cat:"eh_boxes",g:290,pack:290,p100:{kcal:160,fat:4,sat:0.9,carbs:24,sugars:3.6,fibre:0,protein:6,salt:1.09},price:10.99,url:"https://www.eathappy.de/produkte/lachs-avocado-trio/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_lachs_tuna_mix",name:"Eat Happy Lachs Tuna Mix",brand:"Eat Happy",cat:"eh_boxes",g:417,pack:417,p100:{kcal:160,fat:3.8,sat:0.9,carbs:24,sugars:3.5,fibre:0,protein:7.4,salt:1.1},price:17.99,url:"https://www.eathappy.de/produkte/lachs-tuna-mix/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_lachsbox",name:"Eat Happy Lachsbox",brand:"Eat Happy",cat:"eh_boxes",g:393,pack:393,p100:{kcal:163,fat:4.3,sat:0.8,carbs:25,sugars:3.9,fibre:0,protein:5.9,salt:1.2},price:14.99,url:"https://www.eathappy.de/produkte/lachsbox/",eathappy:true,variable:true,fish:true,surimi:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_maki_nigiri_premium_mix",name:"Eat Happy Maki Nigiri Premium Mix",brand:"Eat Happy",cat:"eh_boxes",g:205,pack:205,p100:{kcal:157,fat:2.6,sat:0.5,carbs:25,sugars:3.6,fibre:0,protein:8.1,salt:1.1},price:10.99,url:"https://www.eathappy.de/produkte/maki-nigiri-premium-mix/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_sake_avocado_box",name:"Eat Happy Sake Avocado Box",brand:"Eat Happy",cat:"eh_boxes",g:226,pack:226,p100:{kcal:164,fat:4.2,sat:0.9,carbs:24,sugars:3.6,fibre:0,protein:6.9,salt:1.1},price:8.99,url:"https://www.eathappy.de/produkte/sake-avocado-box/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_sake_box",name:"Eat Happy Sake Box",brand:"Eat Happy",cat:"eh_boxes",g:392,pack:392,p100:{kcal:167,fat:4.8,sat:1.2,carbs:24,sugars:3.5,fibre:0,protein:6.7,salt:1.1},price:14.99,url:"https://www.eathappy.de/produkte/sake-box/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_sake_mix",name:"Eat Happy Sake Mix",brand:"Eat Happy",cat:"eh_boxes",g:224,pack:224,p100:{kcal:160,fat:4.4,sat:1.3,carbs:23,sugars:3.7,fibre:0,protein:7,salt:1.1},price:9.49,url:"https://www.eathappy.de/produkte/sake-mix/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_sake_supreme",name:"Eat Happy Sake Supreme",brand:"Eat Happy",cat:"eh_boxes",g:390,pack:390,p100:{kcal:163,fat:4.5,sat:0.9,carbs:23,sugars:4.2,fibre:0,protein:7.4,salt:1.2},price:14.99,url:"https://www.eathappy.de/produkte/sake-supreme/",eathappy:true,variable:true,fish:true,surimi:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_spicy_salmon_mix",name:"Eat Happy Spicy Salmon Mix",brand:"Eat Happy",cat:"eh_boxes",g:395,pack:395,p100:{kcal:173,fat:5.8,sat:1,carbs:23,sugars:4.2,fibre:0,protein:6.7,salt:1.2},price:16.99,url:"https://www.eathappy.de/produkte/spicy-salmon-mix/",eathappy:true,variable:true,fish:true,surimi:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_sunset_box",name:"Eat Happy Sunset Box",brand:"Eat Happy",cat:"eh_boxes",g:385,pack:385,p100:{kcal:163,fat:5.2,sat:1.4,carbs:22,sugars:3.9,fibre:0,protein:6.6,salt:1},price:14.99,url:"https://www.eathappy.de/produkte/sunset-box/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_taste_box",name:"Eat Happy Taste Box",brand:"Eat Happy",cat:"eh_boxes",g:499,pack:499,p100:{kcal:157,fat:5.2,sat:0.9,carbs:23,sugars:5.2,fibre:0,protein:4.5,salt:1.6},price:15.99,url:"https://www.eathappy.de/produkte/taste-box/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_vegan_lunch_box_karotte",name:"Eat Happy Vegan Lunch Box Karotte",brand:"Eat Happy",cat:"eh_boxes",g:267,pack:267,p100:{kcal:150,fat:2.6,sat:0.4,carbs:28,sugars:6.2,fibre:0,protein:3.1,salt:1.4},price:9.99,url:"https://www.eathappy.de/produkte/vegan-lunch-box-karotte/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_vegan_premium_box",name:"Eat Happy Vegan Premium Box",brand:"Eat Happy",cat:"eh_boxes",g:384,pack:384,p100:{kcal:149,fat:3.3,sat:0.5,carbs:26,sugars:4.5,fibre:0,protein:2.9,salt:1.2},price:12.99,url:"https://www.eathappy.de/produkte/vegan-premium-box/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_vegan_selection_mix",name:"Eat Happy Vegan Selection Mix",brand:"Eat Happy",cat:"eh_boxes",g:261,pack:261,p100:{kcal:134,fat:3.1,sat:0.5,carbs:24,sugars:4.9,fibre:0,protein:2.3,salt:1.16},price:9.99,url:"https://www.eathappy.de/produkte/vegan-selection-mix/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_big_plant_rolls_sesam",name:"Eat Happy Big Plant Rolls Sesam",brand:"Eat Happy",cat:"eh_california",g:202,pack:202,p100:{kcal:130,fat:1.7,sat:0.2,carbs:25,sugars:6.2,fibre:0,protein:2.4,salt:1.6},price:7.49,url:"https://www.eathappy.de/produkte/big-plant-rolls-sesam-2/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_alaska",name:"Eat Happy California Alaska",brand:"Eat Happy",cat:"eh_california",g:221,pack:221,p100:{kcal:172,fat:5.8,sat:1.1,carbs:24,sugars:3.5,fibre:0,protein:6.1,salt:1.1},price:8.99,url:"https://www.eathappy.de/produkte/california-alaska/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_avocado",name:"Eat Happy California Avocado",brand:"Eat Happy",cat:"eh_california",g:211,pack:211,p100:{kcal:167,fat:6.1,sat:1.7,carbs:24,sugars:4.8,fibre:0,protein:3.1,salt:1.1},price:7.49,url:"https://www.eathappy.de/produkte/california-avocado/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_avocado_gurke",name:"Eat Happy California Avocado Gurke",brand:"Eat Happy",cat:"eh_california",g:221,pack:221,p100:{kcal:153,fat:4.8,sat:1.4,carbs:24,sugars:3.9,fibre:0,protein:2.9,salt:1.1},price:7.49,url:"https://www.eathappy.de/produkte/california-avocado-gurke/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_crunchy_cooked_salmon",name:"Eat Happy California Crunchy Cooked Salmon",brand:"Eat Happy",cat:"eh_california",g:226,pack:226,p100:{kcal:202,fat:8,sat:2,carbs:27,sugars:6,fibre:0,protein:5.1,salt:1.6},price:8.99,url:"https://www.eathappy.de/produkte/california-crunchy-cooked-salmon/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_crunchy_cooked_tuna",name:"Eat Happy California Crunchy Cooked Tuna",brand:"Eat Happy",cat:"eh_california",g:236,pack:236,p100:{kcal:204,fat:8.6,sat:1.7,carbs:26,sugars:6.2,fibre:0,protein:4.9,salt:1.8},price:8.99,url:"https://www.eathappy.de/produkte/california-crunchy-cooked-tuna/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_crunchy_plant_thun",name:"Eat Happy California Crunchy Plant Thun",brand:"Eat Happy",cat:"eh_california",g:237,pack:237,p100:{kcal:200,fat:8.4,sat:1.7,carbs:26,sugars:6.3,fibre:0,protein:4.6,salt:1.58},price:8.49,url:"https://www.eathappy.de/produkte/california-crunchy-plant-thun/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_gurke",name:"Eat Happy California Gurke",brand:"Eat Happy",cat:"eh_california",g:211,pack:211,p100:{kcal:143,fat:3.3,sat:1,carbs:25,sugars:4,fibre:0,protein:2.9,salt:1.1},price:7.49,url:"https://www.eathappy.de/produkte/california-gurke/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_klassik_masago",name:"Eat Happy California Klassik Masago",brand:"Eat Happy",cat:"eh_california",g:238,pack:238,p100:{kcal:160,fat:5,sat:0.5,carbs:25,sugars:5.1,fibre:0,protein:3.8,salt:1.4},price:8.49,url:"https://www.eathappy.de/produkte/california-klassik-masago/",eathappy:true,variable:true,fish:true,surimi:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_lachs_avocado",name:"Eat Happy California Lachs Avocado",brand:"Eat Happy",cat:"eh_california",g:236,pack:236,p100:{kcal:174,fat:6.6,sat:1.8,carbs:22,sugars:3.5,fibre:0,protein:6,salt:1},price:8.99,url:"https://www.eathappy.de/produkte/california-lachs-avocado/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_lachs_gurke",name:"Eat Happy California Lachs Gurke",brand:"Eat Happy",cat:"eh_california",g:221,pack:221,p100:{kcal:167,fat:5.1,sat:1.5,carbs:23,sugars:3.6,fibre:0,protein:6.2,salt:1.1},price:8.99,url:"https://www.eathappy.de/produkte/california-lachs-gurke/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_lachs_gurke_schnittlauch",name:"Eat Happy California Lachs Gurke Schnittlauch",brand:"Eat Happy",cat:"eh_california",g:219,pack:219,p100:{kcal:150,fat:3.8,sat:1.4,carbs:23,sugars:3.6,fibre:0,protein:5.8,salt:1.08},price:8.99,url:"https://www.eathappy.de/produkte/california-lachs-gurke-schnittlauch/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_lachs_schnittlauch",name:"Eat Happy California Lachs Schnittlauch",brand:"Eat Happy",cat:"eh_california",g:234,pack:234,p100:{kcal:162,fat:5.4,sat:1.6,carbs:22,sugars:3.5,fibre:0,protein:5.6,salt:1},price:8.99,url:"https://www.eathappy.de/produkte/california-lachs-schnittlauch/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_masago_avocado",name:"Eat Happy California Masago Avocado",brand:"Eat Happy",cat:"eh_california",g:238,pack:238,p100:{kcal:163,fat:5.4,sat:1.7,carbs:23,sugars:4.1,fibre:0,protein:5.8,salt:1.1},price:8.99,url:"https://www.eathappy.de/produkte/california-masago-avocado/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_rote_bete_karotte",name:"Eat Happy California Rote Bete Karotte",brand:"Eat Happy",cat:"eh_california",g:206,pack:206,p100:{kcal:143,fat:3.2,sat:0.5,carbs:25,sugars:4.6,fibre:0,protein:2.7,salt:1.4},price:7.49,url:"https://www.eathappy.de/produkte/california-rote-bete-karotte/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_rucola_spezial",name:"Eat Happy California Rucola Spezial",brand:"Eat Happy",cat:"eh_california",g:236,pack:236,p100:{kcal:160,fat:5.3,sat:1.6,carbs:22,sugars:3.5,fibre:0,protein:5.6,salt:1},price:8.99,url:"https://www.eathappy.de/produkte/california-rucola-spezial/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_spicy_salmon_crunch",name:"Eat Happy California Spicy Salmon Crunch",brand:"Eat Happy",cat:"eh_california",g:241,pack:241,p100:{kcal:215,fat:10,sat:3,carbs:25,sugars:5.3,fibre:0,protein:5.3,salt:1.2},price:8.99,url:"https://www.eathappy.de/produkte/california-spicy-salmon-crunch/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_teriyaki_crunch",name:"Eat Happy California Teriyaki Crunch",brand:"Eat Happy",cat:"eh_california",g:222,pack:222,p100:{kcal:190,fat:5.1,sat:1.8,carbs:29,sugars:7.6,fibre:0,protein:6.9,salt:5},price:8.49,url:"https://www.eathappy.de/produkte/california-teriyaki-crunch/",eathappy:true,variable:true,noShellfish:true,warn:"the salt figure on eathappy.de (5 g per 100 g) looks far too high",ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_teriyaki_lachs",name:"Eat Happy California Teriyaki Lachs",brand:"Eat Happy",cat:"eh_california",g:216,pack:216,p100:{kcal:188,fat:6.8,sat:0.9,carbs:26,sugars:5.3,fibre:0,protein:5.4,salt:1.6},price:8.49,url:"https://www.eathappy.de/produkte/california-teriyaki-lachs/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_teriyaki_thunfisch",name:"Eat Happy California Teriyaki Thunfisch",brand:"Eat Happy",cat:"eh_california",g:216,pack:216,p100:{kcal:182,fat:6.2,sat:0.6,carbs:26,sugars:5.3,fibre:0,protein:5.4,salt:1.8},price:8.49,url:"https://www.eathappy.de/produkte/california-teriyaki-thunfisch/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_thunfisch_tatar",name:"Eat Happy California Thunfisch Tatar",brand:"Eat Happy",cat:"eh_california",g:206,pack:206,p100:{kcal:163,fat:4.2,sat:0.4,carbs:25,sugars:4.1,fibre:0,protein:5.8,salt:1.25},price:8.99,url:"https://www.eathappy.de/produkte/california-thunfisch-tatar/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_vegan",name:"Eat Happy California Vegan",brand:"Eat Happy",cat:"eh_california",g:206,pack:206,p100:{kcal:156,fat:3.2,sat:0.5,carbs:26,sugars:4.4,fibre:0,protein:2.8,salt:1.1},price:7.49,url:"https://www.eathappy.de/produkte/california-vegan/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_xl_chicken_katsu",name:"Eat Happy California XL Chicken Katsu",brand:"Eat Happy",cat:"eh_california",g:172,pack:172,p100:{kcal:171,fat:3.5,sat:0.7,carbs:30,sugars:4.6,fibre:0,protein:4.6,salt:1.4},price:7.49,url:"https://www.eathappy.de/produkte/california-xl-chicken-katsu/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_california_xl_vegan_crunch",name:"Eat Happy California XL Vegan Crunch",brand:"Eat Happy",cat:"eh_california",g:196,pack:196,p100:{kcal:157,fat:4.2,sat:1.2,carbs:27,sugars:6,fibre:0,protein:2.5,salt:1.7},price:7.49,url:"https://www.eathappy.de/produkte/california-xl-vegan-crunch/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_futo_lachs_avocado",name:"Eat Happy Futo Lachs Avocado",brand:"Eat Happy",cat:"eh_california",g:247,pack:247,p100:{kcal:161,fat:4.1,sat:0.9,carbs:25,sugars:3.7,fibre:0,protein:5.5,salt:1.1},price:8.99,url:"https://www.eathappy.de/produkte/futo-lachs-avocado/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_futo_vegetarisch",name:"Eat Happy Futo Vegetarisch",brand:"Eat Happy",cat:"eh_california",g:257,pack:257,p100:{kcal:137,fat:2.6,sat:0.9,carbs:25,sugars:4.4,fibre:0,protein:2.7,salt:1.1},price:7.99,url:"https://www.eathappy.de/produkte/futo-vegetarisch/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_happy_california_mix",name:"Eat Happy Happy California Mix",brand:"Eat Happy",cat:"eh_california",g:347,pack:347,p100:{kcal:176,fat:6.7,sat:1.7,carbs:24,sugars:4.4,fibre:0,protein:4.6,salt:1.3},price:9.99,url:"https://www.eathappy.de/produkte/happy-california-mix/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_happy_california_teriyaki_mix",name:"Eat Happy Happy California Teriyaki Mix",brand:"Eat Happy",cat:"eh_california",g:331,pack:331,p100:{kcal:188,fat:5.9,sat:1.4,carbs:27,sugars:6.2,fibre:0,protein:6.2,salt:1.87},price:11.99,url:"https://www.eathappy.de/produkte/happy-california-teriyaki-mix/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_happy_california_vegan_mix",name:"Eat Happy Happy California Vegan Mix",brand:"Eat Happy",cat:"eh_california",g:350,pack:350,p100:{kcal:158,fat:5,sat:0.9,carbs:25,sugars:5.6,fibre:0,protein:3.1,salt:1.38},price:10.99,url:"https://www.eathappy.de/produkte/happy-california-vegan-mix/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_rainbow_avocado",name:"Eat Happy Rainbow Avocado",brand:"Eat Happy",cat:"eh_california",g:246,pack:246,p100:{kcal:151,fat:5.2,sat:1.6,carbs:21,sugars:3.3,fibre:0,protein:5.2,salt:1},price:8.99,url:"https://www.eathappy.de/produkte/rainbow-avocado/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_rainbow_lachs",name:"Eat Happy Rainbow Lachs",brand:"Eat Happy",cat:"eh_california",g:254,pack:254,p100:{kcal:162,fat:4.6,sat:0.9,carbs:23,sugars:4.6,fibre:0,protein:6.8,salt:1.2},price:9.99,url:"https://www.eathappy.de/produkte/rainbow-lachs/",eathappy:true,variable:true,fish:true,surimi:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_rainbow_mango",name:"Eat Happy Rainbow Mango",brand:"Eat Happy",cat:"eh_california",g:261,pack:261,p100:{kcal:148.2,fat:4.7,sat:1.4,carbs:21,sugars:4.8,fibre:0,protein:4.9,salt:0.9},price:8.99,url:"https://www.eathappy.de/produkte/rainbow-mango/",eathappy:true,variable:true,fish:true,noShellfish:true,fix:"eathappy.de prints 184 kcal per 100 g, but its own 620 kJ and the macros give 148 — counted with 148 kcal",ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_gunkan_plant_thun_box",name:"Eat Happy Gunkan Plant Thun Box",brand:"Eat Happy",cat:"eh_maki",g:189,pack:189,p100:{kcal:173,fat:8.5,sat:0.7,carbs:18,sugars:3.6,fibre:0,protein:5.7,salt:1.19},price:8.99,url:"https://www.eathappy.de/produkte/gunkan-plant-thun-box/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_maki_avocado",name:"Eat Happy Maki Avocado",brand:"Eat Happy",cat:"eh_maki",g:101,pack:101,p100:{kcal:150,fat:4.1,sat:0.8,carbs:25,sugars:3.9,fibre:0,protein:2.6,salt:1.2},price:4.79,url:"https://www.eathappy.de/produkte/maki-avocado/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_maki_gurke",name:"Eat Happy Maki Gurke",brand:"Eat Happy",cat:"eh_maki",g:101,pack:101,p100:{kcal:117,fat:0.6,sat:0,carbs:25,sugars:4,fibre:0,protein:2.4,salt:1.2},price:4.49,url:"https://www.eathappy.de/produkte/maki-gurke/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_maki_lachs",name:"Eat Happy Maki Lachs",brand:"Eat Happy",cat:"eh_maki",g:96,pack:96,p100:{kcal:164,fat:3.3,sat:0.8,carbs:26,sugars:3.7,fibre:0,protein:7.3,salt:1.2},price:4.99,url:"https://www.eathappy.de/produkte/maki-lachs/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_maki_mix_avocado_gurke_gross",name:"Eat Happy Maki Mix Avocado Gurke Groß",brand:"Eat Happy",cat:"eh_maki",g:202,pack:202,p100:{kcal:137,fat:2.4,sat:0.4,carbs:26,sugars:4,fibre:0,protein:2.6,salt:1.1},price:8.49,url:"https://www.eathappy.de/produkte/maki-mix-avocado-gurke-gross/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_maki_mix_lachs_avocado_gross",name:"Eat Happy Maki Mix Lachs Avocado Groß",brand:"Eat Happy",cat:"eh_maki",g:197,pack:197,p100:{kcal:160,fat:3.8,sat:0.8,carbs:26,sugars:3.9,fibre:0,protein:5,salt:1.2},price:9.49,url:"https://www.eathappy.de/produkte/maki-mix-lachs-avocado-gross/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_maki_mix_lachs_gurke_gross",name:"Eat Happy Maki Mix Lachs Gurke Groß",brand:"Eat Happy",cat:"eh_maki",g:197,pack:197,p100:{kcal:143,fat:2,sat:0.4,carbs:26,sugars:3.9,fibre:0,protein:4.9,salt:1.2},price:9.49,url:"https://www.eathappy.de/produkte/maki-mix-lachs-gurke-gross/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_maki_mix_lachs_tuna_gross",name:"Eat Happy Maki Mix Lachs Tuna Groß",brand:"Eat Happy",cat:"eh_maki",g:192,pack:192,p100:{kcal:155,fat:2,sat:0.4,carbs:25,sugars:3.6,fibre:0,protein:8.2,salt:1.17},price:9.99,url:"https://www.eathappy.de/produkte/maki-mix-lachs-tuna-gross/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_nigiri_gunkan_mix_tuna",name:"Eat Happy Nigiri Gunkan Mix Tuna",brand:"Eat Happy",cat:"eh_maki",g:211,pack:211,p100:{kcal:174,fat:7.3,sat:1.4,carbs:20,sugars:3.6,fibre:0,protein:6.8,salt:1.1},price:9.99,url:"https://www.eathappy.de/produkte/nigiri-gunkan-mix-tuna/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_nigiri_lachs",name:"Eat Happy Nigiri Lachs",brand:"Eat Happy",cat:"eh_maki",g:170,pack:170,p100:{kcal:167,fat:4.3,sat:1,carbs:23,sugars:3.3,fibre:0,protein:8.5,salt:1.1},price:8.99,url:"https://www.eathappy.de/produkte/nigiri-lachs/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_nigiri_mix_lachs_thunfisch",name:"Eat Happy Nigiri Mix Lachs Thunfisch",brand:"Eat Happy",cat:"eh_maki",g:166,pack:166,p100:{kcal:171,fat:4.7,sat:1.2,carbs:24,sugars:3.4,fibre:0,protein:8.4,salt:1.1},price:9.49,url:"https://www.eathappy.de/produkte/nigiri-mix-lachs-thunfisch/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_sashimi_lachs",name:"Eat Happy Sashimi Lachs",brand:"Eat Happy",cat:"eh_maki",g:120,pack:120,p100:{kcal:174,fat:10,sat:2.7,carbs:2.4,sugars:2.4,fibre:0,protein:18,salt:2.5},price:11.99,url:"https://www.eathappy.de/produkte/sashimi-lachs/",eathappy:true,variable:true,fish:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_sashimi_thunfisch",name:"Eat Happy Sashimi Thunfisch",brand:"Eat Happy",cat:"eh_maki",g:120,pack:120,p100:{kcal:215,fat:15,sat:4.2,carbs:0.9,sugars:0.8,fibre:0,protein:20,salt:0.99},price:12.99,url:"https://www.eathappy.de/produkte/sahsimi-thunfisch/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_avocado_mango_wrap",name:"Eat Happy Avocado Mango Wrap",brand:"Eat Happy",cat:"eh_snacks",g:360,pack:360,p100:{kcal:188,fat:4.9,sat:0.7,carbs:31,sugars:4.7,fibre:0,protein:3.9,salt:1.3},price:7.99,url:"https://www.eathappy.de/produkte/avocado-mango-wrap/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_chicken_katsu_wrap",name:"Eat Happy Chicken Katsu Wrap",brand:"Eat Happy",cat:"eh_snacks",g:370,pack:370,p100:{kcal:188,fat:3.6,sat:0.7,carbs:33,sugars:5.8,fibre:0,protein:4.8,salt:1.4},price:8.99,url:"https://www.eathappy.de/produkte/chicken-katsu-wrap/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_gyoza_huehnchen",name:"Eat Happy Gyoza Hühnchen",brand:"Eat Happy",cat:"eh_snacks",g:130,pack:130,p100:{kcal:224,fat:14,sat:1.8,carbs:17,sugars:5.6,fibre:0,protein:6.9,salt:1.3},price:4.99,url:"https://www.eathappy.de/produkte/gyoza-huhnchen/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_gyoza_vegan",name:"Eat Happy Gyoza Vegan",brand:"Eat Happy",cat:"eh_snacks",g:130,pack:130,p100:{kcal:207,fat:13,sat:1.5,carbs:19,sugars:6.4,fibre:0,protein:3.3,salt:1.2},price:4.99,url:"https://www.eathappy.de/produkte/gyoza-vegan/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_ingwer",name:"Eat Happy Ingwer",brand:"Eat Happy",cat:"eh_snacks",g:100,pack:100,p100:{kcal:6,fat:0,sat:0,carbs:1.7,sugars:0,fibre:0,protein:0,salt:2},price:3.49,url:"https://www.eathappy.de/produkte/ingwer/",eathappy:true,variable:true,noShellfish:true,pick:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_kimchi_vegan",name:"Eat Happy Kimchi Vegan",brand:"Eat Happy",cat:"eh_snacks",g:180,pack:180,p100:{kcal:36,fat:0.5,sat:0.1,carbs:5.1,sugars:2.7,fibre:0,protein:2,salt:2.6},price:3.99,url:"https://www.eathappy.de/produkte/kimchi/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_onigiri_avocado_vegan",name:"Eat Happy Onigiri Avocado Vegan",brand:"Eat Happy",cat:"eh_snacks",g:123,pack:123,p100:{kcal:162,fat:2.9,sat:0.4,carbs:31,sugars:5.7,fibre:0,protein:2.7,salt:1.5},price:3.99,url:"https://www.eathappy.de/produkte/onigiri-avocado-vegan/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_onigiri_cooked_tuna",name:"Eat Happy Onigiri Cooked Tuna",brand:"Eat Happy",cat:"eh_snacks",g:116,pack:116,p100:{kcal:171,fat:2.9,sat:0.3,carbs:31,sugars:4.5,fibre:0,protein:4.9,salt:1.6},price:4.49,url:"https://www.eathappy.de/produkte/onigiri-cooked-tuna/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_onigiri_yakitori_chicken",name:"Eat Happy Onigiri Yakitori Chicken",brand:"Eat Happy",cat:"eh_snacks",g:118,pack:118,p100:{kcal:174,fat:2.6,sat:0.3,carbs:31,sugars:5.7,fibre:0,protein:5,salt:1.6},price:4.49,url:"https://www.eathappy.de/produkte/onigiri-yakitori-chicken/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_snack_duo_chicken",name:"Eat Happy Snack Duo Chicken",brand:"Eat Happy",cat:"eh_snacks",g:190,pack:190,p100:{kcal:211,fat:11,sat:1.7,carbs:16,sugars:7.6,fibre:0,protein:12,salt:1.9},price:6.99,url:"https://www.eathappy.de/produkte/snack-duo-chicken/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_sommerrolle_huehnchen",name:"Eat Happy Sommerrolle Hühnchen",brand:"Eat Happy",cat:"eh_snacks",g:240,pack:240,p100:{kcal:116,fat:1.2,sat:0.4,carbs:22,sugars:5.7,fibre:0,protein:4.2,salt:0.77},price:6.99,url:"https://www.eathappy.de/produkte/sommerrolle-huehnchen/",eathappy:true,variable:true,noShellfish:true,herbs:"coriander",ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_sommerrolle_lachs_avocado",name:"Eat Happy Sommerrolle Lachs Avocado",brand:"Eat Happy",cat:"eh_snacks",g:298,pack:298,p100:{kcal:127,fat:4.1,sat:1,carbs:18,sugars:5.5,fibre:0,protein:4.4,salt:0.51},price:7.99,url:"https://www.eathappy.de/produkte/sommerrolle-lachs-avocado/",eathappy:true,variable:true,fish:true,noShellfish:true,herbs:"coriander",ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_sommerrolle_vegan",name:"Eat Happy Sommerrolle Vegan",brand:"Eat Happy",cat:"eh_snacks",g:220,pack:220,p100:{kcal:109,fat:1.4,sat:0.3,carbs:23,sugars:5.5,fibre:0,protein:0.8,salt:0.58},price:6.49,url:"https://www.eathappy.de/produkte/sommerrolle-vegan/",eathappy:true,variable:true,noShellfish:true,herbs:"coriander",ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_spicy_yakitori_spiesse",name:"Eat Happy Spicy Yakitori Spieße",brand:"Eat Happy",cat:"eh_snacks",g:116,pack:116,p100:{kcal:186,fat:6.9,sat:1.6,carbs:10,sugars:7.6,fibre:0,protein:20,salt:1.9},price:5.49,url:"https://www.eathappy.de/produkte/spicy-yakitori-spiesse/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_tuna_wakame_wrap",name:"Eat Happy Tuna Wakame Wrap",brand:"Eat Happy",cat:"eh_snacks",g:379,pack:379,p100:{kcal:209,fat:7.3,sat:0.8,carbs:30,sugars:3.9,fibre:0,protein:5.9,salt:1.3},price:8.99,url:"https://www.eathappy.de/produkte/tuna-wakame-wrap/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_wakame_salat",name:"Eat Happy Wakame Salat",brand:"Eat Happy",cat:"eh_snacks",g:130,pack:130,p100:{kcal:104,fat:4.7,sat:0.6,carbs:16,sugars:12,fibre:0,protein:1,salt:2.1},price:3.99,url:"https://www.eathappy.de/produkte/wakame-salat/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_yakitori_spiesse",name:"Eat Happy Yakitori Spieße",brand:"Eat Happy",cat:"eh_snacks",g:126,pack:126,p100:{kcal:179,fat:5,sat:1.4,carbs:14,sugars:11,fibre:0,protein:19,salt:2.5},price:4.99,url:"https://www.eathappy.de/produkte/yakitori-spiese/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_cotton_cheesecake",name:"Eat Happy Cotton Cheesecake",brand:"Eat Happy",cat:"eh_desserts",g:115,pack:115,p100:{kcal:248,fat:16,sat:9.7,carbs:20,sugars:15,fibre:0,protein:6.6,salt:0.3},price:4.49,url:"https://www.eathappy.de/produkte/cotton-cheesecake/",eathappy:true,variable:true,noShellfish:true,selected:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_mango_sticky_rice",name:"Eat Happy Mango Sticky Rice",brand:"Eat Happy",cat:"eh_desserts",g:190,pack:190,p100:{kcal:184,fat:6.3,sat:5,carbs:29.7,sugars:13.2,fibre:0,protein:2.3,salt:0.02},price:3.99,url:"https://www.eathappy.de/produkte/mango-sticky-rice/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_mochi_duo_lime_mint_passion_fruit",name:"Eat Happy Mochi Duo Lime Mint & Passion Fruit",brand:"Eat Happy",cat:"eh_desserts",g:64,pack:64,p100:{kcal:308,fat:12,sat:7.1,carbs:46,sugars:34,fibre:0,protein:3.1,salt:0.09},price:3.49,url:"https://www.eathappy.de/produkte/mochi-duo-lime-mint-passion-fruit/",eathappy:true,variable:true,noShellfish:true,selected:true,herbs:"mint",pick:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_mochi_himbeer",name:"Eat Happy Mochi Himbeer",brand:"Eat Happy",cat:"eh_desserts",g:64,pack:64,p100:{kcal:288,fat:11,sat:3,carbs:44,sugars:31,fibre:0,protein:1.8,salt:0.03},price:3.49,url:"https://www.eathappy.de/produkte/mochi-himbeer/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_mochi_mango",name:"Eat Happy Mochi Mango",brand:"Eat Happy",cat:"eh_desserts",g:64,pack:64,p100:{kcal:280,fat:9.6,sat:2.7,carbs:44,sugars:30,fibre:0,protein:1.8,salt:0.03},price:3.49,url:"https://www.eathappy.de/produkte/mochi-mango/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_mochi_matcha_latte",name:"Eat Happy Mochi Matcha Latte",brand:"Eat Happy",cat:"eh_desserts",g:64,pack:64,p100:{kcal:304,fat:10,sat:6.3,carbs:48,sugars:33,fibre:0,protein:2.9,salt:0.09},price:3.49,url:"https://www.eathappy.de/produkte/mochi-matcha-latte/",eathappy:true,variable:true,noShellfish:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_suesses_oder_saures_mochi",name:"Eat Happy Süßes oder Saures Mochi",brand:"Eat Happy",cat:"eh_desserts",g:64,pack:64,p100:{kcal:298,fat:9.9,sat:4.1,carbs:48,sugars:33,fibre:0,protein:2.2,salt:0.16},price:3.49,url:"https://www.eathappy.de/produkte/suesses-oder-saures-mochi/",eathappy:true,variable:true,noShellfish:true,unavailable:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_family_platte_mini",name:"Eat Happy Family Platte Mini",brand:"Eat Happy",cat:"eh_platters",g:608,pack:608,p100:{kcal:158,fat:4,sat:1,carbs:24,sugars:4,fibre:0,protein:5.8,salt:1.1},price:24.99,url:"https://www.eathappy.de/produkte/family-platte-mini/",eathappy:true,variable:true,fish:true,surimi:true,serves:"2",ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_forever_young",name:"Eat Happy Forever Young",brand:"Eat Happy",cat:"eh_platters",g:1656,pack:1656,p100:{kcal:166,fat:4.9,sat:1,carbs:24,sugars:4.1,fibre:0,protein:5.6,salt:1.2},price:69.99,url:"https://www.eathappy.de/produkte/forever-young/",eathappy:true,variable:true,fish:true,tuna:true,surimi:true,serves:"4–5",ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_magic_sushi_love",name:"Eat Happy Magic Sushi Love",brand:"Eat Happy",cat:"eh_platters",g:1656,pack:1656,p100:{kcal:163,fat:5,sat:1,carbs:23,sugars:5.6,fibre:0,protein:5.7,salt:1.4},price:74.99,url:"https://www.eathappy.de/produkte/magic-sushi-love/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,serves:"4",ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_magic_sushi_love_mini",name:"Eat Happy Magic Sushi Love Mini",brand:"Eat Happy",cat:"eh_platters",g:725,pack:725,p100:{kcal:169,fat:5.9,sat:1.4,carbs:24,sugars:5.1,fibre:0,protein:4.7,salt:1.4},price:26.99,url:"https://www.eathappy.de/produkte/magic-sushi-love-mini/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,serves:"2–3",ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_sunshine_box",name:"Eat Happy Sunshine Box",brand:"Eat Happy",cat:"eh_platters",g:760,pack:760,p100:{kcal:159,fat:4.7,sat:1.2,carbs:22,sugars:4,fibre:0,protein:6.4,salt:1},price:24.99,url:"https://www.eathappy.de/produkte/sunshine-box/",eathappy:true,variable:true,fish:true,tuna:true,surimi:true,ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_vegan_lover",name:"Eat Happy Vegan Lover",brand:"Eat Happy",cat:"eh_platters",g:1354,pack:1354,p100:{kcal:147,fat:3.6,sat:0.6,carbs:26,sugars:6.2,fibre:0,protein:2.5,salt:1.5},price:49.99,url:"https://www.eathappy.de/produkte/vegan-lover/",eathappy:true,variable:true,noShellfish:true,serves:"3",ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_vegan_lover_mini",name:"Eat Happy Vegan Lover Mini",brand:"Eat Happy",cat:"eh_platters",g:656,pack:656,p100:{kcal:144,fat:3.4,sat:0.7,carbs:25,sugars:5.5,fibre:0,protein:2.4,salt:1.4},price:21.99,url:"https://www.eathappy.de/produkte/vegan-lover-mini/",eathappy:true,variable:true,noShellfish:true,serves:"2",ref:"eathappy.de (manufacturer)"},
-    {id:"eat_happy_weihnachtsbox",name:"Eat Happy Weihnachtsbox",brand:"Eat Happy",cat:"eh_platters",g:604,pack:604,p100:{kcal:160,fat:4.7,sat:1.1,carbs:23,sugars:4,fibre:0,protein:6.1,salt:1.28},price:19.99,url:"https://www.eathappy.de/produkte/weihnachtsbox/",eathappy:true,variable:true,fish:true,tuna:true,noShellfish:true,until:"2026-12-26",ref:"eathappy.de (manufacturer)"},
+    {id:"eat_happy_chicken_glasnudelsalat_vietnamese_style",name:"Chicken Glasnudelsalat Vietnamese Style",cat:"eh_bowls",g:360,p100:{kcal:100,fat:2,sat:0.35,carbs:17,sugars:5.1,fibre:0,protein:3.8,salt:0.78},price:8.99,url:"https://www.eathappy.de/produkte/chicken-glasnudelsalat-vietnamese-style/",noShellfish:true,herbs:"coriander"},
+    {id:"eat_happy_chicken_karaage_donburi",name:"Chicken Karaage Donburi",cat:"eh_bowls",g:341,p100:{kcal:171,fat:3.7,sat:0.6,carbs:28,sugars:4.4,fibre:0,protein:5.7,salt:1.5},price:8.99,url:"https://www.eathappy.de/produkte/chicken-karaage-donburi/",noShellfish:true},
+    {id:"eat_happy_chicken_katsu_donburi",name:"Chicken Katsu Donburi",cat:"eh_bowls",g:366,p100:{kcal:180,fat:3,sat:0.5,carbs:33,sugars:7.4,fibre:0,protein:4.8,salt:2.1},price:8.99,url:"https://www.eathappy.de/produkte/chicken-katsu-donburi/",noShellfish:true},
+    {id:"eat_happy_donburi_lachs_avocado",name:"Donburi Lachs Avocado",cat:"eh_bowls",g:362,p100:{kcal:163,fat:4.1,sat:0.9,carbs:25,sugars:3.7,fibre:0,protein:5.9,salt:1.1},price:9.49,url:"https://www.eathappy.de/produkte/donburi-lachs-avocado/",fish:true,noShellfish:true},
+    {id:"eat_happy_donburi_yakitori_huehnchen",name:"Donburi Yakitori Hühnchen",cat:"eh_bowls",g:398,p100:{kcal:163,fat:3.4,sat:0.7,carbs:27,sugars:7.8,fibre:0,protein:5.9,salt:4.6},price:9.49,url:"https://www.eathappy.de/produkte/donburi-yakitori-huhnchen/",noShellfish:true,warn:"the salt figure on eathappy.de (4.6 g per 100 g) looks far too high"},
+    {id:"eat_happy_poke_bowl_huehnchen_karotte",name:"Poké Bowl Hühnchen Karotte",cat:"eh_bowls",g:441,p100:{kcal:157,fat:3.9,sat:1,carbs:25,sugars:6.7,fibre:0,protein:5.7,salt:1.5},price:9.99,url:"https://www.eathappy.de/produkte/poke-bowl-huehnchen/",noShellfish:true},
+    {id:"eat_happy_poke_bowl_lachs",name:"Poké Bowl Lachs",cat:"eh_bowls",g:403,p100:{kcal:165,fat:5.7,sat:0.9,carbs:23,sugars:5.4,fibre:0,protein:5,salt:1.1},price:9.99,url:"https://www.eathappy.de/produkte/poke-bowl-lachs/",fish:true,noShellfish:true},
+    {id:"eat_happy_poke_bowl_premium",name:"Poké Bowl Premium",cat:"eh_bowls",g:441,p100:{kcal:162,fat:6.2,sat:1.1,carbs:20,sugars:5.1,fibre:0,protein:6,salt:1.1},price:11.99,url:"https://www.eathappy.de/produkte/poke-bowl-premium/",fish:true,tuna:true,noShellfish:true},
+    {id:"eat_happy_poke_bowl_vegan",name:"Poké Bowl Vegan",cat:"eh_bowls",g:419,p100:{kcal:165,fat:5.6,sat:0.7,carbs:25,sugars:6.1,fibre:0,protein:3.6,salt:1.2},price:9.49,url:"https://www.eathappy.de/produkte/poke-bowl-vegan/",noShellfish:true},
+    {id:"eat_happy_udon_kimchi_chicken_katsu",name:"Udon Kimchi Chicken Katsu",cat:"eh_bowls",g:371,p100:{kcal:153,fat:5.5,sat:1,carbs:20,sugars:3,fibre:0,protein:5.1,salt:1},price:9.49,url:"https://www.eathappy.de/produkte/udon-kimchi-chicken-katsu/",noShellfish:true},
+    {id:"eat_happy_udon_kimchi_veggie",name:"Udon Kimchi Veggie",cat:"eh_bowls",g:330,p100:{kcal:135,fat:4.4,sat:0.8,carbs:20,sugars:3.6,fibre:0,protein:3.4,salt:0.88},price:8.49,url:"https://www.eathappy.de/produkte/udon-kimchi-veggie/",noShellfish:true},
+    {id:"eat_happy_veganer_glasnudelsalat_vietnamese_style",name:"Veganer Glasnudelsalat Vietnamese Style",cat:"eh_bowls",g:335,p100:{kcal:128,fat:4.9,sat:0.8,carbs:19,sugars:5.6,fibre:0,protein:1.9,salt:0.62},price:7.99,url:"https://www.eathappy.de/produkte/veganer-glasnudelsalat-vietnamese-style/",noShellfish:true,herbs:"coriander"},
+    {id:"eat_happy_yakisoba_style_chicken_bowl",name:"Yakisoba-Style Chicken Bowl",cat:"eh_bowls",g:421,p100:{kcal:152,fat:4,sat:0.6,carbs:22,sugars:8,fibre:0,protein:6.2,salt:1.7},price:8.49,url:"https://www.eathappy.de/produkte/yakisoba-style-chicken-bowl/",noShellfish:true},
+    {id:"eat_happy_yakisoba_style_veggie_bowl",name:"Yakisoba-Style Veggie Bowl",cat:"eh_bowls",g:376,p100:{kcal:148,fat:3.8,sat:0.4,carbs:23,sugars:8.1,fibre:0,protein:3.8,salt:1.7},price:7.99,url:"https://www.eathappy.de/produkte/yakisoba-style-veggie-bowl/",noShellfish:true},
+    {id:"eat_happy_california_maki_mix",name:"California Maki Mix",cat:"eh_boxes",g:217,p100:{kcal:173,fat:5.6,sat:1.1,carbs:25,sugars:5,fibre:0,protein:4.8,salt:1.47},price:8.49,url:"https://www.eathappy.de/produkte/california-maki-mix/",fish:true,tuna:true,noShellfish:true},
+    {id:"eat_happy_califuto_lachs",name:"CaliFuto Lachs",cat:"eh_boxes",g:250,p100:{kcal:162,fat:4.3,sat:0.9,carbs:24,sugars:4.2,fibre:0,protein:6.2,salt:1.2},price:9.49,url:"https://www.eathappy.de/produkte/califuto-lachs/",fish:true,surimi:true},
+    {id:"eat_happy_feel_good_box_vegan",name:"Feel Good Box Vegan",cat:"eh_boxes",g:409,p100:{kcal:140,fat:2.6,sat:0.4,carbs:26,sugars:5.7,fibre:0,protein:2.6,salt:1.2},price:13.99,url:"https://www.eathappy.de/produkte/feel-good-box-vegan/",noShellfish:true},
+    {id:"eat_happy_futo_nigiri_box",name:"Futo Nigiri Box",cat:"eh_boxes",g:349,p100:{kcal:165,fat:4.2,sat:0.9,carbs:25,sugars:3.7,fibre:0,protein:6.5,salt:1.1},price:12.99,url:"https://www.eathappy.de/produkte/futo-nigiri-box/",fish:true,noShellfish:true},
+    {id:"eat_happy_gunkan_premium_mix",name:"Gunkan Premium Mix",cat:"eh_boxes",g:472,p100:{kcal:162,fat:5.4,sat:1,carbs:22,sugars:3.6,fibre:0,protein:6.2,salt:1.1},price:16.99,url:"https://www.eathappy.de/produkte/gunkan-premium-mix/",fish:true,tuna:true,noShellfish:true},
+    {id:"eat_happy_happy_day_mix",name:"Happy Day Mix",cat:"eh_boxes",g:449,p100:{kcal:165,fat:4.8,sat:0.9,carbs:25,sugars:4.5,fibre:0,protein:5.2,salt:1.36},price:14.99,url:"https://www.eathappy.de/produkte/happy-day-mix/",fish:true,tuna:true,noShellfish:true},
+    {id:"eat_happy_klassik_box_fuer_zwei",name:"Klassik Box für Zwei",cat:"eh_boxes",g:584,p100:{kcal:166,fat:4.4,sat:0.8,carbs:25,sugars:3.9,fibre:0,protein:6.4,salt:1.2},price:19.99,url:"https://www.eathappy.de/produkte/klassik-box-fuer-zwei/",fish:true,tuna:true,surimi:true},
+    {id:"eat_happy_lachs_avocado_trio",name:"Lachs Avocado Trio",cat:"eh_boxes",g:290,p100:{kcal:160,fat:4,sat:0.9,carbs:24,sugars:3.6,fibre:0,protein:6,salt:1.09},price:10.99,url:"https://www.eathappy.de/produkte/lachs-avocado-trio/",fish:true,noShellfish:true},
+    {id:"eat_happy_lachs_tuna_mix",name:"Lachs Tuna Mix",cat:"eh_boxes",g:417,p100:{kcal:160,fat:3.8,sat:0.9,carbs:24,sugars:3.5,fibre:0,protein:7.4,salt:1.1},price:17.99,url:"https://www.eathappy.de/produkte/lachs-tuna-mix/",fish:true,tuna:true,noShellfish:true},
+    {id:"eat_happy_lachsbox",name:"Lachsbox",cat:"eh_boxes",g:393,p100:{kcal:163,fat:4.3,sat:0.8,carbs:25,sugars:3.9,fibre:0,protein:5.9,salt:1.2},price:14.99,url:"https://www.eathappy.de/produkte/lachsbox/",fish:true,surimi:true},
+    {id:"eat_happy_maki_nigiri_premium_mix",name:"Maki Nigiri Premium Mix",cat:"eh_boxes",g:205,p100:{kcal:157,fat:2.6,sat:0.5,carbs:25,sugars:3.6,fibre:0,protein:8.1,salt:1.1},price:10.99,url:"https://www.eathappy.de/produkte/maki-nigiri-premium-mix/",fish:true,tuna:true,noShellfish:true},
+    {id:"eat_happy_sake_avocado_box",name:"Sake Avocado Box",cat:"eh_boxes",g:226,p100:{kcal:164,fat:4.2,sat:0.9,carbs:24,sugars:3.6,fibre:0,protein:6.9,salt:1.1},price:8.99,url:"https://www.eathappy.de/produkte/sake-avocado-box/",fish:true,noShellfish:true},
+    {id:"eat_happy_sake_box",name:"Sake Box",cat:"eh_boxes",g:392,p100:{kcal:167,fat:4.8,sat:1.2,carbs:24,sugars:3.5,fibre:0,protein:6.7,salt:1.1},price:14.99,url:"https://www.eathappy.de/produkte/sake-box/",fish:true,noShellfish:true},
+    {id:"eat_happy_sake_mix",name:"Sake Mix",cat:"eh_boxes",g:224,p100:{kcal:160,fat:4.4,sat:1.3,carbs:23,sugars:3.7,fibre:0,protein:7,salt:1.1},price:9.49,url:"https://www.eathappy.de/produkte/sake-mix/",fish:true,noShellfish:true},
+    {id:"eat_happy_sake_supreme",name:"Sake Supreme",cat:"eh_boxes",g:390,p100:{kcal:163,fat:4.5,sat:0.9,carbs:23,sugars:4.2,fibre:0,protein:7.4,salt:1.2},price:14.99,url:"https://www.eathappy.de/produkte/sake-supreme/",fish:true,surimi:true},
+    {id:"eat_happy_spicy_salmon_mix",name:"Spicy Salmon Mix",cat:"eh_boxes",g:395,p100:{kcal:173,fat:5.8,sat:1,carbs:23,sugars:4.2,fibre:0,protein:6.7,salt:1.2},price:16.99,url:"https://www.eathappy.de/produkte/spicy-salmon-mix/",fish:true,surimi:true},
+    {id:"eat_happy_sunset_box",name:"Sunset Box",cat:"eh_boxes",g:385,p100:{kcal:163,fat:5.2,sat:1.4,carbs:22,sugars:3.9,fibre:0,protein:6.6,salt:1},price:14.99,url:"https://www.eathappy.de/produkte/sunset-box/",fish:true,noShellfish:true},
+    {id:"eat_happy_taste_box",name:"Taste Box",cat:"eh_boxes",g:499,p100:{kcal:157,fat:5.2,sat:0.9,carbs:23,sugars:5.2,fibre:0,protein:4.5,salt:1.6},price:15.99,url:"https://www.eathappy.de/produkte/taste-box/",fish:true,tuna:true,noShellfish:true},
+    {id:"eat_happy_vegan_lunch_box_karotte",name:"Vegan Lunch Box Karotte",cat:"eh_boxes",g:267,p100:{kcal:150,fat:2.6,sat:0.4,carbs:28,sugars:6.2,fibre:0,protein:3.1,salt:1.4},price:9.99,url:"https://www.eathappy.de/produkte/vegan-lunch-box-karotte/",noShellfish:true},
+    {id:"eat_happy_vegan_premium_box",name:"Vegan Premium Box",cat:"eh_boxes",g:384,p100:{kcal:149,fat:3.3,sat:0.5,carbs:26,sugars:4.5,fibre:0,protein:2.9,salt:1.2},price:12.99,url:"https://www.eathappy.de/produkte/vegan-premium-box/",noShellfish:true},
+    {id:"eat_happy_vegan_selection_mix",name:"Vegan Selection Mix",cat:"eh_boxes",g:261,p100:{kcal:134,fat:3.1,sat:0.5,carbs:24,sugars:4.9,fibre:0,protein:2.3,salt:1.16},price:9.99,url:"https://www.eathappy.de/produkte/vegan-selection-mix/",noShellfish:true},
+    {id:"eat_happy_big_plant_rolls_sesam",name:"Big Plant Rolls Sesam",cat:"eh_california",g:202,p100:{kcal:130,fat:1.7,sat:0.2,carbs:25,sugars:6.2,fibre:0,protein:2.4,salt:1.6},price:7.49,url:"https://www.eathappy.de/produkte/big-plant-rolls-sesam-2/",noShellfish:true},
+    {id:"eat_happy_california_alaska",name:"California Alaska",cat:"eh_california",g:221,p100:{kcal:172,fat:5.8,sat:1.1,carbs:24,sugars:3.5,fibre:0,protein:6.1,salt:1.1},price:8.99,url:"https://www.eathappy.de/produkte/california-alaska/",fish:true,noShellfish:true},
+    {id:"eat_happy_california_avocado",name:"California Avocado",cat:"eh_california",g:211,p100:{kcal:167,fat:6.1,sat:1.7,carbs:24,sugars:4.8,fibre:0,protein:3.1,salt:1.1},price:7.49,url:"https://www.eathappy.de/produkte/california-avocado/",noShellfish:true},
+    {id:"eat_happy_california_avocado_gurke",name:"California Avocado Gurke",cat:"eh_california",g:221,p100:{kcal:153,fat:4.8,sat:1.4,carbs:24,sugars:3.9,fibre:0,protein:2.9,salt:1.1},price:7.49,url:"https://www.eathappy.de/produkte/california-avocado-gurke/",noShellfish:true},
+    {id:"eat_happy_california_crunchy_cooked_salmon",name:"California Crunchy Cooked Salmon",cat:"eh_california",g:226,p100:{kcal:202,fat:8,sat:2,carbs:27,sugars:6,fibre:0,protein:5.1,salt:1.6},price:8.99,url:"https://www.eathappy.de/produkte/california-crunchy-cooked-salmon/",fish:true,noShellfish:true},
+    {id:"eat_happy_california_crunchy_cooked_tuna",name:"California Crunchy Cooked Tuna",cat:"eh_california",g:236,p100:{kcal:204,fat:8.6,sat:1.7,carbs:26,sugars:6.2,fibre:0,protein:4.9,salt:1.8},price:8.99,url:"https://www.eathappy.de/produkte/california-crunchy-cooked-tuna/",fish:true,tuna:true,noShellfish:true},
+    {id:"eat_happy_california_crunchy_plant_thun",name:"California Crunchy Plant Thun",cat:"eh_california",g:237,p100:{kcal:200,fat:8.4,sat:1.7,carbs:26,sugars:6.3,fibre:0,protein:4.6,salt:1.58},price:8.49,url:"https://www.eathappy.de/produkte/california-crunchy-plant-thun/",noShellfish:true},
+    {id:"eat_happy_california_gurke",name:"California Gurke",cat:"eh_california",g:211,p100:{kcal:143,fat:3.3,sat:1,carbs:25,sugars:4,fibre:0,protein:2.9,salt:1.1},price:7.49,url:"https://www.eathappy.de/produkte/california-gurke/",noShellfish:true},
+    {id:"eat_happy_california_klassik_masago",name:"California Klassik Masago",cat:"eh_california",g:238,p100:{kcal:160,fat:5,sat:0.5,carbs:25,sugars:5.1,fibre:0,protein:3.8,salt:1.4},price:8.49,url:"https://www.eathappy.de/produkte/california-klassik-masago/",fish:true,surimi:true},
+    {id:"eat_happy_california_lachs_avocado",name:"California Lachs Avocado",cat:"eh_california",g:236,p100:{kcal:174,fat:6.6,sat:1.8,carbs:22,sugars:3.5,fibre:0,protein:6,salt:1},price:8.99,url:"https://www.eathappy.de/produkte/california-lachs-avocado/",fish:true,noShellfish:true},
+    {id:"eat_happy_california_lachs_gurke",name:"California Lachs Gurke",cat:"eh_california",g:221,p100:{kcal:167,fat:5.1,sat:1.5,carbs:23,sugars:3.6,fibre:0,protein:6.2,salt:1.1},price:8.99,url:"https://www.eathappy.de/produkte/california-lachs-gurke/",fish:true,noShellfish:true},
+    {id:"eat_happy_california_lachs_gurke_schnittlauch",name:"California Lachs Gurke Schnittlauch",cat:"eh_california",g:219,p100:{kcal:150,fat:3.8,sat:1.4,carbs:23,sugars:3.6,fibre:0,protein:5.8,salt:1.08},price:8.99,url:"https://www.eathappy.de/produkte/california-lachs-gurke-schnittlauch/",fish:true,noShellfish:true},
+    {id:"eat_happy_california_lachs_schnittlauch",name:"California Lachs Schnittlauch",cat:"eh_california",g:234,p100:{kcal:162,fat:5.4,sat:1.6,carbs:22,sugars:3.5,fibre:0,protein:5.6,salt:1},price:8.99,url:"https://www.eathappy.de/produkte/california-lachs-schnittlauch/",fish:true,noShellfish:true},
+    {id:"eat_happy_california_masago_avocado",name:"California Masago Avocado",cat:"eh_california",g:238,p100:{kcal:163,fat:5.4,sat:1.7,carbs:23,sugars:4.1,fibre:0,protein:5.8,salt:1.1},price:8.99,url:"https://www.eathappy.de/produkte/california-masago-avocado/",fish:true,noShellfish:true},
+    {id:"eat_happy_california_rote_bete_karotte",name:"California Rote Bete Karotte",cat:"eh_california",g:206,p100:{kcal:143,fat:3.2,sat:0.5,carbs:25,sugars:4.6,fibre:0,protein:2.7,salt:1.4},price:7.49,url:"https://www.eathappy.de/produkte/california-rote-bete-karotte/",noShellfish:true},
+    {id:"eat_happy_california_rucola_spezial",name:"California Rucola Spezial",cat:"eh_california",g:236,p100:{kcal:160,fat:5.3,sat:1.6,carbs:22,sugars:3.5,fibre:0,protein:5.6,salt:1},price:8.99,url:"https://www.eathappy.de/produkte/california-rucola-spezial/",fish:true,noShellfish:true},
+    {id:"eat_happy_california_spicy_salmon_crunch",name:"California Spicy Salmon Crunch",cat:"eh_california",g:241,p100:{kcal:215,fat:10,sat:3,carbs:25,sugars:5.3,fibre:0,protein:5.3,salt:1.2},price:8.99,url:"https://www.eathappy.de/produkte/california-spicy-salmon-crunch/",fish:true,noShellfish:true},
+    {id:"eat_happy_california_teriyaki_crunch",name:"California Teriyaki Crunch",cat:"eh_california",g:222,p100:{kcal:190,fat:5.1,sat:1.8,carbs:29,sugars:7.6,fibre:0,protein:6.9,salt:5},price:8.49,url:"https://www.eathappy.de/produkte/california-teriyaki-crunch/",noShellfish:true,warn:"the salt figure on eathappy.de (5 g per 100 g) looks far too high"},
+    {id:"eat_happy_california_teriyaki_lachs",name:"California Teriyaki Lachs",cat:"eh_california",g:216,p100:{kcal:188,fat:6.8,sat:0.9,carbs:26,sugars:5.3,fibre:0,protein:5.4,salt:1.6},price:8.49,url:"https://www.eathappy.de/produkte/california-teriyaki-lachs/",fish:true,noShellfish:true},
+    {id:"eat_happy_california_teriyaki_thunfisch",name:"California Teriyaki Thunfisch",cat:"eh_california",g:216,p100:{kcal:182,fat:6.2,sat:0.6,carbs:26,sugars:5.3,fibre:0,protein:5.4,salt:1.8},price:8.49,url:"https://www.eathappy.de/produkte/california-teriyaki-thunfisch/",fish:true,tuna:true,noShellfish:true},
+    {id:"eat_happy_california_thunfisch_tatar",name:"California Thunfisch Tatar",cat:"eh_california",g:206,p100:{kcal:163,fat:4.2,sat:0.4,carbs:25,sugars:4.1,fibre:0,protein:5.8,salt:1.25},price:8.99,url:"https://www.eathappy.de/produkte/california-thunfisch-tatar/",fish:true,tuna:true,noShellfish:true},
+    {id:"eat_happy_california_vegan",name:"California Vegan",cat:"eh_california",g:206,p100:{kcal:156,fat:3.2,sat:0.5,carbs:26,sugars:4.4,fibre:0,protein:2.8,salt:1.1},price:7.49,url:"https://www.eathappy.de/produkte/california-vegan/",noShellfish:true},
+    {id:"eat_happy_california_xl_chicken_katsu",name:"California XL Chicken Katsu",cat:"eh_california",g:172,p100:{kcal:171,fat:3.5,sat:0.7,carbs:30,sugars:4.6,fibre:0,protein:4.6,salt:1.4},price:7.49,url:"https://www.eathappy.de/produkte/california-xl-chicken-katsu/",noShellfish:true},
+    {id:"eat_happy_california_xl_vegan_crunch",name:"California XL Vegan Crunch",cat:"eh_california",g:196,p100:{kcal:157,fat:4.2,sat:1.2,carbs:27,sugars:6,fibre:0,protein:2.5,salt:1.7},price:7.49,url:"https://www.eathappy.de/produkte/california-xl-vegan-crunch/",noShellfish:true},
+    {id:"eat_happy_futo_lachs_avocado",name:"Futo Lachs Avocado",cat:"eh_california",g:247,p100:{kcal:161,fat:4.1,sat:0.9,carbs:25,sugars:3.7,fibre:0,protein:5.5,salt:1.1},price:8.99,url:"https://www.eathappy.de/produkte/futo-lachs-avocado/",fish:true,noShellfish:true},
+    {id:"eat_happy_futo_vegetarisch",name:"Futo Vegetarisch",cat:"eh_california",g:257,p100:{kcal:137,fat:2.6,sat:0.9,carbs:25,sugars:4.4,fibre:0,protein:2.7,salt:1.1},price:7.99,url:"https://www.eathappy.de/produkte/futo-vegetarisch/",noShellfish:true},
+    {id:"eat_happy_happy_california_mix",name:"Happy California Mix",cat:"eh_california",g:347,p100:{kcal:176,fat:6.7,sat:1.7,carbs:24,sugars:4.4,fibre:0,protein:4.6,salt:1.3},price:9.99,url:"https://www.eathappy.de/produkte/happy-california-mix/",fish:true,tuna:true,noShellfish:true},
+    {id:"eat_happy_happy_california_teriyaki_mix",name:"Happy California Teriyaki Mix",cat:"eh_california",g:331,p100:{kcal:188,fat:5.9,sat:1.4,carbs:27,sugars:6.2,fibre:0,protein:6.2,salt:1.87},price:11.99,url:"https://www.eathappy.de/produkte/happy-california-teriyaki-mix/",fish:true,tuna:true,noShellfish:true},
+    {id:"eat_happy_happy_california_vegan_mix",name:"Happy California Vegan Mix",cat:"eh_california",g:350,p100:{kcal:158,fat:5,sat:0.9,carbs:25,sugars:5.6,fibre:0,protein:3.1,salt:1.38},price:10.99,url:"https://www.eathappy.de/produkte/happy-california-vegan-mix/",noShellfish:true},
+    {id:"eat_happy_rainbow_avocado",name:"Rainbow Avocado",cat:"eh_california",g:246,p100:{kcal:151,fat:5.2,sat:1.6,carbs:21,sugars:3.3,fibre:0,protein:5.2,salt:1},price:8.99,url:"https://www.eathappy.de/produkte/rainbow-avocado/",fish:true,noShellfish:true},
+    {id:"eat_happy_rainbow_lachs",name:"Rainbow Lachs",cat:"eh_california",g:254,p100:{kcal:162,fat:4.6,sat:0.9,carbs:23,sugars:4.6,fibre:0,protein:6.8,salt:1.2},price:9.99,url:"https://www.eathappy.de/produkte/rainbow-lachs/",fish:true,surimi:true},
+    {id:"eat_happy_rainbow_mango",name:"Rainbow Mango",cat:"eh_california",g:261,p100:{kcal:148.2,fat:4.7,sat:1.4,carbs:21,sugars:4.8,fibre:0,protein:4.9,salt:0.9},price:8.99,url:"https://www.eathappy.de/produkte/rainbow-mango/",fish:true,noShellfish:true,fix:"eathappy.de prints 184 kcal per 100 g, but its own 620 kJ and the macros give 148 — counted with 148 kcal"},
+    {id:"eat_happy_gunkan_plant_thun_box",name:"Gunkan Plant Thun Box",cat:"eh_maki",g:189,p100:{kcal:173,fat:8.5,sat:0.7,carbs:18,sugars:3.6,fibre:0,protein:5.7,salt:1.19},price:8.99,url:"https://www.eathappy.de/produkte/gunkan-plant-thun-box/",noShellfish:true},
+    {id:"eat_happy_maki_avocado",name:"Maki Avocado",cat:"eh_maki",g:101,p100:{kcal:150,fat:4.1,sat:0.8,carbs:25,sugars:3.9,fibre:0,protein:2.6,salt:1.2},price:4.79,url:"https://www.eathappy.de/produkte/maki-avocado/",noShellfish:true},
+    {id:"eat_happy_maki_gurke",name:"Maki Gurke",cat:"eh_maki",g:101,p100:{kcal:117,fat:0.6,sat:0,carbs:25,sugars:4,fibre:0,protein:2.4,salt:1.2},price:4.49,url:"https://www.eathappy.de/produkte/maki-gurke/",noShellfish:true},
+    {id:"eat_happy_maki_lachs",name:"Maki Lachs",cat:"eh_maki",g:96,p100:{kcal:164,fat:3.3,sat:0.8,carbs:26,sugars:3.7,fibre:0,protein:7.3,salt:1.2},price:4.99,url:"https://www.eathappy.de/produkte/maki-lachs/",fish:true,noShellfish:true},
+    {id:"eat_happy_maki_mix_avocado_gurke_gross",name:"Maki Mix Avocado Gurke Groß",cat:"eh_maki",g:202,p100:{kcal:137,fat:2.4,sat:0.4,carbs:26,sugars:4,fibre:0,protein:2.6,salt:1.1},price:8.49,url:"https://www.eathappy.de/produkte/maki-mix-avocado-gurke-gross/",noShellfish:true},
+    {id:"eat_happy_maki_mix_lachs_avocado_gross",name:"Maki Mix Lachs Avocado Groß",cat:"eh_maki",g:197,p100:{kcal:160,fat:3.8,sat:0.8,carbs:26,sugars:3.9,fibre:0,protein:5,salt:1.2},price:9.49,url:"https://www.eathappy.de/produkte/maki-mix-lachs-avocado-gross/",fish:true,noShellfish:true},
+    {id:"eat_happy_maki_mix_lachs_gurke_gross",name:"Maki Mix Lachs Gurke Groß",cat:"eh_maki",g:197,p100:{kcal:143,fat:2,sat:0.4,carbs:26,sugars:3.9,fibre:0,protein:4.9,salt:1.2},price:9.49,url:"https://www.eathappy.de/produkte/maki-mix-lachs-gurke-gross/",fish:true,noShellfish:true},
+    {id:"eat_happy_maki_mix_lachs_tuna_gross",name:"Maki Mix Lachs Tuna Groß",cat:"eh_maki",g:192,p100:{kcal:155,fat:2,sat:0.4,carbs:25,sugars:3.6,fibre:0,protein:8.2,salt:1.17},price:9.99,url:"https://www.eathappy.de/produkte/maki-mix-lachs-tuna-gross/",fish:true,tuna:true,noShellfish:true},
+    {id:"eat_happy_nigiri_gunkan_mix_tuna",name:"Nigiri Gunkan Mix Tuna",cat:"eh_maki",g:211,p100:{kcal:174,fat:7.3,sat:1.4,carbs:20,sugars:3.6,fibre:0,protein:6.8,salt:1.1},price:9.99,url:"https://www.eathappy.de/produkte/nigiri-gunkan-mix-tuna/",fish:true,tuna:true,noShellfish:true},
+    {id:"eat_happy_nigiri_lachs",name:"Nigiri Lachs",cat:"eh_maki",g:170,p100:{kcal:167,fat:4.3,sat:1,carbs:23,sugars:3.3,fibre:0,protein:8.5,salt:1.1},price:8.99,url:"https://www.eathappy.de/produkte/nigiri-lachs/",fish:true,noShellfish:true},
+    {id:"eat_happy_nigiri_mix_lachs_thunfisch",name:"Nigiri Mix Lachs Thunfisch",cat:"eh_maki",g:166,p100:{kcal:171,fat:4.7,sat:1.2,carbs:24,sugars:3.4,fibre:0,protein:8.4,salt:1.1},price:9.49,url:"https://www.eathappy.de/produkte/nigiri-mix-lachs-thunfisch/",fish:true,tuna:true,noShellfish:true},
+    {id:"eat_happy_sashimi_lachs",name:"Sashimi Lachs",cat:"eh_maki",g:120,p100:{kcal:174,fat:10,sat:2.7,carbs:2.4,sugars:2.4,fibre:0,protein:18,salt:2.5},price:11.99,url:"https://www.eathappy.de/produkte/sashimi-lachs/",fish:true,noShellfish:true},
+    {id:"eat_happy_sashimi_thunfisch",name:"Sashimi Thunfisch",cat:"eh_maki",g:120,p100:{kcal:215,fat:15,sat:4.2,carbs:0.9,sugars:0.8,fibre:0,protein:20,salt:0.99},price:12.99,url:"https://www.eathappy.de/produkte/sahsimi-thunfisch/",fish:true,tuna:true,noShellfish:true},
+    {id:"eat_happy_avocado_mango_wrap",name:"Avocado Mango Wrap",cat:"eh_snacks",g:360,p100:{kcal:188,fat:4.9,sat:0.7,carbs:31,sugars:4.7,fibre:0,protein:3.9,salt:1.3},price:7.99,url:"https://www.eathappy.de/produkte/avocado-mango-wrap/",noShellfish:true},
+    {id:"eat_happy_chicken_katsu_wrap",name:"Chicken Katsu Wrap",cat:"eh_snacks",g:370,p100:{kcal:188,fat:3.6,sat:0.7,carbs:33,sugars:5.8,fibre:0,protein:4.8,salt:1.4},price:8.99,url:"https://www.eathappy.de/produkte/chicken-katsu-wrap/",noShellfish:true},
+    {id:"eat_happy_gyoza_huehnchen",name:"Gyoza Hühnchen",cat:"eh_snacks",g:130,p100:{kcal:224,fat:14,sat:1.8,carbs:17,sugars:5.6,fibre:0,protein:6.9,salt:1.3},price:4.99,url:"https://www.eathappy.de/produkte/gyoza-huhnchen/",noShellfish:true},
+    {id:"eat_happy_gyoza_vegan",name:"Gyoza Vegan",cat:"eh_snacks",g:130,p100:{kcal:207,fat:13,sat:1.5,carbs:19,sugars:6.4,fibre:0,protein:3.3,salt:1.2},price:4.99,url:"https://www.eathappy.de/produkte/gyoza-vegan/",noShellfish:true},
+    {id:"eat_happy_ingwer",name:"Ingwer",cat:"eh_snacks",g:100,p100:{kcal:6,fat:0,sat:0,carbs:1.7,sugars:0,fibre:0,protein:0,salt:2},price:3.49,url:"https://www.eathappy.de/produkte/ingwer/",noShellfish:true,pick:true},
+    {id:"eat_happy_kimchi_vegan",name:"Kimchi Vegan",cat:"eh_snacks",g:180,p100:{kcal:36,fat:0.5,sat:0.1,carbs:5.1,sugars:2.7,fibre:0,protein:2,salt:2.6},price:3.99,url:"https://www.eathappy.de/produkte/kimchi/",noShellfish:true},
+    {id:"eat_happy_onigiri_avocado_vegan",name:"Onigiri Avocado Vegan",cat:"eh_snacks",g:123,p100:{kcal:162,fat:2.9,sat:0.4,carbs:31,sugars:5.7,fibre:0,protein:2.7,salt:1.5},price:3.99,url:"https://www.eathappy.de/produkte/onigiri-avocado-vegan/",noShellfish:true},
+    {id:"eat_happy_onigiri_cooked_tuna",name:"Onigiri Cooked Tuna",cat:"eh_snacks",g:116,p100:{kcal:171,fat:2.9,sat:0.3,carbs:31,sugars:4.5,fibre:0,protein:4.9,salt:1.6},price:4.49,url:"https://www.eathappy.de/produkte/onigiri-cooked-tuna/",fish:true,tuna:true,noShellfish:true},
+    {id:"eat_happy_onigiri_yakitori_chicken",name:"Onigiri Yakitori Chicken",cat:"eh_snacks",g:118,p100:{kcal:174,fat:2.6,sat:0.3,carbs:31,sugars:5.7,fibre:0,protein:5,salt:1.6},price:4.49,url:"https://www.eathappy.de/produkte/onigiri-yakitori-chicken/",noShellfish:true},
+    {id:"eat_happy_snack_duo_chicken",name:"Snack Duo Chicken",cat:"eh_snacks",g:190,p100:{kcal:211,fat:11,sat:1.7,carbs:16,sugars:7.6,fibre:0,protein:12,salt:1.9},price:6.99,url:"https://www.eathappy.de/produkte/snack-duo-chicken/",noShellfish:true},
+    {id:"eat_happy_sommerrolle_huehnchen",name:"Sommerrolle Hühnchen",cat:"eh_snacks",g:240,p100:{kcal:116,fat:1.2,sat:0.4,carbs:22,sugars:5.7,fibre:0,protein:4.2,salt:0.77},price:6.99,url:"https://www.eathappy.de/produkte/sommerrolle-huehnchen/",noShellfish:true,herbs:"coriander"},
+    {id:"eat_happy_sommerrolle_lachs_avocado",name:"Sommerrolle Lachs Avocado",cat:"eh_snacks",g:298,p100:{kcal:127,fat:4.1,sat:1,carbs:18,sugars:5.5,fibre:0,protein:4.4,salt:0.51},price:7.99,url:"https://www.eathappy.de/produkte/sommerrolle-lachs-avocado/",fish:true,noShellfish:true,herbs:"coriander"},
+    {id:"eat_happy_sommerrolle_vegan",name:"Sommerrolle Vegan",cat:"eh_snacks",g:220,p100:{kcal:109,fat:1.4,sat:0.3,carbs:23,sugars:5.5,fibre:0,protein:0.8,salt:0.58},price:6.49,url:"https://www.eathappy.de/produkte/sommerrolle-vegan/",noShellfish:true,herbs:"coriander"},
+    {id:"eat_happy_spicy_yakitori_spiesse",name:"Spicy Yakitori Spieße",cat:"eh_snacks",g:116,p100:{kcal:186,fat:6.9,sat:1.6,carbs:10,sugars:7.6,fibre:0,protein:20,salt:1.9},price:5.49,url:"https://www.eathappy.de/produkte/spicy-yakitori-spiesse/",noShellfish:true},
+    {id:"eat_happy_tuna_wakame_wrap",name:"Tuna Wakame Wrap",cat:"eh_snacks",g:379,p100:{kcal:209,fat:7.3,sat:0.8,carbs:30,sugars:3.9,fibre:0,protein:5.9,salt:1.3},price:8.99,url:"https://www.eathappy.de/produkte/tuna-wakame-wrap/",fish:true,tuna:true,noShellfish:true},
+    {id:"eat_happy_wakame_salat",name:"Wakame Salat",cat:"eh_snacks",g:130,p100:{kcal:104,fat:4.7,sat:0.6,carbs:16,sugars:12,fibre:0,protein:1,salt:2.1},price:3.99,url:"https://www.eathappy.de/produkte/wakame-salat/",noShellfish:true},
+    {id:"eat_happy_yakitori_spiesse",name:"Yakitori Spieße",cat:"eh_snacks",g:126,p100:{kcal:179,fat:5,sat:1.4,carbs:14,sugars:11,fibre:0,protein:19,salt:2.5},price:4.99,url:"https://www.eathappy.de/produkte/yakitori-spiese/",noShellfish:true},
+    {id:"eat_happy_cotton_cheesecake",name:"Cotton Cheesecake",cat:"eh_desserts",g:115,p100:{kcal:248,fat:16,sat:9.7,carbs:20,sugars:15,fibre:0,protein:6.6,salt:0.3},price:4.49,url:"https://www.eathappy.de/produkte/cotton-cheesecake/",noShellfish:true,selected:true},
+    {id:"eat_happy_mango_sticky_rice",name:"Mango Sticky Rice",cat:"eh_desserts",g:190,p100:{kcal:184,fat:6.3,sat:5,carbs:29.7,sugars:13.2,fibre:0,protein:2.3,salt:0.02},price:3.99,url:"https://www.eathappy.de/produkte/mango-sticky-rice/",noShellfish:true},
+    {id:"eat_happy_mochi_duo_lime_mint_passion_fruit",name:"Mochi Duo Lime Mint & Passion Fruit",cat:"eh_desserts",g:64,p100:{kcal:308,fat:12,sat:7.1,carbs:46,sugars:34,fibre:0,protein:3.1,salt:0.09},price:3.49,url:"https://www.eathappy.de/produkte/mochi-duo-lime-mint-passion-fruit/",noShellfish:true,selected:true,herbs:"mint",pick:true},
+    {id:"eat_happy_mochi_himbeer",name:"Mochi Himbeer",cat:"eh_desserts",g:64,p100:{kcal:288,fat:11,sat:3,carbs:44,sugars:31,fibre:0,protein:1.8,salt:0.03},price:3.49,url:"https://www.eathappy.de/produkte/mochi-himbeer/",noShellfish:true},
+    {id:"eat_happy_mochi_mango",name:"Mochi Mango",cat:"eh_desserts",g:64,p100:{kcal:280,fat:9.6,sat:2.7,carbs:44,sugars:30,fibre:0,protein:1.8,salt:0.03},price:3.49,url:"https://www.eathappy.de/produkte/mochi-mango/",noShellfish:true},
+    {id:"eat_happy_mochi_matcha_latte",name:"Mochi Matcha Latte",cat:"eh_desserts",g:64,p100:{kcal:304,fat:10,sat:6.3,carbs:48,sugars:33,fibre:0,protein:2.9,salt:0.09},price:3.49,url:"https://www.eathappy.de/produkte/mochi-matcha-latte/",noShellfish:true},
+    {id:"eat_happy_suesses_oder_saures_mochi",name:"Süßes oder Saures Mochi",cat:"eh_desserts",g:64,p100:{kcal:298,fat:9.9,sat:4.1,carbs:48,sugars:33,fibre:0,protein:2.2,salt:0.16},price:3.49,url:"https://www.eathappy.de/produkte/suesses-oder-saures-mochi/",noShellfish:true,unavailable:true},
+    {id:"eat_happy_family_platte_mini",name:"Family Platte Mini",cat:"eh_platters",g:608,p100:{kcal:158,fat:4,sat:1,carbs:24,sugars:4,fibre:0,protein:5.8,salt:1.1},price:24.99,url:"https://www.eathappy.de/produkte/family-platte-mini/",fish:true,surimi:true,serves:"2"},
+    {id:"eat_happy_forever_young",name:"Forever Young",cat:"eh_platters",g:1656,p100:{kcal:166,fat:4.9,sat:1,carbs:24,sugars:4.1,fibre:0,protein:5.6,salt:1.2},price:69.99,url:"https://www.eathappy.de/produkte/forever-young/",fish:true,tuna:true,surimi:true,serves:"4–5"},
+    {id:"eat_happy_magic_sushi_love",name:"Magic Sushi Love",cat:"eh_platters",g:1656,p100:{kcal:163,fat:5,sat:1,carbs:23,sugars:5.6,fibre:0,protein:5.7,salt:1.4},price:74.99,url:"https://www.eathappy.de/produkte/magic-sushi-love/",fish:true,tuna:true,noShellfish:true,serves:"4"},
+    {id:"eat_happy_magic_sushi_love_mini",name:"Magic Sushi Love Mini",cat:"eh_platters",g:725,p100:{kcal:169,fat:5.9,sat:1.4,carbs:24,sugars:5.1,fibre:0,protein:4.7,salt:1.4},price:26.99,url:"https://www.eathappy.de/produkte/magic-sushi-love-mini/",fish:true,tuna:true,noShellfish:true,serves:"2–3"},
+    {id:"eat_happy_sunshine_box",name:"Sunshine Box",cat:"eh_platters",g:760,p100:{kcal:159,fat:4.7,sat:1.2,carbs:22,sugars:4,fibre:0,protein:6.4,salt:1},price:24.99,url:"https://www.eathappy.de/produkte/sunshine-box/",fish:true,tuna:true,surimi:true},
+    {id:"eat_happy_vegan_lover",name:"Vegan Lover",cat:"eh_platters",g:1354,p100:{kcal:147,fat:3.6,sat:0.6,carbs:26,sugars:6.2,fibre:0,protein:2.5,salt:1.5},price:49.99,url:"https://www.eathappy.de/produkte/vegan-lover/",noShellfish:true,serves:"3"},
+    {id:"eat_happy_vegan_lover_mini",name:"Vegan Lover Mini",cat:"eh_platters",g:656,p100:{kcal:144,fat:3.4,sat:0.7,carbs:25,sugars:5.5,fibre:0,protein:2.4,salt:1.4},price:21.99,url:"https://www.eathappy.de/produkte/vegan-lover-mini/",noShellfish:true,serves:"2"},
+    {id:"eat_happy_weihnachtsbox",name:"Weihnachtsbox",cat:"eh_platters",g:604,p100:{kcal:160,fat:4.7,sat:1.1,carbs:23,sugars:4,fibre:0,protein:6.1,salt:1.28},price:19.99,url:"https://www.eathappy.de/produkte/weihnachtsbox/",fish:true,tuna:true,noShellfish:true,until:"2026-12-26"},
   ],
 };
 // __EATHAPPY_DATA_END__
@@ -12319,7 +12319,7 @@ function isShellfish(x) {
   // Update-Skript die offizielle Allergenliste des Produkts gelesen und nennt sie keine Krebs-/Weichtiere (noShellfish, Eat Happy 22.12.2026), zählt
   // nur dieses eine Wort nicht — jedes andere Schalentier-Wort im Namen greift weiter.
   // surimi (User 22.12.2026: „Surimi ist okay, ist ja Weißfisch“): die Allergenliste nennt „Krebstiere“, aber nur wegen des Surimi (keine Garnele, kein
-  // anderes Schalentier — prüft eathappy-crawl.js) → erlaubt; Suche, Warenkorb und Detail-Panel nennen es mit ⚠ (edekaWarn)
+  // anderes Schalentier — prüft eathappy-crawl.js) → erlaubt; Detail-Panel und Baukasten nennen es mit ⚠ (ehWarn)
   if (x.noShellfish === true || x.surimi === true) s = s.split("california").join(" ");
   return SHELLFISH_RE.test(s);
 }
@@ -15476,9 +15476,13 @@ function toggleSwitch(r, sw, id, on) {
 // ex = Set ausgeschlossener Item-ids (Ausschluss-Liste: ausverkauft / heute keine Lust) · inc = Pflicht-Produkte („Must include“, User 16.09.2026):
 // feste Basis jeder Bestellung (zählen zu „Max. items“), gehen an Kategorien und Schaltern vorbei, nie an Ausschlüssen, Getränken oder Schalentier;
 // unbekannte → [] mit missing. Haben alle Items Preise (Plattform-Menü), tragen Ergebnisse price und t.maxPrice ist eine harte Grenze.
+// Items mit pick (nur auf Wunsch: Beilagen, Koriander/Minze im Namen) und abgelaufene (until) schlägt der Optimizer nie von selbst vor (Eat Happy);
+// als Pflicht-Produkt gehen sie.
 // À la carte mit Varianten (Die gruene Kaffeebohne): Items mit product (Gericht) und choices (Options-ids) — ein Ausschluss trifft Item, Gericht
 // oder Option; „Must include“ nennt das Gericht (eine seiner Varianten muss in die Bestellung)
 function acExcluded(x, ex) { return !!ex && (ex.has(x.id) || (!!x.product && ex.has(x.product)) || (x.choices || []).some(c => ex.has(c))); }
+// Befristet erhältlich: until = letzter Tag („JJJJ-MM-TT“)
+function isExpired(x, today) { return !!(x && x.until && x.until < (today || knToday())); }
 const AC_BASESET_FULL = 400000; // alaCarteCombos baseSets: Basis + 2 Items vollständig bis zu so vielen Kombinationen
 const AC_BASESET_KEEP = 400;    // davon ausformulierte beste Kandidaten
 const AC_LEAN_KEEP = 400;       // alaCarteCombos ohne Filter/Dedup: je Stufe ausformulierte beste Kandidaten (≥ Rangliste 20 + Beam 80)
@@ -15493,7 +15497,7 @@ function optimizeAC(r, t, mode, p, st, ex, inc) {
   const drinkCats = new Set(D.cats.filter(c => c.drink).map(c => c.id));
   const active = (r.switches || []).filter(s => sw[s.id]);
   const override = active.some(s => s.overridesCats);
-  let pool = D.items.filter(x => !drinkCats.has(x.cat) && (override || cats[x.cat]) && !acExcluded(x, ex));
+  let pool = D.items.filter(x => !drinkCats.has(x.cat) && (override || cats[x.cat]) && !acExcluded(x, ex) && !x.pick && !isExpired(x));
   for (const s of active) if (s.filter) pool = pool.filter(s.filter);
   for (const s of r.switches || []) if (s.allow && !sw[s.id]) pool = pool.filter(x => !s.allow(x));
   const reqs = active.filter(s => s.require);
@@ -15531,7 +15535,7 @@ function optimizeAC(r, t, mode, p, st, ex, inc) {
 // Dispatch ac ↔ byo (BYO-Einträge bringen die Methoden selbst mit, siehe Registry-Kommentar)
 function runOptimize(r, t, mode, p, st, ex, inc) { return r.kind === "byo" ? r.optimize(t, mode, p, st, ex, r, inc) : optimizeAC(r, t, mode, p, st, ex, inc); }
 function orderStepsFor(r, sel) { return r.kind === "byo" ? r.orderSteps(sel) : acOrderSteps(sel.items); }
-function searchEntriesFor(r) { return r.kind === "byo" ? r.searchEntries() : r.data.items; }
+function searchEntriesFor(r) { return typeof r.searchEntries === "function" ? r.searchEntries() : r.data.items; } // BYO immer, à la carte optional (Eat Happy: Name mit Gewicht)
 function summarizeResult(r, res) { return (r.kind === "byo" && r.summary) ? r.summary(res) : comboLabel(res.items || []); }
 
 // ═══ RESTAURANT-REGISTRY ═══
@@ -15559,6 +15563,8 @@ function summarizeResult(r, res) { return (r.kind === "byo" && r.summary) ? r.su
 //   skipAll = nicht in All/Accurate, guideLabel = eigener Titel statt „Order guide (<platform>)“, showAll = alle Ergebnisse zeigen (statt der besten 8;
 //   true oder Funktion des States), resultsLabel(st) = Überschrift der Ergebnisliste statt „Top results“ (null = Standard), optimizeKey(st) = Schlüssel
 //   (Text) für das Neurechnen statt des ganzen st.extra — Eingaben, die das Ergebnis nicht ändern (Suchfeld des Baukastens), rechnen dann nicht neu (Knuspr),
+//   nur à la carte (Eat Happy): itemsHint = Satz über den Items im Detail-Panel, itemExtra(item, i, ctx) = eigene Zeile unter jedem Item (Gramm-Feld; ändert
+//   über ctx.update den gewählten Vorschlag sel), priceSource = woher die Preise stammen (statt „<Plattform> menu prices, no fees“),
 //   validate() → Liste von Datenproblemen (von validateRegistry geprüft), menu = Bowl-Menü (bowlCombos)
 // ═══ EDEKA Graf (In-Store): Supermarkt-Tab mit „Build order“ und „Track basket“ (User 19.09.2026) ═══
 // Muster: der Waitrose-Tab des London-Tools. Jedes Produkt trägt seine Werte je 100 g und eine Menge in Gramm
@@ -15567,10 +15573,10 @@ function summarizeResult(r, res) { return (r.kind === "byo" && r.summary) ? r.su
 //   „Build around your own picks“ sperrt Produkte als feste Basis (baseItems), „Must include“ wirkt genauso.
 // · Track basket: kein Optimizer, sondern ein Warenkorb (Suche → Menge/Gramm ändern) mit Summe gegen die Ziele.
 // Beides teilt sich Katalog, Kategorie-Chips, Schalter, Ausschluss- und Pflicht-Liste.
-// Der Tab führt drei Kataloge zusammen: die Produkte des Marktes, das ganze Eat-Happy-Sortiment (User 22.12.2026: alle Produkte von eathappy.de, „nicht
-// mehr nur auf Edeka Graf Filiale bezogen, allgemein“ — welche Boxen eine Theke führt, ist verschieden) und die PrepMyMeal-Gerichte, die es im Markt gibt.
-// Eat Happy hängt am Schalter „No Eat Happy“ (nur Vorschläge), PrepMyMeal am Schalter „Include PrepMyMeal“ (prep); pick = nie von selbst vorgeschlagen
-const EDEKA_ALL = { cats: EDEKA.cats.concat(EATHAPPY.cats, PREPMYMEAL.cats), items: EDEKA.items.concat(EATHAPPY.items, PREPMYMEAL.items) };
+// Der Tab führt zwei Kataloge zusammen: die Produkte des Marktes und die PrepMyMeal-Gerichte, die es dort zu kaufen gibt.
+// PrepMyMeal hängt am Schalter „Include PrepMyMeal“ (prep) und wird nie von selbst vorgeschlagen (pick) — User 19.09.2026.
+// Eat Happy hat seit 22.12.2026 einen eigenen Tab (User: „hat nichts mehr mit Edeka Graf zu tun!“)
+const EDEKA_ALL = { cats: EDEKA.cats.concat(PREPMYMEAL.cats), items: EDEKA.items.concat(PREPMYMEAL.items) };
 const EDEKA_BY_ID = Object.fromEntries(EDEKA_ALL.items.map(x => [x.id, x]));
 
 // ── Nährwert-Korrektur vom Etikett (User 20.09.2026) ──
@@ -15579,17 +15585,13 @@ const EDEKA_BY_ID = Object.fromEntries(EDEKA_ALL.items.map(x => [x.id, x]));
 // Die Korrektur liegt nur auf diesem Gerät (fra_edeka_fix) und überschreibt Werte je 100 g, Standard-Menge und Preis;
 // jede betroffene Zeile zeigt deshalb „✎ edited“ statt der Quelle. Der Such-Index von „Add own order“ und die
 // Pre-selected meals (eigener Schnappschuss) bleiben bei den offiziellen Werten.
-const edekaFixes = () => { const o = lsGet(LS.edekaFix, null); return (o && typeof o === "object" && !Array.isArray(o)) ? o : {}; };
+// Korrekturen zu Produkten, die der Tab nicht mehr führt (seit 22.12.2026: Eat Happy), zählen nicht und fallen beim nächsten Speichern weg
+const edekaFixes = () => { const o = lsGet(LS.edekaFix, null); return (o && typeof o === "object" && !Array.isArray(o)) ? Object.fromEntries(Object.entries(o).filter(([id]) => EDEKA_BY_ID[id])) : {}; };
 function edekaApplyFix(it, fixes) {
   const f = (fixes || edekaFixes())[it.id];
   if (!f) return it;
   const o = { ...it, fixed:f.at || true };
-  if (f.p100) {
-    o.p100 = { ...it.p100, ...f.p100 };
-    // Ein Wert vom Etikett ersetzt den Hinweis zu genau diesem Wert (Eat Happy: auffälliges Salz bzw. korrigierte kcal)
-    if (f.p100.salt != null) delete o.warn;
-    if (f.p100.kcal != null) delete o.fix;
-  }
+  if (f.p100) o.p100 = { ...it.p100, ...f.p100 };
   if (f.g > 0) o.g = f.g;
   // Ein Preis vom Etikett ersetzt auch den Preis-Hinweis („price assumed“, „no price online“)
   if (typeof f.price === "number" && f.price >= 0) { o.price = f.price; delete o.priceNote; }
@@ -15620,7 +15622,7 @@ const edekaPrepOn = st => !!((st && st.sw) || {}).prepMyMeal;
 const edekaCatalog = st => { const fx = edekaFixes(); return EDEKA_ALL.items.filter(x => !x.prep || edekaPrepOn(st)).map(x => edekaApplyFix(x, fx)); };
 const edekaCats = st => EDEKA_ALL.cats.filter(c => c.id !== "prep" || edekaPrepOn(st));
 const EDEKA_LS = LS.edeka;                                    // localStorage: { picks:[{id,g,qty}], basket:[{id,g,qty}] }
-const EDEKA_NOTE = "Official values per 100 g from the product pages of the EDEKA Graf online shop. Every product counts as the whole pack — for tins in water that is the drained weight (Abtropfgewicht); beans in sauce (baked beans, chili beans) count the whole tin, sauce included. Every gram figure can be changed in the basket and in your picks. Prices are the online-shop prices of this store — in the shop they can differ. Fresh fruit and vegetables publish no nutrition (they need none): they use the values of the same food elsewhere in the shop (carrot sticks) or of USDA FoodData Central — each product says where its values come from. The Kulturheidelbeeren are not in the online shop at all: no link, no price. The Eat Happy boxes use the values, the standard weight and the shop price from eathappy.de (whole box including the sauces). Their weight changes from day to day: type in the grams from the label and the values follow (the box price stays). The three burritos are listed on edeka.de but not in the online shop, so they have no price — with a price limit they only come in when you lock them in. The Rapunzel Borlotti beans were seen in the store but are not in the online shop: values and price come from Rapunzel's own shop (the price is assumed), and they may not be available. Protein bars use the kcal from their label: sweeteners such as maltitol and glycerol count only 2.4 kcal per gram, so the kcal are lower than 4 × carbs + 4 × protein + 9 × fat. Tap “Browse” under the search box to list everything in the categories you have switched on.";
+const EDEKA_NOTE = "Official values per 100 g from the product pages of the EDEKA Graf online shop. Every product counts as the whole pack — for tins in water that is the drained weight (Abtropfgewicht); beans in sauce (baked beans, chili beans) count the whole tin, sauce included. Every gram figure can be changed in the basket and in your picks. Prices are the online-shop prices of this store — in the shop they can differ. Fresh fruit and vegetables publish no nutrition (they need none): they use the values of the same food elsewhere in the shop (carrot sticks) or of USDA FoodData Central — each product says where its values come from. The Kulturheidelbeeren are not in the online shop at all: no link, no price. The three burritos are listed on edeka.de but not in the online shop, so they have no price — with a price limit they only come in when you lock them in. The Rapunzel Borlotti beans were seen in the store but are not in the online shop: values and price come from Rapunzel's own shop (the price is assumed), and they may not be available. Protein bars use the kcal from their label: sweeteners such as maltitol and glycerol count only 2.4 kcal per gram, so the kcal are lower than 4 × carbs + 4 × protein + 9 × fat. Tap “Browse” under the search box to list everything in the categories you have switched on.";
 // Bausteine des Schalters „Rice + protein + tins“ (User 06.11.2026): je Baustein die Kategorien, aus denen er sich füllt, und wie viele Produkte
 // (min–max). Reis = alle verzehrfertigen Beutel aus „Carbs & bases“ (auch die Alnatura-Getreidemischungen); Protein = die Hähnchenbrust-Filetstücke
 // aus „Cooked chicken & meat“ (der Aufschnitt steht in „Chicken breast slices“) oder vegan; Konserven = beide Dosen-Kategorien.
@@ -15645,9 +15647,7 @@ const EDEKA_SWITCHES = [
   { id:"noTuna", label:"No tuna", def:true, filter:x => !x.tuna,                          // User 22.09.2026: Default AN
     hint:"Leaves out the tuna tins (and anything else with tuna). Switch off to let the optimizer use them." },
   { id:"noFish", label:"No fish", def:false, filter:x => !x.fish,                         // User 22.09.2026: Default AUS
-    hint:"Leaves out everything that contains fish — the smoked trout and salmon, the tuna tins, the salmon sandwich and the Eat Happy boxes with fish (fish as an allergen on the product page)." },
-  { id:"noEatHappy", label:"No Eat Happy", def:true, filter:x => !x.eathappy,               // User 24.09.2026: Default AN
-    hint:"Leaves the whole Eat Happy range (sushi, bowls, wraps, snacks, desserts) out of the suggestions. You can still search it, lock a box in or add it to the basket — and set its weight from the label." },
+    hint:"Leaves out everything that contains fish — the smoked trout and salmon, the tuna tins and the salmon sandwich (fish as an allergen on the product page)." },
   // User 06.11.2026: „Schalter, der immer drei bis vier Sachen nimmt: eine Reistüte, eine Proteinquelle (Huhn, kein Aufschnitt; oder vegane
   // Proteinquelle wie diese Like-Dinger) und eine Gemüse-/Hülsenfrüchte-/Bohnen-/Mais-Konserve oder zur Not auch zwei Konserven“.
   // Default AUS (restriktiver Modus); nur in „Build order“ sichtbar und wirksam — Ask Claude baut nach seinem eigenen Bauplan
@@ -15659,12 +15659,9 @@ const edekaG = g => (Math.round(g * 10) / 10) + " g";
 // Ein Produkt bei <grams> Gramm als à-la-carte-Item (Werte je 100 g × Gramm / 100). Ungültige Gramm → die Menge des Produkts
 function edekaScale(it, grams, flags) {
   const g = (typeof grams === "number" && isFinite(grams) && grams > 0) ? Math.round(grams * 10) / 10 : it.g;
-  // Der Produktname trägt schon die Packungsmenge („… 400 g“) — die Tracker-Menge steht nur dran, wenn sie abweicht (Abtropfgewicht, halbe Packung).
-  // Produkte mit schwankendem Gewicht (Eat Happy) nennen es immer: „(341 g typ.)“ beim Standardgewicht, sonst die eingetragenen Gramm (wie Sushi Daily in London)
-  const showG = it.variable || Math.abs(g - (it.pack || it.g)) > 0.05;
-  const typ = it.variable && Math.abs(g - it.g) <= 0.05 ? " typ." : "";
-  const o = { id: it.id, name: it.name + (showG ? " (" + edekaG(g) + (it.drained ? " drained" : "") + typ + ")" : ""), cat: it.cat, brand: it.brand, url: it.url, g, price: it.price, drained: it.drained, frozen: it.frozen, ref: it.ref, fixed: it.fixed, priceNote: it.priceNote, unavailable: it.unavailable, variable: it.variable, eathappy: it.eathappy, storeOnly: it.storeOnly,
-    until: it.until, selected: it.selected, herbs: it.herbs, warn: it.warn, fix: it.fix, noShellfish: it.noShellfish, surimi: it.surimi };
+  // Der Produktname trägt schon die Packungsmenge („… 400 g“) — die Tracker-Menge steht nur dran, wenn sie abweicht (Abtropfgewicht, halbe Packung)
+  const showG = Math.abs(g - (it.pack || it.g)) > 0.05;
+  const o = { id: it.id, name: it.name + (showG ? " (" + edekaG(g) + (it.drained ? " drained" : "") + ")" : ""), cat: it.cat, brand: it.brand, url: it.url, g, price: it.price, drained: it.drained, frozen: it.frozen, ref: it.ref, fixed: it.fixed, priceNote: it.priceNote, unavailable: it.unavailable, storeOnly: it.storeOnly };
   for (const k of KEYS) o[k] = Math.round(it.p100[k] * g / 10) / 10;
   return Object.assign(o, flags || {});
 }
@@ -15672,16 +15669,8 @@ function edekaScale(it, grams, flags) {
 // Davor bei Produkten, die der User im Markt gesehen hat, die der Onlineshop aber nicht listet (storeOnly, Rapunzel Borlotti, User 17.11.2026):
 // „mit Hinweis, dass die ggf. nicht verfügbar sind“ — bleibt auch, wenn eine Label correction den angenommenen Preis ersetzt
 const EDEKA_STORE_ONLY_NOTE = "not in the online shop — may not be available";
-// Eat Happy (User 22.12.2026): until = nur bis zu diesem Tag erhältlich (danach schlägt der Tab es nicht mehr vor), selected = nur an ausgewählten
-// Standorten, herbs = enthält Koriander bzw. Minze (Abneigungen, User 13.09.2026)
-const edekaExpired = (x, today) => !!(x && x.until && x.until < (today || knToday()));
 const edekaStatus = x => [x.storeOnly ? EDEKA_STORE_ONLY_NOTE : null,
-  x.until ? (edekaExpired(x) ? "was only available until " : "only available until ") + deDate(x.until) : null, x.selected ? "only at selected counters" : null,
-  x.herbs ? "contains " + x.herbs : null,
   x.unavailable ? "unavailable online" : x.price == null ? "no price online" : x.priceNote ? "price assumed" : null].filter(Boolean).join(" · ") || null;
-// ⚠ je Produkt: Surimi (Fisch, aber „Krebstiere“ laut Allergenliste — erlaubt laut User 22.12.2026, steht wegen der Allergie immer dabei) und auffällige Angaben
-const EDEKA_SURIMI_NOTE = "contains surimi — its allergen list names crustaceans";
-const edekaWarn = x => [x.surimi ? EDEKA_SURIMI_NOTE : null, x.warn].filter(Boolean).join(" · ") || null;
 const edekaEntries = list => (Array.isArray(list) ? list : []).filter(e => e && EDEKA_BY_ID[e.id]);
 // Warenkorb/Picks → Items (Menge qty vervielfacht die Zeile)
 function edekaItemsOf(list, flags) {
@@ -15731,10 +15720,10 @@ function edekaOptimize(t, mode, p, st, ex, r, inc) {
   }
   if (missing.length) return Object.assign([], { missing });
   // pick-Produkte (PrepMyMeal) schlägt der Optimizer nie von selbst vor — sie kommen nur über „🔒 Lock in“ in eine Bestellung
-  const start = edekaCatalog(st).filter(x => cats[x.cat] && !ex.has(x.id) && !pickIds.has(x.id) && !isShellfish(x) && !x.pick && !edekaExpired(x));
+  const start = edekaCatalog(st).filter(x => cats[x.cat] && !ex.has(x.id) && !pickIds.has(x.id) && !isShellfish(x) && !x.pick);
   let pool = start;
   for (const s of active) if (s.filter) pool = pool.filter(s.filter);
-  // Nur Kategorien an, die ein Schalter ganz ausblendet (z.B. nur Eat Happy bei „No Eat Happy“ AN) → sagen, welcher es ist, statt einer leeren Liste
+  // Nur Kategorien an, die ein Schalter ganz ausblendet (z.B. nur „Frozen ready meals“ bei „No frozen food“ AN) → sagen, welcher es ist, statt einer leeren Liste
   if (start.length && !pool.length && !base.length) {
     const block = active.filter(s => s.filter && !start.some(s.filter));
     if (block.length) return Object.assign([], { empty:"Nothing to suggest: " + block.map(s => "“" + s.label + "”").join(" and ") + " hide" + (block.length === 1 ? "s" : "") + " everything in the categories you switched on — switch " + (block.length === 1 ? "it" : "them") + " off or add categories." });
@@ -15889,20 +15878,9 @@ function edekaFixCodeCard(ctx) {
         style:{ background:"#1f2937", border:"1px solid #333", borderRadius:10, padding:"10px 14px", color:"#e0e0e0", fontSize:12, cursor:"pointer", fontFamily:S.font } }, "Unlock")),
     ext.fixCodeErr ? h("div", { style:{ fontSize:11, color:"#f87171", marginTop:6 } }, "Wrong code.") : null);
 }
-// Unter den Eat-Happy-Chips: was die Gruppe ist und was fehlt (User 22.12.2026: alle Produkte der Website, außer mit Garnelen bzw. Krebstieren; Surimi ist okay)
-function edekaEatHappyNote(st) {
-  const L = EATHAPPY.leftOut, n = L.shrimp.length + L.allergen.length, sur = EATHAPPY.items.filter(x => x.surimi).length;
-  return "The whole range on eathappy.de (" + EATHAPPY.items.length + " products, " + deDate(EATHAPPY.asOf) + "), not just what one counter sells — which boxes you find, and the price, differ from store to store. Left out: " + n +
-    " products that contain crustaceans (" + L.shrimp.length + " with shrimp, " + L.allergen.length + " by its allergen list)." +
-    (sur ? " " + sur + " products with surimi are in, marked ⚠: surimi is fish, but their allergen list names crustaceans." : "") +
-    (edekaMode(st) === "build" && ((st && st.sw) || {}).noEatHappy ? " “No Eat Happy” is on, so nothing from here is suggested." : "");
-}
 function edekaConfigCard(ctx) {
   const { st } = ctx, md = edekaMode(st), track = md === "track", ai = md === "ai";
-  const eh = c => c.group === "eathappy", cats = edekaCats(st), link = { background:"none", border:"none", color:"#777", fontSize:11, cursor:"pointer", fontFamily:S.mono, textDecoration:"underline", padding:0 };
-  const chips = (list, mb) => h("div", { style:{ display:"flex", flexWrap:"wrap", gap:5, marginBottom:mb } },
-    ...list.map(c => h(Chip, { key:c.id, label:c.short || c.name, active:!!st.cats[c.id], onClick:() => ctx.update(s => ({ cats:{ ...s.cats, [c.id]: !s.cats[c.id] } })) })));
-  const setGroup = on => ctx.update(s => ({ cats:{ ...s.cats, ...Object.fromEntries(EATHAPPY.cats.map(c => [c.id, on])) } }));
+  const cats = edekaCats(st), link = { background:"none", border:"none", color:"#777", fontSize:11, cursor:"pointer", fontFamily:S.mono, textDecoration:"underline", padding:0 };
   return h("div", { style:CARD },
     h("div", { style:{ display:"flex", gap:8, marginBottom:12 } },
       h("button", { onClick:() => edekaSetMode(ctx, "build"), style:EDEKA_BTN(md === "build") }, "🎯 Build order"),
@@ -15914,15 +15892,8 @@ function edekaConfigCard(ctx) {
       h("div", { style:{ display:"flex", gap:10 } },
         h("button", { onClick:() => ctx.update(() => ({ cats:Object.fromEntries(cats.map(c => [c.id, true])) })), style:link }, "All"),
         h("button", { onClick:() => ctx.update(() => ({ cats:Object.fromEntries(EDEKA_ALL.cats.map(c => [c.id, false])) })), style:link }, "None"))),
-    !ai && chips(cats.filter(c => !eh(c)), 12),
-    // Eat Happy: eigene Überschrift und eigenes All/None — oben „None“, hier „All“ = nur Eat Happy
-    !ai && h("div", { style:{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:8 } },
-      h("div", { style:{ ...LBL, marginBottom:0 } }, "Eat Happy · whole range"),
-      h("div", { style:{ display:"flex", gap:10 } },
-        h("button", { onClick:() => setGroup(true), style:link }, "All"),
-        h("button", { onClick:() => setGroup(false), style:link }, "None"))),
-    !ai && chips(cats.filter(eh), 6),
-    !ai && h("div", { style:{ fontSize:10, color:"#666", lineHeight:1.4, marginBottom:12 } }, edekaEatHappyNote(st)),
+    !ai && h("div", { style:{ display:"flex", flexWrap:"wrap", gap:5, marginBottom:12 } },
+      ...cats.map(c => h(Chip, { key:c.id, label:c.name, active:!!st.cats[c.id], onClick:() => ctx.update(s => ({ cats:{ ...s.cats, [c.id]: !s.cats[c.id] } })) }))),
     md === "build" && h("div", { style:LBL }, "Max. products per order"),
     md === "build" && h("div", { style:{ display:"flex", gap:5, marginBottom:10 } },
       ...[1, 2, 3, 4, 5, Infinity].map(n => h(Chip, { key:String(n), label:n === Infinity ? "∞" : String(n), active:st.maxN === n, small:true,
@@ -15936,8 +15907,7 @@ function edekaConfigCard(ctx) {
 }
 const edekaSummary = res => (res.items || []).map(x => x.name).join(" + ");
 function edekaCard(res, ctx) {
-  // Eat Happy mit dem kurzen Kategorie-Namen — „Eat Happy“ steht schon in jedem Produktnamen
-  const cats = [...new Set((res.items || []).map(x => { const c = EDEKA_ALL.cats.find(c => c.id === x.cat); return c ? c.short || c.name : x.cat; }))];
+  const cats = [...new Set((res.items || []).map(x => (EDEKA_ALL.cats.find(c => c.id === x.cat) || {}).name || x.cat))];
   // „Ask Claude“: statt der Kategorien, ob die Bestellung die Bereiche des Wunsches trifft
   const checks = res.ai ? res.ai.checks : [], fail = checks.filter(c => !c.ok);
   // „Rice + protein + tins“: statt der Kategorien die Bausteine („rice pouch + protein + 2 tins“)
@@ -15948,6 +15918,7 @@ function edekaCard(res, ctx) {
 // Marke voranstellen (hilft beim Finden im Laden) — außer der Produktname beginnt schon damit
 const edekaName = x => (x.brand && x.name.toLowerCase().indexOf(String(x.brand).toLowerCase()) !== 0 ? x.brand + " · " : "") + x.name;
 const edekaLink = url => h("a", { href:url, target:"_blank", rel:"noopener noreferrer", style:{ color:"#60a5fa", fontSize:10, fontFamily:S.mono, textDecoration:"none", whiteSpace:"nowrap" } }, "open ↗");
+// Auch das Panel der Pre-selected meals — nur dort stehen noch Eat-Happy-Boxen (variable, surimi, warn)
 function edekaPanel(sel, ctx) {
   const items = sel.items || [], unknown = items.some(x => x.price == null);
   const checks = sel.ai ? sel.ai.checks : [];
@@ -15966,8 +15937,7 @@ function edekaPanel(sel, ctx) {
           ...[x.aiSlot ? "for: " + x.aiSlot : null, x.drained ? "drained weight" : null, x.variable ? "weight varies daily" : null, x.fixed ? "✎ edited from the label" : x.ref ? "values: " + x.ref : null,
             edekaStatus(x)].filter(Boolean).map((t, j) => h("span", { key:j }, t)),
           x.url ? edekaLink(x.url) : null),
-        edekaWarn(x) ? h("div", { style:{ fontSize:10, color:"#fbbf24", lineHeight:1.4, marginTop:2 } }, "⚠ " + edekaWarn(x)) : null,
-        x.fix ? h("div", { style:{ fontSize:10, color:"#888", lineHeight:1.4, marginTop:2 } }, x.fix) : null),
+        ehWarn(x) ? h("div", { style:{ fontSize:10, color:"#fbbf24", lineHeight:1.4, marginTop:2 } }, "⚠ " + ehWarn(x)) : null),
       h("span", { style:{ color:"#999", fontFamily:S.mono, whiteSpace:"nowrap" } }, x.kcal + " kcal · P " + x.protein + "g" + (x.price != null ? " · " + bowlEuro(x.price) : "")))),
     sel.price != null && h("div", { style:{ display:"flex", justifyContent:"space-between", gap:8, fontSize:12, padding:"6px 0 0", marginTop:4, borderTop:"1px solid #1f1f1f" } },
       h("span", { style:{ color:"#e0e0e0", fontWeight:600 } }, "Total price", h("span", { style:{ color:"#777", fontWeight:400, fontSize:10 } }, unknown ? "  known prices only — not every product has a price online" : "  online-shop prices, whole packs")),
@@ -15975,13 +15945,14 @@ function edekaPanel(sel, ctx) {
   );
 }
 function edekaOrderSteps(sel) {
-  return (sel.items || []).map(x => ({ l:(EDEKA_ALL.cats.find(c => c.id === x.cat) || {}).name || x.cat,
+  // Pre-selected meals: Boxen von der Sushi-Theke stehen unter „Eat Happy“ statt unter einer Abteilung des Marktes
+  return (sel.items || []).map(x => ({ l:x.eathappy ? "Eat Happy" : (EDEKA_ALL.cats.find(c => c.id === x.cat) || {}).name || x.cat,
     v:(x.locked ? "🔒 " : x.must ? "★ " : "") + edekaName(x) + (x.storeOnly ? " — " + EDEKA_STORE_ONLY_NOTE : "") }));
 }
 // Such-Index von „Add own order“: alle Produkte des Tabs inkl. der PrepMyMeal-Gerichte (dort trackt man von Hand, ohne Optimizer)
 const edekaSearchEntries = () => EDEKA_ALL.items.map(x => Object.assign({ id:x.id, cat:x.cat }, edekaScale(x, x.g)));
-// Ausschluss- und Pflicht-Liste: Sortiment des Marktes und Eat Happy — PrepMyMeal kommt über „🔒 Lock in“ in die Bestellung
-const edekaListEntries = () => EDEKA.items.concat(EATHAPPY.items).map(x => ({ id:x.id, name:x.name, group:(EDEKA_ALL.cats.find(c => c.id === x.cat) || {}).name || x.cat }));
+// Ausschluss- und Pflicht-Liste bleiben beim Sortiment des Marktes — PrepMyMeal kommt über „🔒 Lock in“ in die Bestellung
+const edekaListEntries = () => EDEKA.items.map(x => ({ id:x.id, name:x.name, group:(EDEKA_ALL.cats.find(c => c.id === x.cat) || {}).name || x.cat }));
 const edekaIncludables = () => edekaListEntries().map(x => Object.assign({ role:"item" }, x));
 function edekaValidate() {
   const P = [], ids = new Set();
@@ -16017,18 +15988,13 @@ function edekaBasketList(ctx, key) {
     const it = edekaById(e.id), sc = edekaScale(it, e.g), q = e.qty || 1, status = edekaStatus(it);
     const gram = h("span", { key:"g" }, edekaGramInput(e.g, g => setList(l => l.map((x, j) => j === i ? { ...x, g } : x))));
     const del = h("span", { key:"x" }, edekaStepBtn("✕", () => setList(l => l.filter((x, j) => j !== i)), true));
-    const right = it.variable
-      ? [gram,
-         h("button", { key:"another", onClick:() => setList(l => [...l.slice(0, i + 1), { id:e.id, g:it.g, qty:1 }, ...l.slice(i + 1)]), title:"Add another box with its own weight",
-           style:{ height:26, borderRadius:7, border:"1px solid #2f4a35", background:"#14251a", color:"#86efac", fontSize:11, fontWeight:700, lineHeight:1, cursor:"pointer", fontFamily:S.font, padding:"0 8px", whiteSpace:"nowrap" } }, "＋ another"),
-         del]
-      : [gram,
-         h("span", { key:"m" }, edekaStepBtn("−", () => setList(l => l.map((x, j) => j === i ? { ...x, qty:Math.max(1, (x.qty || 1) - 1) } : x)))),
-         h("span", { key:"q", style:{ fontSize:13, fontFamily:S.mono, color:"#fff", minWidth:18, textAlign:"center" } }, q),
-         h("span", { key:"p" }, edekaStepBtn("+", () => setList(l => l.map((x, j) => j === i ? { ...x, qty:(x.qty || 1) + 1 } : x)))),
-         del];
+    const right = [gram,
+      h("span", { key:"m" }, edekaStepBtn("−", () => setList(l => l.map((x, j) => j === i ? { ...x, qty:Math.max(1, (x.qty || 1) - 1) } : x)))),
+      h("span", { key:"q", style:{ fontSize:13, fontFamily:S.mono, color:"#fff", minWidth:18, textAlign:"center" } }, q),
+      h("span", { key:"p" }, edekaStepBtn("+", () => setList(l => l.map((x, j) => j === i ? { ...x, qty:(x.qty || 1) + 1 } : x)))),
+      del];
     return h("div", { key:key + i }, edekaRow(it, right,
-      Math.round(sc.kcal * q) + " kcal · P " + edekaR1(sc.protein * q) + " · C " + edekaR1(sc.carbs * q) + " · F " + edekaR1(sc.fat * q) + (it.price != null ? " · " + bowlEuro(it.price * q) : "") + (it.variable ? " · weight varies: type in the grams from the label" : "") + (it.drained ? " · drained weight" : "") + (it.portions > 1 ? " · " + it.portions + " portions" : "") + (it.serves ? " · serves about " + it.serves : "") + (it.fixed ? " · ✎ edited" : it.ref ? " · values: " + it.ref : "") + (status ? " · " + status : "") + (edekaWarn(it) ? " · ⚠ " + edekaWarn(it) : "") + (it.fix ? " · " + it.fix : "")));
+      Math.round(sc.kcal * q) + " kcal · P " + edekaR1(sc.protein * q) + " · C " + edekaR1(sc.carbs * q) + " · F " + edekaR1(sc.fat * q) + (it.price != null ? " · " + bowlEuro(it.price * q) : "") + (it.drained ? " · drained weight" : "") + (it.portions > 1 ? " · " + it.portions + " portions" : "") + (it.fixed ? " · ✎ edited" : it.ref ? " · values: " + it.ref : "") + (status ? " · " + status : "")));
   });
 }
 // Editor für die Korrektur vom Etikett: Produkt suchen, Werte je 100 g / Menge / Preis überschreiben, wieder zurücksetzen
@@ -16112,9 +16078,9 @@ function edekaExtra(ctx) {
           const sc = edekaScale(it, it.g), status = edekaStatus(it);
           return h("div", { key:i }, edekaRow(it,
             h("button", { onClick:() => add(it), style:{ background:S.green, border:"none", color:"#fff", borderRadius:8, padding:"7px 12px", fontSize:12, fontWeight:700, cursor:"pointer", fontFamily:S.font } }, track ? "+ Add" : "🔒 Lock in"),
-            (it.variable ? "typ. " : "") + edekaG(it.g) + " · " + Math.round(sc.kcal) + " kcal · P " + edekaR1(sc.protein) + (it.price != null ? " · " + bowlEuro(it.price) : "") + (it.variable ? " · weight varies daily" : "") + (it.drained ? " · drained weight" : "") + (it.portions > 1 ? " · " + it.portions + " portions per pack" : "") + (it.serves ? " · serves about " + it.serves : "") + (it.fixed ? " · ✎ edited" : it.ref ? " · values: " + it.ref : "") + (status ? " · " + status : "") + (edekaWarn(it) ? " · ⚠ " + edekaWarn(it) : "")));
+            edekaG(it.g) + " · " + Math.round(sc.kcal) + " kcal · P " + edekaR1(sc.protein) + (it.price != null ? " · " + bowlEuro(it.price) : "") + (it.drained ? " · drained weight" : "") + (it.portions > 1 ? " · " + it.portions + " portions per pack" : "") + (it.fixed ? " · ✎ edited" : it.ref ? " · values: " + it.ref : "") + (status ? " · " + status : "")));
         })),
-      // Suche zeigt die ersten Treffer — sagen, wie viele fehlen (seit 22.12.2026: „eat happy“ allein trifft das ganze Sortiment)
+      // Suche zeigt die ersten Treffer — sagen, wie viele fehlen
       found.length > hits.length ? h("div", { key:"more", style:{ fontSize:11, color:"#777", fontFamily:S.mono, padding:"2px 0" } }, "+ " + (found.length - hits.length) + " more — keep typing to narrow it down") : null),
     h("div", { style:{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:8 } },
       h("div", { style:LBL }, (track ? "My basket" : "Your picks") + (list.length ? " · " + list.reduce((s, e) => s + (e.qty || 1), 0) + (list.reduce((s, e) => s + (e.qty || 1), 0) === 1 ? " product" : " products") : "")),
@@ -16173,9 +16139,8 @@ function edekaAiSave(ai) { lsSet(LS.edekaAi, { text:(ai && ai.text) || "", spec:
 
 // ── Was Claude bekommt: Regeln + Katalog (fester Text → Prompt-Cache) und der Wunsch mit den Einstellungen der App ──
 function edekaAiFlags(x) {
-  return [x.prep ? "PrepMyMeal" : x.frozen ? "frozen" : null, x.eathappy ? "Eat Happy" : null, x.serves ? "serves " + x.serves : null, x.fish ? "fish" : null,
+  return [x.prep ? "PrepMyMeal" : x.frozen ? "frozen" : null, x.fish ? "fish" : null,
     x.tuna ? "tuna" : null, x.unavailable ? "unavailable online" : null, x.storeOnly ? "not in the online shop, may not be available in the store" : null,
-    x.until ? "only until " + x.until : null, x.selected ? "only at selected counters" : null, x.herbs ? "contains " + x.herbs : null, x.surimi ? "surimi" : null,
     x.price == null ? "no price online" : null].filter(Boolean).join(", ");
 }
 // Katalog mit den offiziellen Werten je gezählter Menge (Konserven: abgetropft) — die Nummer ist die Position in EDEKA_ALL.items
@@ -16212,9 +16177,8 @@ function edekaAiSystem() {
     "Rules:",
     "- Use only the product numbers and category ids listed below. Never invent products.",
     "- The amount and values next to each product are for the whole pack as the app counts it (tins: drained weight) — use them to judge what fits, e.g. which products are rich in protein.",
-    "- The message lists the shopper's switches and exclusions; the app applies them after you answer. Products flagged \"PrepMyMeal\" only when the wish explicitly asks for PrepMyMeal. Products flagged frozen, fish, tuna or Eat Happy only when they fit the wish.",
-    "- Eat Happy is the whole range of a sushi counter found in many supermarkets; one counter may not have every box, and box weights vary a little. The shopper dislikes coriander and mint: list products flagged with them only when the wish names them.",
-    "- The shopper is allergic to crustaceans and molluscs; the catalog leaves them out. The one exception is surimi, which the shopper has said is fine: products flagged surimi name crustaceans on their allergen list. Fish is fine.",
+    "- The message lists the shopper's switches and exclusions; the app applies them after you answer. Products flagged \"PrepMyMeal\" only when the wish explicitly asks for PrepMyMeal. Products flagged frozen, fish or tuna only when they fit the wish.",
+    "- The shopper is allergic to crustaceans and molluscs; the catalog contains none of them. Fish is fine.",
     "",
     "Categories (id = name):",
     EDEKA_ALL.cats.map(c => c.id + " = " + c.name).join("\n"),
@@ -16405,8 +16369,7 @@ function edekaAiWant(k, r) {
 // Kandidaten eines Slots: Produkte der Kategorien + genannte Produkte − ausgenommene (aus dem schon gefilterten Pool)
 function edekaAiSlotItems(slot, pool) {
   const ids = new Set(slot.ids || []), cats = new Set(slot.cats || []), ex = new Set(slot.exclude || []);
-  // pick (Minze/Koriander im Namen) nur, wenn Claude das Produkt ausdrücklich nennt; PrepMyMeal hat seinen eigenen Schalter
-  return pool.filter(x => (ids.has(x.id) || (cats.has(x.cat) && (!x.pick || x.prep))) && !ex.has(x.id));
+  return pool.filter(x => (ids.has(x.id) || cats.has(x.cat)) && !ex.has(x.id));
 }
 // Anzahl der Multimengen der Größe min..max aus n Produkten (dasselbe Produkt mehrfach = mehrere Packungen)
 function edekaAiCount(n, min, max) {
@@ -16418,7 +16381,7 @@ function edekaAiCount(n, min, max) {
 // mit Preislimit nur Produkte mit Preis
 function edekaAiPool(st, ex, t, r) {
   const sw = (st && st.sw) || {};
-  let pool = edekaCatalog(st).filter(x => !(ex && ex.has(x.id)) && !isShellfish(x) && !edekaExpired(x));
+  let pool = edekaCatalog(st).filter(x => !(ex && ex.has(x.id)) && !isShellfish(x));
   for (const s of (r && r.switches) || []) if (s.filter && sw[s.id]) pool = pool.filter(s.filter);
   if (t && t.maxPrice != null && t.maxPrice !== "" && isFinite(Number(t.maxPrice))) pool = pool.filter(x => typeof x.price === "number");
   return pool;
@@ -16614,13 +16577,202 @@ function edekaAiCard(ctx) {
     h("div", { style:{ fontSize:10, color:"#666", lineHeight:1.4, marginTop:10 } }, EDEKA_AI_NOTE));
 }
 
-// ═══ Pre-selected meals: feste Kombinationen aus Edeka-Produkten (User 19.09.2026) ═══
+// ═══ Eat Happy (In-Store): eigener Tab (User 22.12.2026: „Nein ich will wie für alle anderen Restaurants einen eigenen Reiter für Eat Happy, hat nichts
+// mehr mit Edeka Graf zu tun!“ — davor stand das Sortiment als eigene Gruppe im Edeka-Tab) ═══
+// À la carte wie McDonald's: Kategorie-Chips, „Max. items“, Schalter, „Must include“, „Exclude items“, All/Accurate, Such-Index. Jedes Produkt der Website
+// (EATHAPPY-Block: alles außer Garnele bzw. Krebstieren ohne erkennbare Quelle; Surimi ist okay) zählt als ganze Box: Werte je 100 g × Standardgewicht,
+// Preis = Shop-Preis von eathappy.de. Das Gewicht schwankt täglich → im Detail-Panel und in „Build my order“ hat jede Box ein Gramm-Feld (User 22.12.2026:
+// „die gramm zahl sollte wie immer anpassbar sein“): die Werte folgen, der Boxpreis bleibt.
+const EH_BY_ID = Object.fromEntries(EATHAPPY.items.map(x => [x.id, x]));
+const EH_G_MAX = 9999, EH_BUILD_MAX = 30;
+// ⚠ je Produkt: Surimi (Fisch, aber „Krebstiere“ laut Allergenliste — erlaubt laut User 22.12.2026, steht wegen der Allergie immer dabei) und auffällige Angaben
+const EH_SURIMI_NOTE = "contains surimi — its allergen list names crustaceans";
+const ehWarn = x => [x.surimi ? EH_SURIMI_NOTE : null, x.warn].filter(Boolean).join(" · ") || null;
+// Hinweise je Produkt: Platten für mehrere Personen, befristet erhältlich, nur an ausgewählten Standorten, Koriander/Minze (Abneigungen, User 13.09.2026)
+const ehStatus = x => [x.serves ? "serves about " + x.serves : null, x.until ? (isExpired(x) ? "was only available until " : "only available until ") + deDate(x.until) : null,
+  x.selected ? "only at selected counters" : null, x.herbs ? "contains " + x.herbs : null, x.unavailable ? "sold out on eathappy.de" : null].filter(Boolean).join(" · ") || null;
+// Gramm aus dem Text eines Eingabefelds; leer oder ungültig → null (dann zählt das Standardgewicht)
+function ehGram(raw) {
+  const n = raw === "" || raw == null ? NaN : Number(raw);
+  return isFinite(n) && n > 0 ? Math.min(EH_G_MAX, Math.round(n * 10) / 10) : null;
+}
+// Eine Box als à-la-carte-Item bei <raw> Gramm. `raw` bleibt als Feldtext am Item, damit sich das Feld auch leeren lässt
+function ehBox(x, raw) {
+  const own = ehGram(raw), g = own == null ? x.g : own;
+  const o = { id: x.id, name: x.name, cat: x.cat, g, std: x.g, price: x.price, url: x.url, orderNote: edekaG(g) + (g === x.g ? " typ." : "") };
+  for (const k of KEYS) o[k] = Math.round(x.p100[k] * g / 10) / 10;
+  for (const f of ["fish", "tuna", "pick", "until", "selected", "herbs", "unavailable", "serves", "fix", "noShellfish", "surimi"]) if (x[f] != null) o[f] = x[f];
+  const w = ehWarn(x);
+  if (w) o.flag = w;          // ⚠-Text, steht in der Gramm-Zeile (ganze Breite)
+  if (raw != null) o.raw = raw;
+  return o;
+}
+const EATHAPPY_DATA = { cats: EATHAPPY.cats, items: EATHAPPY.items.map(x => ehBox(x)) };
+const EATHAPPY_SWITCHES = [
+  { id: "noTuna", label: "No tuna", def: true, filter: x => !x.tuna,       // wie im Edeka-Tab (User 22.09.2026: Default AN)
+    hint: "Leaves out every box with tuna. Switch off to let the optimizer use them." },
+  { id: "noFish", label: "No fish", def: false, filter: x => !x.fish,      // wie im Edeka-Tab (User 22.09.2026: Default AUS)
+    hint: "Leaves out every box with fish — salmon, tuna, masago and surimi (fish on the allergen list)." },
+];
+// Hinweistext: was drin ist und was fehlt; builder = „Build my order“ verfügbar (volle App)
+function ehNote(builder) {
+  const L = EATHAPPY.leftOut, n = L.shrimp.length + L.allergen.length, sur = EATHAPPY.items.filter(x => x.surimi).length;
+  return "The whole range of eathappy.de (" + EATHAPPY.items.length + " products, " + deDate(EATHAPPY.asOf) + "), each as a whole box with its sauces: official values per 100 g × the standard weight on the website, at the website's shop price. " +
+    "Which boxes a counter has, and what they cost, differs from store to store. The weight changes from day to day: tap a suggestion" + (builder ? " or use “Build my order”" : "") +
+    " and type in the grams from the label — the values follow, the box price stays. Fibre is not declared and shows 0. Left out: " + n + " products that contain crustaceans (" + L.shrimp.length + " with shrimp, " +
+    L.allergen.length + " by its allergen list)." + (sur ? " " + sur + " products with surimi are in, marked ⚠: surimi is fish, but their allergen list names crustaceans." : "");
+}
+const EH_BUILD_NOTE = "Add the boxes you take and type in the grams from the label: the values follow, the box price stays. Below you get exactly this order with its totals, the data for your app and the list — nothing is added.";
+const EH_GRAM_HINT = "Box weights change from day to day: type in the grams from the label — the values follow, the box price stays.";
+const EH_PRICE_SOURCE = "eathappy.de shop prices — the store's can differ";
+
+const ehFlag = x => x.flag && h("div", { style: { fontSize: 10, color: "#d9a441", lineHeight: 1.35, marginTop: 2 } }, "⚠ " + x.flag);
+// Gramm-Zeile einer Box: ⚠, Eingabefeld, Standardgewicht, weitere Knöpfe, Link zur Produktseite; darunter Hinweise und die Begründung korrigierter Werte
+function ehGramRow(x, onChange, ...more) {
+  const note = ehStatus(x), small = { fontSize: 10, color: "#888", lineHeight: 1.4, marginTop: 3 };
+  return h("div", null,
+    ehFlag(x),
+    h("div", { style: { display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap", marginTop: 5, fontSize: 10, color: "#888", fontFamily: S.mono } },
+      h("input", { type: "number", inputMode: "decimal", "aria-label": "Grams of " + x.name, value: x.raw != null ? x.raw : x.g, min: 0, step: 5, onChange: e => onChange(e.target.value),
+        style: { width: 66, background: "#1a1a1a", border: "1px solid " + (x.g === x.std ? "#2f2f2f" : S.green), borderRadius: 7, color: "#fff", fontSize: 13, fontFamily: S.mono, padding: "5px 7px", outline: "none" } }),
+      h("span", null, x.g === x.std && x.raw !== "" ? "g typ." : "g · typ. " + x.std),   // leeres Feld: das Standardgewicht zählt → nennen
+      ...more,
+      edekaLink(x.url)),
+    note && h("div", { style: small }, note),
+    x.fix && h("div", { style: small }, x.fix));
+}
+// Detail-Panel eines Vorschlags (Registry-Hook itemExtra): Gramm der Box i ändern → Werte und Summe folgen; Karte (ids), Preis und Ergebnisliste bleiben
+function ehSetGrams(sel, i, raw) {
+  const items = sel.items.map((x, j) => (j === i ? ehBox(EH_BY_ID[x.id], raw) : x));
+  return Object.assign({}, sel, { items, nutrition: sumN(items, 1) });
+}
+const ehItemExtra = (x, i, ctx) => ehGramRow(x, raw => ctx.update(s => (s.sel ? { sel: ehSetGrams(s.sel, i, raw) } : {})));
+
+// ── „Build my order“ (nur volle App, wie McDonald's (all products) und Block House): die eigenen Boxen mit ihrem Gewicht, kein Optimizer ──
+// Jede Box ist eine eigene Zeile (zweimal dieselbe = zwei Gewichte). Gespeichert in fra_eathappy_build: { boxes: [{ id, g? }] } — ohne g zählt das
+// Standardgewicht; der Modus und die Suche nicht (Start mit „Suggest orders“)
+const ehBuildMode = st => compleatBuilderOn() && !!(st && st.extra && st.extra.build);
+const ehClean = list => (Array.isArray(list) ? list : []).filter(e => e && EH_BY_ID[e.id]).slice(0, EH_BUILD_MAX).map(e => (e.g == null ? { id: e.id } : { id: e.id, g: e.g }));
+const ehBuildItems = boxes => ehClean(boxes).map(e => ehBox(EH_BY_ID[e.id], e.g));
+function ehBuildLoad() {
+  const s = lsGet(LS.eathappyBuild, null) || {};
+  return { build: false, boxes: ehClean(s.boxes).map(e => (ehGram(e.g) == null ? { id: e.id } : e)), q: "", open: {} };
+}
+function ehBuildResult(boxes, t, mode, p) {
+  const items = ehBuildItems(boxes), n = sumN(items, 1);
+  return { items, nutrition: n, score: score(n, t, mode, p), price: Math.round(items.reduce((a, x) => a + x.price * 100, 0)) / 100 };
+}
+// Boxen ändern (fn: Liste → Liste) und speichern; patch = weitere Felder von st.extra (z.B. Suche leeren)
+function ehBuildEdit(ctx, fn, patch) {
+  ctx.update(s => {
+    const ext = Object.assign({}, s.extra, patch), boxes = ehClean(fn(ehClean(ext.boxes)));
+    lsSet(LS.eathappyBuild, { boxes });
+    return { extra: Object.assign(ext, { boxes }), sel: null };
+  });
+}
+function ehConfigTop(ctx) {
+  if (!compleatBuilderOn()) return null;
+  const build = ehBuildMode(ctx.st), set = on => ctx.update(s => ({ extra: Object.assign({}, s.extra, { build: on }), sel: null }));
+  return h("div", { style: { display: "flex", gap: 8, marginBottom: 12 } },
+    h("button", { onClick: () => set(false), style: EDEKA_BTN(!build) }, "🎯 Suggest orders"),
+    h("button", { onClick: () => set(true), style: EDEKA_BTN(build) }, "🛠 Build my order"));
+}
+function ehBuilder(ctx, R) {
+  const x = (ctx.st && ctx.st.extra) || {}, boxes = ehClean(x.boxes), nB = boxes.length, q = x.q || "", open = x.open || {};
+  const res = nB ? ehBuildResult(boxes, ctx.targets, ctx.mode, ctx.prefs) : null, n = res && res.nutrition;
+  const setExt = patch => ctx.update(s => ({ extra: Object.assign({}, s.extra, patch) }));
+  const catName = id => (EATHAPPY.cats.find(c => c.id === id) || {}).name || id;
+  const macro = o => Math.round(o.kcal) + " kcal · P " + edekaR1(o.protein) + " · C " + edekaR1(o.carbs) + " · F " + edekaR1(o.fat);
+  const linkBtn = { background: "none", border: "none", color: "#777", fontSize: 11, cursor: "pointer", fontFamily: S.mono, textDecoration: "underline", padding: 0 };
+  // Zeile des Sortiments (Suche, Kategorien): Standardgewicht, Werte, Preis, Hinweise, „+ Add“ (leert die Suche → die Bestellung steht direkt darunter)
+  const row = o => {
+    const k = boxes.filter(e => e.id === o.id).length, note = ehStatus(o);
+    return h("div", { key: o.id, style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, background: k ? "rgba(0,151,67,0.08)" : "#161616", border: "1px solid " + (k ? "#1f5a35" : "#222"), borderRadius: 8, padding: "7px 9px" } },
+      h("div", { style: { minWidth: 0, flex: 1 } },
+        h("div", { style: { fontSize: 12, color: k ? "#fff" : "#ddd" } }, (k ? k + "× " : "") + o.name),
+        h("div", { style: { fontSize: 10, color: "#888", fontFamily: S.mono } }, o.orderNote + " · " + macro(o) + " · " + bowlEuro(o.price) + (note ? " · " + note : "")),
+        ehFlag(o)),
+      h("button", { onClick: () => ehBuildEdit(ctx, l => [...l, { id: o.id }], { q: "" }), disabled: nB >= EH_BUILD_MAX,
+        style: { flexShrink: 0, background: S.green, border: "none", color: "#fff", borderRadius: 8, padding: "7px 12px", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: S.font, opacity: nB >= EH_BUILD_MAX ? 0.4 : 1 } }, "+ Add"));
+  };
+  const box = c => {
+    const list = EATHAPPY_DATA.items.filter(o => o.cat === c.id), on = !!open[c.id], nC = boxes.filter(e => EH_BY_ID[e.id].cat === c.id).length;
+    return h("div", { key: c.id, style: { marginBottom: 8, border: "1px solid #222", borderRadius: 10, background: "#121212" } },
+      h("button", { onClick: () => setExt({ open: Object.assign({}, open, { [c.id]: !on }) }), style: { width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, background: "none", border: "none", padding: "10px 12px", cursor: "pointer", color: "#ddd", fontFamily: S.font, textAlign: "left" } },
+        h("span", { style: { fontSize: 13, fontWeight: 600 } }, (on ? "▾ " : "▸ ") + c.name),
+        h("span", { style: { fontSize: 10, color: nC ? "#4ade80" : "#666", fontFamily: S.mono, whiteSpace: "nowrap" } }, nC ? nC + " picked" : list.length + " products")),
+      on && h("div", { style: { display: "flex", flexDirection: "column", gap: 4, padding: "0 8px 8px" } }, ...list.map(row)));
+  };
+  // Erst, was im Namen passt (kürzester zuerst), dann, was nur über die Kategorie passt („bowl“ → auch die Donburi; „sake mix“ → die Sake Mix vor der Sake Box aus „Mixed boxes“)
+  const rank = o => (matchesQuery(o.name, q) ? 0 : matchesQuery(o.name + " " + catName(o.cat), q) ? 1 : 2);
+  const found = q.trim() ? EATHAPPY_DATA.items.filter(o => rank(o) < 2).sort((a, b) => rank(a) - rank(b) || a.name.length - b.name.length) : null;
+  const line = (o, i) => h("div", { key: i, style: { padding: "7px 0", borderBottom: "1px solid #1f1f1f" } },
+    h("div", { style: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 8, fontSize: 12 } },
+      h("span", { style: { color: "#e0e0e0", minWidth: 0, flex: 1 } }, o.name),
+      h("span", { style: { color: "#999", fontFamily: S.mono, whiteSpace: "nowrap" } }, edekaR1(o.kcal) + " kcal · P " + edekaR1(o.protein) + "g · " + bowlEuro(o.price))),
+    ehGramRow(o, raw => ehBuildEdit(ctx, l => l.map((e, j) => (j === i ? { id: e.id, g: raw } : e))),
+      h("button", { key: "another", title: "Add another box with its own weight", onClick: () => ehBuildEdit(ctx, l => [...l.slice(0, i + 1), { id: o.id }, ...l.slice(i + 1)]), disabled: nB >= EH_BUILD_MAX,
+        style: { height: 26, borderRadius: 7, border: "1px solid #2f4a35", background: "#14251a", color: "#86efac", fontSize: 11, fontWeight: 700, lineHeight: 1, cursor: "pointer", fontFamily: S.font, padding: "0 8px", whiteSpace: "nowrap" } }, "＋ another"),
+      edekaStepBtn("✕", () => ehBuildEdit(ctx, l => l.filter((e, j) => j !== i)), true)));
+  const order = !res
+    ? h("div", { style: { fontSize: 12, color: "#666", margin: "2px 0 14px" } }, "Nothing added yet — search a product or open a category.")
+    : h("div", { style: { background: "#151515", borderRadius: 12, border: "1px solid " + S.green, padding: 16, marginBottom: 14 } },
+        h("div", { style: { ...LBL, marginBottom: 6 } }, "Your order"),
+        h("div", { style: { fontSize: 15, fontWeight: 700, color: "#fff", marginBottom: 4 } }, comboLabel(res.items)),
+        h("div", { style: { fontSize: 11, color: "#777", marginBottom: 6, lineHeight: 1.45 } }, EH_GRAM_HINT),
+        h("div", { style: { marginBottom: 14 } },
+          ...res.items.map(line),
+          h("div", { style: { display: "flex", justifyContent: "space-between", gap: 8, fontSize: 12, paddingTop: 7 } },
+            h("span", { style: { color: "#e0e0e0", fontWeight: 600 } }, "Total price", h("span", { style: { color: "#777", fontWeight: 400, fontSize: 10 } }, "  " + EH_PRICE_SOURCE)),
+            h("span", { style: { color: "#fff", fontFamily: S.mono, fontWeight: 600, whiteSpace: "nowrap" } }, bowlEuro(res.price)))),
+        h(MacroBars, { n, tg: ctx.tg }),
+        h(CopyNutrition, { n }),
+        h(OrderGuide, { platform: R.platform, steps: acOrderSteps(res.items) }));
+  return h("div", { key: "eathappy_build", style: { marginBottom: 20 } },
+    h("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 } },
+      h("div", { style: { ...LBL, marginBottom: 0 } }, "Build my order" + (nB ? " · " + nB + (nB === 1 ? " box" : " boxes") : "")),
+      nB > 0 && h("button", { onClick: () => ehBuildEdit(ctx, () => []), style: linkBtn }, "Clear")),
+    res && h("div", { style: { fontSize: 11, color: "#4ade80", fontFamily: S.mono, marginBottom: 10 } }, "Total: " + macro(n) + " · " + bowlEuro(res.price)),
+    h("div", { style: { position: "relative", marginBottom: 10 } },
+      h("input", { type: "text", value: q, placeholder: "Search " + EATHAPPY.items.length + " products (e.g. poké, lachs)…", onChange: e => setExt({ q: e.target.value }),
+        style: { width: "100%", boxSizing: "border-box", background: "#151515", border: "1px solid #2a2a2a", borderRadius: 10, padding: "10px 34px 10px 12px", color: "#fff", fontSize: 14, fontFamily: S.font, outline: "none" } }),
+      q && h("button", { onClick: () => setExt({ q: "" }), title: "Clear search", style: { position: "absolute", right: 8, top: 7, background: "none", border: "none", color: "#888", fontSize: 16, cursor: "pointer" } }, "✕")),
+    found && h("div", { style: { display: "flex", flexDirection: "column", gap: 4, marginBottom: 14 } },
+      ...(found.length ? found.slice(0, 24).map(row) : [h("div", { key: "none", style: { fontSize: 12, color: "#666", fontFamily: S.mono } }, "No product matches “" + q.trim() + "”.")]),
+      found.length > 24 && h("div", { key: "more", style: { fontSize: 11, color: "#777", fontFamily: S.mono } }, "+ " + (found.length - 24) + " more — keep typing to narrow it down")),
+    order,
+    ...EATHAPPY.cats.map(box));
+}
+// Such-Index von „Add own order“: der Name nennt das Gewicht, für das die Werte gelten
+const ehSearchEntries = () => EATHAPPY_DATA.items.map(x => Object.assign({}, x, { name: x.name + " (" + x.orderNote + ")" }));
+function ehValidate() {
+  const P = [];
+  for (const x of EATHAPPY.items) {
+    if (!/^eat_happy_/.test(x.id)) P.push(x.name + ": id ohne „eat_happy_“ (ehMoveIds)");
+    if (!(x.g > 0)) P.push(x.name + " ohne Gewicht");
+    if (!/^https:\/\/www\.eathappy\.de\/produkte\//.test(x.url || "")) P.push(x.name + " ohne Produktseite");
+    for (const k of KEYS) if (typeof (x.p100 || {})[k] !== "number" || !isFinite(x.p100[k]) || x.p100[k] < 0) P.push(x.name + ": " + k + " je 100 g fehlt");
+    if ((x.surimi === true) === (x.noShellfish === true) || isShellfish(x)) P.push(x.name + ": Schalentier-Kennzeichen unklar");
+  }
+  return P;
+}
+// Ausschlüsse und Pflicht-Produkte, die noch in der Liste des Edeka-Tabs gespeichert sind (dort standen die Boxen bis 22.12.2026), ziehen in die eigene
+// Liste um — sonst wäre ein Pflicht-Produkt für den Edeka-Tab unbekannt, und er zeigte keine Vorschläge
+function ehMoveIds(map) {
+  const list = k => (Array.isArray(map[k]) ? map[k] : []), mine = list("edeka").filter(id => /^eat_happy_/.test(id));
+  if (!mine.length) return map;
+  const o = Object.assign({}, map, { eathappy: [...new Set([...list("eathappy"), ...mine])], edeka: list("edeka").filter(id => !mine.includes(id)) });
+  if (!o.edeka.length) delete o.edeka;
+  return o;
+}
+
+// ═══ Pre-selected meals: feste Kombinationen aus Produkten der Tabs Edeka Graf und Eat Happy (User 19.09.2026) ═══
 // Muster: der gleichnamige Tab im London-Tool — kein Optimizer, sondern eine kuratierte Liste, die nach Passung zum
 // aktuellen Ziel sortiert wird. Der MEALS-Block ist ein **Schnappschuss** der Edeka-Daten (User 19.09.2026): Namen, Mengen,
 // Preise und alle Werte stehen fertig im Block, damit die Gerichte unabhängig vom Onlineshop bleiben. Aktualisieren:
 // data/meals.json pflegen und `node meals-update.js` laufen lassen. Je Gericht steht dran, ob man eine Schüssel braucht
 // (abgeleitet: Konserve abtropfen oder Reis/Gyoza erhitzen).
-const MEALS_NOTE = "Ready-made combinations of at most four different products from the EDEKA Graf tab (the same product can come twice, e.g. 2× gyoza), sorted by how well they fit your current target — best match on top. “Container needed” means you need a bowl: a tin has to be drained, or rice, grain mix or gyoza has to be heated. Without it everything can be eaten out of its own pot, tray or pack. Values and prices are a snapshot of the shop data (see the footer) and stay put until the list is refreshed; “+ ?” means a product has no price online.";
+const MEALS_NOTE = "Ready-made combinations of at most four different products from the EDEKA Graf and Eat Happy tabs (the same product can come twice, e.g. 2× gyoza), sorted by how well they fit your current target — best match on top. “Container needed” means you need a bowl: a tin has to be drained, or rice, grain mix or gyoza has to be heated. Without it everything can be eaten out of its own pot, tray or pack. Values and prices are a snapshot of the shop data (see the footer) and stay put until the list is refreshed; “+ ?” means a product has no price online.";
 const mealContainer = m => (m.container ? "Container needed" : "No container needed");
 const mealContainerWhy = m => m.why;
 
@@ -17823,6 +17975,18 @@ const RESTAURANTS = [
     panelSubtitle:sel => "Block House · " + (sel.type === "steak" ? "Steak-Menü" : (BLOCKHOUSE_CAT_NAME[(blockhouseMain(sel) || {}).cat] || "Hauptgericht")) + " · " + bowlEuro(sel.price),
     inputHint:() => "Block House: one main + extras",
     validate:blockhouseValidate },
+  // Eat Happy, die Sushi-Theke vieler Supermärkte (In-Store; User 22.12.2026: eigener Reiter „wie für alle anderen Restaurants“). Daten: node eathappy-crawl.js
+  // (Produktliste + jede Produktseite von eathappy.de → data/eathappy-raw.json) → node eathappy-update.js. À la carte; je Box ein Gramm-Feld (itemExtra),
+  // „Build my order“ nur in der vollen App
+  { key:"eathappy", name:"Eat Happy (In-Store)", kind:"ac", data:EATHAPPY_DATA, gradient:["#17937f","#00332d"], label:"EAT HAPPY · SUSHI COUNTER · IN-STORE", platform:"In-Store", accurate:true, maxN:5,
+    switches:EATHAPPY_SWITCHES,
+    note:st => (ehBuildMode(st) ? EH_BUILD_NOTE : ehNote(compleatBuilderOn())),
+    footer:"Data: eathappy.de (official, every product page read: values per 100 g for the whole box × its weight) · prices: eathappy.de shop · " + deDate(EATHAPPY.asOf),
+    priceHint:"Per order · " + EH_PRICE_SOURCE, priceSource:EH_PRICE_SOURCE, itemsHint:EH_GRAM_HINT, itemExtra:ehItemExtra,
+    initState:ehBuildLoad, configTop:ehConfigTop, configHide:st => ehBuildMode(st),
+    renderExtra:ctx => (ehBuildMode(ctx.st) ? ehBuilder(ctx, ctx.R) : null), hideResults:st => ehBuildMode(st),
+    controls:st => (ehBuildMode(st) ? { switches:false, include:false, exclude:false } : null),
+    searchEntries:ehSearchEntries, validate:ehValidate },
   // EDEKA Graf, Frankfurt (In-Store; User 19.09.2026). Daten: node edeka-crawl.js (Produktseiten des Onlineshops → data/edeka-raw.json) → node edeka-update.js.
   // Supermarkt statt Restaurant: zwei Modi (Build order / Track basket, siehe EDEKA-Sektion), Mengen in Gramm, eigene Picks sperrbar.
   // skipAll = nicht in All/Accurate (dort werden Restaurant-Bestellungen verglichen), guideLabel = Einkaufsliste statt Order Guide
@@ -17835,9 +17999,9 @@ const RESTAURANTS = [
     summary:edekaSummary, panelSubtitle:sel => "EDEKA Graf · " + (sel.ai ? "✨ Claude's plan · " : "") + (sel.items || []).length + " products · grams from the product pages",
     inputHint:st => (st && edekaMode(st) === "ai" ? "EDEKA Graf: used when your wish names no numbers" : "EDEKA Graf: build a basket"),
     validate:edekaValidate,
-    footer:"Data: product pages of the EDEKA Graf online shop (graf-ffm.edeka.shop), the manufacturer pages frosta.de, krone-fisch.de, edeka.de and shop.rapunzel.de, and prepmymeal.com — values per 100 g, tins in water counted at drained weight · " + deDate(EDEKA.asOf) + " · Eat Happy: every product page of eathappy.de, " + deDate(EATHAPPY.asOf) },
-  // Pre-selected meals (User 19.09.2026): kuratierte Kombis aus höchstens drei Edeka-Produkten, kein Optimizer.
-  // Liste: data/meals.json → node meals-update.js. Werte und Preise kommen aus den Edeka-Produkten, showAll zeigt alle Gerichte
+    footer:"Data: product pages of the EDEKA Graf online shop (graf-ffm.edeka.shop), the manufacturer pages frosta.de, krone-fisch.de, edeka.de and shop.rapunzel.de, and prepmymeal.com — values per 100 g, tins in water counted at drained weight · " + deDate(EDEKA.asOf) },
+  // Pre-selected meals (User 19.09.2026): kuratierte Kombis aus höchstens vier verschiedenen Produkten der Tabs Edeka Graf und Eat Happy, kein Optimizer.
+  // Liste: data/meals.json → node meals-update.js. Werte und Preise sind ein Schnappschuss der Produktdaten, showAll zeigt alle Gerichte
   { key:"meals", name:"Pre-selected meals", kind:"byo", data:MEALS, gradient:["#b45309","#7c2d12"], label:"PRE-SELECTED MEALS · EDEKA GRAF", platform:"In-Store", accurate:true, maxN:3,
     skipAll:true, showAll:true, guideLabel:"🛒 Shopping list (EDEKA Graf)",
     optimize:mealsOptimize, renderConfig:mealsConfigCard, renderCard:mealsCard, renderPanel:mealsPanel,
@@ -17848,7 +18012,7 @@ const RESTAURANTS = [
     switches:[{ id:"mustEatHappy", label:"Must include Eat Happy", def:false, require:items => items.some(x => x.eathappy || x.brand === "Eat Happy"),
       hint:"Only meals with a box from the Eat Happy sushi counter. Their values are for the box's standard weight — the real weight varies from day to day." }],
     validate:mealsValidate,
-    footer:"Pre-selected meals from the EDEKA Graf tab — at most four different products each, values as of "+MEALS_ASOF+" (refresh: node meals-update.js --refresh)" },
+    footer:"Pre-selected meals from the EDEKA Graf and Eat Happy tabs — at most four different products each, values as of "+MEALS_ASOF+" (refresh: node meals-update.js --refresh)" },
   // Knuspr (Lieferdienst, Frankfurt; User 10.12.2026). Daten: node knuspr-crawl.js (Schnittstelle der Website + BLS 4.0 für Frisches ohne Werte
   // → data/knuspr-raw.json) → node knuspr-update.js. Supermarkt mit Mengen in Gramm: gespeicherte Gerichte oder selbst bauen (siehe Knuspr-Sektion).
   // skipAll = nicht in All/Accurate (dort werden Restaurant-Bestellungen verglichen), guideLabel = Einkaufsliste statt Order Guide. Seit 10.12.2026
@@ -18425,10 +18589,10 @@ function App() {
   const [myOrder, setMyOrder] = useState(() => { const v = lsGet(LS.ownOrder, []); return Array.isArray(v) ? v : []; });
   useEffect(() => { lsSet(LS.ownOrder, myOrder); }, [myOrder]);
   // Ausschluss-Listen je Restaurant (fra_excluded): { [restaurantKey]: [ids] }
-  const [excl, setExcl] = useState(() => { const v = lsGet(LS.excluded, {}); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; });
+  const [excl, setExcl] = useState(() => { const v = lsGet(LS.excluded, {}); return v && typeof v === "object" && !Array.isArray(v) ? ehMoveIds(v) : {}; });
   useEffect(() => { lsSet(LS.excluded, excl); }, [excl]);
   // Pflicht-Zutaten je Restaurant (fra_included, User 16.09.2026): { [exclusionKey bzw. key]: [Zutat-ids] }
-  const [incl, setIncl] = useState(() => { const v = lsGet(LS.included, {}); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; });
+  const [incl, setIncl] = useState(() => { const v = lsGet(LS.included, {}); return v && typeof v === "object" && !Array.isArray(v) ? ehMoveIds(v) : {}; });
   useEffect(() => { lsSet(LS.included, incl); }, [incl]);
   const setInclFor = (key, fn) => setIncl(prev => {
     const nx = fn(Array.isArray(prev[key]) ? prev[key] : []), o = { ...prev };
@@ -18770,14 +18934,16 @@ function App() {
         h(CopyNutrition,{n:sel.nutrition}),
         R.kind==="byo"?R.renderPanel(sel,ctx):h("div",{style:{marginBottom:16}},
           h("div",{style:{fontSize:10,color:"#555",fontFamily:S.mono,textTransform:"uppercase",letterSpacing:1,marginBottom:6}},"Items"),
-          ...(()=>{const plan=sel.items.some(y=>y.addon)?acAddonPlan(sel.items):null;return sel.items.map((x,xi)=>h("div",{key:xi,style:{display:"flex",alignItems:"flex-start",justifyContent:"space-between",gap:8,fontSize:12,padding:"4px 0",borderBottom:xi<sel.items.length-1?"1px solid #1f1f1f":"none"}},
+          R.itemsHint&&h("div",{style:{fontSize:11,color:"#777",lineHeight:1.45,marginBottom:4}},R.itemsHint),
+          ...(()=>{const plan=sel.items.some(y=>y.addon)?acAddonPlan(sel.items):null;return sel.items.map((x,xi)=>h("div",{key:xi,style:{padding:R.itemExtra?"7px 0":"4px 0",borderBottom:xi<sel.items.length-1?"1px solid #1f1f1f":"none"}},h("div",{style:{display:"flex",alignItems:"flex-start",justifyContent:"space-between",gap:8,fontSize:12}},
             h("span",{style:{color:"#e0e0e0",minWidth:0,flex:1}},(inSet.has(x.id)||(x.product&&inSet.has(x.product))?"★ ":"")+x.name,
               plan&&plan.at.has(xi)&&h("span",{style:{color:"#777",fontSize:10}},"  on "+sel.items[plan.at.get(xi)].name),
               x.warn&&h("div",{style:{fontSize:10,color:"#d9a441",lineHeight:1.35,marginTop:2}},"⚠ "+x.warn)),
-            h("span",{style:{color:"#999",fontFamily:S.mono,whiteSpace:"nowrap"}},x.kcal+" kcal · P "+x.protein+"g"+(x.price!=null?" · "+bowlEuro(x.price):""))
+            h("span",{style:{color:"#999",fontFamily:S.mono,whiteSpace:"nowrap"}},x.kcal+" kcal · P "+x.protein+"g"+(x.price!=null?" · "+bowlEuro(x.price):""))),
+            R.itemExtra&&R.itemExtra(x,xi,ctx)
           ));})(),
           sel.price!=null&&h("div",{style:{display:"flex",justifyContent:"space-between",gap:8,fontSize:12,padding:"6px 0 0",marginTop:4,borderTop:"1px solid #1f1f1f"}},
-            h("span",{style:{color:"#e0e0e0",fontWeight:600}},"Total price",h("span",{style:{color:"#777",fontWeight:400,fontSize:10}},"  "+R.platform+" menu prices, no fees")),
+            h("span",{style:{color:"#e0e0e0",fontWeight:600}},"Total price",h("span",{style:{color:"#777",fontWeight:400,fontSize:10}},"  "+(R.priceSource||R.platform+" menu prices, no fees"))),
             h("span",{style:{color:"#fff",fontFamily:S.mono,fontWeight:600,whiteSpace:"nowrap"}},bowlEuro(sel.price)))
         ),
         h(OrderGuide,{platform:R.platform,title:R.guideLabel,steps:orderStepsFor(R,sel)})

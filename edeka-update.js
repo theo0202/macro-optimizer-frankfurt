@@ -3,7 +3,7 @@
 // · jedes Produkt trägt seine Werte **je 100 g** (`p100`) und seine Menge `g` (Abtropfgewicht bei Konserven, sonst Packung bzw. kuratierte Portion)
 // · `price` = Packungspreis des Onlineshops, `url` = Produktseite (im Tracker anklickbar), `brand` = Marke für die Einkaufsliste
 // · Produkte ohne veröffentlichte Nährwerte (_meta.noData) fehlen im Block; Kategorien ohne Produkt ebenfalls
-// · Produkte ohne Online-Preis: price null · das Eat-Happy-Sortiment hat seit 22.12.2026 einen eigenen Block (eathappy-update.js), beide stehen im selben Tab
+// · Produkte ohne Online-Preis: price null · Eat Happy hat seit 22.12.2026 einen eigenen Datensatz und Tab (eathappy-update.js)
 "use strict";
 const path = require("path");
 const U = require("./update-lib.js");

@@ -17,8 +17,8 @@ const OUT = path.join(__dirname, "data", "edeka-raw.json");
 const SHOP = "https://graf-ffm.edeka.shop";
 const STORE = "EDEKA Graf, Frankfurt am Main";
 
-// Kategorien des Users (Reihenfolge = Reihenfolge der Chips; alle Default an). Eat Happy hat seit 22.12.2026 einen eigenen Datensatz mit eigenen
-// Kategorien (eathappy-crawl.js → data/eathappy-raw.json, User: „nicht mehr nur auf Edeka Graf Filiale bezogen, allgemein“)
+// Kategorien des Users (Reihenfolge = Reihenfolge der Chips; alle Default an). Eat Happy hat seit 22.12.2026 einen eigenen Datensatz und Tab
+// (eathappy-crawl.js → data/eathappy-raw.json, User: „hat nichts mehr mit Edeka Graf zu tun“)
 const CATS = [
   { id: "carbs", name: "Carbs & bases" },
   { id: "chicken", name: "Cooked chicken & meat" },

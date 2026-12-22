@@ -1,6 +1,6 @@
 // Generiert den MEALS-Block in index.html aus data/meals.json + data/edeka-raw.json + data/eathappy-raw.json: node meals-update.js [--refresh]
 // „Pre-selected meals“ (User 19.09.2026, Muster: der gleichnamige Tab im London-Tool): feste Kombinationen aus höchstens
-// vier verschiedenen Edeka-Produkten (bis 25.09.2026 drei), kein Optimizer. Seit 24.09.2026 darf ein Produkt mehrfach stehen
+// vier verschiedenen Produkten der Tabs Edeka Graf und Eat Happy (bis 25.09.2026 drei), kein Optimizer. Seit 24.09.2026 darf ein Produkt mehrfach stehen
 // (2× Sandwich, 2× Gyoza): in meals.json steht der Name dann zweimal, im Block steht jede Packung als eigene Zeile.
 //
 // **Der Block ist ein Schnappschuss** (User 19.09.2026): Namen, Mengen, Preise und alle acht Nährwerte stehen fertig im
@@ -22,7 +22,7 @@ const U = require("./update-lib.js");
 const KEY = "MEALS";
 const RAW = path.join(__dirname, "data", "meals.json");
 const EDEKA_RAW = path.join(__dirname, "data", "edeka-raw.json");
-const EATHAPPY_RAW = path.join(__dirname, "data", "eathappy-raw.json");   // seit 22.12.2026 eigener Datensatz (das ganze Eat-Happy-Sortiment)
+const EATHAPPY_RAW = path.join(__dirname, "data", "eathappy-raw.json");   // seit 22.12.2026 eigener Datensatz und Tab (das ganze Eat-Happy-Sortiment)
 const INDEX = path.join(__dirname, "index.html");
 const lit = o => JSON.stringify(o).replace(/"([A-Za-z_][A-Za-z0-9_]*)":/g, "$1:");
 const CATS = [{ id: "warm", name: "Warm" }, { id: "cold", name: "Cold" }];
@@ -47,6 +47,8 @@ function itemOf(p, grams) {
   if (p.eathappy) o.eathappy = true;   // Schalter „Must include Eat Happy“ (User 26.09.2026)
   if (p.variable) o.variable = true;   // Gewicht schwankt: die Werte gelten fürs Standardgewicht
   if (p.noShellfish) o.noShellfish = true;   // Eat Happy: Allergenliste geprüft („California …“ im Namen ist dann kein Schalentier)
+  if (p.surimi) o.surimi = true;       // Eat Happy: Surimi — das Panel nennt mit ⚠ die Krebstiere der Allergenliste (User 22.12.2026)
+  if (p.warn) o.warn = p.warn;         // Eat Happy: auffällige Angabe der Website (⚠)
   if (p.offline) o.offline = true;     // weder im Onlineshop noch auf edeka.de (Kulturheidelbeeren): kein Link, kein Preis
   // Quelle der Werte wie im Supermarkt-Tab (edeka-update.js): Herstellerseite als Domain, sonst die benannte Referenz
   if (p.manufacturerUrl) o.ref = (p.manufacturerUrl.match(/^https?:\/\/(?:www\.)?([^/]+)/) || [])[1] + " (manufacturer)";
@@ -67,10 +69,10 @@ function containerOf(items) {
 
 const itemsKey = items => items.map(x => x.id + "@" + x.g).join("|");
 
-// Produkte des Edeka-Tabs aus beiden Datensätzen: Markt (Schalentier fehlt dort ohnehin) + Eat Happy ohne die Boxen mit Krebstieren
+// Produkte beider Tabs: Edeka Graf (Schalentier fehlt dort ohnehin) + Eat Happy ohne die Boxen mit Krebstieren
 const catalogOf = (edeka, eathappy) => ({ items: edeka.items.concat(((eathappy && eathappy.items) || []).filter(x => !x.shellfish)) });
 
-// edeka = Produkte des Edeka-Tabs ({ items }, siehe catalogOf); old = bisheriger Block ({ updated, meals }) oder null; refresh = true (alle Gerichte neu aus den Edeka-Daten) oder
+// edeka = Produkte der Tabs Edeka Graf und Eat Happy ({ items }, siehe catalogOf); old = bisheriger Block ({ updated, meals }) oder null; refresh = true (alle Gerichte neu aus den Edeka-Daten) oder
 // eine Liste von Gericht-ids (nur diese neu)
 function buildData(raw, edeka, opts) {
   const o = opts || {};
@@ -91,7 +93,7 @@ function buildData(raw, edeka, opts) {
     for (const n of distinct) if (m.items.filter(x => x === n).length > MAX_SAME) throw new Error(m.id + ": „" + n + "“ mehr als " + MAX_SAME + "×");
     let items = m.items.map(n => {
       const p = byName.get(n);
-      if (!p) throw new Error(m.id + ": Produkt „" + n + "“ gibt es im Edeka-Tab nicht");
+      if (!p) throw new Error(m.id + ": Produkt „" + n + "“ gibt es weder bei Edeka Graf noch bei Eat Happy");
       return itemOf(p, m.g && m.g[n] != null ? m.g[n] : null);
     });
     let asOf = today;

@@ -4,50 +4,51 @@
     "fetchedAt": "2026-12-22T13:33:59.641Z",
     "basis": "Offizielle Werte **je 100 g** für den ganzen Boxinhalt inkl. Saucen (Eat Happy) × Standardgewicht der Produktseite. Das Gewicht schwankt täglich → im Tracker änderbar (Gramm vom Etikett), der Boxpreis bleibt. Ballaststoffe nennt Eat Happy nicht → 0",
     "rules": [
-      "alle Produkte der Website, unabhängig davon, was eine einzelne Theke führt; Namen exakt wie auf eathappy.de mit „Eat Happy“ davor",
+      "alle Produkte der Website, unabhängig davon, was eine einzelne Theke führt; Namen exakt wie auf eathappy.de (siteName; name = mit „Eat Happy“ davor — daraus entsteht die id, und so heißen die Boxen in den Pre-selected meals)",
       "Preis = Shop-Preis der Produktliste ohne gewählten Standort (laut Eat Happy je Abholort ggf. anders); der Grundpreis der Produktseite hängt teils hinterher (priceDiffs)",
       "nicht im Tracker: was laut Allergenliste Krebs- oder Weichtiere enthält (Allergie des Users) — „Kann Spuren enthalten“ zählt nicht; Ausnahme: kommen die Krebstiere nur vom Surimi, ist das Produkt mit Hinweis drin (User 22.12.2026)"
     ],
     "decisions": [
-      "User 24.09.2026: Eat Happy (Sushi-/Bowl-Theke im Markt) mit Schalter „No Eat Happy“ (Default AN); Standardgewicht von eathappy.de, im Tracker änderbar (das Gewicht schwankt täglich, wie Sushi Daily im London-Tool) — zuerst die 7 verlinkten Boxen",
-      "User 22.12.2026: „Baue bei eat happy jetzt alle Produkte ein die es auf der Website gibt. Wirklich alle. Nur die nicht die konkret Garnelen enthalten („Spuren von“ ist okay) … Nicht mehr nur auf Edeka Graf Filiale … bezogen. allgemein.“ → das ganze Sortiment im Edeka-Tab, eigener Datensatz (bis dahin Teil von data/edeka-raw.json)",
-      "User 22.12.2026 (auf die Rückfrage zu den Produkten, die „Krebstiere“, aber keine Garnele nennen): „Surimi ist okay, ist ja Weißfisch“ → die Produkte mit Surimi sind im Tracker, jedes mit dem Hinweis auf die Krebstiere seiner Allergenliste (dem User genannt: Surimi enthält oft Krebsextrakt). Garnele bleibt draußen, ebenso Krebstiere ohne erkennbare Quelle (Feel Good Box Lachs)"
+      "User 24.09.2026: Eat Happy (Sushi-/Bowl-Theke im Markt) mit Schalter „No Eat Happy“ (Default AN) im Edeka-Tab; Standardgewicht von eathappy.de, im Tracker änderbar (das Gewicht schwankt täglich, wie Sushi Daily im London-Tool) — zuerst die 7 verlinkten Boxen",
+      "User 22.12.2026: „Baue bei eat happy jetzt alle Produkte ein die es auf der Website gibt. Wirklich alle. Nur die nicht die konkret Garnelen enthalten („Spuren von“ ist okay) … Nicht mehr nur auf Edeka Graf Filiale … bezogen. allgemein.“ → das ganze Sortiment, eigener Datensatz (bis dahin Teil von data/edeka-raw.json); „die gramm zahl sollte wie immer anpassbar sein“",
+      "User 22.12.2026 (auf die Rückfrage zu den Produkten, die „Krebstiere“, aber keine Garnele nennen): „Surimi ist okay, ist ja Weißfisch“ → die Produkte mit Surimi sind im Tracker, jedes mit dem Hinweis auf die Krebstiere seiner Allergenliste (dem User genannt: Surimi enthält oft Krebsextrakt). Garnele bleibt draußen, ebenso Krebstiere ohne erkennbare Quelle (Feel Good Box Lachs)",
+      "User 22.12.2026 (das Sortiment stand bis dahin als eigene Gruppe im Edeka-Tab): „Nein ich will wie für alle anderen Restaurants einen eigenen Reiter für Eat Happy, hat nichts mehr mit Edeka Graf zu tun!“ → eigener Tab „Eat Happy (In-Store)“; aus dem Edeka-Tab ganz raus (Kategorien, Schalter „No Eat Happy“, Suche, Warenkorb, Ask Claude)"
     ],
     "cats": [
       {
         "id": "eh_bowls",
-        "name": "Eat Happy bowls",
-        "short": "Bowls"
+        "name": "Bowls",
+        "on": true
       },
       {
         "id": "eh_boxes",
-        "name": "Eat Happy mixed boxes",
-        "short": "Mixed boxes"
+        "name": "Mixed boxes",
+        "on": true
       },
       {
         "id": "eh_california",
-        "name": "Eat Happy California & futo rolls",
-        "short": "California & futo rolls"
+        "name": "California & futo rolls",
+        "on": true
       },
       {
         "id": "eh_maki",
-        "name": "Eat Happy maki, nigiri & sashimi",
-        "short": "Maki, nigiri & sashimi"
+        "name": "Maki, nigiri & sashimi",
+        "on": true
       },
       {
         "id": "eh_snacks",
-        "name": "Eat Happy wraps & snacks",
-        "short": "Wraps & snacks"
+        "name": "Wraps & snacks",
+        "on": true
       },
       {
         "id": "eh_desserts",
-        "name": "Eat Happy desserts",
-        "short": "Desserts"
+        "name": "Desserts",
+        "on": false
       },
       {
         "id": "eh_platters",
-        "name": "Eat Happy platters",
-        "short": "Platters"
+        "name": "Platters",
+        "on": true
       }
     ],
     "listing": {
@@ -291,38 +292,38 @@
   "cats": [
     {
       "id": "eh_bowls",
-      "name": "Eat Happy bowls",
-      "short": "Bowls"
+      "name": "Bowls",
+      "on": true
     },
     {
       "id": "eh_boxes",
-      "name": "Eat Happy mixed boxes",
-      "short": "Mixed boxes"
+      "name": "Mixed boxes",
+      "on": true
     },
     {
       "id": "eh_california",
-      "name": "Eat Happy California & futo rolls",
-      "short": "California & futo rolls"
+      "name": "California & futo rolls",
+      "on": true
     },
     {
       "id": "eh_maki",
-      "name": "Eat Happy maki, nigiri & sashimi",
-      "short": "Maki, nigiri & sashimi"
+      "name": "Maki, nigiri & sashimi",
+      "on": true
     },
     {
       "id": "eh_snacks",
-      "name": "Eat Happy wraps & snacks",
-      "short": "Wraps & snacks"
+      "name": "Wraps & snacks",
+      "on": true
     },
     {
       "id": "eh_desserts",
-      "name": "Eat Happy desserts",
-      "short": "Desserts"
+      "name": "Desserts",
+      "on": false
     },
     {
       "id": "eh_platters",
-      "name": "Eat Happy platters",
-      "short": "Platters"
+      "name": "Platters",
+      "on": true
     }
   ],
   "items": [

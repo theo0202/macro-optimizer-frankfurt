@@ -14,7 +14,7 @@ global.document = { getElementById: () => null };
 const lsStore = new Map();
 global.localStorage = { getItem: k => (lsStore.has(k) ? lsStore.get(k) : null), setItem: (k, v) => lsStore.set(k, String(v)), removeItem: k => lsStore.delete(k) };
 
-(0, eval)(SCRIPT + "\n;globalThis.__t = { LS_PREFIX, LS, lsGet, lsSet, COMPLEAT, DEANDAVID, KEYS, sumN, score, scoreVec, sortResults, parseMacroScreenshot, SHELLFISH_RE, SHELLFISH_NAMES, SHELLFISH_SAFE, isShellfish, comboLabel, acOrderSteps, resultKey, alaCarteCombos, bowlCombos, bowlShareL, bowlShareLB, bowlKcalShareMin, BOWL_MAX_WORK, BOWL_MAX_MS, bowlOverLB, bowlRole, bowlEuro, bowlPreselectNote, bowlSubtitle, compleatEntry, bowlSummary, bowlOrderSteps, bowlSearchEntries, bowlExcludables, bowlIncludables, addInclude, includablesFor, bowlOptimize, bowlEntry, BOWL_LABELS, bowlValidate, switchPass, COMPLEAT_BLOCKED, compleatOptimize, RESERVED_TABS, defaultRestoState, initRestoStates, allState, toggleSwitch, optimizeAC, runOptimize, orderStepsFor, searchEntriesFor, summarizeResult, RESTAURANTS, RESTO_BY_KEY, validateRegistry, optimizeAll, buildSearchIndex, SEARCH_INDEX, foldVariants, searchItems, orderTotal, matchesQuery, excludablesFor, SPECIAL_TABS, DEFAULT_TAB, bowlIndex, BOWL_INDEX_CACHE, BOWL_INDEX_MAX_POINTS, bowlScoreKeys, switchForce, switchForcePass, switchLimit, bowlExtrasChip, COMPLEAT_QUINOA, COMPLEAT_EXTRAS, SUBWAY, SUBWAY_BLOCKED, SUBWAY_SWITCHES, SUBWAY_NOTE, subwayCombos, subwayOptimize, subwaySummary, subwayOrderSteps, subwaySearchEntries, subwayMenu, subwayMenuOf, subwayValidate, bowlSameKey, bowlDedupe, MCDONALDS, CHIDOBA, CHIDOBA_SWITCHES, CHIDOBA_TYPES, CHIDOBA_NOTE, chidobaMenu, chidobaCombos, chidobaOptimize, chidobaSummary, chidobaOrderSteps, chidobaRemovals, chidobaSearchEntries, chidobaListEntries, chidobaValidate, chidobaSnackMenu, chidobaSnackGroup, chidobaItemsMax, CHIDOBA_ITEMS_CAP, chidobaCard, chidobaConfigCard, chidobaStepEntries, chidobaCatOn, subwaySetVeggies, subwayVeggieIngs, LORYS, KAFFEEBOHNE, acVariantKey, acExcluded, STADTSALAT, STADTSALAT_SWITCHES, STADTSALAT_KIND, STADTSALAT_NOTE, stadtsalatMenus, stadtsalatCombos, stadtsalatSameKey, stadtsalatSummary, stadtsalatOrderSteps, stadtsalatSearchEntries, stadtsalatListEntries, stadtsalatValidate, BEETSROOTS, FITKITCHEN, BURGERMEISTER, acAddonPlan, EDEKA, PREPMYMEAL, edekaCats, edekaCatalog, edekaScale, edekaSearch, edekaFixes, edekaSaveFix, edekaClearFix, edekaApplyFix, edekaById, edekaTotal, edekaItemsOf, edekaLoad, edekaSave, edekaMode, edekaOptimize, edekaValidate, edekaListEntries, edekaSearchEntries, edekaExtra, edekaStatus, edekaWarn, MEALS, mealProductList, MEALS_ASOF, MEALS_BOXES, mealsConfigCard, mealSearchText, mealsOptimize, mealsValidate, mealItems, mealsOrderSteps, nutritionCopyText, CopyNutrition, SHARE_VIEWS, SHARE_VIEW, shareViewFrom, visibleTabs, VISIBLE_TABS, viewSearchIndex, VIEW_SEARCH_INDEX, viewShows, SHOW_SCREENSHOT_IMPORT, showTabRow, SHOW_TAB_ROW, APP_CODE, appNeedsCode, appUnlock, AppGate, compleatBuilderAvailable, compleatBuildMode, compleatCleanPicks, compleatStaleNote, compleatAmountNote, compleatFixNote, compleatFixFooter, compleatUnavailable, compleatUnavailableNote, compleatSoldOutNote, compleatPickList, compleatCanAdd, compleatPickStep, bowlAssemble, bowlRequireHint, compleatManualResult, compleatCompletionMenu, compleatComplete, compleatBuildLoad, compleatBuildSave, compleatConfigCard, compleatBuilder, OrderGuide, MacroBars, bowlPanel, bowlCard, bowlConfigParts, EDEKA_FIX_CODE, edekaFixToggle, edekaFixUnlock, edekaConfigCard, EDEKA_ALL, EATHAPPY, edekaExpired, edekaEatHappyNote, edekaCard, edekaPanel, edekaSetMode, EDEKA_AI_MODEL, EDEKA_AI_EFFORT, EDEKA_AI_SDK_URL, EDEKA_AI_KEYS, EDEKA_AI_TOP, edekaAiAvailable, edekaAiKey, edekaAiSetKey, edekaAiMaskKey, edekaAiClean, edekaAiLoad, edekaAiCatalog, edekaAiSystem, edekaAiSchema, edekaAiInfo, edekaAiUserText, edekaAiParams, edekaAiErrorText, edekaAiParse, edekaAiSanitize, edekaAiAsk, edekaAiRanges, edekaAiScore, edekaAiScoreV, edekaAiChecks, edekaAiSlotItems, edekaAiPool, edekaAiCombos, edekaAiSubmit, edekaAiCard, edekaSlotCombos, edekaSlotOptimize, EDEKA_SLOTS, TAB_TARGET_FIELDS, initTabTargets, tabTargetValue, buildTargets, advSummary, tabTargetsHint, BLOCKHOUSE, BLOCKHOUSE_SWITCHES, BLOCKHOUSE_EXTRAS, BLOCKHOUSE_FIX_NOTE, BLOCKHOUSE_FIX_FOOTER, BLOCKHOUSE_KIND, BLOCKHOUSE_MENUS, BLOCKHOUSE_NOTE, blockhouseMenus, blockhouseCombos, blockhouseOptimize, blockhouseSummary, blockhouseCard, blockhouseNotes, blockhousePanel, blockhouseOrderSteps, blockhouseSearchEntries, blockhouseListEntries, blockhouseConfigCard, blockhouseValidate, blockhouseSub, BLOCKHOUSE_BUILD, BLOCKHOUSE_BUILD_QTY, BLOCKHOUSE_BUILD_MAINS, BLOCKHOUSE_BUILD_NOTE, BLOCKHOUSE_STEAK_SET, blockhouseBuildMode, blockhouseBuildMenu, blockhouseBuildMain, blockhouseBuildPick, blockhouseBuildLoad, blockhouseBuildSave, blockhouseBuildSet, blockhouseBuildResult, blockhouseBuilder, blockhouseMain, blockhouseBuildStep, blockhouseBuildFix, blockhouseBuildLocked, bowlRequireHint, COMPLEATWINTER, CW_NOTE, CW_SWITCHES, CW_EXTRAS, compleatWinterMenus, compleatWinterOptimize, compleatWinterSameKey, compleatWinterListEntries, compleatWinterValidate, compleatWinterKeep, CW_VARIANTS, variantMenuCombos, CW_UE, CWU_NOTE, CWU_SWITCHES, cwMake, CW_WOLT, CWW_NOTE, CWW_SWITCHES, MCDONALDS_ALL, deDate, MCD_WOLT_NOTE, MCD_WOLT_FOOTER, mcdAllNote, MCD_ALL_FOOTER, MCD_BUILD_QTY, MCD_BUILD_NOTE, mcdBuildMode, mcdBuildItems, mcdBuildClean, mcdBuildStep, mcdCanAdd, mcdBuildLoad, mcdBuildSet, mcdBuildResult, mcdConfigTop, mcdBuilder, ResultCard, KNUSPR, KNUSPR_ITEMS, KN_BY_ID, KN_CAT, KN_SLOTS, KN_LAMBDA, KN_VEG_G, KN_VEG_DEF, KN_EGG_G, KN_FAT_LO, KN_FAT_HI, KN_WHOLE_RE, knItem, knTargetKcal, knLo, knBounds, knPoolOk, knSlotItems, knTerms, knFit, knExact3, knGreedy, knVertex, knSimplexFit, knObjective, knScale, knDish, knCand, knDishes, KNUSPR_SWITCHES, knusprMode, knClean, knusprLoad, knusprSave, knPool, knusprOptimize, knusprConfigCard, knusprSummary, knusprCard, knusprPanel, knusprOrderSteps, knusprSearchEntries, knusprListEntries, knusprValidate, knSearch, knBrowse, knDefaultG, knFitPicks, knusprBuilder, knCost, knPackCount, knAmountText, knLink, KNUSPR_NOTE, KN_SAVED_NOTE, KN_COMPLETE_NOTE, KN_NAME_MAX, KN_SAVE_MAX, KN_SAVE_ERR, knCleanName, knNameKey, knToday, knSnap, knSnapOk, knSnapItem, knItemOf, knNewId, knSavedClean, knSavedAdd, knSavedRename, knSavedDelete, knSavedDish, knSavedResults, knDoSave, knLoadSaved, knRenameSaved, KnSaveForm, KnSavedActions };");
+(0, eval)(SCRIPT + "\n;globalThis.__t = { LS_PREFIX, LS, lsGet, lsSet, COMPLEAT, DEANDAVID, KEYS, sumN, score, scoreVec, sortResults, parseMacroScreenshot, SHELLFISH_RE, SHELLFISH_NAMES, SHELLFISH_SAFE, isShellfish, comboLabel, acOrderSteps, resultKey, alaCarteCombos, bowlCombos, bowlShareL, bowlShareLB, bowlKcalShareMin, BOWL_MAX_WORK, BOWL_MAX_MS, bowlOverLB, bowlRole, bowlEuro, bowlPreselectNote, bowlSubtitle, compleatEntry, bowlSummary, bowlOrderSteps, bowlSearchEntries, bowlExcludables, bowlIncludables, addInclude, includablesFor, bowlOptimize, bowlEntry, BOWL_LABELS, bowlValidate, switchPass, COMPLEAT_BLOCKED, compleatOptimize, RESERVED_TABS, defaultRestoState, initRestoStates, allState, toggleSwitch, optimizeAC, runOptimize, orderStepsFor, searchEntriesFor, summarizeResult, RESTAURANTS, RESTO_BY_KEY, validateRegistry, optimizeAll, buildSearchIndex, SEARCH_INDEX, foldVariants, searchItems, orderTotal, matchesQuery, excludablesFor, SPECIAL_TABS, DEFAULT_TAB, bowlIndex, BOWL_INDEX_CACHE, BOWL_INDEX_MAX_POINTS, bowlScoreKeys, switchForce, switchForcePass, switchLimit, bowlExtrasChip, COMPLEAT_QUINOA, COMPLEAT_EXTRAS, SUBWAY, SUBWAY_BLOCKED, SUBWAY_SWITCHES, SUBWAY_NOTE, subwayCombos, subwayOptimize, subwaySummary, subwayOrderSteps, subwaySearchEntries, subwayMenu, subwayMenuOf, subwayValidate, bowlSameKey, bowlDedupe, MCDONALDS, CHIDOBA, CHIDOBA_SWITCHES, CHIDOBA_TYPES, CHIDOBA_NOTE, chidobaMenu, chidobaCombos, chidobaOptimize, chidobaSummary, chidobaOrderSteps, chidobaRemovals, chidobaSearchEntries, chidobaListEntries, chidobaValidate, chidobaSnackMenu, chidobaSnackGroup, chidobaItemsMax, CHIDOBA_ITEMS_CAP, chidobaCard, chidobaConfigCard, chidobaStepEntries, chidobaCatOn, subwaySetVeggies, subwayVeggieIngs, LORYS, KAFFEEBOHNE, acVariantKey, acExcluded, STADTSALAT, STADTSALAT_SWITCHES, STADTSALAT_KIND, STADTSALAT_NOTE, stadtsalatMenus, stadtsalatCombos, stadtsalatSameKey, stadtsalatSummary, stadtsalatOrderSteps, stadtsalatSearchEntries, stadtsalatListEntries, stadtsalatValidate, BEETSROOTS, FITKITCHEN, BURGERMEISTER, acAddonPlan, EDEKA, PREPMYMEAL, edekaCats, edekaCatalog, edekaScale, edekaSearch, edekaFixes, edekaSaveFix, edekaClearFix, edekaApplyFix, edekaById, edekaTotal, edekaItemsOf, edekaLoad, edekaSave, edekaMode, edekaOptimize, edekaValidate, edekaListEntries, edekaSearchEntries, edekaExtra, edekaStatus, MEALS, mealProductList, MEALS_ASOF, MEALS_BOXES, mealsConfigCard, mealSearchText, mealsOptimize, mealsValidate, mealItems, mealsOrderSteps, nutritionCopyText, CopyNutrition, SHARE_VIEWS, SHARE_VIEW, shareViewFrom, visibleTabs, VISIBLE_TABS, viewSearchIndex, VIEW_SEARCH_INDEX, viewShows, SHOW_SCREENSHOT_IMPORT, showTabRow, SHOW_TAB_ROW, APP_CODE, appNeedsCode, appUnlock, AppGate, compleatBuilderAvailable, compleatBuildMode, compleatCleanPicks, compleatStaleNote, compleatAmountNote, compleatFixNote, compleatFixFooter, compleatUnavailable, compleatUnavailableNote, compleatSoldOutNote, compleatPickList, compleatCanAdd, compleatPickStep, bowlAssemble, bowlRequireHint, compleatManualResult, compleatCompletionMenu, compleatComplete, compleatBuildLoad, compleatBuildSave, compleatConfigCard, compleatBuilder, OrderGuide, MacroBars, bowlPanel, bowlCard, bowlConfigParts, EDEKA_FIX_CODE, edekaFixToggle, edekaFixUnlock, edekaConfigCard, EDEKA_ALL, EATHAPPY, EATHAPPY_DATA, EATHAPPY_SWITCHES, EH_BUILD_MAX, EH_BUILD_NOTE, isExpired, ehWarn, ehStatus, ehGram, ehBox, ehNote, ehBuildLoad, ehBuildResult, ehValidate, ehMoveIds, edekaCard, edekaPanel, edekaSetMode, EDEKA_AI_MODEL, EDEKA_AI_EFFORT, EDEKA_AI_SDK_URL, EDEKA_AI_KEYS, EDEKA_AI_TOP, edekaAiAvailable, edekaAiKey, edekaAiSetKey, edekaAiMaskKey, edekaAiClean, edekaAiLoad, edekaAiCatalog, edekaAiSystem, edekaAiSchema, edekaAiInfo, edekaAiUserText, edekaAiParams, edekaAiErrorText, edekaAiParse, edekaAiSanitize, edekaAiAsk, edekaAiRanges, edekaAiScore, edekaAiScoreV, edekaAiChecks, edekaAiSlotItems, edekaAiPool, edekaAiCombos, edekaAiSubmit, edekaAiCard, edekaSlotCombos, edekaSlotOptimize, EDEKA_SLOTS, TAB_TARGET_FIELDS, initTabTargets, tabTargetValue, buildTargets, advSummary, tabTargetsHint, BLOCKHOUSE, BLOCKHOUSE_SWITCHES, BLOCKHOUSE_EXTRAS, BLOCKHOUSE_FIX_NOTE, BLOCKHOUSE_FIX_FOOTER, BLOCKHOUSE_KIND, BLOCKHOUSE_MENUS, BLOCKHOUSE_NOTE, blockhouseMenus, blockhouseCombos, blockhouseOptimize, blockhouseSummary, blockhouseCard, blockhouseNotes, blockhousePanel, blockhouseOrderSteps, blockhouseSearchEntries, blockhouseListEntries, blockhouseConfigCard, blockhouseValidate, blockhouseSub, BLOCKHOUSE_BUILD, BLOCKHOUSE_BUILD_QTY, BLOCKHOUSE_BUILD_MAINS, BLOCKHOUSE_BUILD_NOTE, BLOCKHOUSE_STEAK_SET, blockhouseBuildMode, blockhouseBuildMenu, blockhouseBuildMain, blockhouseBuildPick, blockhouseBuildLoad, blockhouseBuildSave, blockhouseBuildSet, blockhouseBuildResult, blockhouseBuilder, blockhouseMain, blockhouseBuildStep, blockhouseBuildFix, blockhouseBuildLocked, bowlRequireHint, COMPLEATWINTER, CW_NOTE, CW_SWITCHES, CW_EXTRAS, compleatWinterMenus, compleatWinterOptimize, compleatWinterSameKey, compleatWinterListEntries, compleatWinterValidate, compleatWinterKeep, CW_VARIANTS, variantMenuCombos, CW_UE, CWU_NOTE, CWU_SWITCHES, cwMake, CW_WOLT, CWW_NOTE, CWW_SWITCHES, MCDONALDS_ALL, deDate, MCD_WOLT_NOTE, MCD_WOLT_FOOTER, mcdAllNote, MCD_ALL_FOOTER, MCD_BUILD_QTY, MCD_BUILD_NOTE, mcdBuildMode, mcdBuildItems, mcdBuildClean, mcdBuildStep, mcdCanAdd, mcdBuildLoad, mcdBuildSet, mcdBuildResult, mcdConfigTop, mcdBuilder, ResultCard, KNUSPR, KNUSPR_ITEMS, KN_BY_ID, KN_CAT, KN_SLOTS, KN_LAMBDA, KN_VEG_G, KN_VEG_DEF, KN_EGG_G, KN_FAT_LO, KN_FAT_HI, KN_WHOLE_RE, knItem, knTargetKcal, knLo, knBounds, knPoolOk, knSlotItems, knTerms, knFit, knExact3, knGreedy, knVertex, knSimplexFit, knObjective, knScale, knDish, knCand, knDishes, KNUSPR_SWITCHES, knusprMode, knClean, knusprLoad, knusprSave, knPool, knusprOptimize, knusprConfigCard, knusprSummary, knusprCard, knusprPanel, knusprOrderSteps, knusprSearchEntries, knusprListEntries, knusprValidate, knSearch, knBrowse, knDefaultG, knFitPicks, knusprBuilder, knCost, knPackCount, knAmountText, knLink, KNUSPR_NOTE, KN_SAVED_NOTE, KN_COMPLETE_NOTE, KN_NAME_MAX, KN_SAVE_MAX, KN_SAVE_ERR, knCleanName, knNameKey, knToday, knSnap, knSnapOk, knSnapItem, knItemOf, knNewId, knSavedClean, knSavedAdd, knSavedRename, knSavedDelete, knSavedDish, knSavedResults, knDoSave, knLoadSaved, knRenameSaved, KnSaveForm, KnSavedActions };");
 const T = globalThis.__t;
 const U = require("./update-lib.js");
 
@@ -4125,13 +4125,13 @@ sect("EDEKA Graf (In-Store, Supermarkt)");
 const ED = T.RESTO_BY_KEY.edeka, EDD = T.EDEKA;
 const rawED = U.readJSON(__dirname + "/data/edeka-raw.json");
 const updED = require("./edeka-update.js");
-const EHD = T.EATHAPPY, rawEH = U.readJSON(__dirname + "/data/eathappy-raw.json");   // Eat Happy: eigener Datensatz und Block seit 22.12.2026
+const EHD = T.EATHAPPY, rawEH = U.readJSON(__dirname + "/data/eathappy-raw.json");   // Eat Happy: eigener Datensatz, Block und Tab seit 22.12.2026
 const ehId = name => U.slugId("Eat Happy " + name);
 const edItem = id => T.EDEKA_ALL.items.find(x => x.id === id);
 const edRaw = name => rawED.items.find(x => x.name === name) || rawED.items.find(x => x.idName === name);   // auch über den ursprünglichen Namen (RENAMED)
-check("Registry: Edeka Graf (In-Store) — eigener Supermarkt-Tab (byo), accurate, nicht in All/Accurate, Einkaufsliste statt Order Guide, Schalter „No frozen food“ AN, „Include PrepMyMeal“ AUS, „No tuna“ AN, „No fish“ AUS, „No Eat Happy“ AN, „Rice + protein + tins“ AUS",
+check("Registry: Edeka Graf (In-Store) — eigener Supermarkt-Tab (byo), accurate, nicht in All/Accurate, Einkaufsliste statt Order Guide, Schalter „No frozen food“ AN, „Include PrepMyMeal“ AUS, „No tuna“ AN, „No fish“ AUS, „Rice + protein + tins“ AUS",
   !!ED && ED.kind === "byo" && ED.platform === "In-Store" && ED.accurate === true && ED.skipAll === true && ED.guideLabel === "🛒 Shopping list (EDEKA Graf)" &&
-  ED.switches.map(x => x.id + ":" + x.def).join() === "noFrozen:true,prepMyMeal:false,noTuna:true,noFish:false,noEatHappy:true,riceBowl:false" && typeof ED.hideResults === "function" && typeof ED.renderExtra === "function" && typeof ED.initState === "function", true);
+  ED.switches.map(x => x.id + ":" + x.def).join() === "noFrozen:true,prepMyMeal:false,noTuna:true,noFish:false,riceBowl:false" && typeof ED.hideResults === "function" && typeof ED.renderExtra === "function" && typeof ED.initState === "function", true);
 check("EDEKA-Block = edeka-update.js(data/edeka-raw.json) (Block aktuell)", (() => {
   const d = updED.buildData(rawED);
   return JSON.stringify(d.cats) === JSON.stringify(EDD.cats) && JSON.stringify(d.items) === JSON.stringify(EDD.items);
@@ -4514,9 +4514,9 @@ check("Gerade nicht verfügbar ≠ Daten weg: jede Konserve in Aufguss behält i
       (x.valuesFrom && !x.manufacturerUrl ? x.basis === "" && !!rawED._meta.referenceValues[x.name] : (!!x.storage || !!x.ingredients) && /^je 100 g/.test(x.basis))) &&
     rawED._meta.unavailable.length === un.length;
 })(), true);
-const MK_N = 212, ED_N = MK_N + EHD.items.length;   // MK_N = Produkte des Marktes (EDEKA-Block), ED_N = der ganze Tab ohne PrepMyMeal (seit 22.12.2026 stehen die Eat-Happy-Produkte in ihrem eigenen Block, bis dahin 7 davon hier: 219) (10.12.2026: + 9 vegane Fleischalternativen auf Sojabasis; 22.11.2026: + Rapunzel Bohnen-Mix und Bunte Riesenbohnen, diese nur im Laden; 17.11.2026: + Rapunzel Borlotti Bohnen, nur im Laden; 04.11.2026: + HAK Schwarze Bohnen; 03.11.2026: + 3 Rapunzel-Dosen; 30.10.2026: + Weiße Riesenbohnen; bis 12.10.2026: 114; 13.10.2026: + 17 fertige Reis-Mischungen; 19.10.2026: + 9 Bohnen-Konserven und 44 Bowl-Zutaten; 20.10.2026: − 10 Pilze und Kimchi; 26.10.2026: + 10 Express-Reis-Beutel und die 2 Bohnen-Dosen aus WAITING; 29.10.2026: − 3 Ben's-Original-Beutel à 250 g; 30.10.2026: + 20 Proteinriegel)
-check("Alle 212 Produkte des Marktes im Tracker, 21 Kategorien wie vom User gruppiert, dazu das Eat-Happy-Sortiment als eigener Block mit eigenen Kategorien (22.12.2026; bis dahin 219 / 23 mit den 7 ersten Eat-Happy-Boxen) (10.12.2026 dazu: 9 vegane Fleischalternativen auf Sojabasis — Vegan protein & tofu 18; 22.11.2026 dazu: Rapunzel Bohnen-Mix und Bunte Riesenbohnen — Beans, chickpeas & lentils 33; 17.11.2026 dazu: Rapunzel Borlotti Bohnen — Beans, chickpeas & lentils 31; 04.11.2026 dazu: HAK Schwarze Bohnen — Beans, chickpeas & lentils 30; 03.11.2026 dazu: 3 Rapunzel-Dosen; 30.10.2026 dazu: Protein bars 20 und die Weißen Riesenbohnen — Beans, chickpeas & lentils 26; 22.09.2026: Fish 5; 24.09.2026: Eat Happy Bowls 5 + Sushi 2, 3 Burritos in „Sandwiches & Wraps“, Berries 2, Fresh vegetables 6; 13.10.2026: Carbs & bases 23, seit 26.10.2026 33, seit 29.10.2026 30; Beans, chickpeas & lentils seit 26.10.2026 25; 19.10.2026: Beans, chickpeas & lentils 23, Edamame, peas & veg 37 und Mushrooms 10 — am 20.10.2026 ohne Pilze und Kimchi: Edamame, peas & veg 36), alle Chips an",
-  rawED.items.length === MK_N && EDD.items.length === MK_N && T.EDEKA_ALL.items.length === ED_N + 73 && rawED._meta.noData.length === 0 && EDD.items.filter(x => x.cat === "carbs").length === 30 &&
+const ED_N = 212;   // Produkte des Edeka-Tabs ohne PrepMyMeal (22.12.2026: ohne die 7 Eat-Happy-Boxen, Eat Happy hat einen eigenen Tab; bis dahin 219; 10.12.2026: + 9 vegane Fleischalternativen auf Sojabasis; 22.11.2026: + Rapunzel Bohnen-Mix und Bunte Riesenbohnen, diese nur im Laden; 17.11.2026: + Rapunzel Borlotti Bohnen, nur im Laden; 04.11.2026: + HAK Schwarze Bohnen; 03.11.2026: + 3 Rapunzel-Dosen; 30.10.2026: + Weiße Riesenbohnen; bis 12.10.2026: 114; 13.10.2026: + 17 fertige Reis-Mischungen; 19.10.2026: + 9 Bohnen-Konserven und 44 Bowl-Zutaten; 20.10.2026: − 10 Pilze und Kimchi; 26.10.2026: + 10 Express-Reis-Beutel und die 2 Bohnen-Dosen aus WAITING; 29.10.2026: − 3 Ben's-Original-Beutel à 250 g; 30.10.2026: + 20 Proteinriegel)
+check("Alle 212 Produkte des Marktes im Tracker, 21 Kategorien wie vom User gruppiert (22.12.2026: Eat Happy hat einen eigenen Tab; bis dahin 219 / 23 mit 7 Boxen) (10.12.2026 dazu: 9 vegane Fleischalternativen auf Sojabasis — Vegan protein & tofu 18; 22.11.2026 dazu: Rapunzel Bohnen-Mix und Bunte Riesenbohnen — Beans, chickpeas & lentils 33; 17.11.2026 dazu: Rapunzel Borlotti Bohnen — Beans, chickpeas & lentils 31; 04.11.2026 dazu: HAK Schwarze Bohnen — Beans, chickpeas & lentils 30; 03.11.2026 dazu: 3 Rapunzel-Dosen; 30.10.2026 dazu: Protein bars 20 und die Weißen Riesenbohnen — Beans, chickpeas & lentils 26; 22.09.2026: Fish 5; 24.09.2026: Eat Happy Bowls 5 + Sushi 2, 3 Burritos in „Sandwiches & Wraps“, Berries 2, Fresh vegetables 6; 13.10.2026: Carbs & bases 23, seit 26.10.2026 33, seit 29.10.2026 30; Beans, chickpeas & lentils seit 26.10.2026 25; 19.10.2026: Beans, chickpeas & lentils 23, Edamame, peas & veg 37 und Mushrooms 10 — am 20.10.2026 ohne Pilze und Kimchi: Edamame, peas & veg 36), alle Chips an",
+  rawED.items.length === ED_N && EDD.items.length === ED_N && T.EDEKA_ALL.items.length === ED_N + 73 && T.EDEKA_ALL.cats.length === 22 && rawED._meta.noData.length === 0 && EDD.items.filter(x => x.cat === "carbs").length === 30 &&
   EDD.items.filter(x => x.cat === "beans").length === 33 && EDD.items.filter(x => x.cat === "veg_tins").length === 36 &&
   EDD.items.filter(x => x.cat === "vegan").length === 18 &&
   EDD.cats.length === 21 && EDD.cats.every(c => c.on === true) && EDD.cats[0].id === "carbs" && EDD.cats[20].id === "waffles" &&
@@ -4813,7 +4813,7 @@ check("Ausschlüsse und Preislimit gelten: ein ausgeschlossenes Protein kommt ni
 check("Nur in Build order: in Ask Claude und Track basket ohne Wirkung; die Nachricht an Claude nennt den Schalter nicht", (() => {
   const info = T.edekaAiInfo({ st: edState(null, null, { riceBowl: true }), R: ED, mode: "macros", targets: tDef, prefs: {}, ex: new Set() });
   const ai = T.edekaOptimize(tDef, "macros", {}, edState({ mode: "ai" }, null, { riceBowl: true }), new Set(), ED, new Set());
-  return !info.switches.some(x => x.label === "Rice + protein + tins") && info.switches.length === 5 && Array.isArray(ai) && ai.every(r => !r.slotInfo) &&
+  return !info.switches.some(x => x.label === "Rice + protein + tins") && info.switches.length === 4 && Array.isArray(ai) && ai.every(r => !r.slotInfo) &&
     ED.hideResults(edState({ mode: "track" }, null, { riceBowl: true })) === true;
 })(), true);
 check("validateRegistry prüft slots und visible: unbekannte Kategorie, Kategorie in zwei Bausteinen, max < 1, negativer Aufschlag, visible keine Funktion → Problem", (() => {
@@ -4950,9 +4950,9 @@ check("_meta: Quelle, Rechenbasis (Abtropfgewicht, Bohnen in Soße mit ganzem In
   rawED._meta.decisions.every(d => /^User ((19|20|22|24|26)[.]09|(1[39]|2[069]|30)[.]10|(0[34]|17|22)[.]11|10[.]12)[.]2026/.test(d)) && rawED._meta.anomalies.length === 4 && rawED._meta.anomalies[0].name === "EDEKA Herzstücke Gemüsenudeln Zucchini 250 g" &&
   rawED._meta.anomalies.slice(1).every(a => BARS.includes(a.name) && /Polyole/.test(a.note)) &&
   typeof rawED._meta.shellfish === "string" && Array.isArray(rawED._meta.coriander) && Array.isArray(rawED._meta.frozen) && rawED._meta.frozen.length === 6 &&
-  rawED._meta.noFibre.length === 67 && EDD.items.filter(x => x.p100.fibre === 0).length >= 67 && EDD.items.length === MK_N, true);
+  rawED._meta.noFibre.length === 67 && EDD.items.filter(x => x.p100.fibre === 0).length >= 67 && EDD.items.length === ED_N, true);
 
-// ── Burritos von edeka.de (User 24.09.2026) — Eat Happy: eigener Abschnitt weiter unten ──
+// ── Burritos von edeka.de (User 24.09.2026) ──
 const BURRITOS = [["Veggie Avocado", 606, 29.1, 63.9, 18], ["TexMex", 513, 15.6, 64.5, 25.5], ["Chicken BBQ", 540, 18.9, 64.5, 24.9]];
 const burId = n => U.slugId("EDEKA Herzstücke Burrito " + n + " 300 g");
 check("Burritos (User 24.09.2026): drei EDEKA-Herzstücke-Burritos von edeka.de in „Sandwiches & Wraps“ (vorher „Sandwiches“), ganze Packung 300 g; der Graf-Onlineshop führt sie nicht → kein Preis", (() => {
@@ -4986,19 +4986,20 @@ check("Ohne Online-Preis: Vorschläge dürfen einen Burrito enthalten (Preis = b
   T.edekaClearFix(tex.id);
   return okRun && okFix && T.edekaById(tex.id).price === null && T.edekaValidate().length === 0;
 })(), true);
-check("Stöbern nur auf Klick (User 24.09.2026): ohne Suchbegriff keine Produktliste, „▾ Browse …“ klappt sie auf — mit allen Produkten der eingeschalteten Kategorien, auch über 300 (mit Eat Happy und PrepMyMeal); Suchbegriff → Treffer. Eat Happy im Warenkorb mit „＋ another“ statt Mengen-Stepper, „+ ?“ bei fehlendem Preis", (() => {
+check("Stöbern nur auf Klick (User 24.09.2026): ohne Suchbegriff keine Produktliste, „▾ Browse …“ klappt sie auf — mit allen Produkten der eingeschalteten Kategorien, auch über 200 (mit PrepMyMeal); Suchbegriff → Treffer, ab 24 mit „+ N more“. Warenkorb: Gramm und Mengen-Stepper je Produkt, „+ ?“ bei fehlendem Preis", (() => {
   global.__h = (type, props, ...children) => ({ type, props: props || {}, children });
   const texts = st => { const out = []; const walk = n => { if (n == null || n === false || n === true) return; if (Array.isArray(n)) return n.forEach(walk); if (typeof n !== "object") return out.push(String(n)); walk(n.children); }; walk(T.edekaExtra({ st, tg: {}, update: () => {} })); return out; };
   const cnt = (st, re) => texts(st).filter(x => re.test(x)).length;
-  const karaage = ehId("Chicken Karaage Donburi"), kidney = U.slugId("Bonduelle Kidney Bohnen 400 g"), tex = burId("TexMex");
-  const basket = edState({ mode: "track", basket: [{ id: karaage, g: 355, qty: 1 }, { id: kidney, g: 250, qty: 1 }, { id: tex, g: 300, qty: 1 }] });
+  const kidney = U.slugId("Bonduelle Kidney Bohnen 400 g"), tex = burId("TexMex"), nBio = EDD.items.filter(x => T.matchesQuery(x.name + " " + (x.brand || ""), "bio")).length;
+  const basket = edState({ mode: "track", basket: [{ id: kidney, g: 250, qty: 1 }, { id: tex, g: 300, qty: 1 }] });
   const ok = cnt(edSt, /^🔒 Lock in$/) === 0 && cnt(edSt, new RegExp("^▾ Browse the categories you switched on \\(" + ED_N + " products\\)$")) === 1 &&
     cnt(edState({ browse: true }), /^🔒 Lock in$/) === ED_N && cnt(edState({ browse: true }), /^▴ Hide the list$/) === 1 &&
     cnt(edState({ browse: true }, null, { prepMyMeal: true }), /^🔒 Lock in$/) === ED_N + 73 &&   // die ganze Liste, auch über 200 Produkte (bis 30.10.2026 abgeschnitten)
     cnt(edState(null, null, { prepMyMeal: true }), new RegExp("^▾ Browse the categories you switched on \\(" + (ED_N + 73) + " products\\)$")) === 1 &&
-    cnt(edState({ q: "donburi" }), /^🔒 Lock in$/) === EHD.items.filter(x => /donburi/i.test(x.name)).length && cnt(edState({ q: "donburi" }), /Browse/) === 0 &&
+    cnt(edState({ q: "gyoza" }), /^🔒 Lock in$/) === 2 && cnt(edState({ q: "gyoza" }), /Browse/) === 0 && cnt(edState({ q: "gyoza" }), /more — keep typing/) === 0 &&
+    nBio > 24 && cnt(edState({ q: "bio" }), /^🔒 Lock in$/) === 24 && cnt(edState({ q: "bio" }), new RegExp("^\\+ " + (nBio - 24) + " more — keep typing to narrow it down$")) === 1 &&
     cnt(edState({ mode: "track" }), /^\+ Add$/) === 0 && cnt(edState({ mode: "track", browse: true }, { skyr: false }), /^\+ Add$/) === ED_N - 10 &&
-    cnt(basket, /^＋ another$/) === 1 && cnt(basket, /^−$/) === 2 && cnt(basket, /weight varies: type in the grams from the label/) === 1 &&
+    cnt(basket, /^＋ another$/) === 0 && cnt(basket, /^−$/) === 2 &&
     cnt(basket, /^Basket total · €\d+\.\d\d \+ \?$/) === 1 && cnt(basket, /no price online/) === 1;
   global.__h = null;
   return ok && !("browse" in T.edekaLoad());
@@ -5036,16 +5037,32 @@ check("Kulturheidelbeeren im Warenkorb: „no price online“, kein Link „open
   return t.filter(x => /no price online/.test(x)).length === 1 && !t.some(x => /open ↗/.test(x)) && t.some(x => /^Basket total · €0\.00 \+ \?$/.test(x));
 })(), true);
 
-// ── Eat Happy: das ganze Sortiment von eathappy.de (User 22.12.2026) ──
-sect("Eat Happy (im Edeka-Tab, alle Produkte von eathappy.de)");
+// ── Eat Happy (In-Store): eigener Tab mit dem ganzen Sortiment von eathappy.de (User 22.12.2026) ──
+sect("Eat Happy (In-Store — eigener Tab, alle Produkte von eathappy.de)");
 const EHC = require("./eathappy-crawl.js"), updEH = require("./eathappy-update.js");
+const EH = T.RESTO_BY_KEY.eathappy;
 const ehItem = name => EHD.items.find(x => x.id === ehId(name));
+const ehStd = name => T.EATHAPPY_DATA.items.find(x => x.id === ehId(name));   // Box beim Standardgewicht, so wie der Optimizer sie nimmt
 const ehRaw = name => rawEH.items.find(x => x.siteName === name);
-const ehOnly = Object.fromEntries(T.EDEKA_ALL.cats.map(c => [c.id, c.group === "eathappy"]));   // nur die Eat-Happy-Chips an
+const ehSt0 = T.defaultRestoState(EH);
+const ehState = (extra, cats, sw, more) => ({ ...ehSt0, extra: { ...ehSt0.extra, ...(extra || {}) }, cats: { ...ehSt0.cats, ...(cats || {}) }, sw: { ...ehSt0.sw, ...(sw || {}) }, ...(more || {}) });
+const runEH = (t, st, ex, inc) => T.runOptimize(EH, t, "macros", {}, st || ehSt0, new Set(ex || []), new Set(inc || []));
+const ehTgt = x => tgt(x.protein, x.carbs, x.fat);                             // Ziel genau auf diese Box
 const ehRender = f => { global.__h = (type, props, ...children) => ({ type, props: props || {}, children }); try { return f(); } finally { global.__h = null; } };
 const ehTexts = n => { const out = []; const walk = x => { if (x == null || x === false || x === true) return; if (Array.isArray(x)) return x.forEach(walk); if (typeof x !== "object") return out.push(String(x)); if (x.props && x.props.label != null) out.push("[" + x.props.label + (x.props.active ? "*" : "") + "]"); walk(x.children); }; walk(n); return out; };
 const ehFind = (n, pred) => { const hits = []; const walk = x => { if (x == null || typeof x !== "object") return; if (Array.isArray(x)) return x.forEach(walk); if (pred(x)) hits.push(x); walk(x.children); }; walk(n); return hits; };
+// Tab-Zustand mit echtem update: ctx() liefert den Kontext der App, st den aktuellen Stand
+const ehApp = start => { let st = start || ehSt0; const app = { get st() { return st; }, ctx: () => ({ R: EH, st, tg: {}, targets: tDef, mode: "macros", prefs: {}, inc: new Set(), ex: new Set(), update: fn => { st = Object.assign({}, st, fn(st)); } }) }; return app; };
 
+check("Registry: Eat Happy (In-Store) — eigener Reiter „wie für alle anderen Restaurants“ (User 22.12.2026) zwischen Block House und Edeka Graf, à la carte, accurate, eigene Listen; „No tuna“ AN, „No fish“ AUS; dabei in All/Accurate, Suche und Freunde-Version, nicht im Link „Compleat + Edeka“; validateRegistry meldet nichts", (() => {
+  const i = T.RESTAURANTS.indexOf(EH), keys = v => T.visibleTabs(T.SHARE_VIEWS[v]).restos.map(r => r.key), fv = T.visibleTabs(T.SHARE_VIEWS.friends);
+  const all = T.optimizeAll(tDef, "macros", {}, 5, false), acc = T.optimizeAll(tDef, "macros", {}, 5, true);
+  return !!EH && EH.name === "Eat Happy (In-Store)" && EH.kind === "ac" && EH.platform === "In-Store" && EH.accurate === true && EH.maxN === 5 && !EH.skipAll && !EH.exclusionKey && !EH.guideLabel &&
+    T.RESTAURANTS[i - 1].key === "blockhouse" && T.RESTAURANTS[i + 1] === ED && /^EAT HAPPY · /.test(EH.label) && EH.switches.map(s => s.id + ":" + s.def).join() === "noTuna:true,noFish:false" &&
+    [all, acc].every(a => a.filter(r => r._resto === "eathappy").length === 1) && typeof all.find(r => r._resto === "eathappy").price === "number" &&
+    keys("friends").includes("eathappy") && fv.restos.find(r => r.key === "eathappy").name === EH.name && !keys("compleat").includes("eathappy") && !keys("compleat-only").includes("eathappy") &&
+    T.viewSearchIndex(T.SHARE_VIEWS.friends).some(x => x.resto === EH.name) && T.validateRegistry(T.RESTAURANTS).length === 0 && T.ehValidate().length === 0;
+})(), true);
 check("EATHAPPY-Block = eathappy-update.js(data/eathappy-raw.json) (Block aktuell)", (() => {
   const d = updEH.buildData(rawEH);
   return JSON.stringify(d.cats) === JSON.stringify(EHD.cats) && JSON.stringify(d.items) === JSON.stringify(EHD.items) && JSON.stringify(d.leftOut) === JSON.stringify(EHD.leftOut) &&
@@ -5063,38 +5080,36 @@ check("Alle Produkte der Website (User 22.12.2026: „Wirklich alle. Nur die nic
     // „Spuren von Krebstieren“ allein schließt nichts aus
     inn.filter(x => /Krebstier/.test(x.traces || "")).length > 80 && !!ehItem("Futo Nigiri Box") && /Krebstieren/.test(ehRaw("Futo Nigiri Box").traces);
 })(), true);
+check("Namen wie auf der Website (ohne „Eat Happy“ davor — das sagt schon der Reiter); die ids tragen weiter „eat_happy_“, dieselben wie in den Pre-selected meals und in früher gespeicherten Listen", EHD.items.every(x => x.name === rawEH.items.find(y => U.slugId(y.name) === x.id).siteName && !/^Eat Happy/.test(x.name) && /^eat_happy_/.test(x.id) && x.id === ehId(x.name)) &&
+  new Set(EHD.items.map(x => x.name)).size === EHD.items.length && T.MEALS.meals.flatMap(m => m.items).filter(x => x.eathappy).every(x => EHD.items.some(y => y.id === x.id)), true);
 check("„California …“ ist kein Schalentier, wenn die Allergenliste es ausschließt (noShellfish) — sonst fehlten alle California-Rollen in Vorschlägen und Suche; jedes andere Schalentier-Wort im Namen greift weiter, ohne geprüfte Allergenliste bleibt die Regel", (() => {
   const cali = EHD.items.filter(x => /california/i.test(x.name));
-  return cali.length > 20 && EHD.items.every(x => (x.noShellfish === true) !== (x.surimi === true) && !T.isShellfish(x) && !T.isShellfish(T.edekaScale(x, x.g))) && cali.every(x => T.isShellfish({ name: x.name })) &&
+  return cali.length > 20 && EHD.items.every(x => (x.noShellfish === true) !== (x.surimi === true) && !T.isShellfish(x) && !T.isShellfish(T.ehBox(x))) && cali.every(x => T.isShellfish({ name: x.name })) &&
     T.isShellfish({ name: "California Ebi Gurke", noShellfish: true }) && T.isShellfish({ name: "California Roll", noShellfish: true, shellfish: true }) && T.isShellfish({ name: "California Roll" }) &&
     // Surimi: dieselbe Ausnahme für das Wort „California“, mehr nicht
     !T.isShellfish({ name: "California Klassik Masago", surimi: true }) && T.isShellfish({ name: "California Ebi Surimi", surimi: true }) && T.isShellfish({ name: "California Roll", surimi: true, shellfish: true }) &&
-    cali.every(x => T.SEARCH_INDEX.some(y => y.resto === "Edeka Graf (In-Store)" && y.name === T.edekaScale(x, x.g).name));
+    cali.every(x => T.SEARCH_INDEX.some(y => y.resto === EH.name && y.name === x.name + " (" + x.g + " g typ.)"));
 })(), true);
-check("Surimi (User 22.12.2026: „Surimi ist okay, ist ja Weißfisch“): Produkte, deren „Krebstiere“ nur vom Surimi kommen, sind ganz normal im Tracker — Vorschläge, Suche, Warenkorb, Listen, Such-Index —, nie mit Garnele, anderem Schalentier oder Weichtieren; Suche, Warenkorb und Panel sagen mit ⚠, dass die Allergenliste Krebstiere nennt, bei allen anderen Produkten nicht", (() => {
+check("Surimi (User 22.12.2026: „Surimi ist okay, ist ja Weißfisch“): Produkte, deren „Krebstiere“ nur vom Surimi kommen, sind ganz normal im Tracker — Vorschläge, Baukasten, Listen, Such-Index —, nie mit Garnele, anderem Schalentier oder Weichtieren; Detail-Panel, Suche und Bestellung im Baukasten sagen mit ⚠, dass die Allergenliste Krebstiere nennt, bei allen anderen Produkten nicht", (() => {
   const sur = EHD.items.filter(x => x.surimi), src = rawEH.items.filter(x => x.surimi), note = "⚠ contains surimi — its allergen list names crustaceans";
   const other = /garnele|\bebi\b|shrimp|krabbe|hummer|languste|muschel|tintenfisch|calamar|oktopus|weichtier/i;
-  const rain = ehItem("Rainbow Lachs"), masago = ehItem("California Klassik Masago"), plain = ehItem("California Lachs Avocado"), sc = T.edekaScale(rain, rain.g);
-  const stOff = edState(null, ehOnly, { noEatHappy: false }), best = it => { const v = T.edekaScale(it, it.g); return runED(tgt(v.protein, v.carbs, v.fat), { ...stOff, maxN: 1 })[0].items[0].id; };
-  const search = q => ehTexts(ehRender(() => T.edekaExtra({ st: edState({ mode: "track", q }), tg: {}, update: () => {} }))).join(" ");
-  const basket = id => ehTexts(ehRender(() => T.edekaExtra({ st: edState({ mode: "track", basket: [{ id, g: 250, qty: 1 }] }), tg: {}, update: () => {} }))).join(" ");
-  const panel = it => ehTexts(ehRender(() => T.edekaPanel({ items: [T.edekaScale(it, it.g)], price: 1 }, {}))).join(" ");
-  // ein Wert vom Etikett ändert nichts am Hinweis
-  T.edekaSaveFix(rain.id, { ...Object.fromEntries(T.KEYS.map(k => [k, String(k === "protein" ? 7 : rain.p100[k])])), g: String(rain.g), price: String(rain.price) });
-  const fixed = T.edekaById(rain.id); T.edekaClearFix(rain.id);
+  const rain = ehStd("Rainbow Lachs"), masago = ehStd("California Klassik Masago"), plain = ehStd("California Lachs Avocado"), one = { maxN: 1 };
+  const best = x => runEH(ehTgt(x), ehState(null, null, null, one))[0].items[0].id;
+  const panel = x => ehTexts(ehRender(() => EH.itemExtra(x, 0, ehApp().ctx()))).join(" "), build = extra => ehTexts(ehRender(() => EH.renderExtra(ehApp(ehState({ build: true, ...extra })).ctx()))).join(" ");
   return sur.length === src.length && sur.length > 0 && src.every(x => /krebstier/i.test(x.allergens) && /surimi/i.test(x.description) && !other.test([x.siteName, x.description, x.allergens, ...x.pieces].join(" ")) && x.fish === true && !x.shellfish) &&
-    rain.surimi === true && masago.surimi === true && rain.g === 254 && [[sc.kcal, 411.5], [sc.protein, 17.3], [sc.carbs, 58.4], [sc.fat, 11.7]].every(([a, b]) => Math.abs(a - b) < 0.06) && sc.surimi === true &&
-    best(rain) === rain.id && best(masago) === masago.id && !runED(tgt(sc.protein, sc.carbs, sc.fat), { ...edState(null, ehOnly, { noEatHappy: false, noFish: true }), maxN: 1 }).some(r => r.items.some(x => x.surimi)) &&
-    [search("rainbow lachs"), basket(rain.id), panel(rain)].every(t => t.includes(note)) && ![search("california lachs avocado"), basket(plain.id), panel(plain)].some(t => /surimi|crustacean/i.test(t.replace(T.edekaEatHappyNote(edSt), ""))) &&
-    fixed.surimi === true && fixed.p100.protein === 7 && T.edekaWarn({ surimi: true, warn: "x" }) === note.slice(2) + " · x" && T.edekaWarn({ warn: "x" }) === "x" && T.edekaWarn({}) === null &&
-    sur.every(x => T.includablesFor(ED).some(y => y.id === x.id) && T.SEARCH_INDEX.some(y => y.name === T.edekaScale(x, x.g).name)) && T.searchItems("rainbow lachs").length > 0;
+    rain.surimi === true && masago.surimi === true && rain.g === 254 && [[rain.kcal, 411.5], [rain.protein, 17.3], [rain.carbs, 58.4], [rain.fat, 11.7]].every(([a, b]) => Math.abs(a - b) < 0.06) &&
+    best(rain) === rain.id && best(masago) === masago.id && !runEH(ehTgt(rain), ehState(null, null, { noFish: true }, one)).some(r => r.items.some(x => x.surimi)) &&
+    [panel(rain), build({ q: "rainbow lachs" }), build({ boxes: [{ id: rain.id }] })].every(t => t.includes(note)) && ![panel(plain), build({ q: "california lachs avocado" }), build({ boxes: [{ id: plain.id }] })].some(t => /surimi|crustacean/i.test(t)) &&
+    T.ehWarn({ surimi: true, warn: "x" }) === note.slice(2) + " · x" && T.ehWarn({ warn: "x" }) === "x" && T.ehWarn({}) === null &&
+    sur.every(x => T.includablesFor(EH).some(y => y.id === x.id) && T.SEARCH_INDEX.some(y => y.resto === EH.name && y.name.indexOf(x.name + " (") === 0)) && T.searchItems("rainbow lachs").length > 0;
 })(), true);
-check("Sieben Kategorien unter der Überschrift „Eat Happy“ (kurzer Name auf dem Chip), jedes Produkt genau einmal: Platten, gemischte Boxen, California/Futo, Maki/Nigiri/Sashimi, Bowls, Wraps & Snacks, Desserts — die Mixe einer Rollenart stehen bei ihren Rollen", (() => {
-  const by = id => EHD.items.filter(x => x.cat === id).map(x => x.name.replace("Eat Happy ", ""));
-  return EHD.cats.map(c => c.id).join() === "eh_bowls,eh_boxes,eh_california,eh_maki,eh_snacks,eh_desserts,eh_platters" && EHD.cats.every(c => c.group === "eathappy" && c.on === true && /^Eat Happy /.test(c.name) && !!c.short && !/Eat Happy/.test(c.short)) &&
+check("Sieben Kategorien, jedes Produkt genau einmal: Bowls, gemischte Boxen, California/Futo, Maki/Nigiri/Sashimi, Wraps & Snacks, Desserts, Platten — die Mixe einer Rollenart stehen bei ihren Rollen; alle Chips an außer Desserts (wie bei McDonald's)", (() => {
+  const by = id => EHD.items.filter(x => x.cat === id).map(x => x.name);
+  return EHD.cats.map(c => c.name + ":" + c.on).join("|") === "Bowls:true|Mixed boxes:true|California & futo rolls:true|Maki, nigiri & sashimi:true|Wraps & snacks:true|Desserts:false|Platters:true" &&
+    EHD.cats.map(c => c.id).join() === "eh_bowls,eh_boxes,eh_california,eh_maki,eh_snacks,eh_desserts,eh_platters" && JSON.stringify(EHC.CATS) === JSON.stringify(rawEH.cats) &&
     by("eh_bowls").includes("Poké Bowl Premium") && by("eh_boxes").includes("Sake Box") && by("eh_california").includes("Happy California Mix") && by("eh_maki").includes("Maki Mix Lachs Tuna Groß") &&
     by("eh_snacks").includes("Chicken Katsu Wrap") && by("eh_snacks").includes("Gyoza Vegan") && by("eh_desserts").includes("Mango Sticky Rice") && by("eh_platters").includes("Magic Sushi Love") &&
-    T.EDEKA_ALL.cats.map(c => c.id).join() === EDD.cats.concat(EHD.cats, T.PREPMYMEAL.cats).map(c => c.id).join() && EHD.cats.reduce((a, c) => a + by(c.id).length, 0) === EHD.items.length;
+    EHD.cats.reduce((a, c) => a + by(c.id).length, 0) === EHD.items.length && EH.data.cats === EHD.cats && ehSt0.cats.eh_bowls === true && ehSt0.cats.eh_desserts === false;
 })(), true);
 const EH_BOXES = [   // Name, Standardgewicht (g), Boxpreis (€), Werte der ganzen Box: kcal, Eiweiß, KH, Fett (eathappy.de, 22.12.2026; die ersten sieben unverändert seit 24.09.2026)
   ["Chicken Karaage Donburi", 341, 8.99, 583.1, 19.4, 95.5, 12.6], ["Donburi Lachs Avocado", 362, 9.49, 590.1, 21.4, 90.5, 14.8],
@@ -5104,120 +5119,152 @@ const EH_BOXES = [   // Name, Standardgewicht (g), Boxpreis (€), Werte der gan
   ["Sunset Box", 385, 14.99, 627.6, 25.4, 84.7, 20], ["California Lachs Avocado", 236, 8.99, 410.6, 14.2, 51.9, 15.6], ["Sashimi Lachs", 120, 11.99, 208.8, 21.6, 2.9, 12],
   ["Tuna Wakame Wrap", 379, 8.99, 792.1, 22.4, 113.7, 27.7], ["Yakitori Spieße", 126, 4.99, 225.5, 23.9, 17.6, 6.3], ["Magic Sushi Love", 1656, 74.99, 2699.3, 94.4, 380.9, 82.8],
   ["Mochi Mango", 64, 3.49, 179.2, 1.2, 28.2, 6.1]];
-check("Werte: je 100 g laut Produktseite (ganzer Boxinhalt inkl. Saucen) × Standardgewicht, Preis = Shop-Preis der Produktliste; die 7 Boxen vom 24.09.2026 behalten id, Gewicht, Preis und Werte (gespeicherte Warenkörbe, Picks und Listen gelten weiter); 14 Beispiele von der Platte bis zum Mochi",
+check("Werte: je 100 g laut Produktseite (ganzer Boxinhalt inkl. Saucen) × Standardgewicht, Preis = Shop-Preis der Produktliste; die 7 Boxen vom 24.09.2026 behalten id, Gewicht, Preis und Werte; 14 Beispiele von der Platte bis zum Mochi",
   EH_BOXES.every(([n, g, price, kcal, p, c, f]) => {
-    const it = ehItem(n), raw = ehRaw(n), sc = it && T.edekaScale(it, it.g);
-    return !!it && it.g === g && it.pack === g && it.price === price && raw.price === price && Math.abs(sc.kcal - kcal) < 0.06 && Math.abs(sc.protein - p) < 0.06 && Math.abs(sc.carbs - c) < 0.06 && Math.abs(sc.fat - f) < 0.06;
-  }) && EHD.items.every(x => x.eathappy === true && x.variable === true && x.brand === "Eat Happy" && x.ref === "eathappy.de (manufacturer)" && x.p100.fibre === 0 && x.g === x.pack && x.g > 0 && x.price > 0 &&
-    /^https:\/\/www\.eathappy\.de\/produkte\/[a-z0-9-]+\/$/.test(x.url) && x.name.indexOf("Eat Happy ") === 0) && T.edekaValidate().length === 0, true);
-check("Die Gramm-Zahl ist bei jedem Eat-Happy-Produkt anpassbar (User 22.12.2026: „die gramm zahl sollte wie immer anpassbar sein“): Name „(341 g typ.)“ beim Standardgewicht, sonst die eingetragenen Gramm, alle Werte folgen, der Boxpreis bleibt; in Warenkorb und Picks Gramm-Feld und „＋ another“ statt Mengen-Stepper", (() => {
-  const every = EHD.items.every(x => { const g = Math.round(x.g * 1.07), a = T.edekaScale(x, x.g), b = T.edekaScale(x, g);
-    return a.name === x.name + " (" + x.g + " g typ.)" && b.name === x.name + " (" + g + " g)" && b.price === x.price && b.g === g && T.KEYS.every(k => Math.abs(b[k] - Math.round(x.p100[k] * g / 10) / 10) < 1e-9); });
-  const it = ehItem("Chicken Karaage Donburi"), more = T.edekaScale(it, 355), basket = T.edekaTotal([{ id: it.id, g: 355, qty: 1 }, { id: it.id, g: 330, qty: 1 }]);
-  // jedes Produkt einmal in den Warenkorb: je Zeile ein Gramm-Feld; der Wert daraus landet im Warenkorb
-  const list = EHD.items.map(x => ({ id: x.id, g: x.g, qty: 1 }));
-  let st = edState({ mode: "track", basket: list });
-  const ctx = () => ({ st, tg: {}, update: fn => { st = Object.assign({}, st, fn(st)); } });
-  const tree = ehRender(() => T.edekaExtra(ctx())), inputs = ehFind(tree, n => n.type === "input" && n.props.type === "number"), another = ehTexts(tree).filter(t => t === "＋ another").length;
-  inputs[5].props.onChange({ target: { value: "402" } });
-  T.lsSet(T.LS.edeka, null);
-  return every && Math.abs(more.kcal - 607.1) < 0.05 && Math.abs(more.protein - 20.2) < 0.05 && more.price === 8.99 && more.variable === true && more.eathappy === true && Math.abs(basket.kcal - (607.1 + 564.3)) < 0.15 &&
-    inputs.length === EHD.items.length && another === EHD.items.length && st.extra.basket[5].g === 402 && st.extra.basket[5].id === EHD.items[5].id && st.extra.basket.every((x, i) => i === 5 || x.g === EHD.items[i].g) &&
-    // Produkte mit fester Packung behalten ihren Namen
-    T.edekaScale(edItem(U.slugId("GUT&GÜNSTIG Skyr Natur 500 g")), 500).name === "GUT&GÜNSTIG Skyr Natur 500 g";
+    const it = ehItem(n), raw = ehRaw(n), sc = ehStd(n);
+    return !!it && it.g === g && it.price === price && raw.price === price && Math.abs(sc.kcal - kcal) < 0.06 && Math.abs(sc.protein - p) < 0.06 && Math.abs(sc.carbs - c) < 0.06 && Math.abs(sc.fat - f) < 0.06;
+  }) && EHD.items.every(x => { const r = rawEH.items.find(y => U.slugId(y.name) === x.id); return x.p100.fibre === 0 && x.g === r.packG && x.g > 0 && x.price === r.price && x.price > 0 && x.url === r.url && T.KEYS.every(k => x.p100[k] === U.round(r.per100[k], 2)) &&
+    /^https:\/\/www\.eathappy\.de\/produkte\/[a-z0-9-]+\/$/.test(x.url); }) && T.EATHAPPY_DATA.items.length === EHD.items.length, true);
+check("Die Gramm-Zahl ist bei jedem Produkt anpassbar (User 22.12.2026: „die gramm zahl sollte wie immer anpassbar sein“): alle Werte folgen, Boxpreis und Name bleiben; leeres oder ungültiges Feld = Standardgewicht, Komma-Gramm gehen, die Bestellliste nennt das Gewicht („224 g typ.“ bzw. „240 g“)", (() => {
+  const every = EHD.items.every(x => { const g = Math.round(x.g * 1.07), a = T.ehBox(x), b = T.ehBox(x, String(g));
+    return a.g === x.g && a.std === x.g && a.name === x.name && a.orderNote === x.g + " g typ." && a.raw === undefined && b.name === x.name && b.price === x.price && b.g === g && b.std === x.g && b.orderNote === g + " g" && b.raw === String(g) &&
+      T.KEYS.every(k => Math.abs(b[k] - Math.round(x.p100[k] * g / 10) / 10) < 1e-9); });
+  const it = ehItem("Chicken Karaage Donburi"), more = T.ehBox(it, "355"), S = v => T.ehBox(it, v);
+  return every && Math.abs(more.kcal - 607.1) < 0.05 && Math.abs(more.protein - 20.2) < 0.05 && more.price === 8.99 && S("355.5").g === 355.5 && S(355).g === 355 &&
+    ["", "abc", "-5", "0", null, undefined].every(v => S(v).g === 341 && S(v).kcal === 583.1) && S("").raw === "" && S("99999").g === 9999 && T.ehGram("12.34") === 12.3 && T.ehGram(" ") === null;
 })(), true);
-check("Schalter „No Eat Happy“ (Default AN): keine Box im Vorschlag; AUS → der Optimizer darf sie nehmen. Suche, 🔒 Lock in (mit eigenem Gewicht) und Pflicht gehen immer", (() => {
-  const it = ehItem("Chicken Karaage Donburi"), sc = T.edekaScale(it, it.g);
-  const t = tgt(sc.protein, sc.carbs, sc.fat), one = sws => runED(t, { ...edState(null, null, sws), maxN: 1 });
-  const on = one({}), off = one({ noEatHappy: false });
-  const lock = runED(tDef, { ...edState({ picks: [{ id: it.id, g: 355, qty: 1 }] }), maxN: 3 });
-  const locked = lock.length ? lock[0].items.find(x => x.id === it.id) : null;
-  const must = runED(tDef, { ...edSt, maxN: 3 }, null, [it.id]);
-  return ED.switches.find(x => x.id === "noEatHappy").def === true && on.length > 0 && on.every(r => r.items.every(x => !x.eathappy)) &&
-    off[0].items[0].id === it.id && T.edekaSearch("donburi", 30, edSt).length === EHD.items.filter(x => /donburi/i.test(x.name)).length && T.edekaSearch("donburi", 30, edSt).length >= 4 &&
-    lock.length > 0 && lock.every(r => r.items.some(x => x.id === it.id)) && locked.locked === true && Math.abs(locked.kcal - 607.1) < 0.05 && locked.name === "Eat Happy Chicken Karaage Donburi (355 g)" &&
-    must.length > 0 && must.every(r => r.items.some(x => x.id === it.id && x.must));
+check("Detail-Panel eines Vorschlags: je Box ein Gramm-Feld (Hook itemExtra) — Eingabe rechnet Box, Summe und Bestellliste neu, die übrigen Boxen, Preis und markierte Karte bleiben; Feld leeren → wieder das Standardgewicht, das daneben steht; Link zur Produktseite", (() => {
+  const res = runEH(tDef)[0], app = ehApp({ ...ehSt0, sel: res }), n0 = res.nutrition;
+  const row = i => ehRender(() => EH.itemExtra(app.st.sel.items[i], i, app.ctx())), input = i => ehFind(row(i), x => x.type === "input")[0];
+  const ok0 = res.items.length >= 2 && res.items.every((x, i) => input(i).props.type === "number" && input(i).props.value === x.g && ehTexts(row(i)).includes("g typ.") && ehFind(row(i), y => y.type === "a")[0].props.href === ehItem(x.name).url);
+  const a = res.items[0], src = EHD.items.find(x => x.id === a.id), g = src.g + 20;
+  input(0).props.onChange({ target: { value: String(g) } });
+  const s1 = app.st.sel, b = s1.items[0], ok1 = b.g === g && b.kcal === Math.round(src.p100.kcal * g / 10) / 10 && s1.items.slice(1).every((x, i) => x === res.items[i + 1]) &&
+    T.KEYS.every(k => s1.nutrition[k] === T.sumN(s1.items, 1)[k]) && s1.nutrition.kcal > n0.kcal && s1.price === res.price && T.resultKey(s1) === T.resultKey(res) && input(0).props.value === String(g) &&
+    ehTexts(row(0)).includes("g · typ. " + src.g) && T.orderStepsFor(EH, s1).some(x => x.v === a.name + " — " + g + " g");
+  input(0).props.onChange({ target: { value: "" } });
+  const s2 = app.st.sel, ok2 = s2.items[0].g === src.g && JSON.stringify(s2.nutrition) === JSON.stringify(n0) && input(0).props.value === "" && ehTexts(row(0)).includes("g · typ. " + src.g);
+  return ok0 && ok1 && ok2 && res.items[0].raw === undefined && typeof EH.itemsHint === "string" && /type in the grams from the label/.test(EH.itemsHint) &&
+    SCRIPT.includes("R.itemExtra&&R.itemExtra(x,xi,ctx)") && SCRIPT.includes("R.itemsHint&&h(") && SCRIPT.includes("(R.priceSource||R.platform+\" menu prices, no fees\")");
 })(), true);
-check("Nur Eat Happy: eigenes All/None in der Config-Karte („None“ oben, „All“ bei Eat Happy); mit „No Eat Happy“ AN sagt die Liste, welcher Schalter alles ausblendet, AUS → Vorschläge nur aus Eat-Happy-Produkten, auch California-Rollen, „No fish“ ohne Fisch", (() => {
-  let st = edState(), T0 = null;
-  const ctx = { get st() { return st; }, update: fn => { st = Object.assign({}, st, fn(st)); } };
-  const card = () => ehRender(() => T.edekaConfigCard(ctx)), btn = label => ehFind(card(), n => n.type === "button" && n.children[0] === label);
-  btn("None")[0].props.onClick(); const none = Object.values(st.cats).every(v => v === false);
-  btn("All")[1].props.onClick(); T0 = JSON.stringify(st.cats) === JSON.stringify(ehOnly);
-  const texts = ehTexts(card()), blocked = runED(tDef, st);
-  btn("None")[1].props.onClick(); const back = Object.values(st.cats).every(v => v === false);
-  btn("All")[0].props.onClick(); const all = T.edekaCats(st).every(c => st.cats[c.id] === true) && Object.keys(st.cats).length === T.edekaCats(st).length;
-  const off = sw => runED(tDef, edState(null, ehOnly, { noEatHappy: false, ...(sw || {}) })), free = off(), noFish = off({ noFish: true }), tuna = runED(tgt(24, 2, 18), { ...edState(null, ehOnly, { noEatHappy: false, noTuna: false }), maxN: 1 });
-  const cali = ehItem("California Lachs Avocado"), sc = T.edekaScale(cali, cali.g), one = runED(tgt(sc.protein, sc.carbs, sc.fat), { ...edState(null, ehOnly, { noEatHappy: false }), maxN: 1 });
-  return none && T0 && back && all && texts.includes("Eat Happy · whole range") && EHD.cats.every(c => texts.includes("[" + c.short + "*]")) && texts.includes("[Carbs & bases]") &&
-    blocked.length === 0 && blocked.empty === "Nothing to suggest: “No Eat Happy” hides everything in the categories you switched on — switch it off or add categories." &&
-    free.length > 0 && free.every(r => r.items.every(x => x.eathappy) && Math.abs(r.price - Math.round(r.items.reduce((s, x) => s + x.price * 100, 0)) / 100) < 1e-9) &&
-    noFish.length > 0 && noFish.every(r => r.items.every(x => !ehItem(x.name.replace(/^Eat Happy | \([^)]*\)$/g, "")).fish)) && one[0].items[0].id === cali.id && tuna[0].items[0].id === ehId("Sashimi Thunfisch");
+check("Vorschläge sofort und nur aus Eat Happy: Standardziele → passende Boxen mit Preis = Summe der Boxpreise, ohne Thunfisch und Desserts; dieselbe Box auch mehrfach; Max. items, Preislimit, Kategorie-Chips, „No tuna“ aus, „No fish“ an", (() => {
+  const free = runEH(tDef), cents = r => Math.round(r.items.reduce((s, x) => s + x.price * 100, 0)) / 100, src = x => EHD.items.find(y => y.id === x.id);
+  const noFish = runEH(tDef, ehState(null, null, { noFish: true })), tunaT = ehTgt(ehStd("Sashimi Thunfisch")), only = runEH(tDef, ehState(null, Object.fromEntries(EHD.cats.map(c => [c.id, c.id === "eh_maki"]))));
+  const mochi = ehTgt(ehStd("Mochi Mango")), one = { maxN: 1 };
+  return free.length === 20 && free.every(r => r.items.every(x => !!src(x) && !src(x).tuna && x.cat !== "eh_desserts") && Math.abs(r.price - cents(r)) < 1e-9 && r.items.length <= 5) && free[0].score < 0.5 &&
+    free.some(r => new Set(r.items.map(x => x.id)).size < r.items.length) && runEH(tDef, ehState(null, null, null, { maxN: 2 })).every(r => r.items.length <= 2) &&
+    runEH({ ...tDef, maxPrice: 15 }).length > 0 && runEH({ ...tDef, maxPrice: 15 }).every(r => r.price <= 15 + 1e-9) && only.length > 0 && only.every(r => r.items.every(x => x.cat === "eh_maki")) &&
+    noFish.length > 0 && noFish.every(r => r.items.every(x => !src(x).fish)) && runEH(tunaT, ehState(null, null, { noTuna: false }, one))[0].items[0].id === ehId("Sashimi Thunfisch") && runEH(tunaT, ehState(null, null, null, one)).every(r => !src(r.items[0]).tuna) &&
+    runEH(mochi, ehState(null, null, null, one)).every(r => r.items[0].cat !== "eh_desserts") && runEH(mochi, ehState(null, { eh_desserts: true }, null, one))[0].items[0].id === ehId("Mochi Mango");
 })(), true);
-check("Hinweis unter den Chips: ganzes Sortiment mit Stand, nicht nur eine Theke, wie viele Produkte wegen Krebstieren fehlen (Garnele, Allergenliste) und dass die mit Surimi drin sind, mit ⚠; „No Eat Happy“ AN steht dabei — im Warenkorb-Modus nicht", (() => {
-  const L = EHD.leftOut, on = T.edekaEatHappyNote(edSt), off = T.edekaEatHappyNote(edState(null, null, { noEatHappy: false })), track = T.edekaEatHappyNote(edState({ mode: "track" }));
-  return on.includes("The whole range on eathappy.de (" + EHD.items.length + " products, " + T.deDate(EHD.asOf) + "), not just what one counter sells") &&
+check("„Must include“ und „Exclude items“ mit eigener Liste: Pflicht-Box in jedem Vorschlag (auch Thunfisch und Desserts), ausgeschlossene nie; Kalorien-Modus; All restaurants nimmt die eigenen Listen; Order Guide mit Menge und Gewicht", (() => {
+  const inc = T.includablesFor(EH), exc = T.excludablesFor(EH), sake = ehId("Sake Mix"), sash = ehId("Sashimi Thunfisch"), mo = ehId("Mochi Mango");
+  const top = runEH(tDef)[0], must = runEH(tDef, null, null, [sash, mo]), ex = runEH(tDef, null, [...new Set(top.items.map(x => x.id))]), cal = T.runOptimize(EH, kcalT(450), "calories", { hp: true, lf: true }, ehSt0, new Set(), new Set());
+  const all = T.optimizeAll(tDef, "macros", {}, 5, false, [EH], {}, { eathappy: [sake] })[0], out = T.optimizeAll(tDef, "macros", {}, 5, false, [EH], { eathappy: top.items.map(x => x.id) })[0];
+  const steps = T.orderStepsFor(EH, { items: [T.ehBox(ehItem("Sake Mix")), T.ehBox(ehItem("Yakitori Spieße")), T.ehBox(ehItem("Yakitori Spieße")), T.ehBox(ehItem("Yakitori Spieße"), "130")] });
+  return inc.length === EHD.items.length && exc.length === EHD.items.length && inc.every(x => x.role === "item") && inc.find(x => x.id === sake).name === "Sake Mix" && exc.find(x => x.id === sake).group === "Mixed boxes" &&
+    must.length > 0 && must.every(r => [sash, mo].every(id => r.items.some(x => x.id === id))) && ex.length > 0 && ex.every(r => r.items.every(x => !top.items.some(y => y.id === x.id))) &&
+    cal.length > 0 && Math.abs(cal[0].nutrition.kcal - 450) < 45 && all.items.some(x => x.id === sake) && out.items.every(x => !top.items.some(y => y.id === x.id)) &&
+    steps.map(x => x.l + x.v).join("|") === "1×Sake Mix — 224 g typ.|2×Yakitori Spieße — 126 g typ.|1×Yakitori Spieße — 130 g" && T.runOptimize(EH, tDef, "macros", {}, ehSt0, new Set(), new Set(["eat_happy_gibtsnicht"])).missing.join() === "eat_happy_gibtsnicht";
+})(), true);
+check("Nie von selbst vorgeschlagen (pick): Minze/Koriander im Namen (Abneigungen, User 13.09.2026) und der eingelegte Ingwer als reine Beilage; befristete Produkte nach ihrem letzten Tag nicht mehr — als Pflicht und im Baukasten gehen sie", (() => {
+  const picks = EHD.items.filter(x => x.pick), ing = ehStd("Ingwer"), allCats = Object.fromEntries(EHD.cats.map(c => [c.id, true])), one = { maxN: 1 };
+  const near = runEH(tgt(0, 1.7, 0), ehState(null, allCats, null, one)), must = runEH(tDef, ehState(null, null, null, { maxN: 3 }), null, [ing.id]), build = T.ehBuildResult([{ id: ing.id, g: "20" }], tDef, "macros", {});
+  // abgelaufen: das Item der Registry befristen, Vorschlag und Pflicht prüfen, zurücksetzen
+  const box = ehStd("Futo Nigiri Box"); box.until = "2020-01-31";
+  const gone = runEH(ehTgt(box), ehState(null, null, null, one)), asked = runEH(ehTgt(box), ehState(null, null, null, one), null, [box.id]);
+  delete box.until; const again = runEH(ehTgt(box), ehState(null, null, null, one));
+  return picks.every(x => /minze|mint|koriander/i.test(x.name) || x.id === ing.id) && picks.length >= 1 && ing.pick === true && EHD.items.filter(x => /\bmint\b/i.test(x.name)).every(x => x.pick === true) &&
+    near.every(r => r.items.every(x => !x.pick)) && [tDef, tgt(40, 60, 20), tgt(30, 90, 18)].every(t => runEH(t, ehState(null, allCats)).every(r => r.items.every(x => !x.pick))) && must.length > 0 && must.every(r => r.items.some(x => x.id === ing.id)) && build.items[0].g === 20 &&
+    gone.length > 0 && gone.every(r => r.items[0].id !== box.id) && asked[0].items[0].id === box.id && again[0].items[0].id === box.id &&
+    T.isExpired({ until: "2026-12-26" }, "2026-12-27") && !T.isExpired({ until: "2026-12-26" }, "2026-12-26") && !T.isExpired({}, "2026-12-27") && !T.isExpired(null);
+})(), true);
+check("Hinweise je Produkt: befristet („only available until …“), nur an ausgewählten Standorten, auf eathappy.de ausverkauft, Koriander/Minze, „serves about 4“ bei Platten — in Panel und Baukasten", (() => {
+  const S = o => T.ehStatus(o), flags = rawEH.items.filter(y => !y.shellfish).every(r => { const y = EHD.items.find(z => z.id === U.slugId(r.name)); return !y || ((y.until || null) === (r.limitedUntil || null) && !!y.selected === !!r.selectedStores && !!y.unavailable === !!r.unavailable && (y.herbs || null) === (r.herbs || null) && (y.serves || null) === (r.serves || null)); });
+  const love = ehTexts(ehRender(() => EH.itemExtra(ehStd("Magic Sushi Love"), 0, ehApp().ctx()))).join(" "), rows = ehTexts(ehRender(() => EH.renderExtra(ehApp(ehState({ build: true, q: "magic sushi love" })).ctx()))).join(" ");
+  return flags && S({ until: "2999-12-31" }) === "only available until 31.12.2999" && S({ until: "2020-01-31" }) === "was only available until 31.01.2020" && S({ selected: true, herbs: "mint" }) === "only at selected counters · contains mint" &&
+    S({ unavailable: true }) === "sold out on eathappy.de" && S({}) === null && /serves about 4/.test(love) && /serves about 4/.test(rows) && /serves about 2–3/.test(rows) && ehItem("Sommerrolle Vegan").herbs === "coriander" && ehItem("Chicken Glasnudelsalat Vietnamese Style").herbs === "coriander";
+})(), true);
+check("Fisch und Thunfisch laut Allergenliste: jede Box mit Lachs/Thunfisch zählt als Fisch, „vegane Thunfischfüllung“ nicht", (() => {
+  const veg = ehItem("Happy California Vegan Mix"), tuna = EHD.items.filter(x => x.tuna);
+  return rawEH.items.every(x => !!x.fish === /\bFische?\b/i.test(x.allergens || "")) && /Thunfisch/i.test(ehRaw("Happy California Vegan Mix").description) && !veg.fish && !veg.tuna && tuna.length > 10 && tuna.every(x => x.fish) &&
+    ["Sashimi Thunfisch", "Tuna Wakame Wrap", "Lachs Tuna Mix", "Poké Bowl Premium"].every(n => ehItem(n).tuna === true) && ["Donburi Lachs Avocado", "Poké Bowl Lachs", "Lachs Avocado Trio", "Futo Nigiri Box"].every(n => ehItem(n).fish === true && !ehItem(n).tuna);
+})(), true);
+check("Unstimmige Angaben der Website: Rainbow Mango mit den kcal aus den eigenen kJ (620 kJ = 148,2 statt gedruckter 184 kcal je 100 g; die Makros ergeben 146) — im Panel vermerkt; die beiden Salz-Ausreißer unverändert mit ⚠; alle übrigen Produkte stimmig", (() => {
+  const rm = ehItem("Rainbow Mango"), raw = ehRaw("Rainbow Mango"), dy = ehItem("Donburi Yakitori Hühnchen"), ct = ehItem("California Teriyaki Crunch");
+  const M = rawEH._meta, plain = EHD.items.every(x => U.checkItem({ ...x.p100 }).length === 0), txt = n => ehTexts(ehRender(() => EH.itemExtra(ehStd(n), 0, ehApp().ctx()))).join(" ");
+  return raw.siteValues.kcal === 184 && raw.siteValues.kj === 620 && rm.p100.kcal === 148.2 && /184 kcal/.test(rm.fix) && /620 kJ/.test(rm.fix) && Object.keys(M.corrections).join() === "Rainbow Mango" && Math.abs(ehStd("Rainbow Mango").kcal - 386.8) < 0.06 &&
+    dy.p100.salt === 4.6 && ct.p100.salt === 5 && [dy, ct].every(x => /salt figure on eathappy\.de/.test(x.warn)) && Object.keys(M.suspicious).length === 2 && EHD.items.filter(x => x.warn).length === 2 && EHD.items.filter(x => x.fix).length === 1 && plain &&
+    /⚠ the salt figure on eathappy\.de \(4\.6 g per 100 g\) looks far too high/.test(txt("Donburi Yakitori Hühnchen")) && /counted with 148 kcal/.test(txt("Rainbow Mango")) && !/⚠/.test(txt("Rainbow Mango")) && M.anomalies.length >= 3;
+})(), true);
+check("Hinweistext: ganzes Sortiment mit Stand, nicht jede Theke hat jede Box, Gramm vom Etikett, Ballaststoffe 0, wie viele Produkte wegen Krebstieren fehlen (Garnele, Allergenliste) und dass die mit Surimi drin sind; „Build my order“ nur in der vollen App; Fußzeile und Preis-Hinweise nennen eathappy.de", (() => {
+  const L = EHD.leftOut, on = T.ehNote(true), off = T.ehNote(false);
+  return on.includes("The whole range of eathappy.de (" + EHD.items.length + " products, " + T.deDate(EHD.asOf) + ")") && /differs from store to store/.test(on) && /Fibre is not declared and shows 0/.test(on) &&
     on.includes("Left out: " + (L.shrimp.length + L.allergen.length) + " products that contain crustaceans (" + L.shrimp.length + " with shrimp, " + L.allergen.length + " by its allergen list). " +
       EHD.items.filter(x => x.surimi).length + " products with surimi are in, marked ⚠: surimi is fish, but their allergen list names crustaceans.") &&
-    /“No Eat Happy” is on, so nothing from here is suggested\.$/.test(on) && !/No Eat Happy/.test(off + track) && ED.footer.includes("Eat Happy: every product page of eathappy.de, " + T.deDate(EHD.asOf));
+    /tap a suggestion or use “Build my order” and type in the grams from the label/.test(on) && /tap a suggestion and type in the grams from the label/.test(off) && !/Build my order/.test(off) &&
+    EH.note(ehSt0) === on && EH.note(ehState({ build: true })) === T.EH_BUILD_NOTE && EH.footer.endsWith(T.deDate(EHD.asOf)) && /eathappy\.de/.test(EH.footer) && EH.priceHint.includes(EH.priceSource) && /eathappy\.de/.test(EH.priceSource);
 })(), true);
-check("Hinweise je Produkt: befristet („only available until …“, danach nicht mehr vorgeschlagen), nur an ausgewählten Standorten, ausverkauft, Koriander/Minze, „serves about 4“ bei Platten", (() => {
-  const x = ehItem("Futo Nigiri Box"), S = o => T.edekaStatus({ ...x, ...o });
-  const flags = rawEH.items.filter(y => !y.shellfish).every(r => { const y = EHD.items.find(z => z.id === U.slugId(r.name)); return !y || ((y.until || null) === (r.limitedUntil || null) && !!y.selected === !!r.selectedStores && !!y.unavailable === !!r.unavailable && (y.herbs || null) === (r.herbs || null)); });
-  // abgelaufen: der Optimizer und „Ask Claude“ nehmen es nicht mehr, der Warenkorb schon
-  const exp = Object.assign(x, { until: "2020-01-31" }), sc = T.edekaScale(x, x.g), stOff = edState(null, ehOnly, { noEatHappy: false });
-  const gone = runED(tgt(sc.protein, sc.carbs, sc.fat), { ...stOff, maxN: 1 }), pool = T.edekaAiPool(stOff, new Set(), {}, ED), basket = T.edekaTotal([{ id: x.id, g: x.g, qty: 1 }]);
-  delete exp.until;
-  const again = runED(tgt(sc.protein, sc.carbs, sc.fat), { ...stOff, maxN: 1 }), row = ehTexts(ehRender(() => T.edekaExtra({ st: edState({ mode: "track", q: "magic sushi love" }), tg: {}, update: () => {} }))).join(" ");
-  return flags && S({ until: "2999-12-31" }) === "only available until 31.12.2999" && S({ until: "2020-01-31" }) === "was only available until 31.01.2020" && S({ selected: true, herbs: "mint" }) === "only at selected counters · contains mint" &&
-    S({ unavailable: true }) === "unavailable online" && S({}) === null && T.edekaExpired({ until: "2026-12-26" }, "2026-12-27") && !T.edekaExpired({ until: "2026-12-26" }, "2026-12-26") && !T.edekaExpired({}, "2026-12-27") &&
-    gone.length > 0 && gone.every(r => r.items.every(y => y.id !== x.id)) && !pool.some(y => y.id === x.id) && Math.abs(basket.kcal - 575.9) < 0.06 && again[0].items[0].id === x.id &&
-    /serves about 4/.test(row) && /serves about 2–3/.test(row) && ehItem("Sommerrolle Vegan").herbs === "coriander" && ehItem("Chicken Glasnudelsalat Vietnamese Style").herbs === "coriander";
+check("„Build my order“ (nur volle App): Umschalter, Suche, Kategorien; jede Box eine eigene Zeile mit Gramm-Feld, „＋ another“ und ✕; Summe, Preis und Bestellliste genau aus den eigenen Boxen; „+ Add“ leert die Suche; Vorschläge, Schalter und Listen ruhen", (() => {
+  T.lsSet(T.LS.eathappyBuild, null);
+  const app = ehApp(), tree = () => ehRender(() => EH.renderExtra(app.ctx())), btns = t => ehFind(tree(), n => n.type === "button" && n.children[0] === t), inputs = () => ehFind(tree(), n => n.type === "input" && n.props.type === "number");
+  const top = ehRender(() => EH.configTop(app.ctx())), start = EH.renderExtra(app.ctx()) === null && EH.hideResults(app.st) === false && EH.configHide(app.st) === false && EH.controls(app.st) === null;
+  ehFind(top, n => n.type === "button")[1].props.onClick();
+  const inBuild = app.st.extra.build === true && EH.hideResults(app.st) && EH.configHide(app.st) && JSON.stringify(EH.controls(app.st)) === '{"switches":false,"include":false,"exclude":false}' && ehTexts(tree()).some(t => /^Nothing added yet/.test(t)) && btns("+ Add").length === 0;
+  // Suche: Treffer nach Länge, „+ Add“ nimmt die Box auf und leert die Suche
+  ehFind(tree(), n => n.type === "input" && n.props.type === "text")[0].props.onChange({ target: { value: "sake mix" } });
+  const names = ehFind(tree(), n => n.type === "button" && n.children[0] === "+ Add").length, hit = ehTexts(tree()), found = names >= 2 && hit.indexOf("Sake Mix") >= 0 && hit.indexOf("Sake Mix") < hit.indexOf("Sake Box");   // Name vor Kategorie („Mixed boxes“)
+  btns("+ Add")[0].props.onClick();
+  const added = app.st.extra.boxes.length === 1 && app.st.extra.q === "" && app.st.extra.boxes[0].id === ehId("Sake Mix") && app.st.extra.boxes[0].g === undefined;
+  // Kategorie aufklappen, zweite Box, „＋ another“, eigenes Gewicht für die mittlere, erste entfernen
+  ehFind(tree(), n => n.type === "button" && ehTexts(n).join("").includes("▸ Wraps & snacks"))[0].props.onClick();
+  const rows = ehFind(tree(), n => n.type === "button" && n.children[0] === "+ Add").length === EHD.items.filter(x => x.cat === "eh_snacks").length;
+  btns("+ Add")[EHD.items.filter(x => x.cat === "eh_snacks").findIndex(x => x.name === "Yakitori Spieße")].props.onClick();
+  btns("＋ another")[1].props.onClick(); inputs()[1].props.onChange({ target: { value: "131.5" } });
+  const three = app.st.extra.boxes.map(b => b.id + "@" + (b.g || "")).join("|") === [ehId("Sake Mix") + "@", ehId("Yakitori Spieße") + "@131.5", ehId("Yakitori Spieße") + "@"].join("|");
+  const r = T.ehBuildResult(app.st.extra.boxes, tDef, "macros", {}), txt = ehTexts(tree()), n = r.nutrition;
+  const sums = Math.abs(n.kcal - (358.4 + 235.4 + 225.5)) < 0.06 && Math.abs(r.price - (9.49 + 2 * 4.99)) < 1e-9 && txt.includes("Your order") && txt.includes("Sake Mix + 2× Yakitori Spieße") && txt.some(t => t === "Total: " + Math.round(n.kcal) + " kcal · P " + n.protein + " · C " + n.carbs + " · F " + n.fat + " · " + T.bowlEuro(r.price)) &&
+    ehFind(tree(), x => x.type === T.OrderGuide)[0].props.steps.map(s => s.l + s.v).join("|") === "1×Sake Mix — 224 g typ.|1×Yakitori Spieße — 131.5 g|1×Yakitori Spieße — 126 g typ." && ehFind(tree(), x => x.type === T.CopyNutrition)[0].props.n.kcal === n.kcal && ehFind(tree(), x => x.type === T.MacroBars).length === 1;
+  const saved = JSON.stringify(T.lsGet(T.LS.eathappyBuild, null).boxes) === JSON.stringify(app.st.extra.boxes), again = T.ehBuildLoad();
+  btns("✕")[0].props.onClick(); const removed = app.st.extra.boxes.length === 2 && app.st.extra.boxes[0].g === "131.5";
+  btns("Clear")[0].props.onClick(); const cleared = app.st.extra.boxes.length === 0 && T.lsGet(T.LS.eathappyBuild, null).boxes.length === 0;
+  T.lsSet(T.LS.eathappyBuild, null);
+  return start && ehTexts(top).join("|") === "🎯 Suggest orders|🛠 Build my order" && inBuild && found && added && rows && three && sums && saved && again.build === false && again.boxes.length === 3 && again.boxes[1].g === "131.5" && removed && cleared && T.compleatBuilderAvailable(T.SHARE_VIEWS.friends) === false;
 })(), true);
-check("Nie von selbst vorgeschlagen (pick): Minze/Koriander im Namen (Abneigungen, User 13.09.2026) und der eingelegte Ingwer als reine Beilage — gesperrt, als Pflicht und im Warenkorb gehen sie; „Ask Claude“ nimmt sie aus einer Kategorie nicht, ausdrücklich genannt schon", (() => {
-  const picks = EHD.items.filter(x => x.pick), ing = ehItem("Ingwer"), stOff = edState(null, ehOnly, { noEatHappy: false });
-  const near = runED(tgt(0, 1.7, 0), { ...stOff, maxN: 1 }), lock = runED(tDef, { ...edState({ picks: [{ id: ing.id, g: 20, qty: 1 }] }, ehOnly, { noEatHappy: false }), maxN: 3 }), must = runED(tDef, { ...stOff, maxN: 3 }, null, [ing.id]);
-  const pool = T.edekaAiPool(stOff, new Set(), {}, ED), cat = T.edekaAiSlotItems({ cats: ["eh_snacks"], ids: [], exclude: [] }, pool), named = T.edekaAiSlotItems({ cats: [], ids: [ing.id], exclude: [] }, pool);
-  return picks.every(x => /minze|mint|koriander/i.test(x.name) || x.id === ing.id) && picks.includes(ing) && EHD.items.filter(x => /\bmint\b/i.test(x.name)).every(x => x.pick === true) && near.every(r => r.items.every(x => x.id !== ing.id)) &&
-    lock.length > 0 && lock.every(r => r.items.some(x => x.id === ing.id && x.locked && x.g === 20)) && must.length > 0 && must.every(r => r.items.some(x => x.id === ing.id)) &&
-    cat.length > 10 && !cat.some(x => x.pick) && named.length === 1;
+check("„Build my order“, Speicher und Grenzen: fra_eathappy_build bereinigt geladen (unbekannte Produkte raus, leere und kaputte Gramm → Standardgewicht), höchstens 30 Boxen, Suche zeigt 24 Treffer und sagt, wie viele fehlen, ohne Treffer ein Hinweis; der Modus wird nicht gespeichert", (() => {
+  T.lsSet(T.LS.eathappyBuild, { build: true, boxes: [{ id: ehId("Sake Mix"), g: "" }, { id: "gibtsnicht" }, null, { id: ehId("Ingwer"), g: "abc" }, { id: ehId("Sake Box"), g: "400" }] });
+  const l = T.ehBuildLoad(); T.lsSet(T.LS.eathappyBuild, "kaputt"); const bad = T.ehBuildLoad(); T.lsSet(T.LS.eathappyBuild, null);
+  const many = ehApp(ehState({ build: true, boxes: Array.from({ length: 40 }, () => ({ id: ehId("Sake Mix") })) })), txt = q => ehTexts(ehRender(() => EH.renderExtra(ehApp(ehState({ build: true, q })).ctx())));
+  const full = ehFind(ehRender(() => EH.renderExtra(many.ctx())), n => n.type === "button" && n.children[0] === "＋ another"), hits = EHD.items.filter(x => T.matchesQuery(x.name + " " + EHD.cats.find(c => c.id === x.cat).name, "california")).length, la = txt("california");
+  return T.LS.eathappyBuild === "eathappy_build" && l.build === false && l.boxes.map(b => b.id + "@" + (b.g === undefined ? "" : b.g)).join("|") === [ehId("Sake Mix") + "@", ehId("Ingwer") + "@", ehId("Sake Box") + "@400"].join("|") && bad.boxes.length === 0 &&
+    full.length === T.EH_BUILD_MAX && T.EH_BUILD_MAX === 30 && full.every(b => b.props.disabled === true) && hits > 24 && la.filter(t => t === "+ Add").length === 24 && la.includes("+ " + (hits - 24) + " more — keep typing to narrow it down") && txt("xyz").some(t => /^No product matches “xyz”\.$/.test(t));
 })(), true);
-check("Fisch und Thunfisch laut Allergenliste: jede Box mit Lachs/Thunfisch zählt als Fisch, „vegane Thunfischfüllung“ nicht; „No tuna“ (Default AN) blendet die Thunfisch-Boxen aus den Vorschlägen aus", (() => {
-  const veg = ehItem("Happy California Vegan Mix"), tuna = EHD.items.filter(x => x.tuna), run = sw => runED(tgt(24, 2, 18), { ...edState(null, ehOnly, { noEatHappy: false, ...sw }), maxN: 1 });
-  return rawEH.items.every(x => !!x.fish === /\bFische?\b/i.test(x.allergens || "")) && /Thunfisch/i.test(ehRaw("Happy California Vegan Mix").description) && !veg.fish && !veg.tuna && tuna.length > 10 && tuna.every(x => x.fish) &&
-    ["Sashimi Thunfisch", "Tuna Wakame Wrap", "Lachs Tuna Mix", "Poké Bowl Premium"].every(n => ehItem(n).tuna === true) && ["Donburi Lachs Avocado", "Poké Bowl Lachs", "Lachs Avocado Trio", "Futo Nigiri Box"].every(n => ehItem(n).fish === true && !ehItem(n).tuna) &&
-    run({}).every(r => r.items.every(x => !ehItem(x.name.replace(/^Eat Happy | \([^)]*\)$/g, "")).tuna)) && run({ noTuna: false })[0].items[0].id === ehId("Sashimi Thunfisch");
+check("Such-Index von „Add own order“: jedes Produkt einmal unter „Eat Happy (In-Store)“ mit seinem Standardgewicht im Namen, nichts mehr unter Edeka; „eat happy sunset“ findet die Sunset Box", (() => {
+  const idx = T.SEARCH_INDEX.filter(x => x.resto === EH.name), s = T.searchItems("eat happy sunset");
+  return idx.length === EHD.items.length && idx.every(x => /\(\d+(\.\d)? g typ\.\)$/.test(x.name)) && !T.SEARCH_INDEX.some(x => x.resto === "Edeka Graf (In-Store)" && /eat happy|donburi|sashimi|yakitori/i.test(x.name)) &&
+    s.length === 1 && s[0].name === "Sunset Box (385 g typ.)" && Math.abs(s[0].kcal - 627.6) < 0.06 && T.SEARCH_INDEX.filter(x => /\(meal\)$/.test(x.name) && /donburi/i.test(x.name)).length === 3;
 })(), true);
-check("Unstimmige Angaben der Website: Rainbow Mango mit den kcal aus den eigenen kJ (620 kJ = 148,2 statt gedruckter 184 kcal je 100 g; die Makros ergeben 146) — sichtbar vermerkt; die beiden Salz-Ausreißer unverändert mit ⚠; alle übrigen Produkte stimmig. Ein Wert vom Etikett (Label correction) ersetzt den Hinweis", (() => {
-  const rm = ehItem("Rainbow Mango"), raw = ehRaw("Rainbow Mango"), dy = ehItem("Donburi Yakitori Hühnchen"), ct = ehItem("California Teriyaki Crunch");
-  const M = rawEH._meta, plain = EHD.items.every(x => U.checkItem({ ...x.p100 }).length === 0);
-  const txt = ehTexts(ehRender(() => T.edekaPanel({ items: [T.edekaScale(rm, rm.g), T.edekaScale(dy, dy.g)], price: 1 }, {}))).join(" ");
-  const save = (it, k, v) => T.edekaSaveFix(it.id, { ...Object.fromEntries(T.KEYS.map(q => [q, String(q === k ? v : it.p100[q])])), g: String(it.g), price: String(it.price) });
-  save(dy, "salt", 1.6); const fx = T.edekaById(dy.id); T.edekaClearFix(dy.id);
-  save(rm, "kcal", 150); const fr = T.edekaById(rm.id); T.edekaClearFix(rm.id);
-  return raw.siteValues.kcal === 184 && raw.siteValues.kj === 620 && rm.p100.kcal === 148.2 && /184 kcal/.test(rm.fix) && /620 kJ/.test(rm.fix) && Object.keys(M.corrections).join() === "Rainbow Mango" && Math.abs(T.edekaScale(rm, rm.g).kcal - 386.8) < 0.06 &&
-    dy.p100.salt === 4.6 && ct.p100.salt === 5 && [dy, ct].every(x => /salt figure on eathappy\.de/.test(x.warn)) && Object.keys(M.suspicious).length === 2 && EHD.items.filter(x => x.warn).length === 2 && EHD.items.filter(x => x.fix).length === 1 && plain &&
-    /⚠ the salt figure on eathappy\.de \(4\.6 g per 100 g\) looks far too high/.test(txt) && /counted with 148 kcal/.test(txt) &&
-    fx.p100.salt === 1.6 && fx.warn === undefined && !!T.edekaById(dy.id).warn && fr.p100.kcal === 150 && fr.fix === undefined && !!T.edekaById(rm.id).fix && M.anomalies.length >= 3;
+check("Edeka Graf hat mit Eat Happy nichts mehr zu tun (User 22.12.2026): keine Kategorie, kein Produkt, kein Schalter, keine Treffer in der Suche, nichts in Listen, Hinweis- und Fußzeilentext oder im Katalog für „Ask Claude“", (() => {
+  const st = edState({ mode: "track", q: "donburi" }), hits = ehTexts(ehRender(() => T.edekaExtra({ st, tg: {}, update: () => {} }))), card = ehTexts(ehRender(() => T.edekaConfigCard({ st: edSt, update: () => {} }))).join(" ");
+  return !T.EDEKA_ALL.items.some(x => /^eat_happy_/.test(x.id) || x.eathappy) && !T.EDEKA_ALL.cats.some(c => /^eh_/.test(c.id)) && !ED.switches.some(s => /happy/i.test(s.id + s.label + (s.hint || ""))) && hits.includes("No matches.") &&
+    !T.includablesFor(ED).concat(T.excludablesFor(ED)).some(x => /^eat_happy_/.test(x.id)) && !/eat happy|surimi/i.test(card + ED.footer + T.edekaAiSystem()) && T.runOptimize(ED, tDef, "macros", {}, edSt, new Set(), new Set()).length > 0;
 })(), true);
-check("Suche: „eat happy“ zeigt die ersten 24 Treffer und sagt, wie viele fehlen; ein genauer Name findet das Produkt; alle Produkte im Such-Index von „Add own order“ und in „Must include“ / „Exclude items“", (() => {
-  const t = q => ehTexts(ehRender(() => T.edekaExtra({ st: edState({ mode: "track", q }), tg: {}, update: () => {} }))), many = t("eat happy"), few = t("sunset box");
-  const lists = T.includablesFor(ED).filter(x => /^Eat Happy /.test(x.name));
-  return many.filter(x => x === "+ Add").length === 24 && many.includes("+ " + (EHD.items.length - 24) + " more — keep typing to narrow it down") && few.filter(x => x === "+ Add").length === 1 && !few.some(x => /more — keep typing/.test(x)) &&
-    T.SEARCH_INDEX.filter(x => x.resto === "Edeka Graf (In-Store)" && /^Eat Happy /.test(x.name)).length === EHD.items.length && T.searchItems("eat happy sunset").length === 1 &&
-    lists.length === EHD.items.length && T.excludablesFor(ED).filter(x => /^Eat Happy /.test(x.name)).length === EHD.items.length && lists.find(x => x.id === ehId("Sake Box")).group === "Eat Happy mixed boxes";
+check("Umzug gespeicherter Daten: Pflicht- und Ausschluss-Produkte wandern aus der Edeka-Liste in die eigene (sonst zeigte Edeka „Not on the menu“ statt Vorschlägen); Boxen in Warenkorb und Picks und alte Label corrections fallen bei Edeka weg", (() => {
+  const mv = T.ehMoveIds, a = mv({ edeka: ["eat_happy_sake_mix", "bonduelle_kidney_bohnen_400_g"], eathappy: ["eat_happy_sake_box"], compleat: ["avocado"] }), b = mv({ edeka: ["eat_happy_sake_mix"] }), same = { edeka: ["bonduelle_kidney_bohnen_400_g"] };
+  const before = runED(tDef, edSt, null, ["eat_happy_sake_mix"]), kid = "bonduelle_kidney_bohnen_400_g";
+  T.lsSet(T.LS.edeka, { picks: [{ id: ehId("Sake Mix"), g: 230, qty: 1 }], basket: [{ id: ehId("Sake Mix"), g: 230, qty: 1 }, { id: kid, g: 250, qty: 1 }] });
+  const l = T.edekaLoad(); T.lsSet(T.LS.edeka, null);
+  T.lsSet(T.LS.edekaFix, { [ehId("Sake Mix")]: { at: "2026-12-22", g: 230 }, [kid]: { at: "2026-12-22", g: 240 } });
+  const fx = T.edekaFixes(); T.edekaClearFix(kid); const left = T.lsGet(T.LS.edekaFix, null);
+  return JSON.stringify(a) === JSON.stringify({ edeka: [kid], eathappy: ["eat_happy_sake_box", "eat_happy_sake_mix"], compleat: ["avocado"] }) && JSON.stringify(b) === '{"eathappy":["eat_happy_sake_mix"]}' && mv(same) === same && JSON.stringify(mv({})) === "{}" &&
+    before.missing.join() === "eat_happy_sake_mix" && l.picks.length === 0 && l.basket.map(e => e.id).join() === kid && Object.keys(fx).join() === kid && Object.keys(left).length === 0 &&
+    (SCRIPT.match(/\? ehMoveIds\(v\) : \{\}/g) || []).length === 2;
 })(), true);
-check("Karte mit kurzen Kategorie-Namen, Einkaufsliste mit „Eat Happy …“ (= zur Sushi-Theke); Gerichte aus Eat Happy und Markt gehen zusammen", (() => {
-  const a = T.edekaScale(ehItem("Sake Mix"), 224), b = Object.assign(T.edekaScale(edItem(U.slugId("GUT&GÜNSTIG Skyr Natur 500 g")), 500), { locked: true }), res = { items: [a, b], nutrition: T.sumN([a, b], 1), price: 10.48 };
-  const card = ehRender(() => T.edekaCard(res, { selected: false, onSelect: () => {} })), steps = T.orderStepsFor(ED, res);
-  return card.props.sub === "2 products · Mixed boxes · Skyr & quark" && steps[0].l === "Eat Happy mixed boxes" && steps[0].v === "Eat Happy Sake Mix (224 g typ.)" && steps[1].l === "Skyr & quark";
-})(), true);
-check("„Ask Claude“ kennt das ganze Sortiment: jedes Produkt mit Werten und Kennzeichen (Eat Happy, befristet, ausgewählte Standorte, Koriander/Minze, Personen), dazu die Regeln „nicht jede Theke hat jede Box“, „Koriander/Minze nur auf Wunsch“ und „kein Schalentier außer Surimi“ (gekennzeichnet)", (() => {
-  const cat = T.edekaAiCatalog().split("\n"), line = n => cat[T.EDEKA_ALL.items.findIndex(x => x.id === ehId(n))], sys = T.edekaAiSystem();
-  return EHD.items.every(x => / \| .*Eat Happy/.test(cat[T.EDEKA_ALL.items.indexOf(x)].split(" | ").slice(5).join(" | ").replace(/^/, " | "))) && /eh_platters \| 1656 g \| 2699 kcal · P 94\.4 · C 380\.9 · F 82\.8 \| Eat Happy, serves 4, fish, tuna$/.test(line("Magic Sushi Love")) &&
-    /contains coriander/.test(line("Sommerrolle Vegan")) && EHD.items.filter(x => x.until).every(x => cat[T.EDEKA_ALL.items.indexOf(x)].includes("only until " + x.until)) && EHD.items.filter(x => x.selected).every(x => /only at selected counters/.test(cat[T.EDEKA_ALL.items.indexOf(x)])) &&
-    EHD.items.every(x => !!x.surimi === /(^|, )surimi(,|$)/.test(cat[T.EDEKA_ALL.items.indexOf(x)].split(" | ").pop())) && /allergic to crustaceans and molluscs; the catalog leaves them out\. The one exception is surimi, which the shopper has said is fine/.test(sys) &&
-    /one counter may not have every box/.test(sys) && /dislikes coriander and mint/.test(sys) && EHD.cats.every(c => sys.includes("\n" + c.id + " = " + c.name + "\n"));
+check("Pre-selected meals mit Boxen bleiben: die Einkaufsliste nennt „Eat Happy“ als Station, das Panel zeigt ⚠ auch dort; meals-update.js nimmt Surimi und auffällige Angaben mit", (() => {
+  const m27 = T.MEALS.meals.find(m => m.id === "m27"), steps = T.orderStepsFor(T.RESTO_BY_KEY.meals, { meal: m27, items: m27.items }), io = require("./meals-update.js").itemOf;
+  const sur = io(ehRaw("Rainbow Lachs")), dy = io(ehRaw("Donburi Yakitori Hühnchen")), txt = ehTexts(ehRender(() => T.edekaPanel({ items: [sur, dy], price: 1 }, {}))).join(" ");
+  return steps[0].l === "Eat Happy" && steps[0].v === "Eat Happy Donburi Lachs Avocado (362 g typ.)" && steps[1].l === "Herb quark" && sur.surimi === true && !T.isShellfish(sur) && /salt figure/.test(dy.warn) &&
+    /⚠ contains surimi — its allergen list names crustaceans/.test(txt) && /⚠ the salt figure on eathappy\.de/.test(txt) && !("surimi" in io(ehRaw("Donburi Lachs Avocado")));
 })(), true);
 
 // Crawl: Parser an nachgebauten Seiten (Aufbau wie eathappy.de am 22.12.2026)
@@ -5264,9 +5311,9 @@ check("Crawl, Änderungsbericht: neu, gestrichen, umbenannt, Preis, Gewicht, Wer
     EHC.changeReport({ items: [P({ id: 1, noShellfish: true }), P({ id: 2, shellfish: true, shellfishWhy: "surimi" }), P({ id: 3, surimi: true })] }, [P({ id: 1, shellfish: true, shellfishWhy: "shrimp" }), P({ id: 2, surimi: true }), P({ id: 3, surimi: true })]).join("|") ===
       "P1: ohne Krebs-/Weichtiere → Schalentier (shrimp), nicht im Tracker|P2: Schalentier (surimi), nicht im Tracker → Surimi mit Krebstieren laut Allergenliste, im Tracker mit Hinweis";
 })(), true);
-check("_meta: Quelle, die drei Entscheidungen des Users (die letzte: Surimi ist okay), Kontrolle Liste = Sitemap, Auffälligkeiten und Preis-Abweichungen dokumentiert; der Edeka-Datensatz enthält kein Eat Happy mehr", (() => {
+check("_meta: Quelle, die vier Entscheidungen des Users (Surimi ist okay, eigener Reiter) wie im Crawl-Skript, Kontrolle Liste = Sitemap, Auffälligkeiten und Preis-Abweichungen dokumentiert; der Edeka-Datensatz enthält kein Eat Happy mehr", (() => {
   const M = rawEH._meta, src = fs.readFileSync(__dirname + "/eathappy-crawl.js", "utf8");
-  return /eathappy\.de/.test(M.source) && M.decisions.length === 3 && /^User 24\.09\.2026/.test(M.decisions[0]) && /^User 22\.12\.2026/.test(M.decisions[1]) && /^User 22\.12\.2026.*Surimi ist okay/.test(M.decisions[2]) && /Sitemap|sitemap/.test(M.listing.control) && /schwankt täglich/.test(M.basis) && Array.isArray(M.priceDiffs) &&
+  return /eathappy\.de/.test(M.source) && M.decisions.length === 4 && JSON.stringify(M.decisions) === JSON.stringify(EHC.DECISIONS) && JSON.stringify(M.rules) === JSON.stringify(EHC.RULES) && /^User 24\.09\.2026/.test(M.decisions[0]) && /^User 22\.12\.2026/.test(M.decisions[1]) && /^User 22\.12\.2026.*Surimi ist okay/.test(M.decisions[2]) && /^User 22\.12\.2026.*einen eigenen Reiter für Eat Happy/.test(M.decisions[3]) && /Sitemap|sitemap/.test(M.listing.control) && /schwankt täglich/.test(M.basis) && Array.isArray(M.priceDiffs) &&
     /Surimi ist okay/.test(M.shellfish.rule) && M.shellfish.shrimp.length + M.shellfish.allergenListOnly.length === rawEH.items.filter(x => x.shellfish).length && M.surimi.items.join() === rawEH.items.filter(x => x.surimi).map(x => x.siteName).join() && /DELAY_MS = 1000/.test(src) &&
     !rawED.items.some(x => x.eathappy || /Eat Happy/.test(x.name)) && !EDD.items.some(x => x.eathappy) && !EDD.cats.some(c => /^eh_/.test(c.id)) && !/EAT_HAPPY|parseEatHappy/.test(fs.readFileSync(__dirname + "/edeka-crawl.js", "utf8"));
 })(), true);
@@ -5378,7 +5425,7 @@ check("Anfrage nach der claude-api-Referenz: claude-opus-5-5, effort „medium�
     ["tool_choice", "tools", "thinking", "temperature", "top_p", "top_k"].every(k => !(k in p)) &&
     p.messages.length === 1 && p.messages[0].role === "user" && msg.startsWith("Wish: Express-Reis mit Hühnchen\n") &&
     msg.includes("- Targets in the app: macros mode — carbs 85 g, protein 65 g, fat 20 g (≈ 780 kcal)") && msg.includes("- Price limit for the meal: €12.00") &&
-    msg.includes("- Switches on: No frozen food, No tuna, No Eat Happy · off: Include PrepMyMeal, No fish") && msg.includes("- Excluded by the shopper: Bonduelle Kidney Bohnen 400 g") &&
+    msg.includes("- Switches on: No frozen food, No tuna · off: Include PrepMyMeal, No fish") && msg.includes("- Excluded by the shopper: Bonduelle Kidney Bohnen 400 g") &&
     cal.includes("calories mode — 450 kcal; preferences: high protein, low fat") && cal.includes("Fibre/salt limits in the app: none") &&
     T.EDEKA_AI_SDK_URL === "https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@0.135.0/+esm";
 })(), true);
@@ -5582,14 +5629,14 @@ check("Beispiele: Burrito Bowl 500 g = 625 kcal / 45 g Eiweiß / 10,49 € · La
 check("Schalter AUS (Default, User 19.09.2026): die Gerichte gibt es im Tab nirgends — kein Kategorie-Chip, keine Treffer, nicht im Katalog, nicht als Pflicht", (() => {
   const off = pmmSt(false), b = pmmItem("Burrito Bowl");
   const must = runED(tDef, off, null, [b.id]);
-  return T.edekaCats(off).length === T.EDEKA.cats.length + EHD.cats.length && !T.edekaCats(off).some(c => c.id === "prep") &&
+  return T.edekaCats(off).length === T.EDEKA.cats.length && !T.edekaCats(off).some(c => c.id === "prep") &&
     T.edekaCatalog(off).length === ED_N && T.edekaSearch("burrito bowl", 30, off).every(x => !x.prep) && T.edekaSearch("burrito bowl 500", 30, off).length === 0 && !T.edekaSearch("", 1000, off).some(x => x.prep) &&
     runED(tDef, off).every(r => r.items.every(x => !x.prep)) && must.length === 0 && (must.missing || []).length === 1;
 })(), true);
 check("Schalter AN: Kategorie-Chip und Suche zeigen die Gerichte, der Optimizer schlägt sie aber nie von selbst vor (pick)", (() => {
   const on = pmmSt(true);
   const hits = T.edekaSearch("burrito bowl", 30, on).filter(x => x.prep);   // ohne den reis-fit Burrito-Bowl-Reis des Marktes
-  return T.edekaCats(on).length === T.EDEKA.cats.length + EHD.cats.length + 1 && T.edekaCatalog(on).length === ED_N + 73 &&
+  return T.edekaCats(on).length === T.EDEKA.cats.length + 1 && T.edekaCatalog(on).length === ED_N + 73 &&
     hits.length === 1 && hits[0].prep === true && hits[0].name === "Burrito Bowl 500 g" &&
     runED(tDef, on).length > 0 && runED(tDef, on).every(r => r.items.every(x => !x.prep)) &&
     runED(tgt(120, 150, 40), on).every(r => r.items.every(x => !x.prep)) &&
@@ -5631,7 +5678,7 @@ check("Stöbern ohne Suchbegriff (User 19.09.2026): alle Produkte der aktiven Ka
     T.edekaSearch("", 1000, pmmSt(true, Object.fromEntries(order.map(id => [id, false])))).length === 0 &&
     T.edekaSearch("", 5, pmmSt(true)).length === 5;
 })(), true);
-check("Ausschluss- und Pflicht-Liste: Sortiment des Marktes und Eat Happy, nicht PrepMyMeal (die Gerichte kommen über „Lock in“ rein); „Add own order“ findet sie trotzdem", (() => {
+check("Ausschluss- und Pflicht-Liste: Sortiment des Marktes, nicht PrepMyMeal (die Gerichte kommen über „Lock in“ rein); „Add own order“ findet sie trotzdem", (() => {
   const idx = T.SEARCH_INDEX.filter(x => x.resto === "Edeka Graf (In-Store)");
   return T.excludablesFor(ED).length === ED_N && T.includablesFor(ED).length === ED_N &&
     !T.excludablesFor(ED).concat(T.includablesFor(ED)).some(x => x.id.indexOf("pmm_") === 0) &&
@@ -5669,8 +5716,8 @@ check("MEALS-Block ist ein Schnappschuss (User 19.09.2026): Gerichte, Produkte u
   const fresh = updME.buildData(rawME, rawTAB), shape = d => JSON.stringify({ cats: d.cats, meals: d.meals.map(m => ({ id: m.id, name: m.name, cat: m.cat, items: m.items.map(x => x.id + "@" + x.g) })) });
   return shape(fresh) === shape({ cats: MED.cats, meals: MED.meals });
 })(), true);
-check("29 Gerichte (User 19.09.2026: seine 7 Ideen, 3 fettärmere Varianten, 8 Vorschläge; 24.09.2026: 2 Vorschläge + 2 eigene Kombis; 26.09.2026: 7 eigene Kombis aus Build order), je höchstens 4 verschiedene Produkte aus dem Edeka-Tab (bis 25.09.2026: 3), Gruppen Warm/Cold",
-  MED.meals.length === 29 && MED.meals.every(m => m.items.length >= 1 && new Set(m.items.map(x => x.id)).size <= 4 && m.items.every(x => !!T.EDEKA_ALL.items.find(p => p.id === x.id))) &&
+check("29 Gerichte (User 19.09.2026: seine 7 Ideen, 3 fettärmere Varianten, 8 Vorschläge; 24.09.2026: 2 Vorschläge + 2 eigene Kombis; 26.09.2026: 7 eigene Kombis aus Build order), je höchstens 4 verschiedene Produkte aus den Tabs Edeka Graf und Eat Happy (bis 25.09.2026: 3), Gruppen Warm/Cold",
+  MED.meals.length === 29 && MED.meals.every(m => m.items.length >= 1 && new Set(m.items.map(x => x.id)).size <= 4 && m.items.every(x => (x.eathappy ? EHD : T.EDEKA_ALL).items.some(p => p.id === x.id))) &&
   MED.meals.filter(m => new Set(m.items.map(x => x.id)).size === 4).map(m => m.id).join() === "m25,m26" &&
   MED.cats.map(c => c.id + ":" + c.on).join() === "warm:true,cold:true" && MED.meals.filter(m => m.cat === "warm").length === 15 &&
   new Set(MED.meals.map(m => m.id)).size === 29, true);
@@ -5841,7 +5888,7 @@ check("Ein Pre-selected meal als Kopier-Text: die Werte der Bestellung, gerundet
   const r = mealRes().find(x => x.key === "m27");
   return T.nutritionCopyText(r.nutrition) === "Genaue Daten der Mahlzeit, bitte exakt so übernehmen:\nKalorien 878.7\nProtein 58.0g\nKohlenhydrate 107.1g\nFett 22.2g";
 })(), true);
-check("Textfeld + „📋 Copy“: schreibgeschützt, enthält genau den Kopier-Text; steht unter jeder Bestellung (Detail-Panel aller Tabs), unter „Order total“ (Add own order), unter Warenkorb/Picks im Edeka-Tab und unter der eigenen Bestellung in „Build my order“ (Compleat, seit 29.11.2026 auch Block House, seit 06.12.2026 McDonald's (all products), seit 10.12.2026 Knuspr)", (() => {
+check("Textfeld + „📋 Copy“: schreibgeschützt, enthält genau den Kopier-Text; steht unter jeder Bestellung (Detail-Panel aller Tabs), unter „Order total“ (Add own order), unter Warenkorb/Picks im Edeka-Tab und unter der eigenen Bestellung in „Build my order“ (Compleat, seit 29.11.2026 auch Block House, seit 06.12.2026 McDonald's (all products), seit 10.12.2026 Knuspr, seit 22.12.2026 Eat Happy)", (() => {
   global.__h = (type, props, ...children) => ({ type, props: props || {}, children });
   const find = (n, pred, out = []) => { if (n == null || typeof n !== "object") return out; if (Array.isArray(n)) { n.forEach(x => find(x, pred, out)); return out; } if (pred(n)) out.push(n); find(n.children, pred, out); return out; };
   const texts = n => { const out = []; const walk = x => { if (x == null || x === false || x === true) return; if (Array.isArray(x)) return x.forEach(walk); if (typeof x !== "object") return out.push(String(x)); walk(x.children); }; walk(n); return out; };
@@ -5859,7 +5906,7 @@ check("Textfeld + „📋 Copy“: schreibgeschützt, enthält genau den Kopier-
     copyInBasket.length === 1 && Math.abs(copyInBasket[0].props.n.kcal - 460) < 0.05 && copyInPicks.length === 1 && Math.abs(copyInPicks[0].props.n.kcal - 230) < 0.05 &&
     find(empty, x => x.type === T.CopyNutrition).length === 0 &&
     // Platzierung im App-Code: Detail-Panel (nach den MacroBars der Bestellung), Order total, Edeka-Summe
-    (SCRIPT.match(/h\(CopyNutrition,/g) || []).length === 7 && (SCRIPT.match(/h\(MacroBars, \{ n, tg: ctx\.tg \}\),\s*h\(CopyNutrition, \{ n \}\)/g) || []).length === 3 && /h\(MacroBars,\{n:sel\.nutrition,tg\}\),\s*h\(CopyNutrition,\{n:sel\.nutrition\}\)/.test(SCRIPT) &&
+    (SCRIPT.match(/h\(CopyNutrition,/g) || []).length === 8 && (SCRIPT.match(/h\(MacroBars, \{ n, tg: ctx\.tg \}\),\s*h\(CopyNutrition, \{ n \}\)/g) || []).length === 4 && /h\(MacroBars,\{n:sel\.nutrition,tg\}\),\s*h\(CopyNutrition,\{n:sel\.nutrition\}\)/.test(SCRIPT) &&
     /h\(MacroBars,\{n:moTotal,tg,mb:0\}\),\s*h\(CopyNutrition,\{n:moTotal/.test(SCRIPT) && /h\(MacroBars, \{ n:total, tg, mb:0 \}\),\s*h\(CopyNutrition, \{ n:total/.test(SCRIPT);
 })(), true);
 
@@ -5961,7 +6008,7 @@ sect("Knuspr (Lieferdienst, Frankfurt)");
       KR.guideLabel === "🛒 Shopping list (Knuspr)" && JSON.stringify(T.defaultRestoState(KR).sw) === '{"noTuna":true,"noFish":false}' && T.LS.knuspr === "knuspr" && T.LS.knusprSaved === "knuspr_saved" &&
       !KR.includables && T.includablesFor(KR).length === 0 && typeof KR.showAll === "function" && typeof KR.resultsLabel === "function" && typeof KR.optimizeKey === "function" &&
       !KR.targetDefaults && KR.validate().length === 0 && T.validateRegistry(T.RESTAURANTS).length === 0 &&
-      /grams used/.test(KR.priceHint) && T.RESTAURANTS.filter(r => r.priceHint).length === 1 && /R&&R\.priceHint/.test(SCRIPT);
+      /grams used/.test(KR.priceHint) && T.RESTAURANTS.filter(r => r.priceHint).map(r => r.key).join() === "eathappy,knuspr" && /R&&R\.priceHint/.test(SCRIPT);
   })(), true);
   check("Freunde-Version: Knuspr in keinem Freundes-Link (User 10.12.2026, abends: „Aus allen Freunde-Version bitte Knuspr raus“) — auch nicht im Such-Index von „Add own order“; die übrigen Tabs der Freunde-Version bleiben; „Build my order“ nur in der vollen App", (() => {
     const keys = v => T.visibleTabs(T.SHARE_VIEWS[v]).restos.map(r => r.key), views = Object.keys(T.SHARE_VIEWS);
@@ -6414,8 +6461,8 @@ sect("Knuspr (Lieferdienst, Frankfurt)");
       /Ingredients/.test(txtK(panel)) && /Dish cost/.test(txtK(panel)) && /values: BLS 4\.0/.test(panelRef) && findK(panel, x => x.type === T.KnSaveForm).length === 1 &&
       findK(build, x => x.type === T.CopyNutrition).length === 1 && findK(build, x => x.type === T.OrderGuide).length === 1 && findK(build, x => x.type === T.KnSaveForm).length === 1 && /Fit grams/.test(txtK(build));
   })(), true);
-  check("Edeka-Fußzeile mit dem Stand des letzten Abrufs (EDEKA.asOf aus edeka-update.js, seit 10.12.2026; vorher stand ein festes Datum im Code), dahinter seit 22.12.2026 der Stand von Eat Happy (EATHAPPY.asOf)", T.EDEKA.asOf === rawED._meta.fetchedAt.slice(0, 10) && T.EATHAPPY.asOf === rawEH._meta.fetchedAt.slice(0, 10) &&
-    T.RESTO_BY_KEY.edeka.footer.includes(" · " + T.deDate(T.EDEKA.asOf) + " · Eat Happy: ") && T.RESTO_BY_KEY.edeka.footer.endsWith(T.deDate(T.EATHAPPY.asOf)), true);
+  check("Edeka-Fußzeile mit dem Stand des letzten Abrufs (EDEKA.asOf aus edeka-update.js, seit 10.12.2026; vorher stand ein festes Datum im Code)", T.EDEKA.asOf === rawED._meta.fetchedAt.slice(0, 10) &&
+    T.RESTO_BY_KEY.edeka.footer.endsWith(" · " + T.deDate(T.EDEKA.asOf)), true);
 }
 
 asyncChain.then(() => {
